@@ -22,6 +22,9 @@ test('the home address is the tour, and Start practising opens the dashboard', a
   await expect(page.getByRole('link', { name: 'Trains', exact: true })).toHaveAttribute('href', '#/topics/trains');
   await expect(page.locator('.landing-card__link').first()).toHaveAttribute('href', '#/explore/tsd-meeting');
   await expect(page.getByRole('link', { name: 'Star on GitHub' })).toHaveAttribute('href', 'https://github.com/SMACAcademy/quantmaster');
+  const share = page.getByRole('group', { name: 'Share QuantMaster' });
+  await expect(share.getByRole('link', { name: 'Share on WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=/);
+  await expect(share.getByRole('link', { name: 'Share on LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/sharing/);
 
   await page.getByRole('button', { name: 'Start practising' }).first().click();
   await expect(page.getByRole('heading', { name: 'Welcome to QuantMaster' })).toBeVisible();

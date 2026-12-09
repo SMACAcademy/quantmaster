@@ -1,16 +1,45 @@
 # QuantMaster
 
+<p align="center">
+  <a href="https://smacacademy.github.io/quantmaster/"><img src="docs/images/flythrough.gif" width="720" alt="Scrolling QuantMaster's 3D tour: the camera flies from a glowing number orb to two trains meeting, then a tank filling through pipes, people taking seats at a round table, rising charts and a clock showing the angle formula"></a>
+</p>
+
+<p align="center">
+  <b>See the maths move.</b> Free, open, 3D practice for quantitative aptitude and logical reasoning.<br>
+  <a href="https://smacacademy.github.io/quantmaster/"><b>▶ Try it now</b></a> · <a href="https://github.com/SMACAcademy/quantmaster/discussions/categories/q-a">Puzzle of the week</a> · <a href="https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22good+first+issue%22">Good first issues</a> · <a href="#help-it-grow">Help it grow</a>
+</p>
+
+<p align="center">
+  <a href="https://smacacademy.github.io/quantmaster/"><img alt="Live app" src="https://img.shields.io/badge/try%20it-live-7c8cff?style=flat-square"></a>
+  <a href="https://github.com/SMACAcademy/quantmaster/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/SMACAcademy/quantmaster?style=flat-square&color=fbbf24"></a>
+  <a href="https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22good+first+issue%22"><img alt="Good first issues" src="https://img.shields.io/github/issues/SMACAcademy/quantmaster/good%20first%20issue?style=flat-square&label=good%20first%20issues&color=7057ff"></a>
+  <a href="https://github.com/SMACAcademy/quantmaster/discussions"><img alt="Discussions" src="https://img.shields.io/github/discussions/SMACAcademy/quantmaster?style=flat-square&color=06b6d4"></a>
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue?style=flat-square"></a>
+  <a href="CONTENT-LICENSE.md"><img alt="Content: CC BY-SA 4.0" src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey?style=flat-square"></a>
+</p>
+
 **Free, open practice for quantitative aptitude and logical reasoning**: concept first, then formula recall, then method, then graded practice, with spaced repetition and mistake review keeping it from fading. Built for bank PO and clerk exams (IBPS, SBI), SSC CGL and CHSL, CAT, railway exams and campus placement tests.
 
-**Use it now: https://smacacademy.github.io/quantmaster/**
-
-[![Stars](https://img.shields.io/github/stars/SMACAcademy/quantmaster?style=social)](https://github.com/SMACAcademy/quantmaster/stargazers) [![Puzzle of the week](https://img.shields.io/badge/puzzle%20of%20the%20week-join%20in-6f42c1)](https://github.com/SMACAcademy/quantmaster/discussions/categories/q-a)
+**Use it now: https://smacacademy.github.io/quantmaster/** · If it helps you, a ⭐ helps other aspirants find it.
 
 > **Puzzle of the week.** Every Monday a new aptitude puzzle appears on the app's dashboard and in [Discussions](https://github.com/SMACAcademy/quantmaster/discussions/categories/q-a). Check your answer in the app, then post your method: the quickest clear one is marked as the answer. If QuantMaster helps you, a ⭐ helps other aspirants find it.
 
 - **No account, no server, no tracking.** Your progress stays in your own browser.
 - **Works offline** once opened, and installs to your phone's home screen like an app.
 - **Free and open:** code under the MIT licence, content under CC BY-SA 4.0. Fork it, host your own copy, translate it, improve it.
+
+## A look inside
+
+| Trains meeting: the gap closes at the sum of the speeds | Eight people, one round table |
+| --- | --- |
+| <img src="docs/images/tour-trains.png" alt="Two trains on parallel tracks heading towards each other, with speed labels and the gap counting down, beside the Speed, time and distance card"> | <img src="docs/images/tour-seating.png" alt="Eight lettered figures taking seats around a round table, beside the Logical reasoning card with a quick question"> |
+| **A clock that shows θ = \|30H − 5.5M\| as it runs** | **Charts that build themselves** |
+| <img src="docs/images/tour-clock.png" alt="A 3D clock with the angle between the hands shaded and the reading 6:40 gives 40 degrees"> | <img src="docs/images/tour-charts.png" alt="Rising 3D bars and an exploding pie chart beside the Data interpretation card"> |
+| **95 simulations with sliders, one per topic** | **Seven exam-pattern mock tests** |
+| <img src="docs/images/app-simulation.png" alt="The trains-meeting simulation with sliders for the two speeds and the distance"> | <img src="docs/images/app-mocks.png" alt="The mock tests page listing quantitative aptitude and logical reasoning papers"> |
+
+<p align="center"><img src="docs/images/tour-phone.png" width="260" alt="The 3D tour on a phone: the number orb above the welcome card"></p>
 
 ## What is in it
 
@@ -127,6 +156,24 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/
 - Reminders appear while the app is open, and on Android when it is installed; they cannot reach a closed app on an iPhone.
 - The share button relies on the Web Share API or clipboard access, which some embedded browsers block.
 - Mastery and review scheduling are transparent rule-based models, not calibrated psychometrics. The app says so.
+
+## Help it grow
+
+QuantMaster is free and stays free. It grows when aspirants find it and contributors improve it. Five ways to help, from one click to a pull request:
+
+1. **⭐ Star the repo** ([stargazers](https://github.com/SMACAcademy/quantmaster/stargazers)). Stars are how other aspirants and teachers find it on GitHub.
+2. **Share it** with a friend or a study group: [WhatsApp](https://wa.me/?text=See%20the%20maths%20move%3A%20a%20free%203D%20tour%20of%20aptitude%20and%20reasoning%2C%20with%20practice%20for%20CAT%2C%20bank%2C%20SSC%20and%20placement%20exams.%20https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F) · [Telegram](https://t.me/share/url?url=https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F&text=See%20the%20maths%20move%3A%20a%20free%203D%20tour%20of%20aptitude%20and%20reasoning.) · [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F) · [X](https://twitter.com/intent/tweet?text=See%20the%20maths%20move%3A%20a%20free%203D%20tour%20of%20aptitude%20and%20reasoning.&url=https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F).
+3. **Solve the puzzle of the week** in [Discussions → Q&A](https://github.com/SMACAcademy/quantmaster/discussions/categories/q-a). Post your method; the quickest clear one is marked as the answer.
+4. **Suggest a topic, exam pattern or simulation** in [Discussions → Ideas](https://github.com/SMACAcademy/quantmaster/discussions/categories/ideas), or say what you are preparing for in [General](https://github.com/SMACAcademy/quantmaster/discussions/categories/general).
+5. **Make your first contribution**: pick a [good first issue](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22good+first+issue%22) (a new puzzle, more questions for a topic, a new mock pattern) or a [help wanted](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22help+wanted%22) one (a new 3D station for the tour). Every accepted change is credited.
+
+**Contributors**
+
+<a href="https://github.com/SMACAcademy/quantmaster/graphs/contributors"><img src="https://contrib.rocks/image?repo=SMACAcademy/quantmaster" alt="Contributors to QuantMaster"></a>
+
+**Star history**
+
+<a href="https://star-history.com/#SMACAcademy/quantmaster&Date"><img src="https://api.star-history.com/svg?repos=SMACAcademy/quantmaster&type=Date" alt="Star history of QuantMaster" width="560"></a>
 
 ## Disclaimer
 
