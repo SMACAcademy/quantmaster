@@ -9,6 +9,17 @@ are all welcome. Every change is checked automatically before it is merged.
 - **Ideas:** a topic your exam has and QuantMaster lacks, a simulation you wish existed: [Discussions → Ideas](https://github.com/SMACAcademy/quantmaster/discussions/categories/ideas).
 - **Stuck on a question?** Every solution in the app has an "Ask or share a quicker way" link that starts a discussion with the question filled in.
 
+## Good first contributions
+
+New here? These are small, self-contained and reviewed quickly:
+
+- **A puzzle of the week.** Add one to `src/data/puzzles.json` (`id`, `hook`, `question`, numeric `answer`, `unit`, `hint`, `method` steps, `topicId`, `simulationId`). `npm test` checks the format and that the topic and simulation exist.
+- **More questions for a topic.** Several topics have 13 written questions; aim for 20. See [docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md).
+- **A new mock-test pattern** (for example RRB NTPC or SSC CHSL) in `src/mock/patterns.js`, with a line in `tests/mock.test.js`.
+- **A new 3D station for the landing tour** (`src/landing/journey.js` for the card, `src/landing/scene.js` for the model). Good if you enjoy three.js.
+
+Open issues are labelled [good first issue](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and [help wanted](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22help+wanted%22). Comment on one to claim it.
+
 ## Report a mistake
 
 Found a wrong answer, a confusing question or a figure that does not match its

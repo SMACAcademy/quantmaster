@@ -183,6 +183,7 @@ function finalCall() {
         el('a.btn.btn--soft', { href: REPO_URL, ...external }, [icon('award', { size: 17 }), el('span', { text: 'Star on GitHub' })]),
         el('a.btn.btn--ghost', { href: COMMUNITY.discussions, ...external }, [el('span', { text: 'Join the discussions' })])
       ]),
+      shareRow(),
       hasCreator()
         ? el('p.landing-credit', {}, [
             'Created by ',
@@ -203,6 +204,44 @@ function finalCall() {
       el('a', { href: '#/disclaimer', text: 'Disclaimer' }),
       el('span', { 'aria-hidden': 'true', text: '·' }),
       el('a', { href: '#/about', text: 'About' })
+    ])
+  ]);
+}
+
+const SHARE_TEXT = 'See the maths move: a free 3D tour of aptitude and reasoning, with practice for CAT, bank, SSC and placement exams.';
+
+/** Ways to pass QuantMaster on: the phone's share sheet, or a link per app. Nothing is sent until the visitor chooses. */
+function shareRow() {
+  const url = `${window.location.origin}${window.location.pathname}`;
+  const enc = encodeURIComponent;
+  const targets = [
+    ['WhatsApp', `https://wa.me/?text=${enc(`${SHARE_TEXT} ${url}`)}`],
+    ['Telegram', `https://t.me/share/url?url=${enc(url)}&text=${enc(SHARE_TEXT)}`],
+    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`],
+    ['X', `https://twitter.com/intent/tweet?text=${enc(SHARE_TEXT)}&url=${enc(url)}`]
+  ];
+  const copy = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'QuantMaster', text: SHARE_TEXT, url });
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${SHARE_TEXT} ${url}`);
+      copyButton.querySelector('span').textContent = 'Link copied';
+    } catch (_) {
+      copyButton.querySelector('span').textContent = url;
+    }
+  };
+  const copyButton = el('button.landing-share__btn', { type: 'button', on: { click: copy } }, [el('span', { text: navigator.share ? 'Share…' : 'Copy link' })]);
+  return el('div.landing-share', { role: 'group', 'aria-label': 'Share QuantMaster' }, [
+    el('span.landing-share__label', { text: 'Know someone preparing for an exam? Send it to them:' }),
+    el('div.landing-share__row', {}, [
+      ...targets.map(([name, href]) => el('a.landing-share__btn', { href, ...external, 'aria-label': `Share on ${name}` }, [el('span', { text: name })])),
+      copyButton
     ])
   ]);
 }
