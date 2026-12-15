@@ -47,7 +47,7 @@ export const LEVEL_TYPES = [
   'mixed_practice',
   'challenge'
 ];
-export const DIFFICULTIES = ['easy', 'medium', 'complex'];
+export const DIFFICULTIES = ['easy', 'medium', 'complex', 'hard'];
 export const LEARNING_STAGES = ['foundation', 'recognition', 'guided', 'independent', 'mixed', 'challenge'];
 export const LESSON_BLOCK_TYPES = ['text', 'example', 'formula', 'callout', 'check', 'simulation', 'figure'];
 export const CARD_KINDS = ['formula', 'shortcut'];

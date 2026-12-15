@@ -16,7 +16,7 @@ import { keepSetsTogether } from '../utils/questionSets.js';
 import { getPattern, questionCount, maxScore } from '../mock/patterns.js';
 import { EXAM_KITS } from '../data/examKits.js';
 
-const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 2 };
+const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
 const LETTERS = 'abcdefgh';
 
 /** Core cards first, then easier before harder; otherwise the authored order. */

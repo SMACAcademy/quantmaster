@@ -47,6 +47,7 @@ export function isGeneratedId(id) {
 export const questionFromId = (id) => (loaded('questionFromId') ? generators.questionFromId(id) : null);
 export const conceptHasTemplates = (conceptId) => (loaded('conceptHasTemplates') ? generators.conceptHasTemplates(conceptId) : false);
 export const topicHasTemplates = (topicId) => (loaded('topicHasTemplates') ? generators.topicHasTemplates(topicId) : false);
+export const topicHasHardTemplates = (topicId) => (loaded('topicHasHardTemplates') ? generators.topicHasHardTemplates(topicId) : false);
 export const templatesForTopic = (topicId) => (loaded('templatesForTopic') ? generators.templatesForTopic(topicId) : []);
 export const generateQuestions = (options) => (loaded('generateQuestions') ? generators.generateQuestions(options) : []);
 export const generateSimilar = (question) => (loaded('generateSimilar') ? generators.generateSimilar(question) : null);

@@ -205,7 +205,11 @@ The validator can't check the maths. Before committing a question:
 - Make each distractor a *specific* plausible error (wrong base, forgot to halve, added percentages), and name those errors in `commonMistakes`.
 - Hints escalate: which concept → which formula → first step. Never "think carefully".
 - `explanation` says *why*, not just the result.
-- Match `difficulty` to reasoning depth, not to the size of the numbers.
+- Match `difficulty` to reasoning depth, not to the size of the numbers:
+  - **easy**: one idea, one or two steps, about 30 to 45 seconds;
+  - **medium**: two or three steps, about a minute;
+  - **complex**: three or more steps, 1 to 2 minutes (the bank mains and SSC level);
+  - **hard** (CAT): two or more concepts joined in one question, at least four solution steps, 100 to 200 seconds. The validator checks this tier: at least two `formulaIds`, `estimatedSeconds` from 100 to 200, and (for written questions) at least four `solutionSteps`. Hard questions stay out of everyday practice; they appear in CAT papers (`atLeast: { hard: n }` in `src/mock/patterns.js`) and from "Hard (CAT)" on the topic page.
 - For `match_following`, every right-hand value must be unique.
 - `npm test` also checks every question accepts its own stated answer.
 

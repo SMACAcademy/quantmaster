@@ -187,7 +187,8 @@ export const PRACTICE_MODES = {
   smart: { id: 'smart', name: 'Smart Practice', hints: true, instantFeedback: true, timer: false }
 };
 
-export const DIFFICULTY_ORDER = ['easy', 'medium', 'complex'];
+// 'hard' is the CAT tier: two or more concepts in one question, 2 to 3 minutes each.
+export const DIFFICULTY_ORDER = ['easy', 'medium', 'complex', 'hard'];
 
 export const LEVEL_TYPE_META = {
   concept: { label: 'Concept', icon: 'book', tone: 'info' },

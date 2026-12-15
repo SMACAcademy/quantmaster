@@ -18,7 +18,7 @@ import { getAllFormulaReviews, getAllQuestionRecords, getUserProgress } from '..
 import { getWeakConcepts, getUntouchedConcepts } from './masteryEngine.js';
 import { buildReviewQueue, isDue } from './spacedRepetition.js';
 import { createSession } from './quizEngine.js';
-import { conceptHasTemplates, generateQuestions, generateSet, questionSetsFor, topicHasTemplates } from '../generators/gate.js';
+import { conceptHasTemplates, generateQuestions, generateSet, questionSetsFor, topicHasHardTemplates, topicHasTemplates } from '../generators/gate.js';
 import { setUnits } from '../utils/questionSets.js';
 import { questionKey } from '../generators/questionKey.js';
 
@@ -231,6 +231,31 @@ export function buildSetSession({ topicId, random = Math.random } = {}) {
     title: 'Question set',
     subtitle: name || `${topic?.name || 'Topic'} · ${questions.length} questions on one ${questions[0].chart ? 'graph' : questions[0].table ? 'table' : 'set of information'}`,
     source: { type: 'set', topicId },
+    returnTo: `/topics/${topicId}`
+  });
+}
+
+/** Whether a topic has CAT-level ('hard') questions, written or generated. */
+export function topicHasHardQuestions(topicId) {
+  return topicHasHardTemplates(topicId) || questionRepository.getByDifficulty('hard', topicId).length > 0;
+}
+
+/**
+ * A short CAT-level set: written 'hard' questions first, topped up with
+ * generated ones. Two or more concepts each, 2 to 3 minutes per question.
+ */
+export function buildHardSession({ topicId, count = 5 } = {}) {
+  const written = shuffle(questionRepository.getByDifficulty('hard', topicId).filter((q) => q.active !== false)).slice(0, Math.ceil(count / 2));
+  const avoidText = new Set(written.map(questionKey));
+  const questions = [...written, ...generateQuestions({ topicId, difficulties: ['hard'], count: count - written.length, avoidText })];
+  if (!questions.length) return null;
+  const topic = topicRepository.getById(topicId);
+  return createSession({
+    questions,
+    mode: 'practice',
+    title: 'Hard (CAT)',
+    subtitle: `${topic?.name || 'Topic'} · ${questions.length} CAT-level questions, about 2 to 3 minutes each`,
+    source: { type: 'hard', topicId },
     returnTo: `/topics/${topicId}`
   });
 }
