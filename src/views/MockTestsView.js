@@ -13,7 +13,7 @@ import { EXAM_TYPES, assemblePaper, startAttempt } from '../mock/mockEngine.js';
 import { bestMock, mockHistory, savedResultIds, setActiveMock, unfinishedMock } from '../mock/history.js';
 import { questionRepository } from '../repositories/contentRepository.js';
 import { ensureAllContent } from '../services/contentGate.js';
-import { ensureGenerators, generateQuestions } from '../generators/gate.js';
+import { ensureGenerators, generateQuestions, generateSet, questionSetsFor } from '../generators/gate.js';
 
 const markingText = (pattern) => {
   const { correct, wrong, typedNoNegative } = pattern.marks;
@@ -37,7 +37,14 @@ export function buildPaper(pattern) {
       types: pattern.types || EXAM_TYPES,
       optionCount: pattern.optionCount || 4
     }).filter((q) => !avoid.has(q.id));
-  return assemblePaper(pattern, { authored, generated });
+  // Whole question sets (one chart, caselet or puzzle) for sections built from sets.
+  const asChoice = (pattern.types || EXAM_TYPES).includes('numerical_input') ? null : pattern.optionCount || 4;
+  const generatedSets = (section, count, size) => {
+    const kinds = questionSetsFor(section.topics).filter((set) => section.difficulties.includes(set.difficulty) && set.size >= size);
+    const order = kinds.map((set) => [Math.random(), set]).sort((a, b) => a[0] - b[0]).map(([, set]) => set);
+    return Array.from({ length: order.length ? count : 0 }, (_, i) => generateSet(order[i % order.length].id, { asChoice })?.slice(0, size)).filter(Boolean);
+  };
+  return assemblePaper(pattern, { authored, generated, generatedSets });
 }
 
 function startPattern(pattern) {

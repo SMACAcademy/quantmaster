@@ -18,7 +18,8 @@ import { getAllFormulaReviews, getAllQuestionRecords, getUserProgress } from '..
 import { getWeakConcepts, getUntouchedConcepts } from './masteryEngine.js';
 import { buildReviewQueue, isDue } from './spacedRepetition.js';
 import { createSession } from './quizEngine.js';
-import { conceptHasTemplates, generateQuestions, topicHasTemplates } from '../generators/gate.js';
+import { conceptHasTemplates, generateQuestions, generateSet, questionSetsFor, topicHasTemplates } from '../generators/gate.js';
+import { setUnits } from '../utils/questionSets.js';
 import { questionKey } from '../generators/questionKey.js';
 
 /* ------------------------- helpers ------------------------- */
@@ -194,6 +195,46 @@ function startedTopicIds() {
  * Unlimited practice from the generators, weighted towards weak concepts.
  * Returns null for topics that have no templates yet.
  */
+/* ------------------------- question sets ------------------------- */
+
+/** Authored sets of a topic with at least `min` questions (topic content must be loaded). */
+const authoredSets = (topicId, min = 3) => setUnits(questionRepository.getByTopic(topicId).filter((q) => q.setId)).filter((unit) => unit.length >= min);
+
+/** Does the topic have a question set to practise: a generated one or an authored one? */
+export function topicHasQuestionSets(topicId) {
+  return questionSetsFor([topicId]).length > 0 || authoredSets(topicId).length > 0;
+}
+
+/**
+ * One chart, caselet or puzzle with all its questions, as exam papers print them:
+ * a freshly generated set when the topic has one (or, at random, one of the
+ * authored sets), else an authored set.
+ */
+export function buildSetSession({ topicId, random = Math.random } = {}) {
+  const generated = questionSetsFor([topicId]);
+  const written = authoredSets(topicId);
+  const useWritten = written.length && (!generated.length || random() < written.length / (written.length + generated.length * 4));
+  let questions = null;
+  let name = null;
+  if (useWritten) {
+    questions = written[Math.floor(random() * written.length)];
+  } else if (generated.length) {
+    const set = generated[Math.floor(random() * generated.length)];
+    questions = generateSet(set.id);
+    name = set.name;
+  }
+  if (!questions?.length) return null;
+  const topic = topicRepository.getById(topicId);
+  return createSession({
+    questions,
+    mode: 'practice',
+    title: 'Question set',
+    subtitle: name || `${topic?.name || 'Topic'} · ${questions.length} questions on one ${questions[0].chart ? 'graph' : questions[0].table ? 'table' : 'set of information'}`,
+    source: { type: 'set', topicId },
+    returnTo: `/topics/${topicId}`
+  });
+}
+
 export function buildFreshSession({ topicId = null, count = 10 } = {}) {
   if (topicId && !topicHasTemplates(topicId)) return null;
   const weakConceptIds = getWeakConcepts({ topicId })

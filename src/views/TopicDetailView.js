@@ -28,7 +28,7 @@ import { getAllConceptProgress } from '../repositories/progressRepository.js';
 import { getTopicSummary, getMistakes, touchTopic } from '../services/learningEngine.js';
 import { getWeakConcepts } from '../services/masteryEngine.js';
 import { getTopicRecommendation } from '../services/recommendationEngine.js';
-import { buildConceptSession, buildFreshSession, buildSmartSession, getDueFormulas } from '../services/sessionBuilder.js';
+import { buildConceptSession, buildFreshSession, buildSetSession, buildSmartSession, getDueFormulas, topicHasQuestionSets } from '../services/sessionBuilder.js';
 import { masteryMap } from '../components/MasteryMap.js';
 import { emit, EVENTS } from '../app/eventBus.js';
 import { templatesForTopic, topicHasTemplates } from '../generators/gate.js';
@@ -151,6 +151,19 @@ export async function TopicDetailView(ctx) {
                 title: 'Unlimited practice with new numbers every time',
                 onClick: () => {
                   const session = buildFreshSession({ topicId: topic.id, count: 10 });
+                  if (!session) return;
+                  setActiveSession(session);
+                  navigate('/quiz');
+                }
+              })
+            : null,
+          topicHasQuestionSets(topic.id)
+            ? button('Question set', {
+                variant: 'ghost',
+                iconName: 'layers',
+                title: 'One chart, caselet or puzzle with several questions on it, as exam papers print them',
+                onClick: () => {
+                  const session = buildSetSession({ topicId: topic.id });
                   if (!session) return;
                   setActiveSession(session);
                   navigate('/quiz');

@@ -389,3 +389,6 @@ export const seatingTemplates = [
     }
   }
 ];
+
+/* For question sets: one seating feeding several questions (templates/questionSets.js). */
+export const seating = { make: makeSeating, sameEverywhere, contextOf, layoutText, conventionHint, steps };

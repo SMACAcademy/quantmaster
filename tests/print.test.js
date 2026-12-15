@@ -9,6 +9,7 @@ import { displayOptions } from '../src/services/optionOrder.js';
 import { MOCK_PATTERNS, questionCount } from '../src/mock/patterns.js';
 import { EXAM_KITS } from '../src/data/examKits.js';
 import { qrMatrix } from '../src/print/qr.js';
+import { setUnits } from '../src/utils/questionSets.js';
 import {
   SUMMARY_LIMITS,
   WORKSHEET_SIZE,
@@ -102,14 +103,14 @@ describe('worksheets', () => {
     expect(ids(4821)).toHaveLength(WORKSHEET_SIZE);
   });
 
-  it('only print questions that work on paper, easy to hard', () => {
+  it('only print questions that work on paper, easy to hard (a set stays together, placed by its easiest question)', () => {
     const rank = { easy: 0, medium: 1, complex: 2, hard: 2 };
     for (const topic of topics) {
       const questions = worksheetQuestions(topic.id, 1234);
       expect(questions.length, topic.id).toBeGreaterThan(0);
       expect(questions.length).toBeLessThanOrEqual(WORKSHEET_SIZE);
       expect(questions.every(isPrintable), topic.id).toBe(true);
-      const ranks = questions.map((q) => rank[q.difficulty] ?? 1);
+      const ranks = setUnits(questions).map((unit) => Math.min(...unit.map((q) => rank[q.difficulty] ?? 1)));
       expect(ranks, topic.id).toEqual([...ranks].sort((a, b) => a - b));
     }
   });

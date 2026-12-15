@@ -37,6 +37,7 @@ import {
 } from '../services/learningEngine.js';
 import { levelRepository } from '../repositories/contentRepository.js';
 import { questionCard } from '../components/QuestionCard.js';
+import { setRun, setRunLabel } from '../utils/questionSets.js';
 import { requiresFullRerender } from '../components/questionRenderers.js';
 import { conceptHasTemplates, ensureGenerators, generateSimilar } from '../generators/gate.js';
 import { hintPanel } from '../components/HintPanel.js';
@@ -179,7 +180,9 @@ export async function QuizView() {
       el('span.text-xs.text-subtle', { text: session.title })
     ]);
 
+    const run = setRun(session.questions, session.index);
     const card = questionCard(question, {
+      setLabel: run ? setRunLabel(run, question) : null,
       response,
       setResponse: (value) => {
         response = typeof value === 'function' ? value(response) : value;

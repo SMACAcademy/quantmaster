@@ -6,6 +6,7 @@
 
 import { evaluateAnswer, isResponseComplete } from '../services/quizEngine.js';
 import { questionCount } from './patterns.js';
+import { setUnits } from '../utils/questionSets.js';
 
 /** Question types that fit an exam paper: one choice, or a typed number. */
 export const EXAM_TYPES = ['single_choice', 'numerical_input'];
@@ -14,8 +15,14 @@ export const EXAM_TYPES = ['single_choice', 'numerical_input'];
  * Assemble a paper. `authored(section)` returns candidate hand-written
  * questions; `generated(section, count, avoid)` returns fresh ones. About half of
  * each section comes from each, topping up from whichever has more.
+ *
+ * A section with `sets: n` is built, as in bank papers, from n question sets of
+ * count/n questions on one chart, caselet or puzzle: authored sets (questions
+ * sharing a stimulus) and `generatedSets(section, count, size)`, which returns
+ * arrays of one set's questions. Whatever sets cannot fill is filled with single
+ * questions. A set's questions stay together, in order; the units are shuffled.
  */
-export function assemblePaper(pattern, { authored, generated, random = Math.random }) {
+export function assemblePaper(pattern, { authored, generated, generatedSets = () => [], random = Math.random }) {
   const shuffle = (list) => {
     const out = list.slice();
     for (let i = out.length - 1; i > 0; i--) {
@@ -28,20 +35,42 @@ export function assemblePaper(pattern, { authored, generated, random = Math.rand
   const items = [];
   for (const section of pattern.blueprint) {
     const types = pattern.types || EXAM_TYPES;
-    const pool = shuffle(authored(section).filter((q) => types.includes(q.type) && !used.has(q.id)));
-    const wantGenerated = Math.ceil(section.count / 2);
-    const fresh = generated(section, wantGenerated, used).filter((q) => !used.has(q.id));
-    const picked = [...fresh.slice(0, wantGenerated)];
-    for (const q of pool) {
-      if (picked.length >= section.count) break;
-      picked.push(q);
+    const fits = (q) => types.includes(q.type) && !used.has(q.id);
+    const pool = shuffle(authored(section).filter(fits));
+    const sets = [];
+
+    if (section.sets) {
+      const size = Math.floor(section.count / section.sets);
+      const whole = (unit) => unit.length === size && unit.every(fits);
+      const authoredSets = shuffle(setUnits(pool.filter((q) => q.setId)).filter((unit) => unit.length >= size)).map((unit) => unit.slice(0, size));
+      const wantGenerated = Math.ceil(section.sets / 2);
+      sets.push(...generatedSets(section, wantGenerated, size).filter(whole).slice(0, wantGenerated));
+      for (const unit of authoredSets) {
+        if (sets.length >= section.sets) break;
+        sets.push(unit);
+      }
+      if (sets.length < section.sets) sets.push(...generatedSets(section, section.sets - sets.length, size).filter(whole).slice(0, section.sets - sets.length));
+      for (const unit of sets) for (const q of unit) used.add(q.id);
     }
-    if (picked.length < section.count) {
-      picked.push(...generated(section, section.count - picked.length, new Set([...used, ...picked.map((q) => q.id)])).slice(0, section.count - picked.length));
+
+    const count = section.count - sets.reduce((n, unit) => n + unit.length, 0);
+    const picked = [];
+    if (count > 0) {
+      const wantGenerated = Math.ceil(count / 2);
+      picked.push(...generated(section, wantGenerated, used).filter((q) => !used.has(q.id)).slice(0, wantGenerated));
+      for (const q of pool) {
+        if (picked.length >= count) break;
+        if (!used.has(q.id)) picked.push(q);
+      }
+      if (picked.length < count) {
+        picked.push(...generated(section, count - picked.length, new Set([...used, ...picked.map((q) => q.id)])).slice(0, count - picked.length));
+      }
     }
-    for (const question of shuffle(picked)) {
-      used.add(question.id);
-      items.push({ question, section: section.label });
+    for (const unit of shuffle([...sets, ...setUnits(picked)])) {
+      for (const question of unit) {
+        used.add(question.id);
+        items.push({ question, section: section.label });
+      }
     }
   }
   return items;

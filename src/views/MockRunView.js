@@ -12,6 +12,7 @@ import { emit, EVENTS } from '../app/eventBus.js';
 import { button } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
 import { questionCard } from '../components/QuestionCard.js';
+import { setRun, setRunLabel } from '../utils/questionSets.js';
 import { requiresFullRerender } from '../components/questionRenderers.js';
 import { analyseAttempt, counts, finishAttempt, goTo, paletteState, setResponse, toggleMark } from '../mock/mockEngine.js';
 import { getActiveMock, recordMock, saveActiveMock, saveMockResult, setActiveMock } from '../mock/history.js';
@@ -102,7 +103,9 @@ export function MockRunView() {
   function drawQuestion() {
     const { question, section } = current();
     const response = attempt.responses[question.id] ?? null;
+    const run = setRun(attempt.items, attempt.current, (item) => item.question);
     const card = questionCard(question, {
+      setLabel: run ? setRunLabel(run, question) : null,
       response,
       setResponse: (value) => {
         const next = typeof value === 'function' ? value(attempt.responses[question.id] ?? null) : value;

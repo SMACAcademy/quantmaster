@@ -5,6 +5,7 @@
  * type means adding an evaluator here and a renderer in the renderer registry.
  */
 
+import { keepSetsTogether } from '../utils/questionSets.js';
 import { PRACTICE_MODES } from '../app/config.js';
 import { getSettings } from '../app/state.js';
 import { recordQuestionAttempt } from './learningEngine.js';
@@ -166,7 +167,8 @@ export function createSession({
     title,
     subtitle,
     source,
-    questions,
+    // A set's questions (one chart or caselet) stay next to each other.
+    questions: keepSetsTogether(questions),
     formulaCards,
     index: 0,
     responses: {},
