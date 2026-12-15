@@ -78,9 +78,12 @@ describe('every template', () => {
         }
       });
 
+      // A heavy template (a bank-size puzzle) is checked on fewer seeds.
+      const seeds = template.heavy ? 30 : SEEDS;
+
       it('only emits questions that are well-formed and self-consistent', () => {
         let produced = 0;
-        for (let seed = 1; seed <= SEEDS; seed++) {
+        for (let seed = 1; seed <= seeds; seed++) {
           const { question } = buildInstance(template, seed);
           if (!question) continue;
           produced += 1;
@@ -104,7 +107,7 @@ describe('every template', () => {
             expect(evaluateAnswer(question, String(question.answer.value)).correct).toBe(true);
           }
         }
-        expect(produced, 'too few valid seeds').toBeGreaterThan(SEEDS * 0.1);
+        expect(produced, 'too few valid seeds').toBeGreaterThan(seeds * 0.1);
       });
 
       it('rebuilds an identical question from its id', () => {
@@ -115,7 +118,7 @@ describe('every template', () => {
       });
 
       it('always finds a valid instance from a random starting seed', () => {
-        for (let i = 0; i < 25; i++) {
+        for (let i = 0; i < (template.heavy ? 3 : 25); i++) {
           expect(generateFromTemplate(template.id)).not.toBeNull();
         }
       });
@@ -314,6 +317,9 @@ describe('fixed option order', () => {
       'qc-squares-roots',
       'qc-two-general',
       'qc-two-monic',
+      'qty-interest',
+      'qty-roots',
+      'qty-train-speed',
       'rds-gen-circle',
       'rds-gen-direction',
       'rds-gen-floors',

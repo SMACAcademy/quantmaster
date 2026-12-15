@@ -101,7 +101,7 @@ function withUnit(number, unit) {
  */
 export function buildInstance(template, seed, { asChoice = null } = {}) {
   const rng = createRng(seed);
-  const params = template.params(rng);
+  const params = template.params(rng, { seed });
   if (!params) return { error: 'params rejected' };
 
   const answer = template.answer(params);
@@ -198,10 +198,13 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
       return { error: `only ${wrong.length} distinct distractors` };
     }
     const chosen = [answerText, ...wrong.slice(0, optionCount - 1)];
-    // A fixed answer format (e.g. the four quantitative-comparison choices) keeps its order.
+    // A fixed answer format (e.g. the four quantitative-comparison choices) keeps its order;
+    // `optionsAscending` lists numbers from smallest to largest, as bank papers print them.
     const optionTexts = template.optionOrder
       ? chosen.sort((x, y) => template.optionOrder.indexOf(x) - template.optionOrder.indexOf(y))
-      : rng.shuffle(chosen);
+      : template.optionsAscending
+        ? chosen.sort((x, y) => parseFloat(x.replace(/[^\d.-]/g, '')) - parseFloat(y.replace(/[^\d.-]/g, '')))
+        : rng.shuffle(chosen);
     const ids = ['a', 'b', 'c', 'd', 'e'];
     question.options = optionTexts.map((text, index) => ({ id: ids[index], text }));
     question.correctAnswer = [ids[optionTexts.indexOf(answerText)]];

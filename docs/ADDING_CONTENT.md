@@ -263,6 +263,8 @@ Then run `npm run validate-data` (400 seeds per template, reports valid-seed rat
 
 A set generator (`src/generators/templates/questionSets.js`) builds one stimulus and asks several questions on it. `shared(rng)` makes the data, `stimulus(shared)` turns it into the `context` and `chart`, `table` or `figure` every question shows, and each part is an ordinary template without `params`: an optional `pick(shared, rng)` adds what that part asks about, and its `render` gives the question, not the stimulus. `defineSet` (`src/generators/sets.js`) turns the parts into templates of their own (`<set>.<key>`), so each is validated and rebuilt from its id like any other, and `generateSet(id)` builds all of them from one seed. A part must not be answerable from a single printed clue; pick its subject with that in mind. The validator builds every set on 25 seeds and checks that the parts share one stimulus and one set id.
 
+A set whose data is slow to build (the eight-floor puzzle in `bankTypes.js` searches for a unique, minimal clue list, about 0.1 s) can set `cache: true`, so its parts reuse the data built for a seed, and `heavy: true`, so the validator and the tests check it on fewer seeds (40 and 30 instead of 400 and 300). Mark a template heavy only when it is slow; the light checks find fewer mistakes.
+
 **Changing a template:** bump `version`. Generated questions saved in learners' progress under the old version are then treated as unavailable instead of silently changing.
 
 ## Deactivating content

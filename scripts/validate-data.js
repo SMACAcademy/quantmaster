@@ -615,6 +615,7 @@ const { getTemplates, questionKey } = await import('../src/generators/index.js')
 const { buildInstance } = await import('../src/generators/engine.js');
 
 const GENERATOR_SEEDS = 400;
+const HEAVY_SEEDS = 40;
 const templateReport = [];
 const templateIds = new Set();
 
@@ -639,7 +640,9 @@ for (const template of getTemplates()) {
   let valid = 0;
   let supportingDataOk = true;
   const texts = new Set();
-  for (let seed = 1; seed <= GENERATOR_SEEDS; seed++) {
+  // A heavy template (a bank-size puzzle takes ~0.1 s to build) is checked on fewer seeds.
+  const seeds = template.heavy ? HEAVY_SEEDS : GENERATOR_SEEDS;
+  for (let seed = 1; seed <= seeds; seed++) {
     const { question } = buildInstance(template, seed);
     if (!question) continue;
     valid += 1;
@@ -653,18 +656,18 @@ for (const template of getTemplates()) {
     }
   }
   templateReport.push({ id: template.id, valid, unique: texts.size });
-  if (valid < GENERATOR_SEEDS * 0.1) {
-    error(where, `only ${valid}/${GENERATOR_SEEDS} seeds produced a valid question`);
+  if (valid < seeds * 0.1) {
+    error(where, `only ${valid}/${seeds} seeds produced a valid question`);
   }
-  if (texts.size < 15) {
-    warn(where, `only ${texts.size} distinct questions across ${GENERATOR_SEEDS} seeds`);
+  if (texts.size < Math.min(15, seeds * 0.1)) {
+    warn(where, `only ${texts.size} distinct questions across ${seeds} seeds`);
   }
 }
 
 /* ----------------------------- question sets ----------------------------- */
 
 // Generated sets: every seed must build all parts, on one stimulus, under one set id.
-const { QUESTION_SETS } = await import('../src/generators/templates/questionSets.js');
+const { QUESTION_SETS } = await import('../src/generators/index.js');
 const { buildSet } = await import('../src/generators/sets.js');
 const { stimulusKey } = await import('../src/utils/questionSets.js');
 const SET_SEEDS = 25;
@@ -674,7 +677,7 @@ for (const set of QUESTION_SETS) {
   if (!topicIds.has(set.topicId)) error(where, `unknown topicId "${set.topicId}"`);
   if (set.parts.length < 4 || set.parts.length > 6) warn(where, `has ${set.parts.length} parts; exam sets have 4 to 6`);
   if (!set.name) error(where, 'needs a name');
-  for (let seed = 1; seed <= SET_SEEDS; seed++) {
+  for (let seed = 1; seed <= (set.heavy ? 6 : SET_SEEDS); seed++) {
     const questions = buildSet(set, seed * 7919);
     if (!questions) {
       error(where, `no seed near ${seed * 7919} builds every part`);

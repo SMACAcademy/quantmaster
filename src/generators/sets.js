@@ -15,12 +15,62 @@
  * show the same stimulus, a part's id rebuilds it exactly, and the validator
  * checks each part like any other template. `buildSet` finds a seed where every
  * part works.
+ *
+ * A set whose shared data is slow to build (a bank-size puzzle) sets `cache:
+ * true`: the shared data is built once per seed and reused by every part. The
+ * random numbers it used are replayed, so a part's question is exactly what it
+ * would be without the cache.
  */
 
 import { MAX_ATTEMPTS, SCATTERED_ATTEMPTS, buildInstance, scatter } from './engine.js';
 
+const CACHE_SIZE = 1000;
+
+/** An rng that counts the draws it makes (the same methods as core.createRng, on top of `rng.next`). */
+function counting(rng) {
+  const tally = { draws: 0 };
+  const next = () => {
+    tally.draws += 1;
+    return rng.next();
+  };
+  return {
+    tally,
+    next,
+    int: (min, max) => min + Math.floor(next() * (max - min + 1)),
+    pick: (list) => list[Math.floor(next() * list.length)],
+    chance: (probability) => next() < probability,
+    shuffle(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(next() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+  };
+}
+
+/** `set.shared` built once per seed: { shared, draws } kept in insertion order, oldest dropped first. */
+function cachedShared(set) {
+  const cache = new Map();
+  return (rng, seed) => {
+    if (seed === undefined) return set.shared(rng);
+    let hit = cache.get(seed);
+    if (!hit) {
+      const tracked = counting(rng);
+      hit = { shared: set.shared(tracked), draws: tracked.tally.draws };
+      cache.set(seed, hit);
+      if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
+      return hit.shared;
+    }
+    for (let i = 0; i < hit.draws; i++) rng.next();
+    return hit.shared;
+  };
+}
+
 /** Expands a set template: its parts become templates of their own. */
 export function defineSet(set) {
+  const sharedFor = set.cache ? cachedShared(set) : (rng) => set.shared(rng);
   const parts = set.parts.map((part, index) => {
     const { key, pick, render, ...own } = part;
     return {
@@ -33,8 +83,9 @@ export function defineSet(set) {
       tags: ['question-set', ...(own.tags || [])],
       setOf: set.id,
       setPart: index,
-      params(rng) {
-        const shared = set.shared(rng);
+      ...(set.heavy ? { heavy: true } : {}),
+      params(rng, { seed } = {}) {
+        const shared = sharedFor(rng, seed);
         if (!shared) return null;
         if (!pick) return shared;
         const extra = pick(shared, rng);
