@@ -4,6 +4,7 @@ import './styles/variables.css';
 import './styles/global.css';
 import './styles/components.css';
 import './styles/animations.css';
+import './styles/print.css';
 
 import { route, setNotFound, startRouter, navigate } from './app/router.js';
 import { applyKeyboardHints, applyMotion, applyTheme, getSettings } from './app/state.js';
@@ -26,6 +27,7 @@ import { LevelView } from './views/LevelView.js';
 import { FormulaRevisionView } from './views/FormulaRevisionView.js';
 import { QuickSheetView } from './views/QuickSheetView.js';
 import { TablesView } from './views/TablesView.js';
+import { PRINT_ROUTES } from './views/PrintView.js';
 import { DrillView } from './views/DrillView.js';
 import { MockTestsView } from './views/MockTestsView.js';
 import { MockRunView } from './views/MockRunView.js';
@@ -106,6 +108,7 @@ function registerRoutes() {
   route('/sheet', QuickSheetView);
   route('/sheet/:topicId', QuickSheetView);
   route('/tables', TablesView);
+  for (const [path, view] of PRINT_ROUTES) route(path, view);
   route('/drill/:tableId', DrillView);
   route('/mock', MockTestsView);
   route('/mock/run', MockRunView);

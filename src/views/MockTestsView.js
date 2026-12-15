@@ -6,7 +6,7 @@
 import { el } from '../utils/dom.js';
 import { plural, relativeTime } from '../utils/format.js';
 import { navigate } from '../app/router.js';
-import { badge, button, sectionHead } from '../components/ui.js';
+import { badge, button, linkButton, sectionHead } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
 import { MOCK_PATTERNS, maxScore, questionCount } from '../mock/patterns.js';
 import { EXAM_TYPES, assemblePaper, startAttempt } from '../mock/mockEngine.js';
@@ -76,7 +76,10 @@ function patternCard(pattern) {
       el('span.text-xs.text-subtle', {
         text: best ? `Best ${best.score} / ${maxScore(pattern)} · ${plural(tries, 'attempt')}` : 'Not attempted yet'
       }),
-      button('Start', { variant: 'primary', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
+      el('div.row', { style: { gap: '4px' } }, [
+        linkButton('Exam-day kit', `/print/exam/${pattern.id}`, { variant: 'ghost', size: 'sm', iconName: 'printer' }),
+        button('Start', { variant: 'primary', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
+      ])
     ])
   ]);
 }

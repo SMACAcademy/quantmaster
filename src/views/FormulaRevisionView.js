@@ -120,7 +120,8 @@ export async function FormulaRevisionView(ctx) {
                 size: 'sm',
                 iconName: 'book'
               }),
-              linkButton('Tables and drills', '/tables', { variant: 'ghost', size: 'sm', iconName: 'bolt' })
+              linkButton('Tables and drills', '/tables', { variant: 'ghost', size: 'sm', iconName: 'bolt' }),
+              linkButton('Printables', topicId ? `/print?topic=${topicId}` : '/print', { variant: 'ghost', size: 'sm', iconName: 'printer' })
             ])
           ]),
       el('div.row.row--wrap', { style: { marginBottom: '12px' } }, [

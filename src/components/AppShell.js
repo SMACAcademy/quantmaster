@@ -30,7 +30,7 @@ const NAV_ITEMS = [
     label: 'Revise',
     icon: 'cards',
     href: '/revise',
-    match: (p) => ['/revise', '/sheet', '/tables', '/drill'].some((prefix) => p.startsWith(prefix))
+    match: (p) => ['/revise', '/sheet', '/tables', '/drill', '/print'].some((prefix) => p.startsWith(prefix))
   },
   {
     id: 'explore',

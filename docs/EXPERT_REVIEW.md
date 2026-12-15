@@ -51,12 +51,12 @@ Effort: S = days, M = a week or two, L = several weeks.
 4. A mock in progress is saved after every change and can be resumed after a reload or a closed tab (the exam clock keeps running). The newest five analyses are kept whole and can be reopened from the mock page.
 5. Smaller fixes: 35 puzzle, seating and blood-relations solutions now end with the answer; six one-step questions are no longer labelled complex; warning boxes in lessons look different from tips; "Today's challenge" waits for every topic pack so it is the same set for everyone; three generators lost their implausible wrong options.
 
-### Wave 1: printables hub (`#/print`)
+### Wave 1: printables hub (`#/print`) (done)
 
-6. A footer on every printed page: site and GitHub link, a QR code drawn in the app (no network needed), "Free and open: CC BY-SA 4.0, SMACAcademy and contributors", version and print date, page x of y, and a one-line "How to use". App-only text is hidden when printing.
-7. A one-page summary for each topic: the big idea, up to 8 formulas, up to 5 shortcuts with when to use them and when not to, the top 3 traps (wrong → right), 2 solved examples (long way and exam way), 3 self-test questions. A test checks it fits on one A4 side.
-8. A night-before master sheet (4 sides at most), a formula index, and an exam-day kit for each pattern (time split, what to skip, attempt targets).
-9. Topic notes (lessons printed), worksheets with a separate answer key (each with a code that reopens the same set in the app), and personal sheets ("my mistakes", "cards I keep forgetting").
+6. A footer on every printed page: site and GitHub link, a QR code drawn in the app (no network needed), "Free and open: content CC BY-SA 4.0, code MIT, © SMACAcademy and contributors", edition (build date and commit) and print date, page x of y, and a one-line "How to use". App-only controls are hidden when printing. The existing formula, shortcut, trap and strategy sheets and the tables print with the same footer.
+7. A one-page summary for each topic: the big idea, up to 8 formulas, up to 5 shortcuts with a worked example each, the top 3 traps (wrong → right), 2 solved examples (the steps and the quick method), 3 self-test questions with the answers printed upside down. Topics whose questions need a chart, figure or puzzle setup draw it once and the self-test points back to it. The sheet trims itself one step at a time until it fits; tests check every topic fits one A4 side, on screen and in a printed PDF. ("When not to use" each shortcut waits for Wave 5, item 18.)
+8. A night-before master sheet (4 sides: the two key formulas and the commonest trap in every topic), a formula index (every card, A to Z), and a one-side exam-day kit for each mock pattern: a time plan per section with time kept for a second pass, when a guess pays (worked out from the marking), the attempts needed for 40–60% at 70–90% accuracy, and what to leave for later.
+9. Topic notes (the lessons printed, with "Try it" answers at the end), worksheets of 12 questions easy to hard with the answer key on its own page, and personal sheets ("my mistakes", "cards I keep forgetting"). Each worksheet has a code (like K7Q-4821-3F) and a QR code that open the same questions in the app, in the same option order; a sheet printed from older content is flagged when reopened.
 
 ### Wave 2: exam realism
 

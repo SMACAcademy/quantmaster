@@ -205,6 +205,8 @@ The validator can't check the maths. Before committing a question:
 - For `match_following`, every right-hand value must be unique.
 - `npm test` also checks every question accepts its own stated answer.
 
+Printables pick from the content automatically: a topic's one-page summary takes its `core` cards first, its traps from `commonMistake`, and its examples from single-choice and typed questions with at least two `solutionSteps`, so those fields show up on paper too. Exam-day advice for a mock pattern lives in `src/data/examKits.js`; a test checks it names every section of the pattern.
+
 ## Add a question generator (template)
 
 Authored questions teach; generators give unlimited practice on the same concept. A template is code (not JSON) because it has to compute and verify an answer. Templates live in `src/generators/templates/*.js` and are listed in `src/generators/index.js`.

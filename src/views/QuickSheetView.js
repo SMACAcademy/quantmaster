@@ -16,6 +16,7 @@ import { formulaRepository, topicRepository } from '../repositories/contentRepos
 import { STRATEGIES } from '../data/strategies.js';
 import { getUserProgress } from '../repositories/progressRepository.js';
 import { ensureAllContent, ensureTopicContent } from '../services/contentGate.js';
+import { appLink, withPrintFooter } from '../print/printPage.js';
 
 const KINDS = [
   { id: 'formula', label: 'Formulas' },
@@ -119,6 +120,7 @@ export async function QuickSheetView(ctx) {
           })
         ]),
     linkButton('Tables', '/tables', { variant: 'ghost', size: 'sm' }),
+    linkButton('Printables', topic ? `/print?topic=${topic.id}` : '/print', { variant: 'ghost', size: 'sm' }),
     button('Print', { size: 'sm', onClick: () => window.print() })
   ]);
 
@@ -156,37 +158,44 @@ export async function QuickSheetView(ctx) {
         )
       : null;
 
+  const howTo = strategy
+    ? 'Try each check on your next mock, on questions you have already solved, until it is automatic.'
+    : kind === 'traps'
+      ? 'Read each trap and say the right way before you look. Scan the code to revise these cards in the app.'
+      : 'Cover the formulas and recall each from its name, then check. Scan the code to revise these cards in the app.';
   const element = el('div.sheet', {}, [
     bar,
-    el('header.sheet__head', {}, [
-      el('h1', { text: title }),
-      el('p.text-sm.text-muted', {
-        text: total
-          ? strategy
-            ? `${total} ways to reach or check an answer faster, whatever the topic. Just for reading: nothing here is scored.`
-            : `${plural(total, NAMES[kind])} across ${plural(sections.length, 'topic')}. Just for reading: nothing here is scored.`
-          : 'Just for reading: nothing here is scored.'
-      }),
-      strategy ? null : el('div.sheet__filters', {}, [el('div.sheet__scopes', {}, scopes), jump])
-    ]),
-    strategy
-      ? el('div.sheet__body', {}, [el('div.sheet__grid.sheet__grid--wide', {}, STRATEGIES.map(strategyItem))])
-      : total
-      ? el('div.sheet__body', {}, sectionNodes)
-      : emptyState({
-          title: kind === 'shortcut' ? 'No shortcuts here yet' : 'No formulas here',
-          body:
-            scope === 'mine'
-              ? 'Nothing from the topics you have studied so far. Try all topics.'
-              : kind === 'shortcut'
-                ? 'Shortcuts have not been written for this selection yet. The formula sheet covers every topic.'
-                : 'This selection has no formula cards.',
-          iconName: 'cards',
-          action: button(kind === 'shortcut' ? 'Open the formula sheet' : 'Show all topics', {
-            variant: 'soft',
-            onClick: () => navigate(sheetPath({ kind: 'formula' }))
+    withPrintFooter([
+      el('header.sheet__head', {}, [
+        el('h1', { text: title }),
+        el('p.text-sm.text-muted', {
+          text: total
+            ? strategy
+              ? `${total} ways to reach or check an answer faster, whatever the topic. Just for reading: nothing here is scored.`
+              : `${plural(total, NAMES[kind])} across ${plural(sections.length, 'topic')}. Just for reading: nothing here is scored.`
+            : 'Just for reading: nothing here is scored.'
+        }),
+        strategy ? null : el('div.sheet__filters', {}, [el('div.sheet__scopes', {}, scopes), jump])
+      ]),
+      strategy
+        ? el('div.sheet__body', {}, [el('div.sheet__grid.sheet__grid--wide', {}, STRATEGIES.map(strategyItem))])
+        : total
+        ? el('div.sheet__body', {}, sectionNodes)
+        : emptyState({
+            title: kind === 'shortcut' ? 'No shortcuts here yet' : 'No formulas here',
+            body:
+              scope === 'mine'
+                ? 'Nothing from the topics you have studied so far. Try all topics.'
+                : kind === 'shortcut'
+                  ? 'Shortcuts have not been written for this selection yet. The formula sheet covers every topic.'
+                  : 'This selection has no formula cards.',
+            iconName: 'cards',
+            action: button(kind === 'shortcut' ? 'Open the formula sheet' : 'Show all topics', {
+              variant: 'soft',
+              onClick: () => navigate(sheetPath({ kind: 'formula' }))
+            })
           })
-        })
+    ], { link: appLink(topic ? `/revise/${topic.id}` : '/revise'), howTo })
   ]);
 
   return { element, title, focusMode: true, bare: true };

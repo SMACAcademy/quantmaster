@@ -8,6 +8,7 @@ import { el } from '../utils/dom.js';
 import { button, linkButton } from '../components/ui.js';
 import { MIXED, TABLES } from '../drills/tables.js';
 import { bestScore } from '../drills/drill.js';
+import { appLink, withPrintFooter } from '../print/printPage.js';
 
 function bestText(tableId) {
   const best = bestScore(tableId);
@@ -42,20 +43,23 @@ export function TablesView() {
         linkButton('Formulas', '/sheet?kind=formula', { variant: 'ghost', size: 'sm' }),
         linkButton('Shortcuts', '/sheet?kind=shortcut', { variant: 'ghost', size: 'sm' })
       ]),
+      linkButton('Printables', '/print', { variant: 'ghost', size: 'sm' }),
       linkButton('Mixed drill', `/drill/${MIXED.id}`, { variant: 'primary', size: 'sm', iconName: 'bolt' }),
       button('Print', { size: 'sm', onClick: () => window.print() })
     ]),
-    el('header.sheet__head', {}, [
-      el('h1', { text: 'Must-know tables' }),
-      el('p.text-sm.text-muted', {
-        text: 'The numbers that save the most time in an exam. Read them here, then test your recall with a 60-second drill.'
-      }),
-      el('div.sheet__scopes', { style: { marginTop: '12px' } }, TABLES.map((table) => el('a.chip', { href: `#/tables`, text: table.title, on: { click: (event) => {
-        event.preventDefault();
-        document.getElementById(`table-${table.id}`)?.scrollIntoView({ block: 'start' });
-      } } })))
-    ]),
-    el('div.sheet__body', {}, TABLES.map(tableSection))
+    withPrintFooter([
+      el('header.sheet__head', {}, [
+        el('h1', { text: 'Must-know tables' }),
+        el('p.text-sm.text-muted', {
+          text: 'The numbers that save the most time in an exam. Read them here, then test your recall with a 60-second drill.'
+        }),
+        el('div.sheet__scopes', { style: { marginTop: '12px' } }, TABLES.map((table) => el('a.chip', { href: `#/tables`, text: table.title, on: { click: (event) => {
+          event.preventDefault();
+          document.getElementById(`table-${table.id}`)?.scrollIntoView({ block: 'start' });
+        } } })))
+      ]),
+      el('div.sheet__body', {}, TABLES.map(tableSection))
+    ], { link: appLink('/tables'), howTo: 'Cover the right-hand column and say each value, then check. Scan the code for a 60-second recall drill.' })
   ]);
   return { element, title: 'Must-know tables', focusMode: true, bare: true };
 }

@@ -156,7 +156,12 @@ export async function TopicDetailView(ctx) {
                   navigate('/quiz');
                 }
               })
-            : null
+            : null,
+          linkButton('Print', `/print?topic=${topic.id}`, {
+            variant: 'ghost',
+            iconName: 'printer',
+            title: 'A one-page summary, notes or a worksheet to print'
+          })
         ])
       : null,
 
