@@ -48,6 +48,7 @@ Other forms: `npm run content:export -- all` exports every topic; `npm run conte
 
 Every workbook's **Guide** sheet describes each column, so it is not repeated here. The essentials:
 
+- **Options are shuffled when shown**, so the right answer can go anywhere (writing it first is fine). Set `fixedOptionOrder: true` only when the order is part of the question.
 - **A new question needs only**: `concept`, `level`, `difficulty`, `type`, `question`, the options (or nothing, for `numerical_input`), `correct` and `explanation`. Leave `id` blank and it gets the next free `<topic>-q-NNN`.
 - **`correct`** is the letter of the right option (`B`), several letters for `multiple_choice` (`A, C`), or the number for `numerical_input`.
 - **A question joins its level automatically.** If a level's `questions` cell is blank, the level uses every question whose `level` is that level, in row order. Fill the cell in only to choose a different set or order.

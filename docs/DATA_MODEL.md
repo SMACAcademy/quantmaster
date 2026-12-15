@@ -129,7 +129,7 @@ Diagram figures: a `segment` shape may carry a `label` (for example "30 m" or "?
 
 Charts: `type` is `bar`, `line`, `pie`, `combo` (each series has `kind: "bar"` or `"line"`, sharing one axis; at least one of each) or `radar` (one spoke per category, at least 3).
 
-Lesson block types: `text` (title, body), `formula` (title, body, caption), `example` (title, body), `callout` (tone, body), `check` (questionId — an inline question), `simulation` (simulationId — an interactive simulation from `src/simulations/`).
+Lesson block types: `text` (title, body), `formula` (title, body, caption), `example` (title, body), `callout` (tone: `info`, `tip`, `warning` or `success`; body; warnings are shown as "Watch out"), `check` (questionId — an inline question), `simulation` (simulationId — an interactive simulation from `src/simulations/`).
 
 Levels unlock when all `prerequisiteLevelIds` are completed. Any level can be replayed.
 
@@ -173,6 +173,10 @@ Type-specific fields:
 | `single_choice`, `formula_recognition`, `formula_selection`, `method_recognition`, `statement_evaluation`, `identify_error`, `next_step`, `estimate` | `options: [{id, text}]`, `correctAnswer: [id]` |
 | `assertion_reason` | as above, plus `assertion`, `reason` |
 | `multiple_choice` | `options`, `correctAnswer: [id, id, …]` (exact set required) |
+
+**Option order.** Choice options are shown in a shuffled order that is fixed per question (seeded by its id and version), so write the right answer in any position. "None of these" style options stay last. Standard formats keep their order (data sufficiency, "Only conclusion I follows", x-y comparison, Quantity A/B), as does any question whose solution names an option letter, or that sets `"fixedOptionOrder": true` (`src/services/optionOrder.js`).
+
+**Generated ids.** `gen:<template>:<version>:<seed>` rebuilds a generated question exactly. A typed-answer template shown as a choice question (in SSC and bank mock papers) adds `:mc4` or `:mc5`, the number of close options.
 | `numerical_input` | `answer: { value, tolerance, unit? }` — commas, spaces, ₹ and % in the typed answer are ignored |
 | `match_following` | `pairs: [{ left, right }]` — right-hand values must be unique |
 | `ordering` | `steps: [{ id, text }]` in the correct order; shown shuffled |

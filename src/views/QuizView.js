@@ -6,6 +6,7 @@
  * from branching UI code.
  */
 
+import { displayOptions } from '../services/optionOrder.js';
 import { el, render } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
 import { formatClock } from '../utils/format.js';
@@ -508,7 +509,7 @@ export async function QuizView() {
 
     if (!outcome.submitted && /^[1-6]$/.test(event.key) && question.options?.length) {
       const index = Number(event.key) - 1;
-      const option = question.options[index];
+      const option = displayOptions(question)[index];
       if (!option) return;
       event.preventDefault();
       if (question.type === 'multiple_choice') {

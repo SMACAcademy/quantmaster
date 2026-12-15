@@ -6,7 +6,7 @@ import { button, dataTable, disclosure, linkButton, sectionHead, statTile } from
 import { solutionPanel } from '../components/SolutionPanel.js';
 import { describeCorrectAnswer } from '../services/quizEngine.js';
 import { topicRepository } from '../repositories/contentRepository.js';
-import { getLastMockResult } from '../mock/history.js';
+import { getMockResult } from '../mock/history.js';
 
 const seconds = (ms) => `${Math.round(ms / 1000)}s`;
 const minutes = (ms) => {
@@ -36,8 +36,8 @@ function questionList(rows, empty) {
   );
 }
 
-export function MockResultView() {
-  const last = getLastMockResult();
+export function MockResultView(ctx = {}) {
+  const last = getMockResult(ctx.query?.id || null);
   if (!last) {
     navigate('/mock', { replace: true });
     return { element: el('div'), title: 'Mock tests' };

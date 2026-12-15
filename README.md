@@ -137,10 +137,10 @@ src/
   styles/              tokens, layout, components, animations
 scripts/               content validator, spreadsheet export/import, build-time content split
 tests/                 engine tests (Vitest) and browser tests (tests/e2e, Playwright)
-docs/                  architecture, data model, adding content, roadmap
+docs/                  architecture, data model, adding content, roadmap, expert review
 ```
 
-More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/DATA_MODEL.md) · [docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md) · [docs/ROADMAP.md](docs/ROADMAP.md)
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/DATA_MODEL.md) · [docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md) · [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/EXPERT_REVIEW.md](docs/EXPERT_REVIEW.md) (the ranked plan)
 
 ## Keyboard shortcuts
 

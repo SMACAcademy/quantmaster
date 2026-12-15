@@ -27,7 +27,8 @@ export function assemblePaper(pattern, { authored, generated, random = Math.rand
   const used = new Set();
   const items = [];
   for (const section of pattern.blueprint) {
-    const pool = shuffle(authored(section).filter((q) => EXAM_TYPES.includes(q.type) && !used.has(q.id)));
+    const types = pattern.types || EXAM_TYPES;
+    const pool = shuffle(authored(section).filter((q) => types.includes(q.type) && !used.has(q.id)));
     const wantGenerated = Math.ceil(section.count / 2);
     const fresh = generated(section, wantGenerated, used).filter((q) => !used.has(q.id));
     const picked = [...fresh.slice(0, wantGenerated)];

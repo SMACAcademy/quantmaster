@@ -258,7 +258,7 @@ export const arithmeticTemplates = [
   /* ============================== approximation ============================== */
   {
     id: 'ap-round-place',
-    version: 1,
+    version: 2,
     topicId: 'approximation',
     conceptId: 'ap-round',
     difficulty: 'easy',
@@ -277,7 +277,9 @@ export const arithmeticTemplates = [
     distractors: ({ N, place, r }) => [
       { value: N - r, why: 'always rounded down' },
       { value: N - r + place, why: 'always rounded up' },
-      { value: Math.round(N / (place * 10)) * place * 10, why: 'rounded to the next larger place' },
+      // Only when it is not zero: rounding 1,234 to ten thousands is not a believable slip.
+      { value: Math.round(N / (place * 10)) * place * 10 || null, why: 'rounded to the next larger place' },
+      { value: place >= 100 ? Math.round(N / (place / 10)) * (place / 10) : null, why: 'rounded to the smaller place' },
       { value: N, why: 'did not round' }
     ],
     verify({ N, place }, value) {
@@ -302,7 +304,7 @@ export const arithmeticTemplates = [
 
   {
     id: 'ap-friendly-product',
-    version: 1,
+    version: 2,
     topicId: 'approximation',
     conceptId: 'ap-friendly',
     difficulty: 'medium',
@@ -314,16 +316,14 @@ export const arithmeticTemplates = [
       const Y = rng.pick([20, 25, 30, 40, 50, 60]);
       const da = rng.pick([-0.3, -0.2, -0.1, 0.1, 0.2, 0.3]);
       const db = rng.pick([-0.3, -0.2, -0.1, 0.1, 0.2, 0.3]);
-      return { X, Y, a: Math.round((X + da) * 10) / 10, b: Math.round((Y + db) * 10) / 10 };
+      // Exam options sit about 10% apart, and the answer can be the lowest, highest or in between.
+      const steps = rng.pick([[-3, -2, -1], [-2, -1, 1], [-1, 1, 2], [1, 2, 3]]);
+      return { X, Y, steps, a: Math.round((X + da) * 10) / 10, b: Math.round((Y + db) * 10) / 10 };
     },
     answer: ({ X, Y }) => X * Y,
     formatValue: (value) => fmt(value),
-    distractors: ({ X, Y }) => [
-      { value: X * Y * 10, why: 'gained a zero' },
-      { value: (X * Y) / 10, why: 'lost a zero' },
-      { value: X + Y, why: 'added instead of multiplying' },
-      { value: X * Y * 2, why: 'doubled' }
-    ],
+    distractors: ({ X, Y, steps }) => steps.map((k) => ({ value: X * Y * (1 + k / 10), why: 'rounded one factor too far' })),
+    // The best estimate: within 3% of the exact product, while every other option is at least 7% away.
     verify: ({ a, b }, value) => Math.abs(a * b - value) / value < 0.03,
     render({ X, Y, a, b }) {
       return {

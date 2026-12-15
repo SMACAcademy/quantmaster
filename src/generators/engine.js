@@ -22,25 +22,31 @@
  * }
  */
 
-import { createRng, hasAtMostDecimals, nearlyEqual } from './core.js';
+import { createRng, fmt, hasAtMostDecimals, nearlyEqual } from './core.js';
 
 export const GENERATED_PREFIX = 'gen';
 const MAX_ATTEMPTS = 40;
 const SCATTERED_ATTEMPTS = 60;
 
-export function buildId(template, seed) {
-  return `${GENERATED_PREFIX}:${template.id}:${template.version}:${seed}`;
+/**
+ * `gen:<template>:<version>:<seed>`, plus `:mc4` or `:mc5` when a typed-answer
+ * template was shown as a choice question (see `asChoice` in buildInstance).
+ */
+export function buildId(template, seed, choice = null) {
+  const base = `${GENERATED_PREFIX}:${template.id}:${template.version}:${seed}`;
+  return choice ? `${base}:mc${choice}` : base;
 }
 
 export function parseId(id) {
   if (typeof id !== 'string' || !id.startsWith(`${GENERATED_PREFIX}:`)) return null;
-  const [, templateId, version, seed] = id.split(':');
+  const [, templateId, version, seed, mode] = id.split(':');
   const parsedSeed = Number(seed);
   const parsedVersion = Number(version);
   if (!templateId || !Number.isInteger(parsedSeed) || !Number.isInteger(parsedVersion)) {
     return null;
   }
-  return { templateId, version: parsedVersion, seed: parsedSeed };
+  const choice = /^mc[45]$/.test(mode || '') ? Number(mode.slice(2)) : null;
+  return { templateId, version: parsedVersion, seed: parsedSeed, ...(choice ? { choice } : {}) };
 }
 
 const BAD_TEXT = /\b(NaN|undefined|Infinity|null)\b|\[object/;
@@ -52,11 +58,48 @@ function textIsClean(value) {
   return !BAD_TEXT.test(String(value));
 }
 
+/** A round step near `x`: 1, 2 or 5 times a power of ten. */
+function niceStep(x) {
+  const power = 10 ** Math.floor(Math.log10(x));
+  const m = x / power;
+  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * power;
+}
+
+/**
+ * Wrong options for a typed-answer template shown as a choice question: values
+ * evenly spaced about 5% apart, like the close options of bank and SSC papers.
+ * The answer is equally likely to be the smallest, the largest or in between,
+ * so the options give nothing away.
+ */
+export function closeOptions(answer, { decimals = 0, count = 4, rng }) {
+  const unit = 10 ** -decimals;
+  let step = niceStep(Math.max(Math.abs(answer) * 0.05, unit));
+  if (Number.isInteger(answer)) step = Math.max(1, Math.round(step));
+  const round = (v) => Number(v.toFixed(decimals));
+  let rank = rng.int(0, count - 1);
+  // Keep the options on the answer's side of zero.
+  if (answer >= 0) rank = Math.min(rank, Math.floor(answer / step + 1e-9));
+  const values = [];
+  for (let k = -rank; k < count - rank; k++) if (k !== 0) values.push(round(answer + k * step));
+  return values;
+}
+
+/** An option's text for a typed answer: digits grouped as in the question (₹1,20,000), units placed as the solution panel shows them. */
+function withUnit(number, unit) {
+  const value = fmt(number, 4);
+  if (!unit) return value;
+  if (unit === '%' || unit === '°') return `${value}${unit}`;
+  if (unit.startsWith('₹') || unit.startsWith('$')) return `${unit[0]}${value}${unit.slice(1)}`;
+  return `${value} ${unit}`;
+}
+
 /**
  * Build exactly one instance for `seed`. Returns `{ question }` or `{ error }`
  * so callers (and the validator) can see why a seed was rejected.
+ * `asChoice: 4 | 5` shows a typed-answer template as a choice question with that
+ * many close options, for papers that have no typed answers (bank, SSC).
  */
-export function buildInstance(template, seed) {
+export function buildInstance(template, seed, { asChoice = null } = {}) {
   const rng = createRng(seed);
   const params = template.params(rng);
   if (!params) return { error: 'params rejected' };
@@ -79,7 +122,7 @@ export function buildInstance(template, seed) {
   if (!rendered.hints?.length) return { error: 'no hints' };
 
   const question = {
-    id: buildId(template, seed),
+    id: buildId(template, seed, asChoice && template.type === 'numerical_input' ? asChoice : null),
     topicId: template.topicId,
     conceptId: template.conceptId,
     levelId: null,
@@ -108,7 +151,19 @@ export function buildInstance(template, seed) {
     if (rendered[key]) question[key] = rendered[key];
   }
 
-  if (template.type === 'numerical_input') {
+  if (template.type === 'numerical_input' && asChoice) {
+    if (isText) return { error: 'numeric template returned text' };
+    const choiceRng = createRng((seed ^ 0x5bd1e995) >>> 0);
+    const decimals = template.answerDecimals ?? 0;
+    const texts = [answer, ...closeOptions(answer, { decimals, count: asChoice, rng: choiceRng })].map((v) => withUnit(v, template.unit));
+    if (new Set(texts).size !== asChoice) return { error: 'close options collide' };
+    // Ascending, as numeric options are printed in exam papers; the answer's rank is random.
+    const optionTexts = [...texts].sort((x, y) => parseFloat(x.replace(/[^\d.-]/g, '')) - parseFloat(y.replace(/[^\d.-]/g, '')));
+    const ids = ['a', 'b', 'c', 'd', 'e'];
+    question.type = 'single_choice';
+    question.options = optionTexts.map((text, index) => ({ id: ids[index], text }));
+    question.correctAnswer = [ids[optionTexts.indexOf(texts[0])]];
+  } else if (template.type === 'numerical_input') {
     if (isText) return { error: 'numeric template returned text' };
     question.answer = {
       value: answer,
@@ -170,13 +225,13 @@ function scatter(seed, attempt) {
  * tries seeds scattered far apart. The returned question's id records the
  * seed that actually worked, so a question always rebuilds exactly.
  */
-export function generate(template, seed) {
+export function generate(template, seed, options = {}) {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    const { question } = buildInstance(template, (seed + attempt) >>> 0);
+    const { question } = buildInstance(template, (seed + attempt) >>> 0, options);
     if (question) return question;
   }
   for (let attempt = 0; attempt < SCATTERED_ATTEMPTS; attempt++) {
-    const { question } = buildInstance(template, scatter(seed, attempt));
+    const { question } = buildInstance(template, scatter(seed, attempt), options);
     if (question) return question;
   }
   return null;

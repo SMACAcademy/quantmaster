@@ -14,7 +14,7 @@ import { confirmDialog } from '../components/Modal.js';
 import { questionCard } from '../components/QuestionCard.js';
 import { requiresFullRerender } from '../components/questionRenderers.js';
 import { analyseAttempt, counts, finishAttempt, goTo, paletteState, setResponse, toggleMark } from '../mock/mockEngine.js';
-import { getActiveMock, recordMock, setActiveMock, setLastMockResult } from '../mock/history.js';
+import { getActiveMock, recordMock, saveActiveMock, saveMockResult, setActiveMock } from '../mock/history.js';
 import { recordQuestionAttempt, completeSession } from '../services/learningEngine.js';
 
 const STATE_LABEL = {
@@ -34,6 +34,10 @@ export function MockRunView() {
   const { pattern, attempt } = active;
   let timerId = null;
   let done = false;
+  if (active.resumed) {
+    active.resumed = false;
+    emit(EVENTS.toast, { title: 'Test resumed', body: 'Your answers were saved. The exam clock kept running while you were away.' });
+  }
 
   const clock = el('div.mock__clock', { 'aria-label': 'Time left' });
   const stage = el('div.mock__stage');
@@ -47,10 +51,13 @@ export function MockRunView() {
     const left = Math.max(0, attempt.endsAt - Date.now());
     clock.textContent = formatClock(Math.ceil(left / 1000));
     clock.classList.toggle('is-warning', left <= 2 * 60 * 1000);
-    if (left <= 0) submit({ timedOut: true });
+    // Deferred: the clock can already be over when a saved test is reopened.
+    if (left <= 0) setTimeout(() => submit({ timedOut: true }), 0);
   }
 
   function drawPalette() {
+    // Every change (answer, mark, move) redraws the palette, so save here.
+    saveActiveMock();
     const tally = counts(attempt);
     const sections = [];
     attempt.items.forEach((item, index) => {
@@ -173,6 +180,7 @@ export function MockRunView() {
         source: { type: 'mock', patternId: pattern.id }
       });
       recordMock({
+        id: attempt.id,
         patternId: pattern.id,
         at: new Date(attempt.finishedAt).toISOString(),
         score: analysis.score,
@@ -183,10 +191,10 @@ export function MockRunView() {
         accuracy: analysis.accuracy,
         usedMs: analysis.usedMs
       });
-      setLastMockResult({ pattern, analysis, timedOut });
+      saveMockResult({ id: attempt.id, pattern, analysis, timedOut });
       setActiveMock(null);
       if (timedOut) emit(EVENTS.toast, { title: 'Time is up', body: 'Your answers were submitted.', variant: 'warning' });
-      navigate('/mock/result', { replace: true });
+      navigate(`/mock/result?id=${encodeURIComponent(attempt.id)}`, { replace: true });
     };
     if (timedOut) return finish();
     const tally = counts(attempt);

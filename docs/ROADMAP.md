@@ -35,7 +35,8 @@ An earlier, private edition also had optional accounts with cloud sync, friend l
 
 Contributions are welcome; see `CONTRIBUTING.md`.
 
-- **A subject-expert review** of the hand-written content.
+The full, ranked plan is in **[EXPERT_REVIEW.md](EXPERT_REVIEW.md)**: an expert panel's review (a question-paper setter, a coaching teacher, a syllabus expert and an ed-tech expert), the missing topics for every major exam, and the order to build in. Wave 0 (trustworthy scores) is done; next are printable notes and sheets, question sets, a personal exam plan and the missing reasoning topics. In short:
+
 - **More questions** in the topics with the fewest, and more exam-style sets (previous-year *patterns*, written fresh).
 - **Translations:** the content files are plain JSON and can be exported to spreadsheets (`npm run content:export`), which suits translators.
 - **Accessibility:** a full screen-reader pass over simulations and figures.

@@ -1194,7 +1194,7 @@ export const moreRatesNumbersTemplates = [
 
   {
     id: 'tsd-late-right-time',
-    version: 1,
+    version: 2,
     topicId: 'time-speed-distance',
     conceptId: 'tsd-applications',
     difficulty: 'easy',
@@ -1215,7 +1215,8 @@ export const moreRatesNumbersTemplates = [
     distractors: ({ s, d, travel, m, late }) => [
       { value: late ? travel + m : travel - m, why: late ? 'added the late minutes instead of taking them off' : 'took the early minutes off instead of adding them' },
       { value: travel, why: 'gave the actual journey time' },
-      { value: (100 * d) / s + (late ? -m : m), why: 'used 100 minutes in an hour' }
+      { value: late ? travel - 2 * m : travel + 2 * m, why: 'allowed for the late or early minutes twice' },
+      { value: late ? m : travel - m, why: late ? 'gave only the minutes late' : 'took the early minutes off' }
     ],
     // Rebuild the actual trip from the on-time answer and check it covers d km.
     verify: ({ s, d, m, late }, value) => nearlyEqual(((late ? value + m : value - m) * s) / 60, d),
