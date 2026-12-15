@@ -4,7 +4,7 @@
  * generators, the hand-written content checks and the grid simulation.
  */
 
-export const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+export const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 

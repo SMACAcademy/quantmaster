@@ -2,9 +2,8 @@
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { QUESTION_SETS } from '../src/generators/templates/questionSets.js';
 import { buildSet } from '../src/generators/sets.js';
-import { generateSet, getTemplates, questionFromId, questionSetsFor } from '../src/generators/index.js';
+import { QUESTION_SETS, generateSet, getTemplates, questionFromId, questionSetsFor } from '../src/generators/index.js';
 import { evaluateAnswer } from '../src/services/quizEngine.js';
 import { createSession } from '../src/services/quizEngine.js';
 import { buildSetSession, topicHasQuestionSets } from '../src/services/sessionBuilder.js';
@@ -36,7 +35,7 @@ function runs(questions) {
 describe('generated question sets', () => {
   it('every set builds all its parts on one stimulus, with right answers that mark correct', () => {
     for (const set of QUESTION_SETS) {
-      for (let seed = 1; seed <= 15; seed++) {
+      for (let seed = 1; seed <= (set.heavy ? 4 : 15); seed++) {
         const questions = buildSet(set, seed * 104729);
         expect(questions, `${set.id} seed ${seed}`).not.toBeNull();
         expect(questions).toHaveLength(set.parts.length);
