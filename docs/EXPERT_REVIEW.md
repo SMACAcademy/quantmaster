@@ -1,0 +1,111 @@
+# Expert panel review (December 2026)
+
+A review of QuantMaster's content and product by four independent reviewers, each looking from one angle, followed by a debate on what to do first. It is the plan for the next stretch of work; contributions towards any item are welcome (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
+
+| Reviewer | Looked at |
+| --- | --- |
+| **Question-paper setter** (CAT, XAT, IPMAT, IBPS/SBI, SSC, RRB, placement tests) | Question quality, difficulty, wrong options, question types, mock papers, errors |
+| **Coaching faculty and teacher** | Lessons, explanations, shortcuts, sequencing, revision material and printables |
+| **Syllabus expert** | Every quant and reasoning topic asked across Indian and international exams, compared with what the app has |
+| **Industry and ed-tech expert** | Learner journeys (bank PO in 60 days, CAT from 70th to 95th percentile, TCS NQT in 2 weeks, the night before an exam) and exam readiness |
+
+The reviewers read the content files and code; they changed nothing. The most serious findings were then checked again by hand before ranking.
+
+## What works
+
+- **Answers are accurate.** About 75 questions were worked by hand (hand-written ones re-solved, generated ones checked) and no wrong answer was found. Wrong options are usually built from real mistakes, and syllogism and quadratic-comparison wording matches IBPS papers.
+- The simulations, the 3D tour and the offline, account-free design go well beyond free alternatives.
+- Where a lesson exists it teaches from first principles ("percent of what?", the parts model for ratios, "try to break the conclusion" in syllogisms), and the `commonMistakes` entries name the exact wrong answer a student gives.
+
+## What the panel found
+
+1. **Answer positions could be gamed.** In hand-written single-answer questions the keyed answer was option (a) 342 times out of 763 (45%), and (d) only 30 times, and options were shown in stored order. Some topics were 100% (a). *Fixed in Wave 0.*
+2. **Mock papers did not match the real exam.**
+   - CAT sections drew easy generated questions, leaving about 14 spare minutes where real CAT is a race. *Fixed in Wave 0.*
+   - SSC and bank papers asked for typed answers, which those exams never do, so option elimination could not be practised. *Fixed in Wave 0.*
+   - Bank papers break 5-question puzzle and DI sets into separate puzzles. *Wave 2.*
+3. **"Complex" mostly means clerk or SSC level.** 420 of 532 complex questions take 2 to 3 steps; the median complex time is 85 s against CAT's 109 s.
+4. **Teaching is thin in places.** 216 of 521 concepts have no lesson, only formula cards; 59 of 94 topics have no worked-example block; shortcuts never say when *not* to use them; only 13 of 1,601 explanations show the faster exam method.
+5. **Printouts carry no source.** Printed sheets have no link, licence, date or page number, and there is no one-page summary per topic or night-before master sheet.
+6. **Learners lost work and had no plan.** A mock in progress was lost on reload and a finished analysis could not be reopened (*both fixed in Wave 0*). Nothing asks which exam the learner is preparing for, or when.
+
+## The debate
+
+| Question | Views | Decision |
+| --- | --- | --- |
+| More content first, or trust first? | The teacher wanted lessons for the 216 concepts; the setter wanted the option and mock fixes. | **Trust first.** The fixes are small, and nothing else counts while scores can be gamed. |
+| Include verbal and critical reasoning? | Keys can be disputed; but bank mains, CLAT, GMAT and XAT need it. | Rule-based types (if-then logic, class Venn diagrams, selections, truth-tellers) get generators that check their own answers. Statement-based and critical reasoning are **hand-written, reviewed by a person and marked "not machine-verified"**, and kept out of the daily challenge. XAT ethical dilemmas are skipped: they have no provable key. |
+| Non-verbal (figure) reasoning? | Every reviewer called it a large gap for SSC, railway and placement tests. | **Include it**, on a new figure engine that proves each item has exactly one right answer. Mark these items as visual-only for screen readers. |
+| Medical exams? | | NEET has no quant or reasoning. The one real case found is the **Army MNS B.Sc Nursing** General Intelligence test (reasoning, no quant). Don't market to medical aspirants beyond that. |
+| Typed answers? | | Keep them for CAT and IPMAT. Use **multiple choice only** for SSC and bank, with 5 options for IBPS and SBI. |
+
+## Action plan, highest value first
+
+Effort: S = days, M = a week or two, L = several weeks.
+
+### Wave 0: make scores trustworthy (done)
+
+1. Options are shown in a shuffled order that is fixed per question, with "None of these" style options kept last. Standard formats (data sufficiency, "Only conclusion I follows", x-y comparison, Quantity A/B) and questions whose solutions name a letter keep their order. A test checks the right answer is spread evenly across positions.
+2. Mock sections use only the difficulties they ask for, so CAT papers no longer contain easy questions.
+3. Each exam pattern lists the question types its paper uses. SSC and bank papers are multiple choice only; typed-answer generators appear there with close options (about 5% apart, the answer at any rank), five options for IBPS and SBI. The converted question rebuilds exactly from its id.
+4. A mock in progress is saved after every change and can be resumed after a reload or a closed tab (the exam clock keeps running). The newest five analyses are kept whole and can be reopened from the mock page.
+5. Smaller fixes: 35 puzzle, seating and blood-relations solutions now end with the answer; six one-step questions are no longer labelled complex; warning boxes in lessons look different from tips; "Today's challenge" waits for every topic pack so it is the same set for everyone; three generators lost their implausible wrong options.
+
+### Wave 1: printables hub (`#/print`)
+
+6. A footer on every printed page: site and GitHub link, a QR code drawn in the app (no network needed), "Free and open: CC BY-SA 4.0, SMACAcademy and contributors", version and print date, page x of y, and a one-line "How to use". App-only text is hidden when printing.
+7. A one-page summary for each topic: the big idea, up to 8 formulas, up to 5 shortcuts with when to use them and when not to, the top 3 traps (wrong → right), 2 solved examples (long way and exam way), 3 self-test questions. A test checks it fits on one A4 side.
+8. A night-before master sheet (4 sides at most), a formula index, and an exam-day kit for each pattern (time split, what to skip, attempt targets).
+9. Topic notes (lessons printed), worksheets with a separate answer key (each with a code that reopens the same set in the app), and personal sheets ("my mistakes", "cards I keep forgetting").
+
+### Wave 2: exam realism
+
+10. **Question sets**: one chart, puzzle or caselet feeding 4 to 5 questions, in the data, in mock papers and in new generators.
+11. Bank question types: Quantity I vs II, "? ≈" approximation with close options, the usual bank number-series patterns, bigger DI tables with missing values, puzzles with 8 to 10 people and 2 to 3 attributes.
+12. Recalibrate difficulty and add a true hard tier for CAT (2 or more concepts, 2 to 3 minutes each).
+13. Make speed count: use each question's target time, make mastery need speed as well as accuracy, add 30 and 36-second timers, and daily goals of 60 to 150 questions.
+
+### Wave 3: personal plan and more exams
+
+14. Ask for the exam and its date, then build a phased plan (learn → sectional tests → mocks → revise), with exam tags on topics.
+15. A 20-minute diagnostic test, sectional tests, and buttons on the mock result to practise weak topics or retry the questions got wrong.
+16. New mock patterns: TCS NQT (sections locked), AMCAT, eLitmus, RRB NTPC, SSC CHSL, bank mains, CSAT Paper II, CDS, AFCAT, GATE General Aptitude, CUET General Test, IPMAT, CAT DILR, GRE, and GMAT Data Insights (needs its own question formats).
+
+### Wave 4: missing topics
+
+| Priority | Reasoning | Quant and DI |
+| --- | --- | --- |
+| **P1** | Figure series, analogy, classification, matrix and pattern completion; class Venn diagrams ("doctors, women, mothers"); selections and groupings; statement and assumption, conclusion, course of action, cause and effect, argument strength; critical reasoning (strengthen, weaken, paradox) | Bank Quantity I vs II |
+| **P2** | Counting figures; embedded figures; mirror and water images of figures; paper cutting; number matrix and missing number in a figure; truth-tellers and liars; logical connectives (if-then, unless); 3-statement data sufficiency; word formation and alphabet test; digit arrangement; new-pattern coding | Quartiles, percentiles, box plots, normal distribution, scatter plots (GRE, GMAT, CLAT) |
+| **P3** | Network and flow puzzles, eligibility tests, time sequence | Expected value and Bayes; derangements; identical objects into identical boxes; rectangles on grids; maxima, minima and linear programming; matrices, determinants and binomial theorem (IPMAT); sine and cosine rules, locus, triangle area from coordinates |
+
+Already covered, so not gaps: typed answers (TITA), Quantity A/B, quadratic comparison, wrong and missing-term series, DI with missing values, caselets, tournaments, routes and schedules, dictionary order, letter and alphanumeric series, mirror images of letters and clocks, paper folding and punching, cubes and dice, SSC-style geometry figures.
+
+### Wave 5: teaching depth
+
+17. Lessons for the 216 untaught concepts, most-asked first: successive and reverse percentages, man-days and efficiency, cyclicity and remainders, Pythagoras and similarity, log laws, GP sums.
+18. "Use when" and "Don't use when" on all shortcut cards, and a "long way and exam way" solution on questions.
+19. Fix topic prerequisites (percentages after fractions and decimals; time and work after HCF and LCM; caselets after percentages, averages and ratio), complete the fraction-to-percentage card (1/7, 1/9, 1/11, 1/12), and add a glossary for learners who studied in an Indian language.
+
+### Wave 6: reach
+
+20. Teacher mode: one shared paper for a whole batch through a link; students send back a short score code and the teacher gets a batch rank, all computed on the device; a printable test with an answer key.
+21. Skip the 3D tour on low-end phones (Save-Data or low device memory), translate the interface into Hindi and Tamil, and add text descriptions of figures for screen readers.
+
+## Sources for exam syllabi
+
+Many exams (CAT, IPMAT, eLitmus) publish no official syllabus, so several lists come from coaching sites. Confirm against each exam's official notification.
+
+- GATE General Aptitude: https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/GA_2026_Syllabus.pdf
+- CLAT: https://consortiumofnlus.ac.in/clat-2026/ug-syllabus.html
+- GRE: https://ets.org/gre/test-takers/general-test/prepare/content/quantitative-reasoning.html
+- XAT: https://xatonline.in/assets/pdf/XAT-2026-Overview-2.pdf
+- GMAT Data Insights: https://e-gmat.com/blogs/gmat-data-insights/
+- IPMAT: https://www.imsindia.com/ipmat-syllabus/
+- SSC CGL: https://satheessc.iitk.ac.in/sathee-ssc/ssc-exams/ssc-cgl/ssc-details/syllabus-of-exam
+- IBPS PO: https://ibps.iitk.ac.in/sathee-bank-exam/exam-preparation-guide/ibps-po/mains-syllabus-and-pattern
+- CUET General Test: https://cuet.iitk.ac.in/sathee-cuet/cuet-ug/general-test/english/syllabus
+- TCS NQT: https://prepinsta.com/tcs-nqt/syllabus/
+- eLitmus: https://faceprep.in/article/elitmus-syllabus-and-test-pattern-for-ph-test-face-prep/
+- MNS B.Sc Nursing: https://www.collegedekho.com/articles/mns-general-intelligence-syllabus/
+- AIIMS B.Sc Nursing: https://medicine.careers360.com/articles/aiims-bsc-nursing-syllabus

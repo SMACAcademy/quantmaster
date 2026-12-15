@@ -149,12 +149,13 @@ export function DashboardView() {
           description: 'A fresh mixed set every day',
           iconName: 'trophy',
           tone: 'challenge',
-          onClick: () => {
+          // Wait for every topic pack, so the day's set is the same for everyone.
+          onClick: withAllContent(() => {
             const session = buildDailyChallenge({ count: 8 });
             if (!session) return;
             setActiveSession(session);
             navigate('/quiz');
-          }
+          })
         })
       ])
     ]),

@@ -9,13 +9,11 @@ import { navigate } from '../app/router.js';
 import { badge, button, sectionHead } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
 import { MOCK_PATTERNS, maxScore, questionCount } from '../mock/patterns.js';
-import { assemblePaper, startAttempt } from '../mock/mockEngine.js';
-import { bestMock, mockHistory, setActiveMock } from '../mock/history.js';
+import { EXAM_TYPES, assemblePaper, startAttempt } from '../mock/mockEngine.js';
+import { bestMock, mockHistory, savedResultIds, setActiveMock, unfinishedMock } from '../mock/history.js';
 import { questionRepository } from '../repositories/contentRepository.js';
 import { ensureAllContent } from '../services/contentGate.js';
 import { ensureGenerators, generateQuestions } from '../generators/gate.js';
-
-const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2 };
 
 const markingText = (pattern) => {
   const { correct, wrong, typedNoNegative } = pattern.marks;
@@ -29,17 +27,26 @@ export function buildPaper(pattern) {
     questionRepository
       .getAll()
       .filter((q) => section.topics.includes(q.topicId) && section.difficulties.includes(q.difficulty) && q.active !== false);
-  const generated = (section, count, avoid) => {
-    const maxDifficulty = section.difficulties.reduce((top, d) => (DIFFICULTY_RANK[d] > DIFFICULTY_RANK[top] ? d : top), 'easy');
-    return generateQuestions({ topicIds: section.topics, count, maxDifficulty }).filter((q) => !avoid.has(q.id));
-  };
+  // Only the section's own difficulties (a CAT section never draws easy templates),
+  // and only the question types the real paper uses.
+  const generated = (section, count, avoid) =>
+    generateQuestions({
+      topicIds: section.topics,
+      count,
+      difficulties: section.difficulties,
+      types: pattern.types || EXAM_TYPES,
+      optionCount: pattern.optionCount || 4
+    }).filter((q) => !avoid.has(q.id));
   return assemblePaper(pattern, { authored, generated });
 }
 
 function startPattern(pattern) {
+  const unfinished = unfinishedMock();
   confirmDialog({
     title: `Start ${pattern.name}?`,
-    message: `${plural(questionCount(pattern), 'question')} in ${pattern.minutes} minutes. The clock runs for the whole section and cannot be paused. ${markingText(pattern)}.`,
+    message: `${plural(questionCount(pattern), 'question')} in ${pattern.minutes} minutes. The clock runs for the whole section and cannot be paused. ${markingText(pattern)}.${
+      unfinished ? ` Your unfinished ${unfinished.pattern.name} test will be discarded.` : ''
+    }`,
     confirmLabel: 'Start the test',
     cancelLabel: 'Not now',
     onConfirm: async () => {
@@ -74,8 +81,47 @@ function patternCard(pattern) {
   ]);
 }
 
+/** A test left open by a reload or a closed tab, with a way back to it. */
+function unfinishedBanner() {
+  const unfinished = unfinishedMock();
+  if (!unfinished) return null;
+  const { pattern, attempt } = unfinished;
+  const answered = Object.keys(attempt.responses || {}).length;
+  const left = attempt.endsAt - Date.now();
+  return el('div.card.mock-resume', { role: 'status' }, [
+    el('div', {}, [
+      el('strong', { text: `Unfinished: ${pattern.name}` }),
+      el('p.text-sm.text-subtle', {
+        text: `${answered} of ${attempt.items.length} answered. ${
+          left > 0 ? `${Math.ceil(left / 60000)} min left on the exam clock.` : 'Time is up: open it to submit your answers.'
+        }`
+      })
+    ]),
+    el('div.mock-resume__actions', {}, [
+      button(left > 0 ? 'Resume' : 'Submit answers', { variant: 'primary', size: 'sm', onClick: () => navigate('/mock/run') }),
+      button('Discard', {
+        variant: 'ghost',
+        size: 'sm',
+        onClick: () =>
+          confirmDialog({
+            title: 'Discard the unfinished test?',
+            message: 'Its answers will be deleted and nothing will be scored.',
+            confirmLabel: 'Discard',
+            cancelLabel: 'Keep it',
+            danger: true,
+            onConfirm: () => {
+              setActiveMock(null);
+              navigate('/mock', { replace: true });
+            }
+          })
+      })
+    ])
+  ]);
+}
+
 export function MockTestsView() {
   const history = mockHistory().slice(0, 8);
+  const kept = savedResultIds();
   const byId = Object.fromEntries(MOCK_PATTERNS.map((p) => [p.id, p]));
   const element = el('div', {}, [
     el('div.page-head', {}, [
@@ -90,6 +136,7 @@ export function MockTestsView() {
         ])
       ])
     ]),
+    unfinishedBanner(),
     ...[
       { subject: 'quant', title: 'Quantitative aptitude', hint: 'Bank, SSC, CAT and placement papers' },
       { subject: 'reasoning', title: 'Logical reasoning', hint: 'Bank, SSC and placement papers' }
@@ -109,7 +156,10 @@ export function MockTestsView() {
               el('li', {}, [
                 el('span', { text: byId[entry.patternId]?.name || entry.patternId }),
                 el('strong', { text: `${entry.score} / ${entry.maxScore}` }),
-                el('span.text-subtle', { text: `${entry.accuracy}% accuracy · ${entry.attempted} attempted · ${relativeTime(entry.at)}` })
+                el('span.text-subtle', { text: `${entry.accuracy}% accuracy · ${entry.attempted} attempted · ${relativeTime(entry.at)}` }),
+                entry.id && kept.has(entry.id)
+                  ? el('a.mock-history__link', { href: `#/mock/result?id=${encodeURIComponent(entry.id)}`, text: 'View analysis' })
+                  : null
               ])
             )
           )

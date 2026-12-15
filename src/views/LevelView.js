@@ -87,6 +87,14 @@ export async function LevelView(ctx) {
 
 /* ------------------------------ lesson ------------------------------ */
 
+/** How each callout tone is shown in a lesson. */
+const CALLOUT_TONES = {
+  info: { label: null },
+  tip: { label: 'Tip', iconName: 'lightbulb' },
+  warning: { label: 'Watch out', iconName: 'alert' },
+  success: { label: 'Check', iconName: 'check' }
+};
+
 function conceptLessonView(level, topic) {
   const blocks = level.lesson?.blocks || [];
   const completed = getLevelStatus(level) === 'completed';
@@ -163,7 +171,13 @@ function lessonBlock(block) {
     ]);
   }
   if (block.type === 'callout') {
-    return el('div.lesson__callout', {}, [el('p', { text: block.body })]);
+    // Warnings must stand out from tips: they name the trap that costs marks.
+    const tone = CALLOUT_TONES[block.tone] ? block.tone : 'info';
+    const { label, iconName } = CALLOUT_TONES[tone];
+    return el(`div.lesson__callout.lesson__callout--${tone}`, { role: tone === 'warning' ? 'note' : null }, [
+      label ? el('p.lesson__callout-label', {}, [icon(iconName, { size: 14 }), label]) : null,
+      el('p', { text: block.body })
+    ]);
   }
   if (block.type === 'figure') {
     return el('div.lesson__block', {}, [

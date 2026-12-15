@@ -7,10 +7,17 @@
  *                typed (numeric) answer loses nothing when wrong, as in CAT
  *   blueprint    sections in paper order: { label, topics, count, difficulties }
  *   subject      'quant' or 'reasoning', for grouping on the mock-test page
+ *   types        question types the real paper uses: SSC and bank papers are all
+ *                multiple choice, so typed-answer generators appear there as choice
+ *                questions with close options; CAT and campus tests also type numbers
+ *   optionCount  options on those converted questions (IBPS and SBI print 5)
  *
  * Question counts, timings and marking follow the published patterns of each
  * exam's quantitative or reasoning section. Topics are the app's own; a test checks they exist.
  */
+
+const MCQ_ONLY = ['single_choice'];
+const MCQ_AND_TYPED = ['single_choice', 'numerical_input'];
 
 const ARITHMETIC = [
   'percentages',
@@ -36,6 +43,8 @@ const DI = ['di-tables', 'di-bar-graphs', 'di-line-graphs', 'di-pie-charts', 'di
 export const MOCK_PATTERNS = [
   {
     id: 'bank-prelims',
+    types: MCQ_ONLY,
+    optionCount: 5,
     subject: 'quant',
     name: 'IBPS / SBI Prelims',
     exam: 'Bank PO and clerk prelims: Quantitative Aptitude',
@@ -52,6 +61,8 @@ export const MOCK_PATTERNS = [
   },
   {
     id: 'ssc-cgl',
+    types: MCQ_ONLY,
+    optionCount: 4,
     subject: 'quant',
     name: 'SSC CGL Tier 1',
     exam: 'SSC CGL Tier 1: Quantitative Aptitude section',
@@ -69,6 +80,7 @@ export const MOCK_PATTERNS = [
   },
   {
     id: 'cat-qa',
+    types: MCQ_AND_TYPED,
     subject: 'quant',
     name: 'CAT Quantitative Ability',
     exam: 'CAT: Quantitative Ability section',
@@ -85,6 +97,7 @@ export const MOCK_PATTERNS = [
   },
   {
     id: 'campus',
+    types: MCQ_AND_TYPED,
     subject: 'quant',
     name: 'Campus placement aptitude',
     exam: 'Typical campus recruitment test: quantitative section',
@@ -100,6 +113,8 @@ export const MOCK_PATTERNS = [
   },
   {
     id: 'bank-prelims-reasoning',
+    types: MCQ_ONLY,
+    optionCount: 5,
     subject: 'reasoning',
     name: 'IBPS / SBI Prelims: Reasoning',
     exam: 'Bank PO and clerk prelims: Reasoning Ability',
@@ -117,6 +132,8 @@ export const MOCK_PATTERNS = [
   },
   {
     id: 'ssc-cgl-reasoning',
+    types: MCQ_ONLY,
+    optionCount: 4,
     subject: 'reasoning',
     name: 'SSC CGL Tier 1: Reasoning',
     exam: 'SSC CGL Tier 1: General Intelligence and Reasoning section',
@@ -137,6 +154,7 @@ export const MOCK_PATTERNS = [
   },
   {
     id: 'campus-reasoning',
+    types: MCQ_AND_TYPED,
     subject: 'reasoning',
     name: 'Campus placement: Logical reasoning',
     exam: 'Typical campus recruitment test: logical reasoning section',

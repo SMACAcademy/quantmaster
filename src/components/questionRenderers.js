@@ -9,6 +9,7 @@ import { el } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
 import { shuffle } from '../utils/format.js';
 import { describeCorrectAnswer } from '../services/quizEngine.js';
+import { displayOptions } from '../services/optionOrder.js';
 
 const registry = new Map();
 
@@ -75,7 +76,7 @@ function renderChoice(ctx) {
   return el(
     'ul.options',
     { role: 'radiogroup', 'aria-label': 'Answer options' },
-    question.options.map((option, index) => {
+    displayOptions(question).map((option, index) => {
       const isSelected = response === option.id;
       const isCorrectOption = submitted && correctIds.includes(option.id);
       const stateClass = optionStateClass({ submitted, isSelected, isCorrectOption });
@@ -122,7 +123,7 @@ function renderMultiple(ctx) {
     el(
       'ul.options',
       { role: 'group', 'aria-label': 'Answer options (multiple)' },
-      question.options.map((option, index) => {
+      displayOptions(question).map((option, index) => {
         const isSelected = selected.includes(option.id);
         const isCorrectOption = submitted && correctIds.includes(option.id);
         const stateClass = optionStateClass({ submitted, isSelected, isCorrectOption });

@@ -172,7 +172,7 @@ export function questionFromId(id) {
   if (!parsed) return null;
   const template = byId.get(parsed.templateId);
   if (!template || template.version !== parsed.version) return null;
-  return buildInstance(template, parsed.seed).question || null;
+  return buildInstance(template, parsed.seed, { asChoice: parsed.choice || null }).question || null;
 }
 
 export function templatesForConcept(conceptId) {
@@ -203,6 +203,10 @@ export function generateFromTemplate(templateId, seed = randomSeed()) {
  * @param {string} [options.topicId]
  * @param {string[]} [options.topicIds]
  * @param {string} [options.maxDifficulty] - 'easy' | 'medium' | 'complex'
+ * @param {string[]} [options.difficulties] - only these difficulties (a mock section's range)
+ * @param {string[]} [options.types] - question types the caller accepts; without
+ *   'numerical_input', typed-answer templates are shown as choice questions
+ * @param {number} [options.optionCount] - 4 or 5 options for those converted questions
  * @param {Set<string>} [options.avoidText] - questionKey()s already in the session
  */
 export function generateQuestions({
@@ -210,10 +214,16 @@ export function generateQuestions({
   topicId = null,
   topicIds = null,
   maxDifficulty = null,
+  difficulties = null,
+  types = null,
+  optionCount = 4,
   count = 5,
   avoidText = new Set()
 } = {}) {
   let pool = TEMPLATES;
+  const asChoice = types && !types.includes('numerical_input') && types.includes('single_choice') ? optionCount : null;
+  if (types) pool = pool.filter((t) => types.includes(t.type) || (asChoice && t.type === 'numerical_input'));
+  if (difficulties?.length) pool = pool.filter((t) => difficulties.includes(t.difficulty));
   if (conceptIds?.length) pool = pool.filter((t) => conceptIds.includes(t.conceptId));
   if (topicId) pool = pool.filter((t) => t.topicId === topicId);
   if (topicIds?.length) pool = pool.filter((t) => topicIds.includes(t.topicId));
@@ -229,7 +239,7 @@ export function generateQuestions({
   while (out.length < count && attempts < count * 12) {
     const template = order[attempts % order.length];
     attempts += 1;
-    const question = generate(template, randomSeed());
+    const question = generate(template, randomSeed(), { asChoice: template.type === 'numerical_input' ? asChoice : null });
     if (!question || seenText.has(questionKey(question))) continue;
     seenText.add(questionKey(question));
     out.push(question);
