@@ -16,6 +16,7 @@
  * on each sheet is decided in print/sheets.js.
  */
 
+import { setRun, setRunLabel } from '../utils/questionSets.js';
 import { el } from '../utils/dom.js';
 import { plural } from '../utils/format.js';
 import { navigate } from '../app/router.js';
@@ -54,11 +55,12 @@ const CALLOUT_LABELS = { tip: 'Tip', warning: 'Watch out', success: 'Check' };
 const section = (title, children, extra = '') => el(`section.ps${extra}`, {}, [el('h2.ps__title', { text: title }), ...children]);
 
 /** A question laid out for paper: any data first, then the stem, then lettered options or a blank. */
-function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, after = [] } = {}) {
+function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, before = [], after = [] } = {}) {
   const q = pq.question;
   const unit = q.type === 'numerical_input' ? q.answer?.unit || '' : '';
   if (pq.seeSolved) pictures = false;
   return el('li.pq', {}, [
+    ...before,
     pq.seeSolved ? el('p.pq__context', { text: `Use the ${q.chart ? 'chart' : q.table ? 'table' : q.figure ? 'figure' : 'information'} in the solved example.` }) : null,
     pictures && q.context ? el('p.pq__context', { text: q.context }) : null,
     pictures && q.table ? dataTable(q.table) : null,
@@ -77,6 +79,20 @@ function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, 
         : null,
     ...after
   ]);
+}
+
+/**
+ * A numbered list's questions, printing each set's shared chart or caselet once:
+ * the set's first question carries it, the others point back to it.
+ */
+function sheetQuestionNodes(pqs) {
+  return pqs.map((pq, index) => {
+    const run = setRun(pqs, index, (item) => item.question);
+    if (!run) return paperQuestionNode(pq);
+    if (index === run.first) return paperQuestionNode(pq, { before: [el('p.pq__set', { text: setRunLabel(run, pq.question) })] });
+    const what = pq.question.chart ? 'graph' : pq.question.table ? 'table' : pq.question.figure ? 'figure' : 'information';
+    return paperQuestionNode(pq, { pictures: false, before: [el('p.pq__context', { text: `Use the ${what} given with question ${run.first + 1}.` })] });
+  });
 }
 
 /** The worked answer: steps, the quick method, and the answer. */
@@ -263,7 +279,7 @@ async function WorksheetView(ctx) {
       el('strong.pw-code__value', { text: code }),
       ': type it on the Printables page (or scan the code below) to answer these questions in the app and have them marked.'
     ]),
-    el('ol.pqs.pqs--sheet', {}, questions.map((pq) => paperQuestionNode(pq))),
+    el('ol.pqs.pqs--sheet', {}, sheetQuestionNodes(questions)),
     withKey
       ? el('section.ps.ps--key.pw-key', {}, [
           el('h2.ps__title', { text: `Answer key · ${code}` }),
@@ -478,7 +494,7 @@ async function MineView(ctx) {
     const items = mistakeSheet();
     const body = items.length
       ? [
-          el('ol.pqs.pqs--sheet', {}, items.map((pq) => paperQuestionNode(pq))),
+          el('ol.pqs.pqs--sheet', {}, sheetQuestionNodes(items)),
           section('Answers', [el('ol.pk', {}, items.map((pq) => el('li', {}, [el('p', {}, [el('strong', { text: pq.answer }), el('span.pi__topic', { text: ` · ${pq.topic?.name || ''}` })]), ...workedAnswer(pq).slice(0, 2)])))], '.ps--key.pw-key')
         ]
       : [el('p', { text: 'No mistakes waiting to be put right. Practise a little and come back.' })];

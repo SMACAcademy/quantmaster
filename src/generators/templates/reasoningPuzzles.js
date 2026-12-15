@@ -359,3 +359,6 @@ export const puzzleTemplates = [
     }
   }
 ];
+
+/* For question sets: one puzzle feeding several questions (templates/questionSets.js). */
+export const puzzles = { make: makePuzzle, sameEverywhere, contextOf, solutionText, steps, firstHint };

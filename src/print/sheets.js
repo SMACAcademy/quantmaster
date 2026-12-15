@@ -12,6 +12,7 @@ import { displayOptions } from '../services/optionOrder.js';
 import { generateFromTemplate, templatesForTopic } from '../generators/gate.js';
 import { createRng } from '../generators/core.js';
 import { hashString } from '../utils/format.js';
+import { keepSetsTogether } from '../utils/questionSets.js';
 import { getPattern, questionCount, maxScore } from '../mock/patterns.js';
 import { EXAM_KITS } from '../data/examKits.js';
 
@@ -270,10 +271,12 @@ export function worksheetQuestions(topicId, seed, size = WORKSHEET_SIZE) {
       questions.push(generated);
     }
   }
-  return questions
+  const easyFirst = questions
     .map((question, index) => ({ question, index }))
     .sort((a, b) => (DIFFICULTY_RANK[a.question.difficulty] ?? 1) - (DIFFICULTY_RANK[b.question.difficulty] ?? 1) || a.index - b.index)
     .map(({ question }) => question);
+  // A set's questions (one chart or caselet) print together, so its data prints once.
+  return keepSetsTogether(easyFirst);
 }
 
 /** Two characters that change whenever the sheet's questions change, so an old paper copy can be noticed. */

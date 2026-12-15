@@ -661,6 +661,39 @@ for (const template of getTemplates()) {
   }
 }
 
+/* ----------------------------- question sets ----------------------------- */
+
+// Generated sets: every seed must build all parts, on one stimulus, under one set id.
+const { QUESTION_SETS } = await import('../src/generators/templates/questionSets.js');
+const { buildSet } = await import('../src/generators/sets.js');
+const { stimulusKey } = await import('../src/utils/questionSets.js');
+const SET_SEEDS = 25;
+const stimulusOf = (q) => JSON.stringify([q.context, q.chart, q.table, q.figure]);
+for (const set of QUESTION_SETS) {
+  const where = `question set ${set.id}`;
+  if (!topicIds.has(set.topicId)) error(where, `unknown topicId "${set.topicId}"`);
+  if (set.parts.length < 4 || set.parts.length > 6) warn(where, `has ${set.parts.length} parts; exam sets have 4 to 6`);
+  if (!set.name) error(where, 'needs a name');
+  for (let seed = 1; seed <= SET_SEEDS; seed++) {
+    const questions = buildSet(set, seed * 7919);
+    if (!questions) {
+      error(where, `no seed near ${seed * 7919} builds every part`);
+      break;
+    }
+    if (new Set(questions.map((q) => q.setId)).size !== 1) error(where, `seed ${seed * 7919}: parts have different set ids`);
+    if (new Set(questions.map(stimulusOf)).size !== 1) error(where, `seed ${seed * 7919}: parts show different data`);
+    if (new Set(questions.map((q) => q.question)).size !== questions.length) error(where, `seed ${seed * 7919}: two parts ask the same question`);
+  }
+}
+
+// Authored sets: questions of a topic repeating one chart, table or caselet.
+const authoredSetSizes = new Map();
+for (const { item } of questions) {
+  const key = stimulusKey(item);
+  if (key) authoredSetSizes.set(key, (authoredSetSizes.get(key) || 0) + 1);
+}
+const authoredSetCount = [...authoredSetSizes.values()].filter((n) => n >= 2).length;
+
 /* ----------------------------- coverage report ----------------------------- */
 
 const playableTopics = new Set(levels.map(({ item }) => item.topicId));
@@ -706,6 +739,7 @@ console.log(`Formulas:     ${formulas.length - shortcutCount} (plus ${shortcutCo
 console.log(`Questions:    ${questions.length}`);
 console.log(`Achievements: ${achievements.length}`);
 console.log(`Simulations:  ${SIMULATIONS.length}`);
+console.log(`Question sets: ${authoredSetCount} authored, ${QUESTION_SETS.length} generators`);
 
 const typeCounts = {};
 for (const { item } of questions) typeCounts[item.type] = (typeCounts[item.type] || 0) + 1;

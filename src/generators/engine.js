@@ -25,8 +25,8 @@
 import { createRng, fmt, hasAtMostDecimals, nearlyEqual } from './core.js';
 
 export const GENERATED_PREFIX = 'gen';
-const MAX_ATTEMPTS = 40;
-const SCATTERED_ATTEMPTS = 60;
+export const MAX_ATTEMPTS = 40;
+export const SCATTERED_ATTEMPTS = 60;
 
 /**
  * `gen:<template>:<version>:<seed>`, plus `:mc4` or `:mc5` when a typed-answer
@@ -150,6 +150,11 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
   for (const key of ['table', 'chart', 'figure']) {
     if (rendered[key]) question[key] = rendered[key];
   }
+  // A part of a question set: every part built from the same seed shares the set's data.
+  if (template.setOf) {
+    question.setId = setIdFor(template.setOf, template.version, seed);
+    question.setPart = template.setPart;
+  }
 
   if (template.type === 'numerical_input' && asChoice) {
     if (isText) return { error: 'numeric template returned text' };
@@ -209,8 +214,11 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
   return { question };
 }
 
+/** The id shared by the questions of one generated set. */
+export const setIdFor = (setTemplateId, version, seed) => `${GENERATED_PREFIX}-set:${setTemplateId}:${version}:${seed}`;
+
 /** A seed far from `seed`, different for each attempt (a 32-bit integer hash). */
-function scatter(seed, attempt) {
+export function scatter(seed, attempt) {
   let h = Math.imul((seed ^ 0x9e3779b9) >>> 0, 0x85ebca6b) ^ Math.imul(attempt + 1, 0xc2b2ae35);
   h ^= h >>> 16;
   h = Math.imul(h, 0x7feb352d);

@@ -23,6 +23,7 @@ import topicsFile from './topics.json';
 import achievementsFile from './achievements.json';
 import catalogue from 'virtual:qm-catalogue';
 import packLoaders from 'virtual:qm-packs';
+import { markAuthoredSets } from '../utils/questionSets.js';
 
 const loadedPacks = new Map(); // topicId -> { questions, lessons }
 const pendingPacks = new Map(); // topicId -> Promise
@@ -89,6 +90,7 @@ function loadPack(topicId) {
     const promise = packLoaders[topicId]()
       .then((mod) => {
         const pack = mod.default ?? mod;
+        markAuthoredSets(pack.questions || []);
         for (const [levelId, lesson] of Object.entries(pack.lessons || {})) {
           const level = levelById.get(levelId);
           if (level) level.lesson = lesson;

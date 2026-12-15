@@ -55,7 +55,7 @@ export const MOCK_PATTERNS = [
       { label: 'Simplification and approximation', topics: ['simplification', 'approximation', 'speed-maths', 'squares-cubes-roots'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Quadratic comparison', topics: ['quadratic-comparison'], count: 5, difficulties: ['easy', 'medium', 'complex'] },
       { label: 'Number series', topics: ['sequences'], count: 5, difficulties: ['easy', 'medium'] },
-      { label: 'Data interpretation', topics: DI, count: 10, difficulties: ['easy', 'medium'] },
+      { label: 'Data interpretation', topics: DI, count: 10, sets: 2, difficulties: ['easy', 'medium'] },
       { label: 'Arithmetic', topics: ARITHMETIC_WITH_TAXES, count: 10, difficulties: ['easy', 'medium'] }
     ]
   },
@@ -122,7 +122,7 @@ export const MOCK_PATTERNS = [
     minutes: 20,
     marks: { correct: 1, wrong: -0.25 },
     blueprint: [
-      { label: 'Puzzles and seating arrangement', topics: REASONING_PUZZLES, count: 15, difficulties: ['easy', 'medium', 'complex'] },
+      { label: 'Puzzles and seating arrangement', topics: REASONING_PUZZLES, count: 15, sets: 3, difficulties: ['easy', 'medium', 'complex'] },
       { label: 'Syllogism', topics: ['syllogism'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Inequalities', topics: ['reasoning-inequalities'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Blood relations and directions', topics: ['blood-relations', 'direction-sense'], count: 4, difficulties: ['easy', 'medium'] },

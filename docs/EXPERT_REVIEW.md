@@ -60,7 +60,7 @@ Effort: S = days, M = a week or two, L = several weeks.
 
 ### Wave 2: exam realism
 
-10. **Question sets**: one chart, puzzle or caselet feeding 4 to 5 questions, in the data, in mock papers and in new generators.
+10. **Question sets** *(done)*: one chart, puzzle or caselet feeding 4 to 5 questions, in the data, in mock papers and in new generators. Authored questions that repeat one chart, table or caselet are linked into sets (42 of them); four set generators (a two-store bar graph, an office caselet, eight around a table, a five-floor colour puzzle) each ask five questions on one stimulus; bank DI and puzzle sections take whole sets of five; sets stay together in practice, carry a "Questions 6–10 are based on this graph" label, print their data once on worksheets, and can be practised on their own from the topic page.
 11. Bank question types: Quantity I vs II, "? ≈" approximation with close options, the usual bank number-series patterns, bigger DI tables with missing values, puzzles with 8 to 10 people and 2 to 3 attributes.
 12. Recalibrate difficulty and add a true hard tier for CAT (2 or more concepts, 2 to 3 minutes each).
 13. Make speed count: use each question's target time, make mastery need speed as well as accuracy, add 30 and 36-second timers, and daily goals of 60 to 150 questions.

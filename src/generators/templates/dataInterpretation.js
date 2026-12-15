@@ -940,3 +940,4 @@ function companyParams(rng) {
 function companyText({ n, salesPct, salesPay, marketingPay }) {
   return `A company has ${n} employees. ${salesPct}% of them work in Sales. The number in Marketing is half the number in Sales. The remaining employees are split equally between Operations and Finance. Each Sales employee earns ${format.rupees(salesPay)} a month and each Marketing employee earns ${format.rupees(marketingPay)} a month.`;
 }
+export { chartOf, tableOf };

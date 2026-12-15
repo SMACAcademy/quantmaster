@@ -77,6 +77,8 @@ import { seriesTemplates } from './templates/reasoningSeries.js';
 import { operationsTemplates } from './templates/reasoningOperations.js';
 import { machineTemplates } from './templates/reasoningMachine.js';
 import { sufficiencyTemplates } from './templates/reasoningSufficiency.js';
+import { QUESTION_SETS, questionSetTemplates } from './templates/questionSets.js';
+import { buildSet } from './sets.js';
 
 const TEMPLATES = [
   ...percentageTemplates,
@@ -146,7 +148,9 @@ const TEMPLATES = [
   ...seriesTemplates,
   ...operationsTemplates,
   ...machineTemplates,
-  ...sufficiencyTemplates
+  ...sufficiencyTemplates,
+  // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
+  ...questionSetTemplates
 ];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
@@ -189,6 +193,20 @@ export function topicHasTemplates(topicId) {
 
 export function conceptHasTemplates(conceptId) {
   return TEMPLATES.some((template) => template.conceptId === conceptId);
+}
+
+/** The question sets (one stimulus, several questions) for a topic, or for every topic. */
+export function questionSetsFor(topicIds = null) {
+  return QUESTION_SETS.filter((set) => !topicIds || topicIds.includes(set.topicId)).map(({ id, topicId, difficulty, name, parts }) => ({ id, topicId, difficulty, name, size: parts.length }));
+}
+
+/**
+ * Every question of one generated set, sharing one chart, caselet or puzzle.
+ * `asChoice` (4 or 5) shows typed-answer parts as choice questions.
+ */
+export function generateSet(setId, { seed = randomSeed(), asChoice = null } = {}) {
+  const set = QUESTION_SETS.find((s) => s.id === setId);
+  return set ? buildSet(set, seed, { asChoice }) : null;
 }
 
 export function generateFromTemplate(templateId, seed = randomSeed()) {

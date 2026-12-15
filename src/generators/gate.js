@@ -52,5 +52,7 @@ export const generateQuestions = (options) => (loaded('generateQuestions') ? gen
 export const generateSimilar = (question) => (loaded('generateSimilar') ? generators.generateSimilar(question) : null);
 export const generateFromTemplate = (templateId, seed) =>
   loaded('generateFromTemplate') ? generators.generateFromTemplate(templateId, seed) : null;
+export const questionSetsFor = (topicIds) => (loaded('questionSetsFor') ? generators.questionSetsFor(topicIds) : []);
+export const generateSet = (setId, options) => (loaded('generateSet') ? generators.generateSet(setId, options) : null);
 export const templateSummary = () =>
   loaded('templateSummary') ? generators.templateSummary() : { templates: 0, topics: 0, concepts: 0 };

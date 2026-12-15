@@ -193,6 +193,10 @@ Then add its id to a level's `questionIds` (or make sure a `questionQuery` level
 
 See [DATA_MODEL.md](DATA_MODEL.md) for the extra fields each question type needs.
 
+### Question sets (one chart or caselet, several questions)
+
+Exam papers print one chart, table, caselet or puzzle and ask 4 to 5 questions on it. To write a set, give each question **exactly the same** `context` and `chart`, `table` or `figure`, and keep them in the order you want them asked. Questions of one topic that share a stimulus become a set when the topic loads (`src/utils/questionSets.js`): a chart, table or figure always counts; text alone counts from 120 characters, so a short shared instruction such as "Answer the question." does not. Sets stay together, in order, in practice sessions, mock papers and worksheets (where the shared data is printed once), and "Question set" on the topic page practises one. Bank mock sections marked `sets` in `src/mock/patterns.js` take whole sets of five, so a set of at least five questions can appear there. `npm run validate-data` counts the authored sets.
+
 ## Quality checklist
 
 The validator can't check the maths. Before committing a question:
@@ -254,6 +258,10 @@ Rules the engine enforces before anyone sees a question:
 - No rendered text may contain `NaN`, `undefined` or `Infinity`.
 
 Then run `npm run validate-data` (400 seeds per template, reports valid-seed rate and variety) and `npm test` (300 seeds per template, checks options, marking and exact rebuild from the id). Aim for a valid-seed rate above 30% — if it is lower, construct the numbers so they are clean by design rather than rejecting most seeds.
+
+### A generated set
+
+A set generator (`src/generators/templates/questionSets.js`) builds one stimulus and asks several questions on it. `shared(rng)` makes the data, `stimulus(shared)` turns it into the `context` and `chart`, `table` or `figure` every question shows, and each part is an ordinary template without `params`: an optional `pick(shared, rng)` adds what that part asks about, and its `render` gives the question, not the stimulus. `defineSet` (`src/generators/sets.js`) turns the parts into templates of their own (`<set>.<key>`), so each is validated and rebuilt from its id like any other, and `generateSet(id)` builds all of them from one seed. A part must not be answerable from a single printed clue; pick its subject with that in mind. The validator builds every set on 25 seeds and checks that the parts share one stimulus and one set id.
 
 **Changing a template:** bump `version`. Generated questions saved in learners' progress under the old version are then treated as unavailable instead of silently changing.
 
