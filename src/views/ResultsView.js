@@ -83,7 +83,8 @@ export function ResultsView() {
       statTile(
         result.averageTimeMs ? formatDuration(result.averageTimeMs / 1000) : '—',
         'Avg / question'
-      )
+      ),
+      result.correct ? statTile(`${result.withinTarget ?? 0}/${result.correct}`, 'Correct within target time') : null
     ]),
 
     result.correctedMistakes

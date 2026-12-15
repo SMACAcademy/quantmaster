@@ -129,6 +129,7 @@ export function recordQuestionAttempt({
         correct,
         hintsUsed,
         timeMs,
+        targetMs: (question.estimatedSeconds || 0) * 1000,
         sessionId
       });
       progress.concepts[question.conceptId] = state;

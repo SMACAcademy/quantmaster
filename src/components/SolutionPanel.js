@@ -106,7 +106,18 @@ export function solutionPanel(question, { showAnswer = true, compact = false } =
 }
 
 /** Header strip shown after an answer is submitted. */
-export function feedbackHeader({ correct, xp, wasPreviouslyWrong, masteryDelta }) {
+/** "Answered in 32 s · target 45 s": how the answer's time compares with the question's target. */
+export function paceNote(timeMs, targetSeconds) {
+  if (!timeMs || !targetSeconds) return null;
+  const seconds = Math.max(1, Math.round(timeMs / 1000));
+  const within = seconds <= targetSeconds;
+  return el('div', { class: `feedback__pace ${within ? 'feedback__pace--within' : 'feedback__pace--over'}` }, [
+    icon('clock', { size: 14 }),
+    el('span', { text: `Answered in ${seconds} s · target ${targetSeconds} s${within ? '' : ` (${seconds - targetSeconds} s over)`}` })
+  ]);
+}
+
+export function feedbackHeader({ correct, xp, wasPreviouslyWrong, masteryDelta, timeMs = 0, targetSeconds = 0 }) {
   const title = correct
     ? wasPreviouslyWrong
       ? 'You corrected a previous mistake'
@@ -124,7 +135,8 @@ export function feedbackHeader({ correct, xp, wasPreviouslyWrong, masteryDelta }
     el('div.feedback__icon', {}, [icon(correct ? 'check' : 'refresh', { size: 20 })]),
     el('div', { style: { minWidth: 0 } }, [
       el('div.feedback__title', { text: title }),
-      el('div.feedback__sub', { text: sub })
+      el('div.feedback__sub', { text: sub }),
+      paceNote(timeMs, targetSeconds)
     ]),
     xp ? el('div.feedback__xp', { text: `+${xp} XP` }) : null
   ]);
