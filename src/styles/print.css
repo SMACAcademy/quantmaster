@@ -1,0 +1,670 @@
+/* ============================================================
+   Printables (#/print): the hub, and sheets that look the same
+   on screen and on paper. Sizes on the sheet are in mm and pt,
+   so the screen preview is what prints, and a one-side sheet
+   that fits on screen fits on A4.
+   ============================================================ */
+
+/* ---------------- Every printed page ---------------- */
+@page {
+  size: A4;
+  margin: 10mm 10mm 12mm;
+
+  @bottom-right {
+    content: 'Page ' counter(page) ' of ' counter(pages);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 7pt;
+    color: #555;
+  }
+}
+
+/* ---------------- The hub ---------------- */
+.print-hub__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+.print-hub__topic {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+.print-hub__code {
+  max-width: 220px;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--sp-3);
+}
+.print-card {
+  display: block;
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.print-card:hover,
+.print-card:focus-visible {
+  border-color: var(--accent);
+}
+.print-card__title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.print-card__body {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+
+/* ---------------- The screen frame ---------------- */
+.printable {
+  min-height: 100vh;
+  background: var(--bg-sunken);
+}
+.printable__bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  padding: 10px var(--sp-4);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.printable__controls {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.printable__desk {
+  padding: calc(10mm + 24px) var(--sp-4) calc(10mm + 48px);
+  overflow-x: auto;
+}
+
+/* ---------------- The sheet ---------------- */
+.paper {
+  /* Always the light palette: charts, tables and figures inside read as on paper. */
+  color-scheme: light;
+  --bg-base: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f1f2f6;
+  --border: rgba(15, 23, 42, 0.18);
+  --border-strong: rgba(15, 23, 42, 0.3);
+  --fg: #111;
+  --fg-muted: #3d4559;
+  --fg-subtle: #5d6680;
+  --accent: #3730a3;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --track: rgba(15, 23, 42, 0.12);
+  --cat-reasoning: #0891b2;
+
+  width: 190mm;
+  margin: 0 auto;
+  background: #fff;
+  color: #111;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  /* The white page margin, drawn without changing the sheet's own width. */
+  box-shadow:
+    0 0 0 10mm #fff,
+    0 0 0 calc(10mm + 1px) var(--border),
+    0 12mm 30px -8px rgba(0, 0, 0, 0.25);
+}
+.paper p,
+.paper h1,
+.paper h2,
+.paper h3,
+.paper h4,
+.paper dl,
+.paper dd {
+  margin: 0;
+}
+.paper ul,
+.paper ol {
+  margin: 0;
+}
+.paper--one {
+  /* The A4 area inside the @page margins is 275mm; 2mm less leaves room for rounding. */
+  height: 273mm;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.paper--flow {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.paper--flow > tbody > tr > td,
+.paper--flow > tfoot > tr > td {
+  padding: 0;
+  vertical-align: top;
+}
+.paper--notes,
+.paper--worksheet,
+.paper--mine {
+  font-size: 9.5pt;
+}
+
+.paper__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 4mm;
+  padding-bottom: 1.5mm;
+  margin-bottom: 3mm;
+  border-bottom: 1.2pt solid #111;
+}
+.paper__title {
+  font-size: 15pt;
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.paper__subtitle {
+  font-size: 8pt;
+  color: #444;
+  margin-top: 0.5mm;
+}
+.paper__brand {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #444;
+  white-space: nowrap;
+}
+.paper--one > .paper__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.paper__foot {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 0.5pt solid #999;
+}
+
+/* ---------------- The footer on every page ---------------- */
+.print-footer {
+  display: flex;
+  gap: 3mm;
+  align-items: center;
+  font-size: 6.5pt;
+  line-height: 1.3;
+  color: #333;
+}
+.print-footer__qr .qr {
+  display: block;
+  width: 16mm;
+  height: 16mm;
+}
+.print-footer__text p + p {
+  margin-top: 0.6mm;
+}
+.print-footer__links {
+  font-size: 7.5pt;
+  color: #111;
+}
+
+/* ---------------- Sections on a sheet ---------------- */
+.ps {
+  margin-bottom: 3mm;
+}
+.ps__title {
+  font-size: 8pt;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 0.6mm;
+  margin-bottom: 1.4mm;
+  border-bottom: 0.5pt solid #aaa;
+  color: #000;
+  break-after: avoid;
+}
+.paper--notes .ps__title,
+.paper--worksheet .ps__title,
+.paper--mine .ps__title {
+  font-size: 9.5pt;
+}
+.ps--idea p + p {
+  margin-top: 1mm;
+}
+.ps__why {
+  color: #444;
+}
+.ps__answers {
+  transform: rotate(180deg);
+  margin-top: 2mm;
+  padding-top: 1mm;
+  border-top: 0.5pt dashed #999;
+  font-size: 7pt;
+  color: #444;
+}
+
+/* Formula cards */
+.pf dt {
+  font-weight: 650;
+  margin-top: 1.4mm;
+}
+.pf dt:first-child {
+  margin-top: 0;
+}
+.pf dd {
+  margin-top: 0.3mm;
+}
+.pf__formula {
+  white-space: pre-wrap;
+  font-family: 'Cambria Math', Cambria, Georgia, 'Times New Roman', serif;
+  font-size: 9pt;
+  line-height: 1.3;
+  padding-left: 2mm;
+  border-left: 1.2pt solid #999;
+}
+.pf__example {
+  margin-top: 0.5mm;
+  font-size: 7.5pt;
+  color: #444;
+}
+
+/* Traps */
+.pt {
+  list-style: none;
+  padding: 0;
+}
+.pt li + li {
+  margin-top: 1.5mm;
+}
+.pt__wrong {
+  color: #8a1c1c;
+}
+.pt__right {
+  white-space: pre-wrap;
+}
+
+/* Questions on paper */
+.pqs {
+  padding-left: 4.5mm;
+}
+.pqs > li + li {
+  margin-top: 2mm;
+}
+.pqs--plain {
+  list-style: none;
+  padding-left: 0;
+}
+.pq {
+  break-inside: avoid;
+}
+.pq__context {
+  margin-bottom: 1mm;
+  color: #222;
+  white-space: pre-wrap;
+}
+.pq__stem {
+  font-weight: 550;
+  white-space: pre-wrap;
+}
+.pq__options {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.8mm;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6mm 4mm;
+}
+.pq__options--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3mm 4mm;
+}
+.pq__letter {
+  font-weight: 650;
+}
+.pq__blank {
+  margin-top: 1.5mm;
+  color: #444;
+}
+.pq .data-table,
+.pq .chart,
+.pq .figure {
+  margin: 1mm 0;
+  max-width: 100%;
+}
+.pw__steps {
+  margin-top: 0.8mm;
+  padding-left: 4mm;
+  color: #222;
+}
+.pw__method,
+.pw__answer {
+  margin-top: 0.5mm;
+}
+
+/* One-page summary */
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5mm;
+}
+
+/* Pictures on a one-side sheet are drawn small; on worksheets they keep room to work. */
+.paper .chart-wrap {
+  padding: 1.5mm;
+  border-radius: 1.5mm;
+  background: none;
+  break-inside: avoid;
+}
+.paper .chart-caption {
+  padding: 0 0 1mm;
+  font-size: 7.5pt;
+  color: #333;
+}
+.paper .chart-legend {
+  font-size: 7pt;
+  gap: 1mm 3mm;
+}
+.summary .chart-svg,
+.summary .chart-body svg {
+  max-height: 42mm;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.paper--worksheet .chart-svg,
+.paper--worksheet .chart-body svg {
+  max-height: 70mm;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.paper .data-table {
+  font-size: 7.5pt;
+}
+.paper .data-table th,
+.paper .data-table td {
+  padding: 0.6mm 1.5mm;
+}
+
+/* Night-before master sheet and formula index */
+.pm,
+.pi {
+  column-count: 3;
+  column-gap: 4mm;
+  font-size: 7pt;
+  line-height: 1.25;
+}
+.paper--mine .pi {
+  column-count: 2;
+  font-size: 8.5pt;
+}
+.pm__category {
+  font-size: 8.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1.5mm 0 1mm;
+  padding-bottom: 0.4mm;
+  border-bottom: 0.8pt solid #111;
+  break-after: avoid;
+}
+.pm__group:first-child .pm__category {
+  margin-top: 0;
+}
+.pm__topic,
+.pi__entry {
+  break-inside: avoid;
+  margin-bottom: 1.4mm;
+}
+.pm__name {
+  font-size: 7.5pt;
+  font-weight: 750;
+}
+.pm__line {
+  white-space: pre-wrap;
+}
+.pm__label {
+  font-weight: 600;
+}
+.pm__trap {
+  color: #8a1c1c;
+}
+.pm .pf__formula,
+.pi .pf__formula {
+  font-size: 7.5pt;
+}
+.pi__topic {
+  color: #555;
+  font-weight: 400;
+}
+
+/* Notes */
+.pn-level + .pn-level {
+  margin-top: 5mm;
+}
+.pn__lead {
+  color: #444;
+  margin-bottom: 2mm;
+}
+.pn {
+  margin-bottom: 2.5mm;
+}
+.pn--formula,
+.pn--example,
+.pn--callout,
+.pn--check {
+  break-inside: avoid;
+}
+.pn__title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  margin-bottom: 0.6mm;
+}
+.pn__body {
+  white-space: pre-wrap;
+}
+.pn__caption {
+  margin-top: 0.6mm;
+  color: #444;
+  font-size: 8.5pt;
+}
+.pn__label {
+  font-size: 7.5pt;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5mm;
+}
+.pn--callout,
+.pn--example,
+.pn--check {
+  padding-left: 2.5mm;
+  border-left: 1.5pt solid #999;
+}
+.pn--warning {
+  border-left-color: #b45309;
+}
+.pn--warning .pn__label {
+  color: #8a3b06;
+}
+.pn--sim {
+  font-style: italic;
+  color: #555;
+}
+
+/* Worksheets, answer keys and personal sheets */
+.pw-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2mm 4mm;
+  margin-bottom: 2mm;
+}
+.pw-code {
+  margin-bottom: 4mm;
+  font-size: 8pt;
+  color: #333;
+}
+.pw-code__value {
+  font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-size: 10.5pt;
+  letter-spacing: 0.06em;
+  color: #000;
+}
+.pqs--sheet {
+  padding-left: 6mm;
+}
+.pqs--sheet > li + li {
+  margin-top: 6mm;
+}
+.pw-key {
+  break-before: page;
+  margin-top: 8mm;
+}
+.pk {
+  padding-left: 5mm;
+}
+.pk > li {
+  break-inside: avoid;
+}
+.pk .pw__steps {
+  list-style: disc;
+}
+.pk > li + li {
+  margin-top: 2mm;
+}
+
+/* Exam-day kit */
+.kit {
+  font-size: 9pt;
+}
+.pk-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 4mm !important;
+  font-size: 10pt;
+}
+.pk-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5mm;
+}
+.pk-table--narrow {
+  width: auto;
+}
+.pk-table th,
+.pk-table td {
+  text-align: left;
+  padding: 1mm 2.5mm 1mm 0;
+  border-bottom: 0.5pt solid #ccc;
+}
+.pk-table th {
+  font-size: 8pt;
+  color: #333;
+  border-bottom-color: #111;
+}
+.pk-table__total td {
+  font-style: italic;
+  color: #333;
+}
+.pk-note {
+  color: #333;
+  margin-bottom: 1mm;
+}
+.pk-list {
+  padding-left: 4mm;
+}
+.pk-list li + li {
+  margin-top: 1mm;
+}
+.kit__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5mm;
+}
+
+/* Existing screens with the printed footer: a plain block on screen. */
+.print-wrap,
+.print-wrap > tbody,
+.print-wrap > tbody > tr,
+.print-wrap > tbody > tr > td {
+  display: block;
+  width: 100%;
+}
+.print-wrap > .print-wrap__foot {
+  display: none;
+}
+
+/* ---------------- On paper ---------------- */
+@media print {
+  /* An entry animation still running when printing starts would shift the sheet
+     down and push its last lines onto a second page. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html,
+  body,
+  .shell,
+  .shell__content,
+  .printable,
+  .printable__desk {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .printable__bar,
+  .toast-root,
+  #toast-root {
+    display: none !important;
+  }
+  .paper {
+    box-shadow: none;
+    margin: 0;
+  }
+  .paper--one {
+    break-after: avoid;
+  }
+  .print-wrap {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .print-wrap > tbody {
+    display: table-row-group;
+  }
+  .print-wrap > tbody > tr,
+  .print-wrap > .print-wrap__foot > tr {
+    display: table-row;
+  }
+  .print-wrap > tbody > tr > td,
+  .print-wrap > .print-wrap__foot > tr > td {
+    display: table-cell;
+    padding: 0;
+  }
+  .print-wrap > .print-wrap__foot {
+    display: table-footer-group;
+    color: #111;
+  }
+}

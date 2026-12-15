@@ -65,6 +65,7 @@
 - Per-concept mastery (0–100, with decay) and spaced repetition; Smart Practice mixes weak concepts, due reviews, new material and maintenance
 - Mock tests in seven exam patterns: quantitative aptitude (IBPS/SBI prelims, SSC CGL tier 1, CAT quant, campus placement) and logical reasoning (IBPS/SBI prelims reasoning, SSC CGL tier 1 reasoning, campus reasoning), with the exam's clock and marking, a question palette, and an analysis of time, sections, topics and what to skip next time
 - Must-know tables with 60-second speed drills, and printable quick sheets of formulas, shortcuts, common traps and exam strategy for the day before the exam
+- Printables: a one-page summary, notes and a worksheet (with an answer key and a code that reopens it in the app) for every topic, a night-before master sheet, a formula index, an exam-day kit for each mock pattern, and your own mistakes and forgotten cards. Every page carries a QR code back to the app, the GitHub link, the licence and the date
 
 **Motivation**
 - XP, ranks and achievements; a forgiving daily streak with earned freezes and streak repair
@@ -130,6 +131,7 @@ src/
   generators/          validated question templates (unlimited practice)
   simulations/         interactive simulations: pure models, sliders in, numbers and a picture out
   mock/                mock tests: exam patterns, paper assembly, scoring and analysis
+  print/               printables: what goes on each sheet, worksheet codes, the page frame and QR codes
   landing/             the 3D landing tour: stations and scroll maths (journey.js), three.js scene (scene.js)
   components/          shell, cards, question renderers, figures, charts, simulations
   views/               one file per screen

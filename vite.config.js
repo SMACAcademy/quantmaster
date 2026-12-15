@@ -2,12 +2,26 @@ import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { execSync } from 'node:child_process';
 import { contentSplitPlugin } from './scripts/contentSplitPlugin.js';
 
 // Deployment settings come from the environment so the same code builds for
 // local preview and for production (CI sets SITE_URL from a repo variable).
 const BASE_PATH = process.env.BASE_PATH || '/';
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:4173/').replace(/\/?$/, '/');
+
+/** The edition printed on every sheet: build date and commit, so a paper copy can be traced to its content. */
+function buildStamp() {
+  let commit = process.env.GITHUB_SHA || '';
+  if (!commit) {
+    try {
+      commit = execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    } catch {
+      commit = 'local';
+    }
+  }
+  return { date: new Date().toISOString().slice(0, 10), commit: commit.slice(0, 7) };
+}
 
 function listFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -93,6 +107,9 @@ function contentSecurityPolicy() {
 export default defineConfig({
   base: BASE_PATH,
   publicDir: 'public',
+  define: {
+    __BUILD__: JSON.stringify(buildStamp())
+  },
   plugins: [contentSplitPlugin(), quantmasterPwa(), contentSecurityPolicy()],
   server: {
     port: 5173,

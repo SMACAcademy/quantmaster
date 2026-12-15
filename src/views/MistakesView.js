@@ -87,16 +87,19 @@ export function MistakesView() {
         })
       ]),
       groups.unresolved.length
-        ? button(`Retry ${Math.min(groups.unresolved.length, 10)} now`, {
-            variant: 'primary',
-            iconName: 'refresh',
-            onClick: () => {
-              const session = buildMistakesSession({ count: 10 });
-              if (!session) return;
-              setActiveSession(session);
-              navigate('/quiz');
-            }
-          })
+        ? el('div.row', { style: { gap: '8px' } }, [
+            linkButton('Print', '/print/mine/mistakes', { variant: 'ghost', iconName: 'printer' }),
+            button(`Retry ${Math.min(groups.unresolved.length, 10)} now`, {
+              variant: 'primary',
+              iconName: 'refresh',
+              onClick: () => {
+                const session = buildMistakesSession({ count: 10 });
+                if (!session) return;
+                setActiveSession(session);
+                navigate('/quiz');
+              }
+            })
+          ])
         : null
     ]),
 
