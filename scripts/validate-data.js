@@ -20,7 +20,18 @@ import { paperFigureProblems } from '../src/utils/reasoning/mirror.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src', 'data');
 
-const VALID_DIFFICULTIES = ['easy', 'medium', 'complex'];
+const VALID_DIFFICULTIES = ['easy', 'medium', 'complex', 'hard'];
+
+/**
+ * 'hard' is the CAT tier: at least two formulas (two ideas joined), 100 to 200
+ * seconds, and (for written questions) at least four solution steps.
+ */
+function checkHardTier(where, item, steps) {
+  if (item.difficulty !== 'hard') return;
+  if ((item.formulaIds || []).length < 2) error(where, 'a hard question needs at least two formulaIds (two or more concepts)');
+  if (!(item.estimatedSeconds >= 100 && item.estimatedSeconds <= 200)) error(where, 'a hard question takes 100 to 200 seconds (estimatedSeconds)');
+  if (steps !== null && steps < 4) error(where, 'a hard question needs at least four solutionSteps');
+}
 const VALID_LEARNING_STAGES = [
   'foundation',
   'recognition',
@@ -270,6 +281,7 @@ for (const { item: question, file } of questions) {
   if (!VALID_DIFFICULTIES.includes(question.difficulty)) {
     error(where, `invalid difficulty "${question.difficulty}"`);
   }
+  checkHardTier(where, question, (question.solutionSteps || []).length);
   if (question.learningStage && !VALID_LEARNING_STAGES.includes(question.learningStage)) {
     error(where, `invalid learningStage "${question.learningStage}"`);
   }
@@ -632,6 +644,7 @@ for (const template of getTemplates()) {
   if (!VALID_DIFFICULTIES.includes(template.difficulty)) {
     error(where, `invalid difficulty "${template.difficulty}"`);
   }
+  checkHardTier(where, template, null);
   if (!['single_choice', 'numerical_input'].includes(template.type)) {
     error(where, `unsupported generated type "${template.type}"`);
   }

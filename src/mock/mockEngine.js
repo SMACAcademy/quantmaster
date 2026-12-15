@@ -55,9 +55,22 @@ export function assemblePaper(pattern, { authored, generated, generatedSets = ()
 
     const count = section.count - sets.reduce((n, unit) => n + unit.length, 0);
     const picked = [];
+    // `atLeast: { hard: 3 }` reserves places for a difficulty (CAT's hard tier):
+    // generated questions first, then written ones.
+    for (const [difficulty, want] of Object.entries(section.atLeast || {})) {
+      const narrow = { ...section, difficulties: [difficulty] };
+      const taken = () => new Set([...used, ...picked.map((q) => q.id)]);
+      const fresh = generated(narrow, want, taken()).filter((q) => !taken().has(q.id) && q.difficulty === difficulty);
+      picked.push(...fresh.slice(0, Math.min(want, count - picked.length)));
+      for (const q of shuffle(authored(narrow).filter(fits))) {
+        if (picked.filter((p) => p.difficulty === difficulty).length >= want || picked.length >= count) break;
+        if (!q.setId && !taken().has(q.id)) picked.push(q);
+      }
+    }
     if (count > 0) {
-      const wantGenerated = Math.ceil(count / 2);
-      picked.push(...generated(section, wantGenerated, used).filter((q) => !used.has(q.id)).slice(0, wantGenerated));
+      const wantGenerated = Math.max(0, Math.ceil(count / 2) - picked.length);
+      const exclude = new Set([...used, ...picked.map((q) => q.id)]);
+      picked.push(...generated(section, wantGenerated, exclude).filter((q) => !exclude.has(q.id)).slice(0, wantGenerated));
       for (const q of pool) {
         if (picked.length >= count) break;
         if (!used.has(q.id)) picked.push(q);

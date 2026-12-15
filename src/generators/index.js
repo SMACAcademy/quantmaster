@@ -79,6 +79,7 @@ import { machineTemplates } from './templates/reasoningMachine.js';
 import { sufficiencyTemplates } from './templates/reasoningSufficiency.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
+import { catHardTemplates } from './templates/catHard.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -153,14 +154,16 @@ const TEMPLATES = [
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
-  ...bankTypeTemplates
+  ...bankTypeTemplates,
+  // The CAT tier: two or more concepts, 2 to 3 minutes each.
+  ...catHardTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
 export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
-const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2 };
+const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
 
 export function getTemplates() {
   return TEMPLATES.slice();
@@ -191,6 +194,11 @@ export function templatesForConcept(conceptId) {
 
 export function templatesForTopic(topicId) {
   return TEMPLATES.filter((template) => template.topicId === topicId);
+}
+
+/** Whether a topic has CAT-level ('hard') generators. */
+export function topicHasHardTemplates(topicId) {
+  return TEMPLATES.some((template) => template.topicId === topicId && template.difficulty === 'hard');
 }
 
 export function topicHasTemplates(topicId) {
@@ -226,7 +234,8 @@ export function generateFromTemplate(templateId, seed = randomSeed()) {
  * @param {string[]} [options.conceptIds]
  * @param {string} [options.topicId]
  * @param {string[]} [options.topicIds]
- * @param {string} [options.maxDifficulty] - 'easy' | 'medium' | 'complex'
+ * @param {string} [options.maxDifficulty] - 'easy' | 'medium' | 'complex' | 'hard'
+ *   (without it or `difficulties`, the CAT-level 'hard' templates are left out)
  * @param {string[]} [options.difficulties] - only these difficulties (a mock section's range)
  * @param {string[]} [options.types] - question types the caller accepts; without
  *   'numerical_input', typed-answer templates are shown as choice questions
@@ -253,6 +262,9 @@ export function generateQuestions({
   if (topicIds?.length) pool = pool.filter((t) => topicIds.includes(t.topicId));
   if (maxDifficulty) {
     pool = pool.filter((t) => DIFFICULTY_RANK[t.difficulty] <= DIFFICULTY_RANK[maxDifficulty]);
+  } else if (!difficulties?.length) {
+    // Everyday practice stops at 'complex'; the CAT tier is asked for by name.
+    pool = pool.filter((t) => t.difficulty !== 'hard');
   }
   if (!pool.length || count <= 0) return [];
 

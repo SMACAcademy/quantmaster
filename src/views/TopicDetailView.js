@@ -28,7 +28,7 @@ import { getAllConceptProgress } from '../repositories/progressRepository.js';
 import { getTopicSummary, getMistakes, touchTopic } from '../services/learningEngine.js';
 import { getWeakConcepts } from '../services/masteryEngine.js';
 import { getTopicRecommendation } from '../services/recommendationEngine.js';
-import { buildConceptSession, buildFreshSession, buildSetSession, buildSmartSession, getDueFormulas, topicHasQuestionSets } from '../services/sessionBuilder.js';
+import { buildConceptSession, buildFreshSession, buildHardSession, buildSetSession, buildSmartSession, getDueFormulas, topicHasHardQuestions, topicHasQuestionSets } from '../services/sessionBuilder.js';
 import { masteryMap } from '../components/MasteryMap.js';
 import { emit, EVENTS } from '../app/eventBus.js';
 import { templatesForTopic, topicHasTemplates } from '../generators/gate.js';
@@ -164,6 +164,19 @@ export async function TopicDetailView(ctx) {
                 title: 'One chart, caselet or puzzle with several questions on it, as exam papers print them',
                 onClick: () => {
                   const session = buildSetSession({ topicId: topic.id });
+                  if (!session) return;
+                  setActiveSession(session);
+                  navigate('/quiz');
+                }
+              })
+            : null,
+          topicHasHardQuestions(topic.id)
+            ? button('Hard (CAT)', {
+                variant: 'ghost',
+                iconName: 'brain',
+                title: 'CAT-level questions that join two or more ideas, about 2 to 3 minutes each',
+                onClick: () => {
+                  const session = buildHardSession({ topicId: topic.id });
                   if (!session) return;
                   setActiveSession(session);
                   navigate('/quiz');

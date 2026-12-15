@@ -5,7 +5,9 @@
  *   minutes      the section's time limit
  *   marks        { correct, wrong } per question; `typedNoNegative` means a
  *                typed (numeric) answer loses nothing when wrong, as in CAT
- *   blueprint    sections in paper order: { label, topics, count, difficulties }
+ *   blueprint    sections in paper order: { label, topics, count, difficulties };
+ *                optional `sets` (whole question sets) and `atLeast` ({ hard: 3 }
+ *                reserves places for a difficulty)
  *   subject      'quant' or 'reasoning', for grouping on the mock-test page
  *   types        question types the real paper uses: SSC and bank papers are all
  *                multiple choice, so typed-answer generators appear there as choice
@@ -87,12 +89,13 @@ export const MOCK_PATTERNS = [
     description: '22 questions in 40 minutes. +3 for a right answer, −1 for a wrong choice, nothing lost on a wrong typed answer. Fewer, harder questions: choose well.',
     minutes: 40,
     marks: { correct: 3, wrong: -1, typedNoNegative: true },
+    // About a third of the paper is the hard tier (two or more ideas, 2 to 3 minutes each), so the 40 minutes are a race.
     blueprint: [
-      { label: 'Arithmetic', topics: ARITHMETIC, count: 8, difficulties: ['medium', 'complex'] },
-      { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression'], count: 6, difficulties: ['medium', 'complex'] },
-      { label: 'Geometry and mensuration', topics: ['triangles', 'circles', 'coordinate-geometry', 'mensuration-2d', 'mensuration-3d'], count: 4, difficulties: ['medium', 'complex'] },
-      { label: 'Number system', topics: ['number-system', 'factors-multiples', 'hcf-lcm', 'remainders', 'factorials', 'integer-solutions'], count: 2, difficulties: ['medium', 'complex'] },
-      { label: 'Modern maths', topics: ['permutations', 'combinations', 'probability', 'set-theory'], count: 2, difficulties: ['medium', 'complex'] }
+      { label: 'Arithmetic', topics: ARITHMETIC, count: 8, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 3 } },
+      { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
+      { label: 'Geometry and mensuration', topics: ['triangles', 'circles', 'coordinate-geometry', 'mensuration-2d', 'mensuration-3d'], count: 4, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
+      { label: 'Number system', topics: ['number-system', 'factors-multiples', 'hcf-lcm', 'remainders', 'factorials', 'integer-solutions'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
+      { label: 'Modern maths', topics: ['permutations', 'combinations', 'probability', 'set-theory'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } }
     ]
   },
   {

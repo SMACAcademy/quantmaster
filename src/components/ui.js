@@ -13,7 +13,7 @@ export function badge(text, variant = '', options = {}) {
 }
 
 export function difficultyBadge(difficulty) {
-  const label = { easy: 'Easy', medium: 'Medium', complex: 'Complex' }[difficulty] || difficulty;
+  const label = { easy: 'Easy', medium: 'Medium', complex: 'Complex', hard: 'Hard (CAT)' }[difficulty] || difficulty;
   return badge(label, difficulty);
 }
 

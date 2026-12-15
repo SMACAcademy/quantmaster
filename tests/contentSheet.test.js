@@ -284,13 +284,13 @@ describe('mistakes are reported by sheet and row', () => {
     const book = workbook();
     const wrongLetter = book.add('Questions', { ...NEW_QUESTION, correct: 'D' });
     const notANumber = book.add('Questions', { ...NEW_QUESTION, type: 'numerical_input', correct: 'forty', concept: 'ex-nowhere' });
-    const gap = book.add('Questions', { ...NEW_QUESTION, optionB: null, correct: 'c', difficulty: 'hard', level: 'no-such-level' });
+    const gap = book.add('Questions', { ...NEW_QUESTION, optionB: null, correct: 'c', difficulty: 'extreme', level: 'no-such-level' });
     const twins = book.add('Questions', { ...NEW_QUESTION, optionC: '₹150 ', correct: 'A, B', explanation: '' });
     expect(messages(book.import())).toEqual([
       `Questions ${wrongLetter}: correct answer "D" is not one of the options given`,
       `Questions ${notANumber}: concept "ex-nowhere" is not on the Concepts sheet`,
       `Questions ${notANumber}: the "correct" cell must be a number for a numerical_input question`,
-      `Questions ${gap}: difficulty "hard" is not one of: easy, medium, complex`,
+      `Questions ${gap}: difficulty "extreme" is not one of: easy, medium, complex, hard`,
       `Questions ${gap}: level "no-such-level" is not on the Levels sheet`,
       `Questions ${gap}: an option is empty while a later one is filled in`,
       `Questions ${twins}: two options have the same text`,
