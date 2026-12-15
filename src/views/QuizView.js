@@ -25,6 +25,8 @@ import {
   revealSolution,
   skipQuestion,
   submitAnswer,
+  targetSecondsOf,
+  timerSecondsFor,
   toggleMarkForReview,
   useHint,
   allowRetry
@@ -62,7 +64,7 @@ export async function QuizView() {
   let activeFormulaCard = null;
   let response = null;
   let timerId = null;
-  let secondsLeft = session.timerSecondsPerQuestion || 0;
+  let secondsLeft = 0;
 
   const counter = el('div.quiz__counter');
   const progressSlot = el('div.quiz__progress');
@@ -313,7 +315,9 @@ export async function QuizView() {
           correct: outcome.correct,
           xp: outcome.xp,
           wasPreviouslyWrong: outcome.correctedMistake,
-          masteryDelta: outcome.masteryDelta
+          masteryDelta: outcome.masteryDelta,
+          timeMs: outcome.timeMs,
+          targetSeconds: targetSecondsOf(question)
         }),
         solutionPanel(question, { showAnswer: !outcome.correct }),
         !outcome.correct ? mistakeTagger(question) : null,
@@ -451,7 +455,7 @@ export async function QuizView() {
       timerNode.textContent = '';
       return;
     }
-    secondsLeft = session.timerSecondsPerQuestion;
+    secondsLeft = timerSecondsFor(session, currentQuestion(session));
     paintTimer();
     timerId = setInterval(() => {
       secondsLeft -= 1;

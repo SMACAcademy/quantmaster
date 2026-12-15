@@ -1481,6 +1481,17 @@ kbd {
   font-size: var(--text-sm);
   color: var(--fg-muted);
 }
+.feedback__pace {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+.feedback__pace--over {
+  color: var(--warning);
+}
 .feedback__xp {
   margin-left: auto;
   font-weight: 800;
@@ -2257,16 +2268,22 @@ kbd {
 
 .setting-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-4);
+  gap: var(--sp-3) var(--sp-4);
   padding: var(--sp-4) 0;
   border-bottom: 1px solid var(--border);
 }
 .setting-row:last-child {
   border-bottom: none;
 }
+/* A text or time box beside the label keeps its own width instead of taking a line. */
+.setting-row > .input {
+  width: auto;
+}
+/* The text keeps at least 14rem; a wide control (six choices) moves below it on a phone. */
 .setting-row__body {
-  flex: 1;
+  flex: 1 1 14rem;
   min-width: 0;
 }
 .setting-row__title {

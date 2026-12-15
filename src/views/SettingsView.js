@@ -174,25 +174,31 @@ export async function SettingsView() {
         }),
         settingRow({
           title: 'Exam timer',
-          description: 'Seconds allowed per question in exam simulations.',
+          description: 'Time per question in exam simulations. "Target" gives each question its own target time; 30 s is the bank prelims pace and 36 s the SSC pace.',
           control: segmented(
             [
+              { id: 'target', label: 'Target' },
+              { id: '30', label: '30s' },
+              { id: '36', label: '36s' },
               { id: '45', label: '45s' },
               { id: '60', label: '60s' },
               { id: '90', label: '90s' }
             ],
             String(settings.examTimerSeconds),
-            (id) => updateSettings({ examTimerSeconds: Number(id) })
+            (id) => updateSettings({ examTimerSeconds: id === 'target' ? 'target' : Number(id) })
           )
         }),
         settingRow({
           title: 'Daily goal',
-          description: 'Questions per day. Used for the dashboard only — missing it is not punished.',
+          description: 'Questions per day. Exam toppers do 60 to 150 in the last months. Used for the dashboard only — missing it is not punished.',
           control: segmented(
             [
               { id: '10', label: '10' },
               { id: '20', label: '20' },
-              { id: '40', label: '40' }
+              { id: '40', label: '40' },
+              { id: '60', label: '60' },
+              { id: '100', label: '100' },
+              { id: '150', label: '150' }
             ],
             String(settings.dailyGoalQuestions),
             (id) => updateSettings({ dailyGoalQuestions: Number(id) })

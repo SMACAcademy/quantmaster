@@ -65,7 +65,18 @@ export const MASTERY = {
   ],
   /** A concept counts as "weak" below this and "mastered" at/above `strongAt`. */
   weakBelow: 55,
-  strongAt: 85
+  strongAt: 85,
+  /**
+   * Speed counts. A correct answer within the question's target time
+   * (`estimatedSeconds`) earns the full gain plus `fastBonus`; up to
+   * `slowAfter` × the target earns `slowGain` of it; slower still earns
+   * `verySlowGain`. "Strong" needs `strongNeedsFast` answers within target.
+   */
+  fastBonus: 2,
+  slowAfter: 2,
+  slowGain: 0.75,
+  verySlowGain: 0.5,
+  strongNeedsFast: 3
 };
 
 /** Simple SM-2-flavoured scheduler. Intervals in days. */
@@ -156,7 +167,9 @@ export const DEFAULT_SETTINGS = {
   motion: 'full', // 'full' | 'reduced'
   sound: false,
   timerInLearnMode: false,
-  examTimerSeconds: 60, // per question in exam mode
+  // Per question in exam mode: 'target' uses each question's own target time
+  // (its estimatedSeconds); 30 s is the bank prelims pace, 36 s the SSC pace.
+  examTimerSeconds: 'target',
   dailyGoalQuestions: 20,
   showKeyboardHints: true,
   confirmBeforeExit: true,

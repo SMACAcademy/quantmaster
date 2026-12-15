@@ -25,6 +25,7 @@ export function emptyConceptState(conceptId) {
     lastSessionId: null,
     consecutiveCorrect: 0,
     consecutiveIncorrect: 0,
+    fastCorrect: 0,
     masteryScore: MASTERY.startScore
   };
 }
@@ -45,7 +46,17 @@ export function applyDecay(state, now = new Date()) {
  * Fold one answer into a concept's state. Returns a new state object plus the
  * score delta, so the UI can show "mastery +7" honestly.
  */
-export function applyAttempt(prevState, { correct, hintsUsed = 0, timeMs = 0, sessionId = null }) {
+/**
+ * How an answer's time compares with the question's target: 'fast' (within it),
+ * 'slow' (up to MASTERY.slowAfter × it), 'very-slow', or null when either is unknown.
+ */
+export function paceOf(timeMs, targetMs) {
+  if (!timeMs || !targetMs) return null;
+  if (timeMs <= targetMs) return 'fast';
+  return timeMs <= targetMs * MASTERY.slowAfter ? 'slow' : 'very-slow';
+}
+
+export function applyAttempt(prevState, { correct, hintsUsed = 0, timeMs = 0, targetMs = 0, sessionId = null }) {
   const state = { ...(prevState || emptyConceptState(prevState?.conceptId)) };
   const before = applyDecay(state);
   const now = new Date();
@@ -69,9 +80,21 @@ export function applyAttempt(prevState, { correct, hintsUsed = 0, timeMs = 0, se
         ? MASTERY.crossSessionBonus
         : 0;
 
+    // Speed counts: full gain within the target time, less when slower. Without
+    // a target (or a time) there is nothing to judge, so it counts as on pace.
+    const pace = paceOf(timeMs, targetMs);
+    const speed = pace === 'slow' ? MASTERY.slowGain : pace === 'very-slow' ? MASTERY.verySlowGain : 1;
+    const fastBonus = pace === 'fast' ? MASTERY.fastBonus : 0;
+    if (pace !== 'slow' && pace !== 'very-slow') state.fastCorrect = (state.fastCorrect || 0) + 1;
+
     // Gains shrink as the score approaches 100, so mastery is earned gradually.
     const headroom = (100 - score) / 100;
-    score += (base + noHintBonus + crossSession) * Math.max(0.35, headroom);
+    score += ((base + noHintBonus + crossSession) * speed + fastBonus) * Math.max(0.35, headroom);
+    // "Strong" needs speed too: until enough answers come within target, a gain
+    // stops just short of it (an existing score is never lowered).
+    if ((state.fastCorrect || 0) < MASTERY.strongNeedsFast) {
+      score = Math.min(score, Math.max(before, MASTERY.strongAt - 1));
+    }
   } else {
     state.consecutiveIncorrect += 1;
     state.consecutiveCorrect = 0;

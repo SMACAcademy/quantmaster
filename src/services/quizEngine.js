@@ -18,6 +18,21 @@ function defaultTimerSeconds(modeConfig) {
   return settings.timerInLearnMode ? LEARNING_MODE_TIMER_SECONDS : null;
 }
 
+/** A question's target time in seconds: its own estimate, or a minute. */
+export function targetSecondsOf(question) {
+  return question?.estimatedSeconds || 60;
+}
+
+/**
+ * Seconds on the clock for one question: a fixed number, or that question's
+ * own target time when the timer is 'target'.
+ */
+export function timerSecondsFor(session, question) {
+  const setting = session.timerSecondsPerQuestion;
+  if (!setting) return 0;
+  return setting === 'target' ? targetSecondsOf(question) : setting;
+}
+
 /* ========================== answer evaluation ========================== */
 
 const CHOICE_TYPES = new Set([
@@ -324,6 +339,7 @@ export function buildResult(session) {
   const wrong = attempted.filter((o) => !o.outcome.correct);
   const skipped = outcomes.filter((o) => o.outcome?.skipped && !o.outcome?.submitted);
   const totalTimeMs = attempted.reduce((sum, o) => sum + (o.outcome.timeMs || 0), 0);
+  const withinTarget = attempted.filter((o) => o.outcome.correct && (o.outcome.timeMs || 0) <= targetSecondsOf(o.question) * 1000).length;
   const hintsUsed = attempted.reduce((sum, o) => sum + (o.outcome.hintsUsed || 0), 0);
   const correctedMistakes = attempted.filter((o) => o.outcome.correctedMistake).length;
 
@@ -343,6 +359,8 @@ export function buildResult(session) {
     accuracy: attempted.length ? Math.round((correct.length / attempted.length) * 100) : 0,
     totalTimeMs,
     averageTimeMs: attempted.length ? Math.round(totalTimeMs / attempted.length) : 0,
+    /** Correct answers given within the question's target time. */
+    withinTarget,
     hintsUsed,
     correctedMistakes,
     xpEarned: session.xpEarned,

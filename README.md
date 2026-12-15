@@ -66,6 +66,9 @@
 - Mock tests in seven exam patterns: quantitative aptitude (IBPS/SBI prelims, SSC CGL tier 1, CAT quant, campus placement) and logical reasoning (IBPS/SBI prelims reasoning, SSC CGL tier 1 reasoning, campus reasoning), with the exam's clock and marking, a question palette, and an analysis of time, sections, topics and what to skip next time
 - Must-know tables with 60-second speed drills, and printable quick sheets of formulas, shortcuts, common traps and exam strategy for the day before the exam
 - Question sets as exam papers print them: one chart, caselet or puzzle with five questions on it, in practice ("Question set" on the topic page), in bank mock papers (DI and puzzles come as whole sets) and on worksheets
+- Bank question types: Quantity I vs Quantity II, "? ≈" approximation with close options, the usual bank series, DI tables with missing values, and eight-person floor puzzles with two attributes
+- A "Hard (CAT)" tier: questions that join two or more ideas and take 2 to 3 minutes, a third of every CAT quantitative paper, with their own button on the topic page
+- Speed counts: each question has a target time, the exam timer can use it (or 30 s for bank, 36 s for SSC), feedback shows your time against it, mastery needs answers within target, and daily goals go up to 150 questions
 - Printables: a one-page summary, notes and a worksheet (with an answer key and a code that reopens it in the app) for every topic, a night-before master sheet, a formula index, an exam-day kit for each mock pattern, and your own mistakes and forgotten cards. Every page carries a QR code back to the app, the GitHub link, the licence and the date
 
 **Motivation**
