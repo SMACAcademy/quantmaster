@@ -192,10 +192,18 @@ export function examKit(patternId) {
   // About a tenth of the time (at least a minute) is kept for the second pass; the
   // sections share the rest by question count, and the reserve takes what rounding leaves.
   const working = pattern.minutes - Math.max(1, roundHalf(pattern.minutes * 0.1));
-  const sections = advice.order.map((label) => {
-    const section = pattern.blueprint.find((s) => s.label === label);
-    return { label, count: section.count, minutes: Math.max(0.5, roundHalf((section.count / total) * working)) };
-  });
+  // Locked sections run in the paper's order on their own clocks: each keeps its
+  // own tenth for a second pass, since there is no coming back later.
+  const sections = pattern.lockedSections
+    ? pattern.blueprint.map((section) => ({
+        label: section.label,
+        count: section.count,
+        minutes: section.minutes - Math.max(0.5, roundHalf(section.minutes * 0.1))
+      }))
+    : advice.order.map((label) => {
+        const section = pattern.blueprint.find((s) => s.label === label);
+        return { label, count: section.count, minutes: Math.max(0.5, roundHalf((section.count / total) * working)) };
+      });
   const reserve = pattern.minutes - sections.reduce((sum, s) => sum + s.minutes, 0);
   const options = pattern.optionCount || 4;
   const guess = Array.from({ length: options - 1 }, (_, i) => options - i).map((k) => ({ remaining: k, value: guessValue(pattern.marks, k) }));
@@ -220,6 +228,7 @@ export function examKit(patternId) {
     secondsPerQuestion: Math.round((pattern.minutes * 60) / total),
     reserve,
     sections,
+    locked: Boolean(pattern.lockedSections),
     options,
     guess,
     paysFrom,

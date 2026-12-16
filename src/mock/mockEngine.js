@@ -5,7 +5,7 @@
  */
 
 import { evaluateAnswer, isResponseComplete } from '../services/quizEngine.js';
-import { questionCount } from './patterns.js';
+import { maxScore, questionCount, sectionMarks } from './patterns.js';
 import { setUnits } from '../utils/questionSets.js';
 
 /** Question types that fit an exam paper: one choice, or a typed number. */
@@ -34,7 +34,7 @@ export function assemblePaper(pattern, { authored, generated, generatedSets = ()
   const used = new Set();
   const items = [];
   for (const section of pattern.blueprint) {
-    const types = pattern.types || EXAM_TYPES;
+    const types = section.types || pattern.types || EXAM_TYPES;
     const fits = (q) => types.includes(q.type) && !used.has(q.id);
     const pool = shuffle(authored(section).filter(fits));
     const sets = [];
@@ -89,9 +89,58 @@ export function assemblePaper(pattern, { authored, generated, generatedSets = ()
   return items;
 }
 
+/**
+ * The paper's sections in order: [{ label, start, end, minutes }] with item
+ * indexes start..end-1. `minutes` is the section's own clock in a paper with
+ * locked sections (TCS NQT), otherwise null.
+ */
+export function sectionRanges(pattern, items) {
+  const ranges = [];
+  items.forEach((item, index) => {
+    const last = ranges[ranges.length - 1];
+    if (last && last.label === item.section) last.end = index + 1;
+    else ranges.push({ label: item.section, start: index, end: index + 1, minutes: null });
+  });
+  if (pattern.lockedSections) {
+    for (const range of ranges) range.minutes = pattern.blueprint.find((s) => s.label === range.label)?.minutes ?? null;
+  }
+  return ranges;
+}
+
+/** The section being answered in a locked paper, or null when sections are open. */
+export function currentSection(attempt) {
+  return attempt.sections ? attempt.sections[attempt.sectionIndex] : null;
+}
+
+/**
+ * Close the current section of a locked paper and open the next with its own
+ * clock. Returns false when it was the last section (the paper is over).
+ */
+export function advanceSection(attempt, now = Date.now()) {
+  if (!attempt.sections) return false;
+  const next = attempt.sections[attempt.sectionIndex + 1];
+  if (!next) return false;
+  // The next section starts the moment this one ends, even if the learner was away.
+  const start = Math.min(now, attempt.sectionEndsAt);
+  attempt.sectionIndex += 1;
+  attempt.sectionEndsAt = start + next.minutes * 60 * 1000;
+  goTo(attempt, next.start, start);
+  attempt.visited.add(attempt.items[attempt.current].question.id);
+  return true;
+}
+
+/** The deadline that applies now: the section's in a locked paper, else the paper's. */
+export function deadline(attempt) {
+  return attempt.sections ? attempt.sectionEndsAt : attempt.endsAt;
+}
+
 /** A fresh attempt at a paper. */
 export function startAttempt(pattern, items, now = Date.now()) {
+  const sections = pattern.lockedSections ? sectionRanges(pattern, items) : null;
   return {
+    sections,
+    sectionIndex: 0,
+    sectionEndsAt: sections ? now + sections[0].minutes * 60 * 1000 : null,
     id: `mock-${now}`,
     patternId: pattern.id,
     items,
@@ -111,7 +160,11 @@ export function startAttempt(pattern, items, now = Date.now()) {
 export function goTo(attempt, index, now = Date.now()) {
   const id = attempt.items[attempt.current]?.question.id;
   if (id) attempt.timeMs[id] = (attempt.timeMs[id] || 0) + Math.max(0, now - attempt.shownAt);
-  attempt.current = Math.max(0, Math.min(index, attempt.items.length - 1));
+  // In a locked paper only the open section can be visited.
+  const section = attempt.sectionIndex !== undefined && attempt.sections ? attempt.sections[attempt.sectionIndex] : null;
+  const low = section ? section.start : 0;
+  const high = section ? section.end - 1 : attempt.items.length - 1;
+  attempt.current = Math.max(low, Math.min(index, high));
   attempt.shownAt = now;
   attempt.visited.add(attempt.items[attempt.current].question.id);
 }
@@ -157,10 +210,35 @@ export function finishAttempt(attempt, now = Date.now()) {
 }
 
 /** Marks for one question under the pattern's scheme. */
-export function marksFor(pattern, question, status) {
-  if (status === 'correct') return pattern.marks.correct;
-  if (status === 'wrong') return pattern.marks.typedNoNegative && question.type === 'numerical_input' ? 0 : pattern.marks.wrong;
+export function marksFor(pattern, question, status, sectionLabel = null) {
+  const marks = sectionMarks(pattern, sectionLabel);
+  if (status === 'correct') return marks.correct;
+  if (status === 'wrong') return marks.typedNoNegative && question.type === 'numerical_input' ? 0 : marks.wrong;
   return 0;
+}
+
+/**
+ * eLitmus-style marking: in each section, wrong answers up to `freeWrongShare`
+ * of the questions attempted there cost nothing; only the ones beyond it are
+ * penalised (the earliest in the paper are the free ones).
+ */
+function applyFreeWrongShare(pattern, rows) {
+  const share = pattern.marks.freeWrongShare;
+  if (!share) return;
+  const bySection = new Map();
+  for (const row of rows) {
+    if (!bySection.has(row.section)) bySection.set(row.section, []);
+    bySection.get(row.section).push(row);
+  }
+  for (const list of bySection.values()) {
+    let free = Math.floor(share * list.filter((r) => r.status !== 'unanswered').length);
+    for (const row of list) {
+      if (row.status === 'wrong' && free > 0) {
+        row.marks = 0;
+        free -= 1;
+      }
+    }
+  }
 }
 
 const round2 = (value) => Math.round(value * 100) / 100;
@@ -178,10 +256,12 @@ export function analyseAttempt(pattern, attempt) {
       section,
       status,
       response: attempt.responses[question.id] ?? null,
-      marks: marksFor(pattern, question, status),
+      marks: marksFor(pattern, question, status, section),
       timeMs: attempt.timeMs[question.id] || 0
     };
   });
+
+  applyFreeWrongShare(pattern, rows);
 
   const correct = rows.filter((r) => r.status === 'correct');
   const wrong = rows.filter((r) => r.status === 'wrong');
@@ -222,7 +302,7 @@ export function analyseAttempt(pattern, attempt) {
     wrong: wrong.length,
     unanswered: total - attempted,
     score,
-    maxScore: total * pattern.marks.correct,
+    maxScore: maxScore(pattern),
     lost,
     accuracy,
     usedMs,

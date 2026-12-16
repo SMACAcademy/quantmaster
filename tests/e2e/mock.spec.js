@@ -75,7 +75,7 @@ test('reasoning papers have their own section, and a bank reasoning mock builds 
   const errors = watchForErrors(page);
   await page.goto('/#/mock');
   const reasoning = page.locator('section', { has: page.getByRole('heading', { name: 'Logical reasoning' }) });
-  await expect(reasoning.locator('.mock-card')).toHaveCount(3);
+  await expect(reasoning.locator('.mock-card')).toHaveCount(6);
   const card = reasoning.locator('.mock-card', { hasText: 'IBPS / SBI Prelims: Reasoning' });
   await card.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('button', { name: 'Start the test' }).click();
