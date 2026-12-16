@@ -20,6 +20,9 @@
  *                 (reasoningPlotsSelections.js)
  *   classes       three labelled circles placed by the chosen pair relations, each pair
  *                 marked against the real classes (reasoningPlotsClasses.js)
+ *   figurerow     a figure series stepped through, the next figure marked
+ *   figuregrid    a figure matrix with a hidden cell and its candidates, each marked
+ *                 right or wrong (both reasoningPlotsFigures.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -33,10 +36,11 @@ import { argumentPlots } from './reasoningPlotsArgument.js';
 import { statementPlots } from './reasoningPlotsStatements.js';
 import { selectionPlots } from './reasoningPlotsSelections.js';
 import { classesPlots } from './reasoningPlotsClasses.js';
+import { figurePlots } from './reasoningPlotsFigures.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
