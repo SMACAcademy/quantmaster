@@ -169,6 +169,11 @@ export const DEFAULT_SETTINGS = {
   timerInLearnMode: false,
   /** Off: levels open one after another. On: every level of every topic is open. */
   unlockAllLevels: false,
+  /** The exam being prepared for (an id from src/plan/exams.js) and its date ('YYYY-MM-DD'). */
+  examId: null,
+  examDate: null,
+  /** The day the plan was made ('YYYY-MM-DD'); its phases are fixed from here. */
+  examPlanStart: null,
   // Per question in exam mode: 'target' uses each question's own target time
   // (its estimatedSeconds); 30 s is the bank prelims pace, 36 s the SSC pace.
   examTimerSeconds: 'target',
