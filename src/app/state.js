@@ -40,6 +40,8 @@ export const settingsStore = createStore({
 
 settingsStore.subscribe((settings) => {
   writeJSON(STORAGE_KEYS.settings, settings);
+  // Outside a page (unit tests), there is nothing to restyle.
+  if (typeof document === 'undefined') return;
   applyTheme(settings.theme);
   applyMotion(settings.motion);
   applyKeyboardHints(settings.showKeyboardHints);

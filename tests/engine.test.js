@@ -48,6 +48,7 @@ import {
 import { questionRepository, levelRepository } from '../src/repositories/contentRepository.js';
 import { getUserProgress, resetProgress } from '../src/repositories/progressRepository.js';
 import { addDays, dayKey } from '../src/utils/format.js';
+import { updateSettings } from '../src/app/state.js';
 
 beforeEach(() => {
   resetProgress();
@@ -498,6 +499,22 @@ describe('learningEngine', () => {
     completeLevelAttempt(level.id, { accuracy: 100, attempted: 6, total: 6 });
     expect(getLevelStatus(level)).toBe('completed');
     expect(getLevelStatus(next)).toBe('available');
+  });
+
+  it('opens every level when "Unlock all levels" is on, and locks them again when it is off', () => {
+    const later = levelRepository.getById('percentages-level-4');
+    expect(getLevelStatus(later)).toBe('locked');
+    updateSettings({ unlockAllLevels: true });
+    try {
+      expect(getLevelStatus(later)).toBe('available');
+      // Completed levels still show as completed.
+      const first = levelRepository.getById('percentages-level-0');
+      completeLevelAttempt(first.id, { accuracy: 100, attempted: 6, total: 6 });
+      expect(getLevelStatus(first)).toBe('completed');
+    } finally {
+      updateSettings({ unlockAllLevels: false });
+    }
+    expect(getLevelStatus(later)).toBe('locked');
   });
 
   it('does not complete a level that falls short, but records the attempt', () => {

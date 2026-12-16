@@ -25,7 +25,7 @@ import {
   topicRepository
 } from '../repositories/contentRepository.js';
 import { getAllConceptProgress } from '../repositories/progressRepository.js';
-import { getTopicSummary, getMistakes, touchTopic } from '../services/learningEngine.js';
+import { allLevelsUnlocked, getTopicSummary, getMistakes, touchTopic } from '../services/learningEngine.js';
 import { getWeakConcepts } from '../services/masteryEngine.js';
 import { getTopicRecommendation } from '../services/recommendationEngine.js';
 import { buildConceptSession, buildFreshSession, buildHardSession, buildSetSession, buildSmartSession, getDueFormulas, topicHasHardQuestions, topicHasQuestionSets } from '../services/sessionBuilder.js';
@@ -194,7 +194,9 @@ export async function TopicDetailView(ctx) {
     hasContent
       ? el('section.section', {}, [
           sectionHead('Level progression', {
-            hint: `${plural(summary.totalLevels, 'level')} · complete one to unlock the next`
+            hint: allLevelsUnlocked()
+              ? `${plural(summary.totalLevels, 'level')} · all open (Settings → Unlock all levels)`
+              : `${plural(summary.totalLevels, 'level')} · complete one to unlock the next`
           }),
           levelList(summary.levels, {
             onOpen: (level) => navigate(`/topics/${topic.id}/levels/${level.id}`)
