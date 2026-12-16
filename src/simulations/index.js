@@ -38,6 +38,7 @@ import { taxSims } from './taxes.js';
 import { tournamentSims } from './reasoningTournament.js';
 import { classVennSims } from './classVenn.js';
 import { figureSeriesSims } from './figureSeries.js';
+import { figureMatrixSims } from './figureMatrix.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -124,7 +125,9 @@ export const SIMULATIONS = [
   // Venn diagrams of classes (classVenn.js).
   ...classVennSims,
   // Figure series, analogy and odd one out (figureSeries.js).
-  ...figureSeriesSims
+  ...figureSeriesSims,
+  // Figure matrices and pattern completion (figureMatrix.js).
+  ...figureMatrixSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

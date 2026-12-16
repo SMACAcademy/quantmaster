@@ -1,0 +1,4923 @@
+{
+  "topicId": "figure-matrix",
+  "concepts": [
+    {
+      "id": "fm-rows",
+      "name": "Row and column rules",
+      "description": "Along each row (or down each column) the same change carries one figure to the next: a quarter turn, one more dot, one more side, black and white swapped. Find it in a complete row and apply it to the incomplete one.",
+      "topicId": "figure-matrix",
+      "sortOrder": 1
+    },
+    {
+      "id": "fm-three",
+      "name": "Distribution of three",
+      "description": "Three shapes, three shadings or three counts, each appearing once in every row and once in every column. The missing cell takes whatever its row (and column) has not yet used, feature by feature.",
+      "topicId": "figure-matrix",
+      "sortOrder": 2
+    },
+    {
+      "id": "fm-overlay",
+      "name": "Superimposition",
+      "description": "The third figure of a row is the first two laid on top of each other: either everything is kept, or the parts the two share cancel out and only the rest remains.",
+      "topicId": "figure-matrix",
+      "sortOrder": 3
+    },
+    {
+      "id": "fm-pattern",
+      "name": "Pattern completion",
+      "description": "A square pattern with a quarter missing is symmetric: mirrored left to right, top to bottom, both, or turned by quarter or half turns. Work out the missing quarter from the one that matches it.",
+      "topicId": "figure-matrix",
+      "sortOrder": 4
+    }
+  ],
+  "formulas": [
+    {
+      "id": "fm-row-f",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "title": "One change along every row",
+      "prompt": "How do you use a row rule in a figure matrix?",
+      "formula": "Complete row: figure 1 → 2 → 3 by the same change\nIncomplete row: apply that change to its last figure",
+      "variables": [],
+      "explanation": "Name the change in a complete row (turn, shade swap, count, sides) and check it holds in the second row too before using it.",
+      "example": "Row: triangle, square, pentagon with 1, 2, 3 dots → one more side and one more dot each step.",
+      "commonMistake": "Reading the rule from one row only; the second complete row is the check.",
+      "applicationPrompt": "A row shows an arrow pointing up, right, down. What is the rule?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-three-f",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "title": "Each value once per row and column",
+      "prompt": "What is \"distribution of three\"?",
+      "formula": "Each row (and column) holds each of three values once\nMissing cell = the value its row has not used, for every feature",
+      "variables": [],
+      "explanation": "Treat each feature on its own: the outer shape, the inner shape, the shading, the count, the corner a small mark sits in.",
+      "example": "Row 3 has a triangle and a circle → the missing figure is the square.",
+      "commonMistake": "Settling one feature (the shape) and choosing an option with the wrong shading.",
+      "applicationPrompt": "Row 3 has a white and a black figure; the others use white, striped, black. What shading is missing?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-overlay-f",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-overlay",
+      "title": "Superimpose, common parts cancel",
+      "prompt": "How is figure 3 made when common parts cancel?",
+      "formula": "Figure 3 = figure 1 + figure 2, minus what both have",
+      "variables": [],
+      "explanation": "Lay the first two figures on top of each other. Anything drawn in both disappears; everything drawn in just one stays.",
+      "example": "Dot top + square right, and square right + triangle left → dot top + triangle left.",
+      "commonMistake": "Keeping the shared part, as in a plain superimposition.",
+      "applicationPrompt": "Both figures have a triangle at the bottom. Is it in figure 3?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-union-f",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-overlay",
+      "title": "Superimpose, keep everything",
+      "prompt": "What if nothing cancels?",
+      "formula": "Figure 3 = figure 1 and figure 2 drawn together",
+      "variables": [],
+      "explanation": "Sometimes the rows simply add the two figures; then every part of both appears once in the third.",
+      "example": "A square, and two dots in opposite corners → the square with the two dots.",
+      "commonMistake": "Moving the added parts to other places.",
+      "applicationPrompt": "Figure 1 is a circle, figure 2 two triangles in corners. What is figure 3?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-mirror-f",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "title": "Mirror patterns",
+      "prompt": "A pattern is mirrored left to right. How do you draw the missing quarter?",
+      "formula": "Missing top-right = top-left seen in an upright mirror\nLeft and right swap; top and bottom stay",
+      "variables": [],
+      "explanation": "Each part keeps its height and moves to the other side; anything pointing right now points left.",
+      "example": "A dot in the top-left corner of the top-left quarter → a dot in the top-right corner of the top-right quarter.",
+      "commonMistake": "Copying the quarter across without mirroring it.",
+      "applicationPrompt": "In a top-to-bottom mirror, what happens to an arrow pointing up?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-turn-f",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "title": "Turning patterns",
+      "prompt": "A pattern looks the same after a quarter turn. How do you find the missing quarter?",
+      "formula": "Each quarter = the one before it (going clockwise) turned 90° clockwise\nHalf-turn patterns: opposite quarters are each other turned 180°",
+      "variables": [],
+      "explanation": "Take the quarter just before the missing one, going clockwise round the square, and turn it a quarter turn.",
+      "example": "Top-left quarter with a dot at its top → the top-right quarter has the dot at its right.",
+      "commonMistake": "Mirroring the neighbouring quarter instead of turning it.",
+      "applicationPrompt": "Which quarter is the bottom-right one turned from, in a quarter-turn pattern?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-sc-columns",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "kind": "shortcut",
+      "title": "Check the column too",
+      "prompt": "Two options fit the row. How do you choose?",
+      "formula": "Row rule and column rule must both hold\nThe option that breaks the column is out",
+      "variables": [],
+      "explanation": "In a 3 × 3 matrix the missing cell is in a row and a column; distractors often fit one of them only.",
+      "example": "Square fits row 3, but column 3 is all black: only the black square fits both.",
+      "commonMistake": "Stopping as soon as one option fits the row.",
+      "applicationPrompt": "What else must the missing cell match besides its row?",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fm-sc-pieces",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "kind": "shortcut",
+      "title": "Match the piece next to the gap",
+      "prompt": "How do you spot the wrong pieces in pattern completion quickly?",
+      "formula": "Wrong pieces: a neighbour copied, a neighbour turned the wrong way, a mirror instead of a turn",
+      "variables": [],
+      "explanation": "Compare each answer piece with the quarters already shown: a piece identical to one of them is almost never right.",
+      "example": "An answer piece equal to the top-right quarter is a copy, not the mirror image.",
+      "commonMistake": "Picking the piece that looks most like its neighbour.",
+      "applicationPrompt": "Why is a copy of a neighbouring quarter usually wrong?",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy"
+    }
+  ],
+  "levels": [
+    {
+      "id": "figure-matrix-level-0",
+      "topicId": "figure-matrix",
+      "order": 0,
+      "title": "Rows, Threes and Symmetry",
+      "description": "Row and column rules, distribution of three, superimposition and pattern completion.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "fm-rows",
+        "fm-three",
+        "fm-overlay",
+        "fm-pattern"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "What a figure matrix asks",
+            "body": "A figure matrix is a 3 × 3 (sometimes 2 × 2) grid of figures with one cell replaced by \"?\". The figures follow a rule along the rows, down the columns, or both. There are three common kinds of rule: the same change from each figure to the next (a turn, one more dot), each of three values appearing once in every row and column, and the third figure made by laying the first two on top of each other."
+          },
+          {
+            "type": "check",
+            "questionId": "figure-matrix-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Feature by feature",
+            "body": "Split each figure into features: its outer shape, what is inside, its shading, how many dots, where a small mark sits. Each feature has its own rule. Settle the missing cell one feature at a time, then find the option that has all of them, checking its column as well as its row."
+          },
+          {
+            "type": "simulation",
+            "simulationId": "matrix-builder"
+          },
+          {
+            "type": "formula",
+            "title": "The three kinds of rule",
+            "body": "Same change: figure 2 = figure 1 changed, figure 3 = figure 2 changed the same way\nDistribution of three: each value once in every row and column\nSuperimposition: figure 3 = figures 1 and 2 together (common parts may cancel)",
+            "caption": "Check the rule on both complete rows before using it on the third."
+          },
+          {
+            "type": "text",
+            "title": "Completing a pattern",
+            "body": "A square pattern with one quarter missing is symmetric. If it is mirrored left to right, the missing quarter is the quarter beside it seen in a mirror: left and right swap. If it looks the same after a quarter turn, the missing quarter is the one before it (going clockwise) turned 90° clockwise. Decide which symmetry the three quarters show, then build the missing one."
+          },
+          {
+            "type": "check",
+            "questionId": "figure-matrix-q-005"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The commonest trap in pattern completion is a piece that copies a neighbouring quarter, or turns it when the pattern is mirrored (or mirrors it when the pattern turns). Check where each small part ends up, not just the overall look."
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "figure-matrix-level-1",
+      "topicId": "figure-matrix",
+      "order": 1,
+      "title": "Figure Matrix Rules",
+      "description": "One change along a row, each value once per row, superimposition with and without cancelling, mirror and turning patterns.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "figure-matrix-level-0"
+      ],
+      "conceptIds": [
+        "fm-rows",
+        "fm-three",
+        "fm-overlay",
+        "fm-pattern"
+      ],
+      "formulaIds": [
+        "fm-row-f",
+        "fm-three-f",
+        "fm-overlay-f",
+        "fm-union-f",
+        "fm-mirror-f",
+        "fm-turn-f",
+        "fm-sc-columns",
+        "fm-sc-pieces"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "figure-matrix-level-2",
+      "topicId": "figure-matrix",
+      "order": 2,
+      "title": "One Rule to Find",
+      "description": "Single-feature matrices, a 2 × 2 analogy matrix, counts along a row, and mirrored and turned patterns.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "figure-matrix-level-1"
+      ],
+      "conceptIds": [
+        "fm-rows",
+        "fm-three",
+        "fm-overlay",
+        "fm-pattern"
+      ],
+      "questionIds": [
+        "figure-matrix-q-001",
+        "figure-matrix-q-002",
+        "figure-matrix-q-003",
+        "figure-matrix-q-004",
+        "figure-matrix-q-005",
+        "figure-matrix-q-006",
+        "figure-matrix-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "figure-matrix-level-3",
+      "topicId": "figure-matrix",
+      "order": 3,
+      "title": "Two Features, Two Rules",
+      "description": "Outer and inner shapes in threes, superimposition, turns along rows and half-turn patterns.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "figure-matrix-level-2"
+      ],
+      "conceptIds": [
+        "fm-rows",
+        "fm-three",
+        "fm-overlay",
+        "fm-pattern"
+      ],
+      "questionIds": [
+        "figure-matrix-q-008",
+        "figure-matrix-q-009",
+        "figure-matrix-q-010",
+        "figure-matrix-q-011",
+        "figure-matrix-q-012",
+        "figure-matrix-q-013",
+        "figure-matrix-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "figure-matrix-level-4",
+      "topicId": "figure-matrix",
+      "order": 4,
+      "title": "Three Features and Combined Changes",
+      "description": "Three features at once, cancelling down columns, a turn with a shade swap, and a hidden centre cell.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "figure-matrix-level-3"
+      ],
+      "conceptIds": [
+        "fm-rows",
+        "fm-three",
+        "fm-overlay",
+        "fm-pattern"
+      ],
+      "questionIds": [
+        "figure-matrix-q-015",
+        "figure-matrix-q-016",
+        "figure-matrix-q-017",
+        "figure-matrix-q-018",
+        "figure-matrix-q-019",
+        "figure-matrix-q-020",
+        "figure-matrix-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "figure-matrix-level-5",
+      "topicId": "figure-matrix",
+      "order": 5,
+      "title": "Mixed Figure Matrices",
+      "description": "Every kind of matrix and pattern-completion question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "figure-matrix-level-4"
+      ],
+      "conceptIds": [
+        "fm-rows",
+        "fm-three",
+        "fm-overlay",
+        "fm-pattern"
+      ],
+      "questionQuery": {
+        "topicId": "figure-matrix",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "figure-matrix-q-001",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "triangle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l",
+                "fill": "full"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a large circle in the centre. 2: a large square in the centre. 3: a large triangle pointing up in the centre. Row 2: 1: a large square in the centre. 2: a large triangle pointing up in the centre. 3: a large circle in the centre. Row 3: 1: a large triangle pointing up in the centre. 2: a large circle in the centre. 3: a question mark (the missing figure). Answer figures. (a): a large circle in the centre. (b): a large triangle pointing up in the centre. (c): a large square in the centre. (d): a large black square in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Every row has a circle, a square and a triangle, once each, and so does every column. Row 3 already has a triangle and a circle, so the missing figure is a white square: option (c).",
+      "solutionSteps": [
+        "Row 1: circle, square, triangle; row 2: square, triangle, circle.",
+        "Row 3 has a triangle and a circle; the square is missing.",
+        "Nothing is shaded, so the white square: option (c).",
+        "Why not the others: (a) row 3 already has a circle; (b) row 3 already has a triangle; (d) right shape, but nothing in the matrix is shaded."
+      ],
+      "formulaIds": [
+        "fm-three-f"
+      ],
+      "method": "Each shape once in every row and column.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which shapes appear in rows 1 and 2?"
+        },
+        {
+          "level": 2,
+          "text": "Which of the three shapes has row 3 not used yet?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): row 3 already has a circle.",
+        "(b): row 3 already has a triangle."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-002",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l",
+                "fill": "full"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a large circle in the centre. 2: a large striped circle in the centre. 3: a large black circle in the centre. Row 2: 1: a large square in the centre. 2: a large striped square in the centre. 3: a large black square in the centre. Row 3: 1: a large pentagon in the centre. 2: a large striped pentagon in the centre. 3: a question mark (the missing figure). Answer figures. (a): a large striped pentagon in the centre. (b): a large black square in the centre. (c): a large pentagon in the centre. (d): a large black pentagon in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Each row keeps one shape (circles, squares, pentagons) and each column keeps one shading (white, striped, black). The missing cell is in the pentagon row and the black column: a black pentagon, option (d).",
+      "solutionSteps": [
+        "Rows: circle, square, pentagon. Row 3 is pentagons.",
+        "Columns: white, striped, black. Column 3 is black.",
+        "Black pentagon: option (d).",
+        "Why not the others: (a) the striped shading belongs to the middle column; (b) the square belongs to row 2; (c) white shapes belong to the first column."
+      ],
+      "formulaIds": [
+        "fm-three-f",
+        "fm-sc-columns"
+      ],
+      "method": "The row fixes one feature, the column the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What do all the figures in row 3 share?"
+        },
+        {
+          "level": 2,
+          "text": "What do all the figures in column 3 share?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): the striped shading belongs to the middle column.",
+        "(b): the square belongs to row 2."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-003",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 2,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "flag"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 315
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 225
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 315
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 135
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a flag with its pole pointing up and the flag flying right in the centre. 2: a flag with its pole pointing right and the flag flying down in the centre. Row 2: 1: an arrow pointing up-left in the centre. 2: a question mark (the missing figure). Answer figures. (a): an arrow pointing up-right in the centre. (b): an arrow pointing down-left in the centre. (c): an arrow pointing up-left in the centre. (d): an arrow pointing down-right in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Along the top row the flag turns a quarter turn clockwise (pointing up, then right). The arrow in row 2 points up-left, so a quarter turn clockwise makes it point up-right: option (a).",
+      "solutionSteps": [
+        "Row 1: the flag turns 90° clockwise.",
+        "Row 2: the arrow points up-left; 90° clockwise is up-right.",
+        "Arrow pointing up-right: option (a).",
+        "Why not the others: (b) turned the arrow anticlockwise; (c) copied the arrow without turning it; (d) turned the arrow half a turn."
+      ],
+      "formulaIds": [
+        "fm-row-f"
+      ],
+      "method": "Apply the top row's change to the second row.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How did the flag change along row 1?"
+        },
+        {
+          "level": 2,
+          "text": "Turn the arrow the same way by the same amount."
+        }
+      ],
+      "commonMistakes": [
+        "(b): turned the arrow anticlockwise.",
+        "(c): copied the arrow without turning it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-004",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "line"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "line",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "line",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "line",
+                "size": "s",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "dot",
+                "size": "s",
+                "count": 4
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a small dot in the centre. 2: two small dots in a row in the centre. 3: three small dots in a row in the centre. Row 2: 1: a vertical line in the centre. 2: two vertical lines side by side in the centre. 3: three vertical lines side by side in the centre. Row 3: 1: two small dots in a row in the centre. 2: three small dots in a row in the centre. 3: a question mark (the missing figure). Answer figures. (a): three small dots in a row in the centre. (b): four small vertical lines side by side in the centre. (c): two small dots in a row in the centre. (d): four small dots in a row in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Along each row one more mark is added: 1, 2, 3 dots; 1, 2, 3 lines. Row 3 starts with 2 dots and then 3, so the missing figure has 4 dots: option (d).",
+      "solutionSteps": [
+        "Each row adds one mark per step.",
+        "Row 3: 2 dots, 3 dots → 4 dots.",
+        "Four dots: option (d).",
+        "Why not the others: (a) copied the middle figure of row 3: no dot added; (b) lines belong to row 2; (c) copied the first figure of row 3."
+      ],
+      "formulaIds": [
+        "fm-row-f"
+      ],
+      "method": "Count along the row.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the marks in each cell of row 1."
+        },
+        {
+          "level": 2,
+          "text": "Row 3 goes 2, 3, ... dots."
+        }
+      ],
+      "commonMistakes": [
+        "(a): copied the middle figure of row 3: no dot added.",
+        "(b): lines belong to row 2."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-005",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure completes the pattern, filling the missing quarter (?)?",
+      "figure": {
+        "type": "figures",
+        "layout": "pattern",
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "pos": "sw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "sw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "sw",
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "dot",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 180,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "caption": "The pattern with one quarter missing, and answer figures (a) to (d)",
+        "ariaSummary": "A square pattern in four quarters. top-left quarter: a small arrow pointing up in the bottom-right corner; a small dot at the top. top-right quarter: missing. bottom-left quarter: a small triangle pointing up in the top-right corner; a small black square in the bottom-left corner. bottom-right quarter: a small triangle pointing up in the top-left corner; a small black square in the bottom-right corner. Answer figures. (a): a small arrow pointing up in the bottom-right corner; a small dot at the top. (b): a small arrow pointing up in the bottom-left corner; a small dot at the top. (c): a small arrow pointing right in the bottom-left corner; a small dot at the right. (d): a small arrow pointing down in the top-right corner; a small dot at the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The bottom two quarters are mirror images of each other in an upright mirror, so the whole pattern is mirrored left to right. The missing top-right quarter is the top-left quarter mirrored: the arrow (still pointing up) moves to the bottom-left corner and the dot stays at the top: option (b).",
+      "solutionSteps": [
+        "Bottom-left and bottom-right are mirror images: the pattern is symmetric left to right.",
+        "Mirror the top-left quarter: the arrow moves from the bottom-right corner to the bottom-left, still pointing up.",
+        "The dot at the top stays at the top: option (b).",
+        "Why not the others: (a) copied the top-left quarter without mirroring it; (c) turned the top-left quarter instead of mirroring it; (d) mirrored the top-left quarter top to bottom."
+      ],
+      "formulaIds": [
+        "fm-mirror-f",
+        "fm-sc-pieces"
+      ],
+      "method": "Find the symmetry from the complete half, then mirror the matching quarter.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Compare the two bottom quarters."
+        },
+        {
+          "level": 2,
+          "text": "Left and right swap; up and down stay."
+        }
+      ],
+      "commonMistakes": [
+        "(a): copied the top-left quarter without mirroring it.",
+        "(c): turned the top-left quarter instead of mirroring it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-006",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure completes the pattern, filling the missing quarter (?)?",
+      "figure": {
+        "type": "figures",
+        "layout": "pattern",
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "se",
+                "size": "s",
+                "rot": 315
+              },
+              {
+                "shape": "square",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "sw",
+                "size": "s",
+                "rot": 45
+              },
+              {
+                "shape": "square",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 225
+              },
+              {
+                "shape": "square",
+                "pos": "w",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "sw",
+                "size": "s",
+                "rot": 45
+              },
+              {
+                "shape": "square",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "se",
+                "size": "s",
+                "rot": 315
+              },
+              {
+                "shape": "square",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 135
+              },
+              {
+                "shape": "square",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "e",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "caption": "The pattern with one quarter missing, and answer figures (a) to (d)",
+        "ariaSummary": "A square pattern in four quarters. top-left quarter: a small arrow pointing up-left in the bottom-right corner; a small square at the top. top-right quarter: a small arrow pointing up-right in the bottom-left corner; a small square at the right. bottom-left quarter: a small arrow pointing down-left in the top-right corner; a small square at the left. bottom-right quarter: missing. Answer figures. (a): a small arrow pointing up-right in the bottom-left corner; a small square at the right. (b): a small arrow pointing up-left in the bottom-right corner; a small square at the top. (c): a small arrow pointing down-right in the top-left corner; a small square at the bottom. (d): a small arrow pointing down-right in the top-left corner; a small square at the right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Each quarter is the previous one (going clockwise) turned a quarter turn clockwise: top-left, then top-right, then the missing bottom-right. Turning the top-right quarter (arrow bottom-left pointing up-right, square at the right) a quarter turn clockwise puts the arrow in the top-left corner pointing down-right and the square at the bottom: option (c).",
+      "solutionSteps": [
+        "Top-left turned 90° clockwise gives top-right: the pattern turns.",
+        "Turn the top-right quarter 90° clockwise.",
+        "Arrow top-left pointing down-right, square at the bottom: option (c).",
+        "Why not the others: (a) copied the top-right quarter; (b) copied the top-left quarter; (d) mirrored the bottom-left quarter instead of turning it."
+      ],
+      "formulaIds": [
+        "fm-turn-f",
+        "fm-sc-pieces"
+      ],
+      "method": "Turn the quarter before the gap.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is the top-right quarter a mirror image or a turn of the top-left one?"
+        },
+        {
+          "level": 2,
+          "text": "Turn the top-right quarter once more, a quarter turn clockwise."
+        }
+      ],
+      "commonMistakes": [
+        "(a): copied the top-right quarter.",
+        "(b): copied the top-left quarter."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-007",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "levelId": "figure-matrix-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "semicircle"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 135
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 225
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 135
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 315
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a half-disc with its round side up in the centre. 2: a flag with its pole pointing up and the flag flying right in the centre. 3: an arrow pointing up-right in the centre. Row 2: 1: a half-disc with its round side right in the centre. 2: a flag with its pole pointing right and the flag flying down in the centre. 3: an arrow pointing down-right in the centre. Row 3: 1: a half-disc with its round side down in the centre. 2: a flag with its pole pointing down and the flag flying left in the centre. 3: a question mark (the missing figure). Answer figures. (a): an arrow pointing up-right in the centre. (b): an arrow pointing down-left in the centre. (c): an arrow pointing down-right in the centre. (d): an arrow pointing up-left in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Down every column the figure turns a quarter turn clockwise: the half-disc and the flag show it. In column 3 the arrow points up-right, then down-right, so next down-left: option (b).",
+      "solutionSteps": [
+        "Column 1 and 2: each figure turns 90° clockwise going down.",
+        "Column 3: up-right → down-right → down-left.",
+        "Arrow pointing down-left: option (b).",
+        "Why not the others: (a) turned the arrow anticlockwise down the column; (c) copied the arrow above it; (d) turned the arrow too far."
+      ],
+      "formulaIds": [
+        "fm-row-f"
+      ],
+      "method": "Here the rule runs down the columns.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Look down column 2: how does the flag change?"
+        },
+        {
+          "level": 2,
+          "text": "Turn the arrow in the middle of column 3 once more."
+        }
+      ],
+      "commonMistakes": [
+        "(a): turned the arrow anticlockwise down the column.",
+        "(c): copied the arrow above it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-008",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              },
+              {
+                "shape": "triangle",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon",
+                "size": "l"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              },
+              {
+                "shape": "triangle",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon",
+                "size": "l"
+              },
+              {
+                "shape": "triangle",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              },
+              {
+                "shape": "triangle",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "hexagon",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a large circle in the centre; a small dot in the centre. 2: a large square in the centre; a small triangle pointing up in the centre. 3: a large hexagon in the centre; a small five-pointed star in the centre. Row 2: 1: a large square in the centre; a small five-pointed star in the centre. 2: a large hexagon in the centre; a small dot in the centre. 3: a large circle in the centre; a small triangle pointing up in the centre. Row 3: 1: a large hexagon in the centre; a small triangle pointing up in the centre. 2: a large circle in the centre; a small five-pointed star in the centre. 3: a question mark (the missing figure). Answer figures. (a): a large square in the centre; a small triangle pointing up in the centre. (b): a large square in the centre; a small dot in the centre. (c): a large hexagon in the centre; a small dot in the centre. (d): a large circle in the centre; a small five-pointed star in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Two features are distributed separately. Outer shapes: circle, square and hexagon once in each row; row 3 has a hexagon and a circle, so a square. Inner shapes: dot, triangle and star once in each row; row 3 has a triangle and a star, so a dot. A square with a dot inside: option (b).",
+      "solutionSteps": [
+        "Outer shapes in row 3: hexagon, circle → square.",
+        "Inner shapes in row 3: triangle, star → dot.",
+        "Square with a dot inside: option (b).",
+        "Why not the others: (a) right outer shape, but row 3 already has a triangle inside; (c) right inner dot, but row 3 already has a hexagon; (d) copied the first figure of row 3."
+      ],
+      "formulaIds": [
+        "fm-three-f",
+        "fm-sc-columns"
+      ],
+      "method": "Settle the outer and the inner shape separately.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Ignore the inner shapes first: which outer shape is row 3 missing?"
+        },
+        {
+          "level": 2,
+          "text": "Now the inner shapes: which one is row 3 missing?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): right outer shape, but row 3 already has a triangle inside.",
+        "(c): right inner dot, but row 3 already has a hexagon."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-009",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-overlay",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "pos": "e",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "w",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "w",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "e",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "w",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a small dot at the top; a small square at the right. 2: a small square at the right; a small triangle pointing up at the left. 3: a small dot at the top; a small triangle pointing up at the left. Row 2: 1: a small triangle pointing up in the top-right corner; a small dot in the bottom-left corner. 2: a small dot in the bottom-left corner; a small square in the bottom-right corner. 3: a small triangle pointing up in the top-right corner; a small square in the bottom-right corner. Row 3: 1: a small square in the top-left corner; a small triangle pointing up at the bottom. 2: a small triangle pointing up at the bottom; a small dot at the right. 3: a question mark (the missing figure). Answer figures. (a): a small square in the top-left corner; a small dot at the right; a small triangle pointing up at the bottom. (b): a small triangle pointing up at the bottom. (c): a small square in the top-left corner; a small dot at the left. (d): a small square in the top-left corner; a small dot at the right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "In each row the third figure is the first two laid on top of each other with the parts they share removed. Row 1: the square on the right appears in both, so only the dot and the triangle remain. In row 3 the triangle at the bottom is shared, so the missing figure keeps the square (top-left) and the dot (right): option (d).",
+      "solutionSteps": [
+        "Row 1: dot + square, square + triangle → dot + triangle (the square cancels).",
+        "Row 2 confirms it: the shared dot cancels.",
+        "Row 3: square + triangle, triangle + dot → square top-left and dot at the right: option (d).",
+        "Why not the others: (a) kept the triangle that the first two figures share; common parts cancel; (b) kept only the common part; (c) the dot is on the wrong side."
+      ],
+      "formulaIds": [
+        "fm-overlay-f"
+      ],
+      "method": "Superimpose and cancel what is common.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What do the first two figures of row 1 share, and is it in the third?"
+        },
+        {
+          "level": 2,
+          "text": "Which part do the first two figures of row 3 share?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): kept the triangle that the first two figures share; common parts cancel.",
+        "(b): kept only the common part."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-010",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-overlay",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "size": "l"
+              },
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "star",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l"
+              },
+              {
+                "shape": "star",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "star",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "size": "l"
+              },
+              {
+                "shape": "star",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "star",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "star",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a large square in the centre. 2: a small dot in the top-right corner; a small dot in the bottom-left corner. 3: a large square in the centre; a small dot in the top-right corner; a small dot in the bottom-left corner. Row 2: 1: a large circle in the centre. 2: a small triangle pointing up in the top-left corner; a small triangle pointing up in the bottom-right corner. 3: a large circle in the centre; a small triangle pointing up in the top-left corner; a small triangle pointing up in the bottom-right corner. Row 3: 1: a large pentagon in the centre. 2: a small five-pointed star in the top-right corner; a small five-pointed star in the bottom-left corner. 3: a question mark (the missing figure). Answer figures. (a): a large pentagon in the centre; a small five-pointed star in the top-right corner; a small five-pointed star in the bottom-left corner. (b): a large pentagon in the centre. (c): a large pentagon in the centre; a small five-pointed star in the top-left corner; a small five-pointed star in the bottom-right corner. (d): a small five-pointed star in the top-right corner; a small five-pointed star in the bottom-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The third figure of each row is the first two drawn together: the large shape with the two small marks in the same corners. Row 3: the pentagon with the stars in the top-right and bottom-left corners: option (a).",
+      "solutionSteps": [
+        "Row 1: square + two dots → the square with the dots.",
+        "Row 3: pentagon + two stars (top-right, bottom-left).",
+        "Pentagon with those two stars: option (a).",
+        "Why not the others: (b) only the first figure of the row; (c) the stars are in the other two corners; (d) only the second figure of the row."
+      ],
+      "formulaIds": [
+        "fm-union-f"
+      ],
+      "method": "Draw the first two figures together.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Compare the third figure of row 1 with the first two."
+        },
+        {
+          "level": 2,
+          "text": "Where are the stars in the middle figure of row 3?"
+        }
+      ],
+      "commonMistakes": [
+        "(b): only the first figure of the row.",
+        "(c): the stars are in the other two corners."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-011",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure completes the pattern, filling the missing quarter (?)?",
+      "figure": {
+        "type": "figures",
+        "layout": "pattern",
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "arc",
+                "pos": "w",
+                "size": "s",
+                "rot": 270
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "sw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "arc",
+                "pos": "e",
+                "size": "s",
+                "rot": 90,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "missing": true
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "nw",
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              },
+              {
+                "shape": "arc",
+                "pos": "e",
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "arc",
+                "pos": "w",
+                "size": "s",
+                "rot": 270
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "sw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "arc",
+                "pos": "e",
+                "size": "s",
+                "rot": 90,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "nw",
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              },
+              {
+                "shape": "arc",
+                "pos": "e",
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "flag",
+                "pos": "ne",
+                "size": "s",
+                "rot": 180,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "arc",
+                "pos": "w",
+                "size": "s",
+                "rot": 270,
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "caption": "The pattern with one quarter missing, and answer figures (a) to (d)",
+        "ariaSummary": "A square pattern in four quarters. top-left quarter: a small flag with its pole pointing up and the flag flying right in the bottom-right corner; a small dot at the top; a small arc bulging left at the left. top-right quarter: a small flag with its pole pointing up and the flag flying left in the bottom-left corner; a small dot at the top; a small arc bulging right at the right. bottom-left quarter: missing. bottom-right quarter: a small flag with its pole pointing down and the flag flying left in the top-left corner; a small dot at the bottom; a small arc bulging right at the right. Answer figures. (a): a small flag with its pole pointing up and the flag flying right in the bottom-right corner; a small dot at the top; a small arc bulging left at the left. (b): a small flag with its pole pointing up and the flag flying left in the bottom-left corner; a small dot at the top; a small arc bulging right at the right. (c): a small flag with its pole pointing down and the flag flying left in the top-left corner; a small dot at the bottom; a small arc bulging right at the right. (d): a small flag with its pole pointing down and the flag flying right in the top-right corner; a small dot at the bottom; a small arc bulging left at the left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The top-right quarter is the top-left one mirrored left to right, and the bottom-right is it turned half a turn: the pattern is mirrored both ways. So the missing bottom-left quarter is the top-left quarter mirrored top to bottom: the dot moves to the bottom, the flag to the top-right corner, upside down, and the arc stays at the left: option (d).",
+      "solutionSteps": [
+        "Top-right = top-left mirrored left to right; bottom-right = top-left turned half a turn.",
+        "So the pattern is mirrored both ways; bottom-left = top-left mirrored top to bottom.",
+        "Mirror the top-left quarter top to bottom: option (d).",
+        "Why not the others: (a) copied the top-left quarter without mirroring it; (b) copied the top-right quarter; (c) copied the bottom-right quarter."
+      ],
+      "formulaIds": [
+        "fm-mirror-f",
+        "fm-sc-pieces"
+      ],
+      "method": "Two mirrors: the bottom-left quarter is the top-left upside down in a mirror.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which quarter sits directly above the gap?"
+        },
+        {
+          "level": 2,
+          "text": "A level mirror swaps top and bottom and keeps left and right."
+        }
+      ],
+      "commonMistakes": [
+        "(a): copied the top-left quarter without mirroring it.",
+        "(b): copied the top-right quarter."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-012",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "arrow"
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 45
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 90
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 90
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 135
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 180
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 180
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 225
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 315
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 225
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 270
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 270
+              },
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: an arrow pointing up in the centre; a small dot at the top. 2: an arrow pointing up-right in the centre; a small dot at the top. 3: an arrow pointing right in the centre; a small dot at the top. Row 2: 1: a flag with its pole pointing right and the flag flying down in the centre; a small dot at the top. 2: a flag with its pole pointing down-right and the flag flying down-left in the centre; a small dot at the top. 3: a flag with its pole pointing down and the flag flying left in the centre; a small dot at the top. Row 3: 1: a half-disc with its round side down in the centre; a small dot at the top. 2: a half-disc with its round side down-left in the centre; a small dot at the top. 3: a question mark (the missing figure). Answer figures. (a): a half-disc with its round side up-left in the centre; a small dot at the top. (b): a half-disc with its round side down-left in the centre; a small dot at the top. (c): a half-disc with its round side left in the centre; a small dot at the top. (d): a half-disc with its round side left in the centre; a small dot in the top-right corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Along each row the big shape turns 45° clockwise while the dot at the top stays put (the arrow goes up, up-right, right). In row 3 the half-disc has its round side down, then down-left, so next left, with the dot still at the top: option (c).",
+      "solutionSteps": [
+        "Row 1: the arrow turns 45° clockwise each step; the dot never moves.",
+        "Row 3: round side down → down-left → left.",
+        "Round side left, dot at the top: option (c).",
+        "Why not the others: (a) turned the half-disc 90° from the middle figure instead of 45°; (b) copied the middle figure of row 3; (d) moved the dot; only the big shape turns."
+      ],
+      "formulaIds": [
+        "fm-row-f"
+      ],
+      "method": "Only the big shape turns; the dot stays.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does the dot move along a row?"
+        },
+        {
+          "level": 2,
+          "text": "How far does the big shape turn from one cell to the next?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): turned the half-disc 90° from the middle figure instead of 45°.",
+        "(b): copied the middle figure of row 3."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-013",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 90,
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 180,
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 90,
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 180,
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 90,
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "size": "l",
+                "rot": 90
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a large half-disc with its round side up in the centre. 2: a large striped half-disc with its round side right in the centre. 3: a large black half-disc with its round side down in the centre. Row 2: 1: a large black half-disc with its round side right in the centre. 2: a large half-disc with its round side down in the centre. 3: a large striped half-disc with its round side up in the centre. Row 3: 1: a large striped half-disc with its round side down in the centre. 2: a large black half-disc with its round side up in the centre. 3: a question mark (the missing figure). Answer figures. (a): a large striped half-disc with its round side right in the centre. (b): a large half-disc with its round side down in the centre. (c): a large half-disc with its round side up in the centre. (d): a large half-disc with its round side right in the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Every row has one half-disc with its round side up, one right and one down, and one white, one striped and one black. Row 3 has round sides down and up, so the missing one faces right; it has striped and black, so it is white: option (d).",
+      "solutionSteps": [
+        "Turns in row 3: down, up → the missing one faces right.",
+        "Shadings in row 3: striped, black → white.",
+        "White half-disc facing right: option (d).",
+        "Why not the others: (a) right way round, but row 3 already has a striped one; (b) right shading, but row 3 already has one with its round side down; (c) right shading, but row 3 already has one with its round side up."
+      ],
+      "formulaIds": [
+        "fm-three-f"
+      ],
+      "method": "Distribute the direction and the shading separately.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which way do the round sides face in row 1?"
+        },
+        {
+          "level": 2,
+          "text": "Which shading is row 3 missing?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): right way round, but row 3 already has a striped one.",
+        "(b): right shading, but row 3 already has one with its round side down."
+      ],
+      "tags": [],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-014",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "levelId": "figure-matrix-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which answer figure completes the pattern, filling the missing quarter (?)?",
+      "figure": {
+        "type": "figures",
+        "layout": "pattern",
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 225
+              },
+              {
+                "shape": "square",
+                "pos": "s",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "rot": 270
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "sw",
+                "size": "s",
+                "rot": 45
+              },
+              {
+                "shape": "square",
+                "pos": "n",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 225
+              },
+              {
+                "shape": "square",
+                "pos": "s",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "s",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 135
+              },
+              {
+                "shape": "square",
+                "pos": "e",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          }
+        ],
+        "caption": "The pattern with one quarter missing, and answer figures (a) to (d)",
+        "ariaSummary": "A square pattern in four quarters. top-left quarter: a small triangle pointing right in the bottom-right corner; a small dot in the top-right corner. top-right quarter: missing. bottom-left quarter: a small arrow pointing down-left in the top-right corner; a small black square at the bottom. bottom-right quarter: a small triangle pointing left in the top-left corner; a small dot in the bottom-left corner. Answer figures. (a): a small arrow pointing up-right in the bottom-left corner; a small black square at the top. (b): a small arrow pointing down-left in the top-right corner; a small black square at the bottom. (c): a small arrow pointing down-right in the top-left corner; a small black square at the bottom. (d): a small arrow pointing down-right in the top-left corner; a small black square at the right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The bottom-right quarter is the top-left one turned half a turn, so the pattern looks the same after a half turn. The missing top-right quarter is therefore the bottom-left quarter turned half a turn: the arrow, pointing down-left at the top-right of its quarter, ends up pointing up-right at the bottom-left, and the black square moves from the bottom to the top: option (a).",
+      "solutionSteps": [
+        "Top-left and bottom-right are each other turned 180°: a half-turn pattern.",
+        "Top-right = bottom-left turned 180°.",
+        "Turn the bottom-left quarter half a turn: option (a).",
+        "Why not the others: (b) copied the bottom-left quarter without turning it; (c) mirrored the bottom-left quarter instead of turning it half a turn; (d) turned a quarter turn too far."
+      ],
+      "formulaIds": [
+        "fm-turn-f",
+        "fm-sc-pieces"
+      ],
+      "method": "Opposite quarters are half turns of each other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Compare the top-left and bottom-right quarters."
+        },
+        {
+          "level": 2,
+          "text": "Which quarter is opposite the gap?"
+        }
+      ],
+      "commonMistakes": [
+        "(b): copied the bottom-left quarter without turning it.",
+        "(c): mirrored the bottom-left quarter instead of turning it half a turn."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-015",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square"
+              },
+              {
+                "shape": "square",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "square",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon"
+              },
+              {
+                "shape": "square",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "square"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "square"
+              },
+              {
+                "shape": "star",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "square"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "dot",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a circle in the centre; a small dot in the centre; a small triangle pointing up in the top-right corner. 2: a square in the centre; a small square in the centre; a small triangle pointing up in the bottom-right corner. 3: a hexagon in the centre; a small five-pointed star in the centre; a small triangle pointing up in the bottom-left corner. Row 2: 1: a square in the centre; a small five-pointed star in the centre; a small triangle pointing up in the bottom-right corner. 2: a hexagon in the centre; a small dot in the centre; a small triangle pointing up in the bottom-left corner. 3: a circle in the centre; a small square in the centre; a small triangle pointing up in the top-right corner. Row 3: 1: a hexagon in the centre; a small square in the centre; a small triangle pointing up in the bottom-left corner. 2: a circle in the centre; a small five-pointed star in the centre; a small triangle pointing up in the top-right corner. 3: a question mark (the missing figure). Answer figures. (a): a square in the centre; a small dot in the centre; a small triangle pointing up in the bottom-left corner. (b): a square in the centre; a small five-pointed star in the centre; a small triangle pointing up in the bottom-right corner. (c): a square in the centre; a small dot in the centre; a small triangle pointing up in the bottom-right corner. (d): a circle in the centre; a small dot in the centre; a small triangle pointing up in the bottom-right corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Three features, each once per row and column. Outer: circle, square, hexagon; row 3 has hexagon and circle, so a square. Inner: dot, square, star; row 3 has square and star, so a dot. The small triangle sits in the top-right, bottom-right or bottom-left corner; row 3 uses bottom-left and top-right, so bottom-right. Together: option (c).",
+      "solutionSteps": [
+        "Outer shape → square.",
+        "Inner shape → dot.",
+        "Corner of the small triangle → bottom-right.",
+        "A square with a dot inside and the triangle bottom-right: option (c).",
+        "Why not the others: (a) the small triangle is in a corner row 3 already uses; (b) row 3 already has a star inside; (d) row 3 already has a circle."
+      ],
+      "formulaIds": [
+        "fm-three-f",
+        "fm-sc-columns"
+      ],
+      "method": "One feature at a time, then the option with all three.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with the outer shapes of row 3."
+        },
+        {
+          "level": 2,
+          "text": "Then the inner shapes, then the corner where the little triangle sits."
+        }
+      ],
+      "commonMistakes": [
+        "(a): the small triangle is in a corner row 3 already uses.",
+        "(b): row 3 already has a star inside."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-016",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-overlay",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "line",
+                "pos": "n",
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "circle",
+                "pos": "w",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 315
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle",
+                "pos": "w",
+                "size": "s"
+              },
+              {
+                "shape": "line",
+                "pos": "s",
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s",
+                "fill": "full"
+              },
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "pos": "e",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "line",
+                "pos": "n",
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "line",
+                "pos": "s",
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 315
+              },
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "star",
+                "pos": "n",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a small horizontal line at the top; a small circle at the left. 2: a small arrow pointing up-left in the top-left corner; a small black square in the bottom-right corner. 3: a small five-pointed star at the top; a small dot in the bottom-left corner; a small triangle pointing up at the right. Row 2: 1: a small circle at the left; a small horizontal line at the bottom. 2: a small black square in the bottom-right corner; a small arrow pointing up-right in the top-right corner. 3: a small triangle pointing up at the right; a small dot in the bottom-right corner. Row 3: 1: a small horizontal line at the top; a small horizontal line at the bottom. 2: a small arrow pointing up-left in the top-left corner; a small arrow pointing up-right in the top-right corner. 3: a question mark (the missing figure). Answer figures. (a): a small five-pointed star at the top; a small dot in the bottom-left corner; a small dot in the bottom-right corner; a small triangle pointing up at the right. (b): a small five-pointed star at the top; a small dot in the bottom-left corner; a small dot in the bottom-right corner. (c): a small five-pointed star at the top; a small dot in the bottom-left corner. (d): a small five-pointed star at the top; a small dot in the top-left corner; a small dot in the bottom-right corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Here the rule runs down the columns: the bottom figure is the two above it laid on top of each other, shared parts cancelling. In column 1 the circle at the left is shared and disappears. In column 3 the triangle at the right is shared, so the bottom figure keeps the star (top) and both dots (bottom-left and bottom-right): option (b).",
+      "solutionSteps": [
+        "Column 1: line + circle, circle + line → the two lines; the circle cancels.",
+        "Column 3: star, dot, triangle on top; triangle and a dot in the middle.",
+        "The triangle cancels: star at the top, dots bottom-left and bottom-right: option (b).",
+        "Why not the others: (a) kept the triangle the two figures above share; common parts cancel; (c) dropped the dot that only the middle figure has; (d) the dot from the top figure is in the wrong corner."
+      ],
+      "formulaIds": [
+        "fm-overlay-f"
+      ],
+      "method": "Try columns when the rows show no rule.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Do the rows follow a rule? Try the columns."
+        },
+        {
+          "level": 2,
+          "text": "What do the top two figures of column 3 have in common?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): kept the triangle the two figures above share; common parts cancel.",
+        "(c): dropped the dot that only the middle figure has."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-017",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "n",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 90
+              },
+              {
+                "shape": "circle",
+                "pos": "e",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 180,
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle"
+              },
+              {
+                "shape": "square",
+                "pos": "sw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "rot": 90,
+                "fill": "full"
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "rot": 180
+              },
+              {
+                "shape": "square",
+                "pos": "ne",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 90
+              },
+              {
+                "shape": "circle",
+                "pos": "se",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 180
+              },
+              {
+                "shape": "circle",
+                "pos": "sw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 270,
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 90
+              },
+              {
+                "shape": "circle",
+                "pos": "se",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 180,
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a black flag with its pole pointing up and the flag flying right in the centre; a small circle at the top. 2: a flag with its pole pointing right and the flag flying down in the centre; a small black circle at the right. 3: a black flag with its pole pointing down and the flag flying left in the centre; a small circle at the bottom. Row 2: 1: a triangle pointing up in the centre; a small black square in the bottom-left corner. 2: a black triangle pointing right in the centre; a small square in the top-left corner. 3: a triangle pointing down in the centre; a small black square in the top-right corner. Row 3: 1: a black half-disc with its round side up in the centre; a small circle in the top-right corner. 2: a half-disc with its round side right in the centre; a small black circle in the bottom-right corner. 3: a question mark (the missing figure). Answer figures. (a): a half-disc with its round side down in the centre; a small black circle in the bottom-left corner. (b): a black half-disc with its round side left in the centre; a small circle in the top-left corner. (c): a half-disc with its round side right in the centre; a small black circle in the bottom-right corner. (d): a black half-disc with its round side down in the centre; a small circle in the bottom-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Along each row the whole figure turns a quarter turn clockwise and black and white swap. Row 3: a black half-disc facing up with a white circle top-right becomes a white half-disc facing right with a black circle bottom-right; one more step gives a black half-disc facing down with a white circle bottom-left: option (d).",
+      "solutionSteps": [
+        "Row 1: the flag turns 90° clockwise and its shading swaps each step; so does the small circle, which also moves round.",
+        "Row 3, middle: white half-disc facing right, black circle bottom-right.",
+        "Next: black half-disc facing down, white circle bottom-left: option (d).",
+        "Why not the others: (a) turned correctly, but black and white were not swapped back; (b) turned a quarter turn too far; (c) copied the middle figure of row 3."
+      ],
+      "formulaIds": [
+        "fm-row-f"
+      ],
+      "method": "Two changes each step: a quarter turn and a shade swap.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Look at the shading of the flag along row 1."
+        },
+        {
+          "level": 2,
+          "text": "The figure also turns: where does the small circle go?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): turned correctly, but black and white were not swapped back.",
+        "(b): turned a quarter turn too far."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-018",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-pattern",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure completes the pattern, filling the missing quarter (?)?",
+      "figure": {
+        "type": "figures",
+        "layout": "pattern",
+        "cells": [
+          {
+            "missing": true
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 135
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "e",
+                "size": "s",
+                "rot": 90,
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 315
+              },
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "w",
+                "size": "s",
+                "rot": 270,
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 225
+              },
+              {
+                "shape": "dot",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s",
+                "rot": 180,
+                "fill": "full"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 135
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "e",
+                "size": "s",
+                "rot": 90,
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 45
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "n",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 225,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "w",
+                "size": "s",
+                "rot": 270,
+                "fill": "full",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "s",
+                "rot": 225
+              },
+              {
+                "shape": "dot",
+                "pos": "nw",
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s",
+                "rot": 180,
+                "fill": "full"
+              }
+            ]
+          }
+        ],
+        "caption": "The pattern with one quarter missing, and answer figures (a) to (d)",
+        "ariaSummary": "A square pattern in four quarters. top-left quarter: missing. top-right quarter: a small flag with its pole pointing down-right and the flag flying down-left in the centre; a small dot in the bottom-left corner; a small black triangle pointing right at the right. bottom-left quarter: a small flag with its pole pointing up-left and the flag flying up-right in the centre; a small dot in the top-right corner; a small black triangle pointing left at the left. bottom-right quarter: a small flag with its pole pointing down-left and the flag flying up-left in the centre; a small dot in the top-left corner; a small black triangle pointing down at the bottom. Answer figures. (a): a small flag with its pole pointing down-right and the flag flying down-left in the centre; a small dot in the bottom-left corner; a small black triangle pointing right at the right. (b): a small flag with its pole pointing up-right and the flag flying down-right in the centre; a small dot in the bottom-right corner; a small black triangle pointing up at the top. (c): a small flag with its pole pointing down-left and the flag flying down-right in the centre; a small dot in the bottom-right corner; a small black triangle pointing left at the left. (d): a small flag with its pole pointing down-left and the flag flying up-left in the centre; a small dot in the top-left corner; a small black triangle pointing down at the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Each quarter, going clockwise, is the one before it turned a quarter turn clockwise (top-right → bottom-right → bottom-left). So the missing top-left quarter is the bottom-left quarter turned a quarter turn clockwise: the black triangle goes to the top pointing up, the dot to the bottom-right corner, and the small flag tilts up-right: option (b).",
+      "solutionSteps": [
+        "Top-right turned 90° clockwise gives bottom-right; bottom-right gives bottom-left.",
+        "So top-left = bottom-left turned 90° clockwise.",
+        "Turning it: triangle at the top, dot bottom-right, flag tilted up-right: option (b).",
+        "Why not the others: (a) copied the top-right quarter; (c) the mirror image of the right quarter in its diagonal; (d) turned half a turn too far."
+      ],
+      "formulaIds": [
+        "fm-turn-f",
+        "fm-sc-pieces"
+      ],
+      "method": "Turn the quarter before the gap going clockwise.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which quarter comes just before the top-left one, going clockwise?"
+        },
+        {
+          "level": 2,
+          "text": "Turn the bottom-left quarter a quarter turn clockwise."
+        }
+      ],
+      "commonMistakes": [
+        "(a): copied the top-right quarter.",
+        "(c): the mirror image of the right quarter in its diagonal."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-019",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "triangle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "star"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "star"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "star"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "triangle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "triangle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "star"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "circle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a triangle pointing up in the centre; a small dot at the bottom. 2: a circle in the centre; two small dots in a row at the bottom. 3: a five-pointed star in the centre; three small dots in a row at the bottom. Row 2: 1: a five-pointed star in the centre; two small dots in a row at the bottom. 2: a triangle pointing up in the centre; three small dots in a row at the bottom. 3: a circle in the centre; a small dot at the bottom. Row 3: 1: a circle in the centre; three small dots in a row at the bottom. 2: a five-pointed star in the centre; a small dot at the bottom. 3: a question mark (the missing figure). Answer figures. (a): a triangle pointing up in the centre; two small dots in a row at the bottom. (b): a triangle pointing up in the centre; three small dots in a row at the bottom. (c): a five-pointed star in the centre; two small dots in a row at the bottom. (d): a circle in the centre; a small dot at the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Shapes: triangle, circle and star once in every row; row 3 has a circle and a star, so a triangle. Dots: 1, 2 and 3 once in every row; row 3 has 3 and 1, so 2. A triangle with two dots: option (a).",
+      "solutionSteps": [
+        "Shapes in row 3: circle, star → triangle.",
+        "Dots in row 3: 3, 1 → 2.",
+        "Triangle with two dots: option (a).",
+        "Why not the others: (b) row 3 already has three dots; (c) row 3 already has a star; (d) copied a figure from row 2."
+      ],
+      "formulaIds": [
+        "fm-three-f",
+        "fm-sc-columns"
+      ],
+      "method": "Shape and count distributed separately.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which shape is missing from row 3?"
+        },
+        {
+          "level": 2,
+          "text": "How many dots are in the other cells of row 3?"
+        }
+      ],
+      "commonMistakes": [
+        "(b): row 3 already has three dots.",
+        "(c): row 3 already has a star."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-020",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-rows",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "triangle"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "pentagon"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "fill": "hatch"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "pentagon",
+                "fill": "hatch"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "hexagon",
+                "fill": "hatch"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "triangle",
+                "fill": "full"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "square",
+                "fill": "full"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "missing": true
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "fill": "full"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "fill": "hatch"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "pentagon",
+                "fill": "full"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "hexagon",
+                "fill": "full"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 4
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: a triangle pointing up in the centre; a small dot at the bottom. 2: a square in the centre; two small dots in a row at the bottom. 3: a pentagon in the centre; three small dots in a row at the bottom. Row 2: 1: a striped square in the centre; two small dots in a row at the bottom. 2: a striped pentagon in the centre; three small dots in a row at the bottom. 3: a striped hexagon in the centre; four small dots in a row at the bottom. Row 3: 1: a black triangle pointing up in the centre; two small dots in a row at the bottom. 2: a black square in the centre; three small dots in a row at the bottom. 3: a question mark (the missing figure). Answer figures. (a): a black pentagon in the centre; three small dots in a row at the bottom. (b): a striped pentagon in the centre; four small dots in a row at the bottom. (c): a black pentagon in the centre; four small dots in a row at the bottom. (d): a black hexagon in the centre; four small dots in a row at the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Along each row the shape gains a side and one dot is added, while the shading stays: row 1 goes triangle, square, pentagon with 1, 2, 3 dots. Row 3 is black: a triangle with 2 dots, a square with 3, so next a black pentagon with 4 dots: option (c).",
+      "solutionSteps": [
+        "Each step: one more side, one more dot; shading kept.",
+        "Row 3: black triangle (2 dots), black square (3 dots).",
+        "Black pentagon with 4 dots: option (c).",
+        "Why not the others: (a) added a side but no dot; (b) the striped shading belongs to row 2; (d) added two sides."
+      ],
+      "formulaIds": [
+        "fm-row-f"
+      ],
+      "method": "Two changes each step; the shading belongs to the row.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count sides and dots along row 1."
+        },
+        {
+          "level": 2,
+          "text": "What shading does row 3 use?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): added a side but no dot.",
+        "(b): the striped shading belongs to row 2."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-matrix-q-021",
+      "topicId": "figure-matrix",
+      "conceptId": "fm-three",
+      "levelId": "figure-matrix-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Which answer figure fits the missing cell (?) of the matrix?",
+      "figure": {
+        "type": "figures",
+        "layout": "matrix",
+        "cols": 3,
+        "cells": [
+          {
+            "parts": [
+              {
+                "shape": "arrow"
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 90
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 180
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 90
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "missing": true
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow"
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 180
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "hatch"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow"
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 90
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 180
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 90
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 270
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 180
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The matrix and answer figures (a) to (d)",
+        "ariaSummary": "Row 1: 1: an arrow pointing up in the centre; a small square in the top-left corner. 2: an arrow pointing right in the centre; a small striped square in the top-left corner. 3: an arrow pointing down in the centre; a small black square in the top-left corner. Row 2: 1: an arrow pointing right in the centre; a small black square in the top-left corner. 2: a question mark (the missing figure). 3: an arrow pointing up in the centre; a small striped square in the top-left corner. Row 3: 1: an arrow pointing down in the centre; a small striped square in the top-left corner. 2: an arrow pointing up in the centre; a small black square in the top-left corner. 3: an arrow pointing right in the centre; a small square in the top-left corner. Answer figures. (a): an arrow pointing down in the centre; a small black square in the top-left corner. (b): an arrow pointing right in the centre; a small square in the top-left corner. (c): an arrow pointing left in the centre; a small square in the top-left corner. (d): an arrow pointing down in the centre; a small square in the top-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The arrows point up, right and down once in every row and column, and the small squares are white, striped and black once each. The hidden cell is in the middle row, which has an arrow pointing right and one pointing up, so this one points down; the middle row has a black and a striped square, so this one is white. Column 2 agrees (arrows right and up; squares striped and black): option (d).",
+      "solutionSteps": [
+        "Middle row arrows: right, up → down.",
+        "Middle row squares: black, striped → white.",
+        "Column 2 has the same missing values: an arrow down with a white square: option (d).",
+        "Why not the others: (a) right arrow, but the middle row already has a black square; (b) the middle row already has an arrow pointing right; (c) no arrow in the matrix points left; they point up, right and down."
+      ],
+      "formulaIds": [
+        "fm-three-f",
+        "fm-sc-columns"
+      ],
+      "method": "Use the row and confirm with the column.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The hidden cell is in the middle: use row 2 and column 2."
+        },
+        {
+          "level": 2,
+          "text": "Which direction and which shading has row 2 not used?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): right arrow, but the middle row already has a black square.",
+        "(b): the middle row already has an arrow pointing right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}
