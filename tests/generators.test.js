@@ -300,11 +300,12 @@ describe('integration with the learning engine', () => {
 });
 
 describe('fixed option order', () => {
-  it('keeps standard choices in their standard order (quantity and x-y comparison, data sufficiency (quant and reasoning), number of solutions, reasoning verdicts and signs)', () => {
+  it('keeps standard choices in their standard order (quantity and x-y comparison, data sufficiency (quant and reasoning), number of solutions, reasoning verdicts (syllogisms and statements) and signs)', () => {
     const fixed = getTemplates().filter((t) => t.optionOrder);
     expect(fixed.map((t) => t.id).sort()).toEqual([
       'ap-adv-qc-compare',
       'ap-adv-qc-unknown',
+      'cv-gen-diagram',
       'dsq-options-value-x',
       'dsq-strategy-divisible',
       'iq-gen-coded',
@@ -317,6 +318,9 @@ describe('fixed option order', () => {
       'qc-squares-roots',
       'qc-two-general',
       'qc-two-monic',
+      'qtc-gen-many-values',
+      'qtc-gen-stated',
+      'qtc-gen-two-problems',
       'qty-interest',
       'qty-roots',
       'qty-train-speed',
@@ -330,6 +334,9 @@ describe('fixed option order', () => {
       'rds-gen-yes-no',
       'se-check-pair-status',
       'se-special-count',
+      'str-gen-action',
+      'str-gen-argument',
+      'str-gen-assumption',
       'sy-gen-definite',
       'sy-gen-either',
       'sy-gen-only-few',

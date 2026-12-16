@@ -5,7 +5,8 @@
  * Angles, Triangles, Quadrilaterals, Polygons, Circles); `type: 'venn'` draws
  * two- or three-set Venn diagrams (components/venn.js); `type: 'solid'` draws
  * 3D solids and stacks of them (components/solid.js, geometry in
- * utils/solidGeometry.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * utils/solidGeometry.js); `type: 'classes'` draws Venn diagrams of classes,
+ * nested, overlapping or apart (components/classesFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -27,6 +28,7 @@ import { renderVenn } from './venn.js';
 import { renderSolid } from './solid.js';
 import { renderClock, renderNumberLine } from './clockFigure.js';
 import { renderDice, renderPaper } from './reasoningFigures.js';
+import { renderClasses } from './classesFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -326,6 +328,7 @@ export function figureWidget(figure) {
     figure.type === 'numberline' ? renderNumberLine(figure) :
     figure.type === 'dice' ? renderDice(figure) :
     figure.type === 'paper' ? renderPaper(figure) :
+    figure.type === 'classes' ? renderClasses(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

@@ -526,6 +526,14 @@ export const SIMULATION_META = [
     taskIds: ['less', 'shared', 'overlap']
   },
   // --- end of moreTopics.js ---
+  // quantityComparison.js
+  {
+    id: 'quantity-lines',
+    topicId: 'quantity-comparison',
+    title: 'Every value of Quantity I against every value of Quantity II',
+    summary: 'Quantity I is a quadratic whose two roots you set; Quantity II is one number, or the two values of y² = k². Both sit on one scale, and the answer follows from how the two sets of values lie: apart, touching at one end, or overlapping.',
+    taskIds: ['touch', 'between', 'plus-minus', 'equal']
+  },
   // Logical reasoning (reasoning.js), in the order of reasoningSims.
   {
     id: 'seating-clues',
@@ -731,6 +739,38 @@ export const SIMULATION_META = [
     taskIds: ['one-alone', 'together', 'each', 'never']
   },
   // --- end of the last reasoning topics ---
+  // reasoningArgument.js (critical reasoning)
+  {
+    id: 'argument-gap',
+    topicId: 'critical-reasoning',
+    title: 'Mind the gap: what moves an argument',
+    summary: 'Map a short argument as premises, gap and conclusion, then try five statements against it. Watch how far each one moves the argument, whether it answers the question asked or falls into a classic trap, and use the negation test: only the assumption the argument needs, turned false, breaks it.',
+    taskIds: ['close-gap', 'other-cause', 'negation', 'opposite']
+  },
+  // statementReasoning.js
+  {
+    id: 'statement-tests',
+    topicId: 'statement-reasoning',
+    title: 'Put each statement through its tests',
+    summary: 'Choose a family (assumption, conclusion, course of action, argument, or cause and effect), pick two candidates as I and II, and watch each one go through that family\'s tests. The answer, Only I, Only II, Both or Neither, is built from the two separate verdicts.',
+    taskIds: ['both-implicit', 'only-extreme', 'opposite-strong', 'common-cause']
+  },
+  // reasoningSelections.js
+  {
+    id: 'committee-picker',
+    topicId: 'selections-groupings',
+    title: 'Pick a committee, watch the conditions',
+    summary: 'Choose four of seven people for a committee. Each condition is shown as its arrow and contrapositive and turns red the moment your pick breaks it. A count shows how many committees keep every condition, how many still contain everyone you picked, and who is in every valid committee or in none.',
+    taskIds: ['valid', 'no-elan', 'one-broken', 'dinesh']
+  },
+  // classVenn.js
+  {
+    id: 'class-arranger',
+    topicId: 'class-venn',
+    title: 'Three classes, three pairs, one picture',
+    summary: 'Choose three classes and set how each pair sits: overlapping, one inside the other, or apart. The circles redraw to match (or the app tells you no picture can do it), and each pair is checked against the real classes.',
+    taskIds: ['true-dwm', 'impossible', 'common-part', 'numbers']
+  }
 ];
 
 const byId = new Map(SIMULATION_META.map((meta) => [meta.id, meta]));

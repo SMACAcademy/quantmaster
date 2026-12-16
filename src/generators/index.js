@@ -37,6 +37,7 @@ import { dataInterpretationTemplates } from './templates/dataInterpretation.js';
 import { trigonometryTemplates } from './templates/trigonometry.js';
 import { heightsTemplates } from './templates/heights.js';
 import { quadComparisonTemplates } from './templates/quadComparison.js';
+import { quantityComparisonTemplates } from './templates/quantityComparison.js';
 import { diMixedTemplates } from './templates/diMixed.js';
 import { moreAlgebraTemplates } from './templates/moreAlgebra.js';
 import { moreArithmeticTemplates } from './templates/moreArithmetic.js';
@@ -77,6 +78,10 @@ import { seriesTemplates } from './templates/reasoningSeries.js';
 import { operationsTemplates } from './templates/reasoningOperations.js';
 import { machineTemplates } from './templates/reasoningMachine.js';
 import { sufficiencyTemplates } from './templates/reasoningSufficiency.js';
+import { criticalReasoningTemplates } from './templates/criticalReasoning.js';
+import { statementTemplates } from './templates/statementReasoning.js';
+import { SELECTION_SETS, selectionTemplates } from './templates/reasoningSelections.js';
+import { classVennTemplates } from './templates/classVenn.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -106,6 +111,8 @@ const TEMPLATES = [
   ...trigonometryTemplates,
   ...heightsTemplates,
   ...quadComparisonTemplates,
+  // Quantity I vs Quantity II word problems (quantity-comparison).
+  ...quantityComparisonTemplates,
   ...diMixedTemplates,
   ...moreAlgebraTemplates,
   ...moreArithmeticTemplates,
@@ -151,6 +158,13 @@ const TEMPLATES = [
   ...operationsTemplates,
   ...machineTemplates,
   ...sufficiencyTemplates,
+  // Critical reasoning: a curated bank of arguments whose statements have fixed roles.
+  ...criticalReasoningTemplates,
+  ...statementTemplates,
+  // Selections and groupings (a committee set included).
+  ...selectionTemplates,
+  // Venn diagrams of classes.
+  ...classVennTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
@@ -160,7 +174,7 @@ const TEMPLATES = [
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };

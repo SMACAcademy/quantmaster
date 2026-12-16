@@ -1379,6 +1379,51 @@ kbd {
   fill: var(--accent);
 }
 
+/* Venn diagrams of classes (components/classesFigure.js) */
+.classes-universe {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 1.5;
+}
+.classes-circle {
+  stroke-width: 2;
+  fill-opacity: 0.12;
+}
+.classes-circle--1 {
+  stroke: var(--cat-reasoning);
+  fill: var(--cat-reasoning);
+}
+.classes-circle--2 {
+  stroke: var(--cat-combinatorics);
+  fill: var(--cat-combinatorics);
+}
+.classes-circle--3 {
+  stroke: var(--cat-geometry);
+  fill: var(--cat-geometry);
+}
+.classes-circle--plain {
+  stroke: var(--fg);
+  fill: var(--fg);
+  fill-opacity: 0.04;
+}
+.classes-name {
+  fill: var(--fg);
+  font-weight: 600;
+}
+.classes-value {
+  fill: var(--fg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.classes-value--unknown {
+  fill: var(--accent);
+}
+.classes-label {
+  fill: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 /* ---------------- Hints ---------------- */
 .hint-panel {
   display: flex;
@@ -5485,6 +5530,103 @@ button.mock-dot {
 }
 /* --- end sufficiency --- */
 
+/* ---------------- Statement reasoning (verdicts) ---------------- */
+.verdicts {
+  display: grid;
+  gap: var(--sp-2);
+}
+.verdicts__rule,
+.verdicts__statement,
+.verdicts__answer {
+  margin: 0;
+}
+.verdicts__rule {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.verdicts__statement {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--cat-reasoning);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--cat-reasoning) 8%, transparent);
+  color: var(--fg);
+}
+.verdicts__head,
+.verdicts__label {
+  font-weight: 700;
+}
+.verdicts__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-2);
+}
+.verdicts__card {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+.verdicts__card.is-ok {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 8%, var(--bg-elevated));
+}
+.verdicts__item {
+  margin: 0;
+  color: var(--fg);
+}
+.verdicts__checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+.verdicts__check {
+  color: var(--fg-muted);
+}
+.verdicts__mark {
+  display: inline-block;
+  width: 1.2em;
+  font-weight: 700;
+}
+.verdicts__check.is-neutral .verdicts__mark {
+  color: var(--cat-reasoning);
+}
+.verdicts__check.is-pass .verdicts__mark {
+  color: var(--success);
+}
+.verdicts__check.is-fail .verdicts__mark,
+.verdicts__check.is-fail .verdicts__test {
+  color: var(--danger);
+}
+.verdicts__verdict {
+  margin: 0;
+  font-weight: 700;
+  color: var(--fg);
+}
+.verdicts__card.is-not .verdicts__verdict {
+  color: var(--fg-muted);
+}
+.verdicts__answer {
+  justify-self: start;
+  padding: 1px var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--cat-reasoning) 18%, var(--bg-elevated));
+  color: var(--fg);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdicts__card {
+    transition: none;
+  }
+}
+/* --- end statement reasoning --- */
+
 /* ---------- study plan ---------- */
 .plan-card__head {
   display: flex;
@@ -5553,3 +5695,207 @@ button.mock-dot {
   font-size: var(--text-sm);
 }
 .mock__palette-section.is-locked { opacity: 0.6; }
+
+/* ---------------- Critical reasoning: the argument map (argument) ---------------- */
+.arg-fig {
+  display: grid;
+  gap: var(--sp-3);
+}
+.arg-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--fg);
+}
+.arg-map {
+  display: grid;
+  gap: var(--sp-2);
+}
+.arg-box,
+.arg-bridge,
+.arg-card {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+.arg-box--premise {
+  border-left: 4px solid var(--cat-reasoning);
+}
+.arg-box--conclusion {
+  border-left: 4px solid var(--accent);
+  font-weight: 600;
+}
+.arg-bridge {
+  border: 2px dashed var(--border-strong);
+  background: transparent;
+  color: var(--fg-muted);
+  margin: 0 var(--sp-4);
+}
+.arg-box__label {
+  display: block;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.arg-box__list {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
+.arg-box__text,
+.arg-bridge__text {
+  margin: 4px 0 0;
+}
+.arg-card.is-up {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--bg-elevated));
+}
+.arg-card.is-down {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--bg-elevated));
+}
+.arg-card.is-negated .arg-box__text {
+  font-style: italic;
+}
+.arg-meter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  font-size: var(--text-xs, 0.75rem);
+  text-align: center;
+}
+.arg-meter__step {
+  padding: 6px 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--fg-subtle);
+}
+.arg-meter__step.is-on {
+  color: var(--fg);
+  font-weight: 700;
+  outline: 2px solid var(--fg-muted);
+}
+.arg-meter__step.is-down.is-on {
+  background: color-mix(in srgb, var(--danger) 28%, var(--bg-elevated));
+  outline-color: var(--danger);
+}
+.arg-meter__step.is-up.is-on {
+  background: color-mix(in srgb, var(--success) 28%, var(--bg-elevated));
+  outline-color: var(--success);
+}
+.arg-meter__step.is-level.is-on {
+  background: color-mix(in srgb, var(--cat-reasoning) 18%, var(--bg-elevated));
+}
+.arg-verdict {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.arg-verdict.is-best {
+  color: var(--fg);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arg-card,
+  .arg-meter__step {
+    transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+  }
+}
+/* --- end argument --- */
+/* ---------- Selections and groupings: the committee picker (reasoningPlotsSelections.js) ---------- */
+.sel-fig {
+  display: grid;
+  gap: var(--sp-3);
+}
+.sel-row__title {
+  font-weight: 700;
+  color: var(--fg-muted);
+  margin-bottom: var(--sp-1);
+}
+.sel-row__empty {
+  margin: 0;
+  color: var(--fg-subtle);
+}
+.sel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sel-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
+}
+.sel-chip.is-chosen {
+  border-color: var(--cat-reasoning);
+  background: color-mix(in srgb, var(--cat-reasoning) 16%, var(--bg-elevated));
+  color: var(--fg);
+}
+.sel-chip__name {
+  font-weight: 700;
+}
+.sel-chip__tag {
+  font-size: 0.8em;
+  color: var(--fg-subtle);
+}
+.sel-chip__mark {
+  font-size: 0.85em;
+}
+.sel-chip.is-always .sel-chip__mark {
+  color: var(--success);
+}
+.sel-chip.is-never .sel-chip__mark {
+  color: var(--danger);
+}
+.sel-conditions {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--sp-2);
+}
+.sel-condition {
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: 6px;
+  border-left: 3px solid var(--success);
+  background: var(--success-soft);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.sel-condition.is-broken {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.sel-condition__text {
+  display: block;
+}
+.sel-condition__arrows {
+  display: block;
+  font-size: 0.85em;
+  color: var(--fg-muted);
+}
+.sel-condition__state {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--success);
+}
+.sel-condition.is-broken .sel-condition__state {
+  color: var(--danger);
+}
+.sel-counts {
+  margin: 0;
+  color: var(--fg-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sel-condition {
+    transition: none;
+  }
+}

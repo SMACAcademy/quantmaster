@@ -13,7 +13,7 @@
  * - types whose options have a natural order (true/false, assertion-reason,
  *   error spotting, estimates);
  * - standard answer formats (data sufficiency, "Only conclusion I follows",
- *   x > y comparisons, Quantity A/B), and any question whose solution names an
+ *   x > y comparisons, Quantity A/B and Quantity I/II), and any question whose solution names an
  *   option by its letter.
  * "None of these" style options stay at the end.
  */
@@ -31,7 +31,7 @@ const SHUFFLED_TYPES = new Set([
 
 /** Options from a standard exam format, whose order is part of the format. */
 const FIXED_FORMAT =
-  /\bstatements?\b.*\b(sufficient|alone|together)\b|\bconclusions?\b|\bfollows?\b|^\s*x\s*[<>=≤≥]\s*y\b|relationship cannot|^\s*quantity [ab]\b|^\s*the two quantities/i;
+  /\bstatements?\b.*\b(sufficient|alone|together)\b|\bconclusions?\b|\bfollows?\b|^\s*x\s*[<>=≤≥]\s*y\b|relationship cannot|^\s*quantity (?:[ab]|i{1,2})\b|^\s*the two quantities/i;
 
 /** Options that belong at the end of the list. */
 const ANCHOR =

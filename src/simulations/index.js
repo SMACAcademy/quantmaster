@@ -25,6 +25,7 @@ import { dataSims } from './dataInterpretation.js';
 import { geometrySims } from './geometry.js';
 import { numberMethodSims } from './numberMethods.js';
 import { moreTopicSims } from './moreTopics.js';
+import { quantityComparisonSims } from './quantityComparison.js';
 import { reasoningSims } from './reasoning.js';
 import { reciprocalSims } from './reciprocals.js';
 import { trigWaveSims } from './trigWaves.js';
@@ -35,10 +36,14 @@ import { catTopicSims } from './catTopics.js';
 import { reasoningMoreSims } from './reasoningMore.js';
 import { taxSims } from './taxes.js';
 import { tournamentSims } from './reasoningTournament.js';
+import { classVennSims } from './classVenn.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
 import { sufficiencySims } from './reasoningSufficiency.js';
+import { argumentSims } from './reasoningArgument.js';
+import { statementSims } from './statementReasoning.js';
+import { selectionSims } from './reasoningSelections.js';
 
 export const SIMULATIONS = [
   // Arithmetic
@@ -86,6 +91,8 @@ export const SIMULATIONS = [
   ...numberMethodSims,
   // Simplification, approximation, counting, sets, caselets, radar charts, races, wages and quadratic comparison (moreTopics.js). Their meta.js entries keep this order.
   ...moreTopicSims,
+  // Quantity I vs Quantity II (quantityComparison.js). Its meta.js entry follows compare-roots.
+  ...quantityComparisonSims,
   // Logical reasoning (reasoning.js). Their meta.js entries keep this order.
   ...reasoningSims,
   // Batch 4: x + 1/x, a sin θ + b cos θ, frustums, two circles, grouped data (one file each). Their meta.js entries keep this order.
@@ -106,7 +113,15 @@ export const SIMULATIONS = [
   ...seriesSims,
   ...operationsSims,
   ...machineSims,
-  ...sufficiencySims
+  ...sufficiencySims,
+  // Critical reasoning (reasoningArgument.js).
+  ...argumentSims,
+  // Statement reasoning (statementReasoning.js).
+  ...statementSims,
+  // Selections and groupings (reasoningSelections.js). Its meta.js entry keeps this order.
+  ...selectionSims,
+  // Venn diagrams of classes (classVenn.js).
+  ...classVennSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));
