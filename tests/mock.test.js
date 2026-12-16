@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { MOCK_PATTERNS, getPattern, maxScore, questionCount } from '../src/mock/patterns.js';
 import { EXAM_TYPES, advise, analyseAttempt, assemblePaper, counts, finishAttempt, goTo, marksFor, paletteState, setResponse, startAttempt, toggleMark } from '../src/mock/mockEngine.js';
 import { bestMock, mockHistory, recordMock } from '../src/mock/history.js';
-import { buildPaper } from '../src/views/MockTestsView.js';
+import { buildPaper } from '../src/mock/startMock.js';
 import { topicRepository } from '../src/repositories/contentRepository.js';
 import { resetProgress } from '../src/repositories/progressRepository.js';
 

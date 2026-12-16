@@ -7,6 +7,41 @@ import { solutionPanel } from '../components/SolutionPanel.js';
 import { describeCorrectAnswer } from '../services/quizEngine.js';
 import { topicRepository } from '../repositories/contentRepository.js';
 import { getMockResult } from '../mock/history.js';
+import { setActiveSession } from '../app/state.js';
+import { createSession } from '../services/quizEngine.js';
+import { buildSmartSession } from '../services/sessionBuilder.js';
+import { withAllContent } from '../services/contentGate.js';
+import { startPattern } from '../mock/startMock.js';
+import { getExamChoice } from '../services/planService.js';
+
+/** Topics answered worst in this paper (under 60% of their questions right), worst first. */
+export function weakTopics(analysis, limit = 3) {
+  return analysis.topics
+    .filter((t) => t.correct / t.count < 0.6)
+    .sort((p, q) => p.correct / p.count - q.correct / q.count || q.count - p.count)
+    .slice(0, limit)
+    .map((t) => t.key);
+}
+
+/** The paper's wrong and unanswered questions, to try again untimed with solutions. */
+export function retrySession(pattern, analysis) {
+  const questions = analysis.rows.filter((r) => r.status !== 'correct').map((r) => r.question);
+  if (!questions.length) return null;
+  return createSession({
+    questions,
+    mode: 'practice',
+    title: 'Retry: questions missed',
+    subtitle: `${pattern.name} · ${questions.length} questions, with hints and solutions`,
+    source: { type: 'mock-retry', patternId: pattern.id },
+    returnTo: '/mock'
+  });
+}
+
+function start(session) {
+  if (!session) return;
+  setActiveSession(session);
+  navigate('/quiz');
+}
 
 const seconds = (ms) => `${Math.round(ms / 1000)}s`;
 const minutes = (ms) => {
@@ -60,6 +95,7 @@ export function MockResultView(ctx = {}) {
       statTile(seconds(a.averageMs), `Per answer (budget ${seconds(a.budgetMs)})`)
     ]),
     el('div.card.mock-advice', {}, [el('h2', { text: 'What to change next time' }), el('ul', {}, a.advice.map((line) => el('li', { text: line })))]),
+    nextSteps(pattern, a, topicName),
     el('section.section', {}, [
       sectionHead('By section'),
       dataTable({
@@ -106,4 +142,28 @@ export function MockResultView(ctx = {}) {
     ])
   ]);
   return { element, title: 'Mock test analysis' };
+}
+
+/** What to do with this result: retry what went wrong, practise weak topics, take it again. */
+function nextSteps(pattern, a, topicName) {
+  const missed = a.rows.filter((r) => r.status !== 'correct').length;
+  const weak = weakTopics(a);
+  const diagnosticOfMyExam = pattern.subject === 'diagnostic' && getExamChoice().exam?.id === pattern.examId;
+  return el('section.section', {}, [
+    sectionHead('Next steps'),
+    el('div.row.row--wrap', { style: { gap: '10px' } }, [
+      missed
+        ? button(`Retry the ${missed} missed`, { variant: 'primary', iconName: 'refresh', onClick: () => start(retrySession(pattern, a)) })
+        : null,
+      ...weak.map((topicId) =>
+        button(`Practise ${topicName(topicId)}`, {
+          variant: 'soft',
+          iconName: 'target',
+          onClick: withAllContent(() => start(buildSmartSession({ topicId })))
+        })
+      ),
+      button('Take this test again', { variant: 'ghost', iconName: 'clock', onClick: () => startPattern(pattern) }),
+      diagnosticOfMyExam ? linkButton('Back to your plan', '/plan', { variant: 'ghost', iconName: 'calendar' }) : null
+    ])
+  ]);
 }

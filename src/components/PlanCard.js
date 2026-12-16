@@ -2,35 +2,23 @@
 
 import { el } from '../utils/dom.js';
 import { plural } from '../utils/format.js';
-import { navigate } from '../app/router.js';
-import { setActiveSession } from '../app/state.js';
 import { actionTile, badge, linkButton } from './ui.js';
-import { buildExamSession } from '../services/sessionBuilder.js';
-import { withAllContent } from '../services/contentGate.js';
+import { diagnosticPattern, getPattern, sectionPattern } from '../mock/patterns.js';
+import { startPattern } from '../mock/startMock.js';
 import { formatDay } from '../plan/studyPlan.js';
 
-const TASK_ICONS = { topic: 'book', revise: 'cards', mistakes: 'alert', mock: 'clock', section: 'target' };
+const TASK_ICONS = { diagnostic: 'clock', topic: 'book', revise: 'cards', mistakes: 'alert', mock: 'clock', section: 'target' };
 const TASK_ROUTES = { revise: '/revise', mistakes: '/mistakes', mock: '/mock' };
-
-/** Start a timed test on one exam section, at the paper's own pace. */
-export function startSectionTest(section) {
-  const session = buildExamSession({
-    topicIds: section.topics,
-    count: section.count,
-    secondsPerQuestion: section.secondsPerQuestion
-  });
-  if (!session) return;
-  session.title = `Sectional test: ${section.label}`;
-  session.returnTo = '/plan';
-  setActiveSession(session);
-  navigate('/quiz');
-}
 
 export function planTaskTile(task) {
   const common = { title: task.label, description: task.detail || null, iconName: TASK_ICONS[task.kind] || 'target' };
   if (task.kind === 'topic') return actionTile({ ...common, href: `/topics/${task.topicId}` });
   if (task.kind === 'section') {
-    return actionTile({ ...common, tone: 'challenge', onClick: withAllContent(() => startSectionTest(task.section)) });
+    const { patternId, index } = task.section;
+    return actionTile({ ...common, tone: 'challenge', onClick: () => startPattern(sectionPattern(getPattern(patternId), index)) });
+  }
+  if (task.kind === 'diagnostic') {
+    return actionTile({ ...common, tone: 'challenge', onClick: () => startPattern(diagnosticPattern(task.examId)) });
   }
   return actionTile({ ...common, href: TASK_ROUTES[task.kind] || '/practice' });
 }

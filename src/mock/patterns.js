@@ -175,6 +175,86 @@ export const MOCK_PATTERNS = [
   }
 ];
 
-export const getPattern = (id) => MOCK_PATTERNS.find((pattern) => pattern.id === id) || null;
+/** The papers of each exam a learner can plan for (see src/plan/exams.js). */
+export const EXAM_PAPERS = {
+  bank: { short: 'Bank', patterns: ['bank-prelims', 'bank-prelims-reasoning'] },
+  ssc: { short: 'SSC CGL', patterns: ['ssc-cgl', 'ssc-cgl-reasoning'] },
+  cat: { short: 'CAT', patterns: ['cat-qa'] },
+  campus: { short: 'Placements', patterns: ['campus', 'campus-reasoning'] }
+};
+
+const basePattern = (id) => MOCK_PATTERNS.find((pattern) => pattern.id === id) || null;
+
+/**
+ * One section of a paper on its own ("bank-prelims~s3"): the same questions,
+ * marking and pace, with the section's share of the paper's minutes.
+ */
+export function sectionPattern(base, index) {
+  const section = base?.blueprint[index];
+  if (!section) return null;
+  const minutes = Math.max(2, Math.round((base.minutes * section.count) / questionCount(base)));
+  return {
+    ...base,
+    id: `${base.id}~s${index}`,
+    name: `${base.name}: ${section.label}`,
+    description: `One section of the paper at its own pace: ${section.count} questions in ${minutes} minutes.`,
+    minutes,
+    blueprint: [section],
+    sectionOf: base.id
+  };
+}
+
+export const DIAGNOSTIC_QUESTIONS = 20;
+export const DIAGNOSTIC_MINUTES = 20;
+
+/**
+ * A 20-minute diagnostic for an exam ("diagnostic-bank"): about 20 easy and
+ * medium questions spread over every section of its papers, in proportion,
+ * no negative marking. Its answers feed mastery, so the plan knows where to start.
+ */
+export function diagnosticPattern(examId) {
+  const paper = EXAM_PAPERS[examId];
+  const bases = (paper?.patterns || []).map(basePattern).filter(Boolean);
+  if (!bases.length) return null;
+  const sections = bases.flatMap((base) => base.blueprint);
+  const weight = sections.reduce((sum, s) => sum + s.count, 0);
+  const total = Math.max(DIAGNOSTIC_QUESTIONS, sections.length);
+  // At least one question a section, the rest by size (largest remainder).
+  const exact = sections.map((s) => 1 + ((total - sections.length) * s.count) / weight);
+  const counts = exact.map(Math.floor);
+  let left = total - counts.reduce((sum, n) => sum + n, 0);
+  for (const i of exact.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).map(([, i]) => i)) {
+    if (left-- <= 0) break;
+    counts[i] += 1;
+  }
+  const blueprint = sections.map((s, i) => {
+    const easier = s.difficulties.filter((d) => d === 'easy' || d === 'medium');
+    return { label: s.label, topics: s.topics, count: counts[i], difficulties: easier.length ? easier : ['medium'] };
+  });
+  // Typed answers only where every paper of the exam allows them.
+  const types = bases.every((b) => (b.types || []).includes('numerical_input')) ? bases[0].types : ['single_choice'];
+  return {
+    id: `diagnostic-${examId}`,
+    subject: 'diagnostic',
+    name: `${paper.short} diagnostic`,
+    exam: `A short test across every section of the ${paper.short} papers`,
+    description: `${total} easy and medium questions in ${DIAGNOSTIC_MINUTES} minutes, no negative marking. It shows where to start; your plan uses the result.`,
+    minutes: DIAGNOSTIC_MINUTES,
+    marks: { correct: 1, wrong: 0 },
+    types,
+    optionCount: bases[0].optionCount,
+    blueprint,
+    examId
+  };
+}
+
+export function getPattern(id) {
+  if (!id) return null;
+  const section = /^(.+)~s(\d+)$/.exec(id);
+  if (section) return sectionPattern(basePattern(section[1]), Number(section[2]));
+  if (id.startsWith('diagnostic-')) return diagnosticPattern(id.slice('diagnostic-'.length));
+  return basePattern(id);
+}
+
 export const questionCount = (pattern) => pattern.blueprint.reduce((sum, section) => sum + section.count, 0);
 export const maxScore = (pattern) => questionCount(pattern) * pattern.marks.correct;
