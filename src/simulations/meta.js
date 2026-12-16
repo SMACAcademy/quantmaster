@@ -731,6 +731,14 @@ export const SIMULATION_META = [
     taskIds: ['one-alone', 'together', 'each', 'never']
   },
   // --- end of the last reasoning topics ---
+  // statementReasoning.js
+  {
+    id: 'statement-tests',
+    topicId: 'statement-reasoning',
+    title: 'Put each statement through its tests',
+    summary: 'Choose a family (assumption, conclusion, course of action, argument, or cause and effect), pick two candidates as I and II, and watch each one go through that family\'s tests. The answer, Only I, Only II, Both or Neither, is built from the two separate verdicts.',
+    taskIds: ['both-implicit', 'only-extreme', 'opposite-strong', 'common-cause']
+  }
 ];
 
 const byId = new Map(SIMULATION_META.map((meta) => [meta.id, meta]));
