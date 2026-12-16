@@ -38,6 +38,8 @@ import { installAvailable, installNudgeCard } from '../components/InstallPrompt.
 import { isInstallNudgeDismissed } from '../pwa/pwa.js';
 import { withAllContent } from '../services/contentGate.js';
 import { puzzleCard } from '../components/PuzzleCard.js';
+import { examPromptCard, planCard } from '../components/PlanCard.js';
+import { getMyPlan, getExamChoice } from '../services/planService.js';
 
 export function DashboardView() {
   const progress = getUserProgress();
@@ -50,9 +52,17 @@ export function DashboardView() {
   const formulaStats = getFormulaStats();
   const mistakes = getMistakes({ includeResolved: false });
   const recentTopics = getRecentTopics(3);
+  const studyPlan = getMyPlan();
 
   const root = el('div', {}, [
     heroSection({ progress, stats, streak, isNew }),
+
+    // The learner's own plan once an exam is chosen; until then, a quiet invitation.
+    studyPlan
+      ? el('section.section', {}, [planCard(studyPlan)])
+      : !getExamChoice().exam
+        ? el('div', { style: { marginBottom: '24px' } }, [examPromptCard()])
+        : null,
 
     // Only after a completed session: asking before someone has found value is nagging.
     // Guarded here (not just inside the card) so a dismissed/unavailable card

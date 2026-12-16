@@ -68,6 +68,7 @@
 - Question sets as exam papers print them: one chart, caselet or puzzle with five questions on it, in practice ("Question set" on the topic page), in bank mock papers (DI and puzzles come as whole sets) and on worksheets
 - Bank question types: Quantity I vs Quantity II, "? ≈" approximation with close options, the usual bank series, DI tables with missing values, and eight-person floor puzzles with two attributes
 - A "Hard (CAT)" tier: questions that join two or more ideas and take 2 to 3 minutes, a third of every CAT quantitative paper, with their own button on the topic page
+- A study plan for your exam: choose Bank, SSC CGL, CAT or campus placements and the exam date, and the days are shared out (learn the topics, then sectional tests at exam pace, then full mocks, then revision) with today's tasks on the dashboard; topics show which exams ask them
 - Speed counts: each question has a target time, the exam timer can use it (or 30 s for bank, 36 s for SSC), feedback shows your time against it, mastery needs answers within target, and daily goals go up to 150 questions
 - Printables: a one-page summary, notes and a worksheet (with an answer key and a code that reopens it in the app) for every topic, a night-before master sheet, a formula index, an exam-day kit for each mock pattern, and your own mistakes and forgotten cards. Every page carries a QR code back to the app, the GitHub link, the licence and the date
 

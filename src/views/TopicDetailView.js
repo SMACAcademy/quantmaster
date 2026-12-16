@@ -27,6 +27,8 @@ import {
 import { getAllConceptProgress } from '../repositories/progressRepository.js';
 import { allLevelsUnlocked, getTopicSummary, getMistakes, touchTopic } from '../services/learningEngine.js';
 import { getWeakConcepts } from '../services/masteryEngine.js';
+import { examsForTopic } from '../plan/exams.js';
+import { getExamChoice } from '../services/planService.js';
 import { getTopicRecommendation } from '../services/recommendationEngine.js';
 import { buildConceptSession, buildFreshSession, buildHardSession, buildSetSession, buildSmartSession, getDueFormulas, topicHasHardQuestions, topicHasQuestionSets } from '../services/sessionBuilder.js';
 import { masteryMap } from '../components/MasteryMap.js';
@@ -80,7 +82,8 @@ export async function TopicDetailView(ctx) {
             el('h1', { text: topic.name })
           ])
         ]),
-        el('p', { text: topic.description })
+        el('p', { text: topic.description }),
+        examTags(topic.id)
       ]),
       hasContent
         ? el('div.row', { style: { gap: '14px' } }, [
@@ -322,4 +325,15 @@ export async function TopicDetailView(ctx) {
   }
 
   return { element: root, title: topic.name };
+}
+
+/** "Asked in: Bank · SSC · CAT", with the learner's own exam highlighted. */
+function examTags(topicId) {
+  const exams = examsForTopic(topicId);
+  if (!exams.length) return null;
+  const mine = getExamChoice().exam?.id;
+  return el('div.row.row--wrap.exam-tags', { 'aria-label': 'Exams that ask this topic' }, [
+    el('span.text-xs.text-subtle', { text: 'Asked in' }),
+    ...exams.map((exam) => badge(exam.short, exam.id === mine ? 'accent' : 'outline'))
+  ]);
 }

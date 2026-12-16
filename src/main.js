@@ -21,6 +21,7 @@ import { ensureMistakeContent, prefetchAllContent } from './services/contentGate
 import { initReminders } from './services/reminders.js';
 
 import { DashboardView } from './views/DashboardView.js';
+import { PlanView } from './views/PlanView.js';
 import { TopicsView } from './views/TopicsView.js';
 import { TopicDetailView } from './views/TopicDetailView.js';
 import { LevelView } from './views/LevelView.js';
@@ -100,6 +101,7 @@ function registerRoutes() {
   route('/', LandingView);
   route('/welcome', LandingView); // kept so earlier links still work
   route('/dashboard', DashboardView);
+  route('/plan', PlanView);
   route('/topics', TopicsView);
   route('/topics/:topicId', TopicDetailView);
   route('/topics/:topicId/levels/:levelId', LevelView);

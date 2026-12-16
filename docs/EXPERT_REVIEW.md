@@ -23,11 +23,11 @@ The reviewers read the content files and code; they changed nothing. The most se
 2. **Mock papers did not match the real exam.**
    - CAT sections drew easy generated questions, leaving about 14 spare minutes where real CAT is a race. *Fixed in Wave 0.*
    - SSC and bank papers asked for typed answers, which those exams never do, so option elimination could not be practised. *Fixed in Wave 0.*
-   - Bank papers break 5-question puzzle and DI sets into separate puzzles. *Wave 2.*
+   - Bank papers break 5-question puzzle and DI sets into separate puzzles. *Fixed in Wave 2.*
 3. **"Complex" mostly means clerk or SSC level.** 420 of 532 complex questions take 2 to 3 steps; the median complex time is 85 s against CAT's 109 s.
 4. **Teaching is thin in places.** 216 of 521 concepts have no lesson, only formula cards; 59 of 94 topics have no worked-example block; shortcuts never say when *not* to use them; only 13 of 1,601 explanations show the faster exam method.
 5. **Printouts carry no source.** Printed sheets have no link, licence, date or page number, and there is no one-page summary per topic or night-before master sheet.
-6. **Learners lost work and had no plan.** A mock in progress was lost on reload and a finished analysis could not be reopened (*both fixed in Wave 0*). Nothing asks which exam the learner is preparing for, or when.
+6. **Learners lost work and had no plan.** A mock in progress was lost on reload and a finished analysis could not be reopened (*both fixed in Wave 0*). Nothing asks which exam the learner is preparing for, or when (*fixed in Wave 3*).
 
 ## The debate
 
@@ -67,7 +67,7 @@ Effort: S = days, M = a week or two, L = several weeks.
 
 ### Wave 3: personal plan and more exams
 
-14. Ask for the exam and its date, then build a phased plan (learn → sectional tests → mocks → revise), with exam tags on topics.
+14. Ask for the exam and its date, then build a phased plan (learn → sectional tests → mocks → revise), with exam tags on topics. *(done)* A Plan page (`#/plan`) asks for the exam (Bank PO and clerk, SSC CGL, CAT, campus placements) and its date. The days from that day to the exam are shared out: about half to learning, a fifth each to sectional tests and full mocks, and the last tenth (2 to 14 days) to revision; under a week skips straight to mocks. The phases are fixed from the day the plan is made, so they move on as the days pass. Each day the plan gives tasks for its phase: the next exam topics to learn (foundations first, started ones first) with the pace needed, a timed sectional test on the weakest section at the paper's own pace, a full mock, or formulas and mistakes. The dashboard shows the plan and today's tasks. An exam's topics, and how much each counts, come from its mock patterns, so topic pages say which exams ask them ("Asked in Bank · SSC"), and Topics can be filtered by exam (`src/plan/`).
 15. A 20-minute diagnostic test, sectional tests, and buttons on the mock result to practise weak topics or retry the questions got wrong.
 16. New mock patterns: TCS NQT (sections locked), AMCAT, eLitmus, RRB NTPC, SSC CHSL, bank mains, CSAT Paper II, CDS, AFCAT, GATE General Aptitude, CUET General Test, IPMAT, CAT DILR, GRE, and GMAT Data Insights (needs its own question formats).
 

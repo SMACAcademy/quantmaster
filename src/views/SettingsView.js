@@ -6,7 +6,9 @@ import { DATA_VERSION, SCHEMA_VERSION } from '../app/config.js';
 import { getSettings, updateSettings } from '../app/state.js';
 import { emit, EVENTS } from '../app/eventBus.js';
 import { navigate } from '../app/router.js';
-import { button, sectionHead, segmented, settingRow, switchControl } from '../components/ui.js';
+import { button, linkButton, sectionHead, segmented, settingRow, switchControl } from '../components/ui.js';
+import { getExamChoice } from '../services/planService.js';
+import { formatDay } from '../plan/studyPlan.js';
 import { openModal } from '../components/Modal.js';
 import {
   checkExport,
@@ -163,6 +165,7 @@ export async function SettingsView() {
     el('section.section', {}, [
       sectionHead('Practice'),
       el('div.card', {}, [
+        examRow(),
         settingRow({
           title: 'Unlock all levels',
           description: 'Off by default: levels open one after another as you complete them. Turn on to open every level of every topic, so you can go straight to anything you want to see.',
@@ -440,5 +443,17 @@ function doReset() {
   requestAnimationFrame(() => {
     const confirmBtn = document.querySelector('.modal__actions .btn--danger');
     if (confirmBtn) confirmBtn.disabled = true;
+  });
+}
+
+/** The exam and date behind the study plan; chosen on the Plan page. */
+function examRow() {
+  const { exam, examDate } = getExamChoice();
+  return settingRow({
+    title: 'Your exam',
+    description: exam
+      ? `${exam.name}${examDate ? `, on ${formatDay(examDate, { day: 'numeric', month: 'long', year: 'numeric' })}` : ', no date yet'}. Your study plan follows it.`
+      : 'Not chosen. Pick your exam and its date to get a study plan.',
+    control: linkButton(exam ? 'Change' : 'Choose', '/plan', { size: 'sm' })
   });
 }

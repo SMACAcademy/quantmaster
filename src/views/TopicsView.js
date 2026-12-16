@@ -6,6 +6,8 @@ import { badge, chip, emptyState, searchInput, segmented } from '../components/u
 import { topicCard } from '../components/TopicCard.js';
 import { topicRepository, getTopicContentSummary } from '../repositories/contentRepository.js';
 import { getTopicSummary } from '../services/learningEngine.js';
+import { EXAMS, examsForTopic } from '../plan/exams.js';
+import { getExamChoice } from '../services/planService.js';
 
 const STATUS_FILTERS = [
   { id: 'all', label: 'All' },
@@ -26,6 +28,8 @@ export function TopicsView(ctx) {
   let status = 'all';
   let sort = 'recommended';
   let availableOnly = true;
+  // Starts on the learner's exam when they have chosen one.
+  let exam = ctx.query.exam || getExamChoice().exam?.id || 'all';
 
   const grid = el('div');
   const countLine = el('p.text-sm.text-subtle');
@@ -34,6 +38,7 @@ export function TopicsView(ctx) {
   function filtered() {
     let topics = query ? topicRepository.search(query) : topicRepository.getAll();
     if (category !== 'all') topics = topics.filter((t) => t.category === category);
+    if (exam !== 'all') topics = topics.filter((t) => examsForTopic(t.id).some((e) => e.id === exam));
     if (availableOnly) {
       topics = topics.filter((t) => getTopicContentSummary(t.id).levelCount > 0);
     }
@@ -99,6 +104,7 @@ export function TopicsView(ctx) {
 
   const categoryRow = el('div.row.row--wrap', { style: { marginBottom: '12px' } });
   const statusRow = el('div.row.row--wrap', { style: { marginBottom: '16px' } });
+  const examRow = el('div.row.row--wrap', { style: { marginBottom: '12px' }, 'aria-label': 'Filter by exam' });
 
   function redrawToolbar() {
     render(categoryRow, [
@@ -116,6 +122,27 @@ export function TopicsView(ctx) {
           count: cat.count,
           onClick: () => {
             category = cat.id;
+            redrawToolbar();
+            draw();
+          }
+        })
+      )
+    ]);
+
+    render(examRow, [
+      chip('Any exam', {
+        pressed: exam === 'all',
+        onClick: () => {
+          exam = 'all';
+          redrawToolbar();
+          draw();
+        }
+      }),
+      ...EXAMS.map((e) =>
+        chip(e.short, {
+          pressed: exam === e.id,
+          onClick: () => {
+            exam = e.id;
             redrawToolbar();
             draw();
           }
@@ -166,6 +193,7 @@ export function TopicsView(ctx) {
     ]),
     toolbar,
     categoryRow,
+    examRow,
     statusRow,
     countLine,
     el('div', { style: { height: '12px' } }),

@@ -18,6 +18,7 @@ import { COMMUNITY, CREATOR, REPO_URL, hasCreator } from '../app/community.js';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: 'home', href: '/dashboard', match: (p) => p === '/dashboard' },
+  { id: 'plan', label: 'Plan', icon: 'calendar', href: '/plan', match: (p) => p.startsWith('/plan') },
   {
     id: 'topics',
     label: 'Topics',
