@@ -305,6 +305,7 @@ describe('fixed option order', () => {
     expect(fixed.map((t) => t.id).sort()).toEqual([
       'ap-adv-qc-compare',
       'ap-adv-qc-unknown',
+      'cv-gen-diagram',
       'dsq-options-value-x',
       'dsq-strategy-divisible',
       'iq-gen-coded',

@@ -762,6 +762,14 @@ export const SIMULATION_META = [
     title: 'Pick a committee, watch the conditions',
     summary: 'Choose four of seven people for a committee. Each condition is shown as its arrow and contrapositive and turns red the moment your pick breaks it. A count shows how many committees keep every condition, how many still contain everyone you picked, and who is in every valid committee or in none.',
     taskIds: ['valid', 'no-elan', 'one-broken', 'dinesh']
+  },
+  // classVenn.js
+  {
+    id: 'class-arranger',
+    topicId: 'class-venn',
+    title: 'Three classes, three pairs, one picture',
+    summary: 'Choose three classes and set how each pair sits: overlapping, one inside the other, or apart. The circles redraw to match (or the app tells you no picture can do it), and each pair is checked against the real classes.',
+    taskIds: ['true-dwm', 'impossible', 'common-part', 'numbers']
   }
 ];
 

@@ -36,6 +36,7 @@ import { catTopicSims } from './catTopics.js';
 import { reasoningMoreSims } from './reasoningMore.js';
 import { taxSims } from './taxes.js';
 import { tournamentSims } from './reasoningTournament.js';
+import { classVennSims } from './classVenn.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -118,7 +119,9 @@ export const SIMULATIONS = [
   // Statement reasoning (statementReasoning.js).
   ...statementSims,
   // Selections and groupings (reasoningSelections.js). Its meta.js entry keeps this order.
-  ...selectionSims
+  ...selectionSims,
+  // Venn diagrams of classes (classVenn.js).
+  ...classVennSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

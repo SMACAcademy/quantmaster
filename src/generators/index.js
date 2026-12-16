@@ -81,6 +81,7 @@ import { sufficiencyTemplates } from './templates/reasoningSufficiency.js';
 import { criticalReasoningTemplates } from './templates/criticalReasoning.js';
 import { statementTemplates } from './templates/statementReasoning.js';
 import { SELECTION_SETS, selectionTemplates } from './templates/reasoningSelections.js';
+import { classVennTemplates } from './templates/classVenn.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -162,6 +163,8 @@ const TEMPLATES = [
   ...statementTemplates,
   // Selections and groupings (a committee set included).
   ...selectionTemplates,
+  // Venn diagrams of classes.
+  ...classVennTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.

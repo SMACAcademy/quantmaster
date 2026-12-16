@@ -18,6 +18,8 @@
  *                 (reasoningPlotsStatements.js)
  *   committee     people chosen and left out, with each condition kept or broken
  *                 (reasoningPlotsSelections.js)
+ *   classes       three labelled circles placed by the chosen pair relations, each pair
+ *                 marked against the real classes (reasoningPlotsClasses.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -30,10 +32,11 @@ import { sufficiencyPlots } from './reasoningPlotsSufficiency.js';
 import { argumentPlots } from './reasoningPlotsArgument.js';
 import { statementPlots } from './reasoningPlotsStatements.js';
 import { selectionPlots } from './reasoningPlotsSelections.js';
+import { classesPlots } from './reasoningPlotsClasses.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
