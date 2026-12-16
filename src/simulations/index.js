@@ -25,6 +25,7 @@ import { dataSims } from './dataInterpretation.js';
 import { geometrySims } from './geometry.js';
 import { numberMethodSims } from './numberMethods.js';
 import { moreTopicSims } from './moreTopics.js';
+import { quantityComparisonSims } from './quantityComparison.js';
 import { reasoningSims } from './reasoning.js';
 import { reciprocalSims } from './reciprocals.js';
 import { trigWaveSims } from './trigWaves.js';
@@ -89,6 +90,8 @@ export const SIMULATIONS = [
   ...numberMethodSims,
   // Simplification, approximation, counting, sets, caselets, radar charts, races, wages and quadratic comparison (moreTopics.js). Their meta.js entries keep this order.
   ...moreTopicSims,
+  // Quantity I vs Quantity II (quantityComparison.js). Its meta.js entry follows compare-roots.
+  ...quantityComparisonSims,
   // Logical reasoning (reasoning.js). Their meta.js entries keep this order.
   ...reasoningSims,
   // Batch 4: x + 1/x, a sin θ + b cos θ, frustums, two circles, grouped data (one file each). Their meta.js entries keep this order.

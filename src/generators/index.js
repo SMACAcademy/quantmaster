@@ -37,6 +37,7 @@ import { dataInterpretationTemplates } from './templates/dataInterpretation.js';
 import { trigonometryTemplates } from './templates/trigonometry.js';
 import { heightsTemplates } from './templates/heights.js';
 import { quadComparisonTemplates } from './templates/quadComparison.js';
+import { quantityComparisonTemplates } from './templates/quantityComparison.js';
 import { diMixedTemplates } from './templates/diMixed.js';
 import { moreAlgebraTemplates } from './templates/moreAlgebra.js';
 import { moreArithmeticTemplates } from './templates/moreArithmetic.js';
@@ -109,6 +110,8 @@ const TEMPLATES = [
   ...trigonometryTemplates,
   ...heightsTemplates,
   ...quadComparisonTemplates,
+  // Quantity I vs Quantity II word problems (quantity-comparison).
+  ...quantityComparisonTemplates,
   ...diMixedTemplates,
   ...moreAlgebraTemplates,
   ...moreArithmeticTemplates,
