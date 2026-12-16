@@ -731,6 +731,14 @@ export const SIMULATION_META = [
     taskIds: ['one-alone', 'together', 'each', 'never']
   },
   // --- end of the last reasoning topics ---
+  // classVenn.js
+  {
+    id: 'class-arranger',
+    topicId: 'class-venn',
+    title: 'Three classes, three pairs, one picture',
+    summary: 'Choose three classes and set how each pair sits: overlapping, one inside the other, or apart. The circles redraw to match (or the app tells you no picture can do it), and each pair is checked against the real classes.',
+    taskIds: ['true-dwm', 'impossible', 'common-part', 'numbers']
+  }
 ];
 
 const byId = new Map(SIMULATION_META.map((meta) => [meta.id, meta]));

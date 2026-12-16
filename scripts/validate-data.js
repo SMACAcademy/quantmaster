@@ -16,6 +16,7 @@ import { solidProblems } from '../src/utils/solidGeometry.js';
 import { clockProblems, numberLineProblems } from '../src/utils/figureMath.js';
 import { diceFigureProblems } from '../src/utils/reasoning/cubes.js';
 import { paperFigureProblems } from '../src/utils/reasoning/mirror.js';
+import { classesFigureProblems } from '../src/utils/reasoning/classes.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src', 'data');
@@ -401,7 +402,7 @@ function checkSupportingData(question, where) {
 }
 
 function checkFigure(figure, where) {
-  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper'];
+  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes'];
   if (!validTypes.includes(figure.type)) {
     error(where, `figure type must be one of ${validTypes.join(', ')}`);
     return;
@@ -414,6 +415,7 @@ function checkFigure(figure, where) {
   if (figure.type === 'numberline') for (const problem of numberLineProblems(figure)) error(where, problem);
   if (figure.type === 'dice') for (const problem of diceFigureProblems(figure)) error(where, problem);
   if (figure.type === 'paper') for (const problem of paperFigureProblems(figure)) error(where, problem);
+  if (figure.type === 'classes') for (const problem of classesFigureProblems(figure)) error(where, problem);
   if (!figure.ariaSummary || figure.ariaSummary.length < 10) {
     error(where, 'figure needs an ariaSummary of at least 10 characters, for screen readers');
   }
