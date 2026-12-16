@@ -77,6 +77,7 @@ import { seriesTemplates } from './templates/reasoningSeries.js';
 import { operationsTemplates } from './templates/reasoningOperations.js';
 import { machineTemplates } from './templates/reasoningMachine.js';
 import { sufficiencyTemplates } from './templates/reasoningSufficiency.js';
+import { SELECTION_SETS, selectionTemplates } from './templates/reasoningSelections.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -151,6 +152,8 @@ const TEMPLATES = [
   ...operationsTemplates,
   ...machineTemplates,
   ...sufficiencyTemplates,
+  // Selections and groupings (a committee set included).
+  ...selectionTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
@@ -160,7 +163,7 @@ const TEMPLATES = [
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };

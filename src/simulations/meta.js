@@ -731,6 +731,14 @@ export const SIMULATION_META = [
     taskIds: ['one-alone', 'together', 'each', 'never']
   },
   // --- end of the last reasoning topics ---
+  // reasoningSelections.js
+  {
+    id: 'committee-picker',
+    topicId: 'selections-groupings',
+    title: 'Pick a committee, watch the conditions',
+    summary: 'Choose four of seven people for a committee. Each condition is shown as its arrow and contrapositive and turns red the moment your pick breaks it. A count shows how many committees keep every condition, how many still contain everyone you picked, and who is in every valid committee or in none.',
+    taskIds: ['valid', 'no-elan', 'one-broken', 'dinesh']
+  },
 ];
 
 const byId = new Map(SIMULATION_META.map((meta) => [meta.id, meta]));

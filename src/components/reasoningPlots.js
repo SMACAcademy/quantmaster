@@ -10,7 +10,7 @@
  *   family  a family tree: squares for men, circles for women, diamonds unknown
  *
  * and, from reasoningPlotsMore.js: walk, wheels, queue, cubes, fold, mirrorclock;
- * from reasoningPlotsFinal.js: points, strip, tiles, conveyor, arrangements.
+ * from reasoningPlotsFinal.js: points, strip, tiles, conveyor, arrangements, committee.
  *
  * Every picture has a text summary for screen readers, and the lists (clues,
  * statements, conclusions) are real HTML lists. Things that have just changed
