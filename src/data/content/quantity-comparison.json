@@ -1,0 +1,2303 @@
+{
+  "topicId": "quantity-comparison",
+  "concepts": [
+    {
+      "id": "qtc-format",
+      "topicId": "quantity-comparison",
+      "name": "The five answers",
+      "description": "What each bank answer means, and why two equal single values take the fifth one.",
+      "sortOrder": 1
+    },
+    {
+      "id": "qtc-just-enough",
+      "topicId": "quantity-comparison",
+      "name": "Compute only as far as needed",
+      "description": "Stop as soon as the order is clear: cancel what both sides share, and use rules like a% of b = b% of a.",
+      "sortOrder": 2
+    },
+    {
+      "id": "qtc-estimate",
+      "topicId": "quantity-comparison",
+      "name": "Estimates and bounds",
+      "description": "Settle the order with a rough value or a bound, and work exactly only when the two sides are close.",
+      "sortOrder": 3
+    },
+    {
+      "id": "qtc-multi",
+      "topicId": "quantity-comparison",
+      "name": "Quantities with more than one value",
+      "description": "Roots of a quadratic, ±√, or \"a prime between 10 and 20\": compare the extremes, and watch for ties.",
+      "sortOrder": 4
+    },
+    {
+      "id": "qtc-families",
+      "topicId": "quantity-comparison",
+      "name": "The usual quantities",
+      "description": "The one-line formulas behind each side: interest, profit, ages, speed, work, mixtures, probability and areas.",
+      "sortOrder": 5
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-options-f",
+      "conceptId": "qtc-format",
+      "title": "The five answers",
+      "prompt": "What are the five standard answers in a Quantity I vs Quantity II question, and when does each apply?",
+      "formula": "I > II   I < II   I ≥ II   I ≤ II\nI = II or the relation cannot be established",
+      "explanation": "Choose the answer that holds for every possible value of each quantity. With one value on each side, only >, < or the fifth answer (equal) can be right.",
+      "example": "I = 300, II = 315 → I < II. I = 224, II = 224 → the fifth answer.",
+      "commonMistake": "Choosing ≥ for two equal single values: bank keys give the fifth answer.",
+      "applicationPrompt": "Quantity I = 15%, Quantity II = 12%. Which answer?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-multi-f",
+      "conceptId": "qtc-multi",
+      "title": "Many values: compare the extremes",
+      "prompt": "When a quantity can take several values, how do you decide the answer quickly?",
+      "formula": "min I > max II → I > II\nmax I < min II → I < II\nmin I = max II → I ≥ II;  max I = min II → I ≤ II\notherwise → cannot be established",
+      "explanation": "Every pair must agree. Only the smallest and largest values matter: if they do not cross, nothing in between can.",
+      "example": "x = 4 or 5 against y = 4: min x = y, so x ≥ y.",
+      "commonMistake": "Using one root (or only +√) and answering > or <.",
+      "applicationPrompt": "x² = 49 against 7. Which answer?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-bounds-f",
+      "conceptId": "qtc-estimate",
+      "title": "Bounds that settle the order",
+      "prompt": "Which quick bounds help decide a comparison without full working?",
+      "formula": "Average speed (equal distances) 2uv ÷ (u + v) < (u + v) ÷ 2\nTogether time ab ÷ (a + b) < the faster one alone\nCI ≥ SI (same P, R, T; equal for 1 year)",
+      "explanation": "A bound often places a quantity clearly on one side. Only when the other side sits inside the bound do you need the exact value.",
+      "example": "Out at 40 km/h, back at 60 km/h: average below 50, in fact 48.",
+      "commonMistake": "Taking the simple mean of two speeds.",
+      "applicationPrompt": "Average speed for 40 and 60 km/h against 49 km/h. Which is larger?",
+      "difficulty": "medium"
+    },
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-families-f",
+      "conceptId": "qtc-families",
+      "title": "Formulas behind each quantity",
+      "prompt": "What are the one-line formulas for the usual quantities?",
+      "formula": "SI = PRT/100;  CI = P(1 + R/100)ᵀ − P\nProfit % = profit ÷ CP × 100\nTogether = ab ÷ (a + b);  P(both) = ᵃC₂ ÷ ⁿC₂\nWater to add = milk ÷ new fraction − old total",
+      "explanation": "Each side of a bank comparison is a one-step problem from a topic you know. Name the formula first, then put the numbers in.",
+      "example": "A 12 days, B 24 days: 12 × 24 ÷ 36 = 8 days together.",
+      "commonMistake": "Taking profit per cent on the selling price.",
+      "applicationPrompt": "Profit per cent on an article bought for ₹400 and sold for ₹460?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-ci-si-f",
+      "conceptId": "qtc-families",
+      "title": "CI and SI for 2 years",
+      "prompt": "For 2 years, how much more is compound interest than simple interest?",
+      "formula": "CI − SI = P × (R/100)²",
+      "explanation": "In the second year, CI also earns interest on the first year’s interest: P × R/100 × R/100.",
+      "example": "₹10,000 at 10%: SI = ₹2,000, CI = ₹2,000 + ₹100 = ₹2,100.",
+      "commonMistake": "Comparing amounts with interests.",
+      "applicationPrompt": "₹12,500 at 8% for 2 years: what is the compound interest?",
+      "difficulty": "medium"
+    },
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-sc-swap",
+      "conceptId": "qtc-just-enough",
+      "kind": "shortcut",
+      "title": "a% of b = b% of a",
+      "prompt": "Is 35% of 640 more or less than 64% of 350?",
+      "formula": "a% of b = a × b ÷ 100 = b% of a",
+      "explanation": "Both are the same product divided by 100, so the swap needs no working at all.",
+      "example": "35% of 640 = 64% of 350 = 35 × 64 ÷ 10 = 224.",
+      "commonMistake": "Working both out in full, or calling them different because the numbers look different.",
+      "applicationPrompt": "Compare 18% of 450 with 45% of 180.",
+      "difficulty": "easy"
+    },
+    {
+      "topicId": "quantity-comparison",
+      "variables": [],
+      "id": "qtc-sc-stop",
+      "conceptId": "qtc-just-enough",
+      "kind": "shortcut",
+      "title": "Compare only what differs",
+      "prompt": "Two quantities share the same base: how do you compare them without finishing either?",
+      "formula": "Same base → compare the multipliers\nSuccessive a%, b% off = one discount of a + b − ab/100 %",
+      "explanation": "When both sides are the same number times something, the larger multiplier wins. Stop there.",
+      "example": "₹2,000 after 20% and 10% off (28% off) against ₹2,000 after 30% off: 28% < 30%, so the first price is higher.",
+      "commonMistake": "Adding successive discounts: 20% and 10% is not 30%.",
+      "applicationPrompt": "Price after 25% then 20% off, against the same price after 40% off.",
+      "difficulty": "medium"
+    }
+  ],
+  "levels": [
+    {
+      "id": "quantity-comparison-level-0",
+      "topicId": "quantity-comparison",
+      "order": 0,
+      "title": "Comparing Quantity I and Quantity II",
+      "description": "Two short word problems and five fixed answers: compute only as far as you need, and watch quantities with more than one value.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "qtc-format",
+        "qtc-just-enough",
+        "qtc-estimate",
+        "qtc-multi"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The question type",
+            "body": "Bank prelims and mains (IBPS, SBI, RRB) print two quantities side by side. Each is a short problem: a percentage, an interest, an age, a speed, a probability, or the value of x from an equation. You work out both and pick one of five fixed answers. Unlike \"x vs y\", the two sides are usually different kinds of problem, so the skill is speed on each side."
+          },
+          {
+            "type": "formula",
+            "title": "The five answers",
+            "body": "I > II   I < II   I ≥ II   I ≤ II\nI = II or the relation cannot be established",
+            "caption": "Pick the answer that is true for every possible value of each quantity."
+          },
+          {
+            "type": "example",
+            "title": "Only as far as you need",
+            "body": "40% of 750 against 3/8 of 840. 10% of 750 is 75, so I = 300. 840 ÷ 8 = 105, so II = 315. One value each, and 300 < 315: Quantity I < Quantity II. You did not need anything more precise than that."
+          },
+          {
+            "type": "check",
+            "questionId": "quantity-comparison-q-001"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Stop as soon as the order is clear. Cancel what both sides share (a% of b = b% of a), compare multipliers on the same base, and use bounds: the average of two speeds over equal distances is below their simple mean, and two workers together are faster than either alone. Work exactly only when the two sides are close."
+          },
+          {
+            "type": "text",
+            "title": "When a quantity has more than one value",
+            "body": "x² = 49 gives x = 7 or −7. \"x is a prime between 10 and 20\" gives 11, 13, 17 or 19. Compare every value: if the smallest of one side equals the largest of the other, the answer is ≥ or ≤; if values fall on both sides, no relation can be established."
+          },
+          {
+            "type": "simulation",
+            "simulationId": "quantity-lines"
+          },
+          {
+            "type": "check",
+            "questionId": "quantity-comparison-q-005"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Two equal single values take the fifth answer, not ≥ or ≤. Bank keys keep ≥ and ≤ for a quantity that can take more than one value, with a tie at one end."
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "quantity-comparison-level-1",
+      "topicId": "quantity-comparison",
+      "order": 1,
+      "title": "Quantity Comparison Formulas",
+      "description": "The five answers, comparing many values, quick bounds, and the formulas behind each quantity.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "quantity-comparison-level-0"
+      ],
+      "conceptIds": [
+        "qtc-format",
+        "qtc-multi",
+        "qtc-estimate",
+        "qtc-families"
+      ],
+      "formulaIds": [
+        "qtc-options-f",
+        "qtc-multi-f",
+        "qtc-bounds-f",
+        "qtc-families-f",
+        "qtc-ci-si-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "quantity-comparison-level-2",
+      "topicId": "quantity-comparison",
+      "order": 2,
+      "title": "One Step Each Side",
+      "description": "Percentages, profit, work, speed, areas and square roots: one or two steps per quantity.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "quantity-comparison-level-1"
+      ],
+      "conceptIds": [
+        "qtc-just-enough",
+        "qtc-families",
+        "qtc-estimate",
+        "qtc-multi"
+      ],
+      "questionIds": [
+        "quantity-comparison-q-001",
+        "quantity-comparison-q-002",
+        "quantity-comparison-q-003",
+        "quantity-comparison-q-004",
+        "quantity-comparison-q-005",
+        "quantity-comparison-q-006",
+        "quantity-comparison-q-007",
+        "quantity-comparison-q-008"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "quantity-comparison-level-3",
+      "topicId": "quantity-comparison",
+      "order": 3,
+      "title": "Two Problems, Many Values",
+      "description": "Interest, ages, mixtures and probability on both sides, and quantities that take more than one value.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "quantity-comparison-level-2"
+      ],
+      "conceptIds": [
+        "qtc-families",
+        "qtc-multi",
+        "qtc-just-enough",
+        "qtc-estimate"
+      ],
+      "questionIds": [
+        "quantity-comparison-q-009",
+        "quantity-comparison-q-010",
+        "quantity-comparison-q-011",
+        "quantity-comparison-q-012",
+        "quantity-comparison-q-013",
+        "quantity-comparison-q-014",
+        "quantity-comparison-q-015",
+        "quantity-comparison-q-016"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 65,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "quantity-comparison-level-4",
+      "topicId": "quantity-comparison",
+      "order": 4,
+      "title": "Close Calls and Ties",
+      "description": "Quantities a rupee apart, ties at one end of a set of values, and estimates that must be checked.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "quantity-comparison-level-3"
+      ],
+      "conceptIds": [
+        "qtc-estimate",
+        "qtc-multi",
+        "qtc-just-enough",
+        "qtc-families"
+      ],
+      "questionIds": [
+        "quantity-comparison-q-017",
+        "quantity-comparison-q-018",
+        "quantity-comparison-q-019",
+        "quantity-comparison-q-020",
+        "quantity-comparison-q-021",
+        "quantity-comparison-q-022",
+        "quantity-comparison-q-023",
+        "quantity-comparison-q-024"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 60,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 55
+    },
+    {
+      "id": "quantity-comparison-level-5",
+      "topicId": "quantity-comparison",
+      "order": 5,
+      "title": "Mixed Quantity Comparison",
+      "description": "A mix from the whole topic, with fresh generated questions. Try the timer: bank papers allow well under a minute each.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "quantity-comparison-level-4"
+      ],
+      "conceptIds": [
+        "qtc-format",
+        "qtc-just-enough",
+        "qtc-estimate",
+        "qtc-multi",
+        "qtc-families"
+      ],
+      "questionQuery": {
+        "topicId": "quantity-comparison",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 10,
+        "preferUnseen": true
+      },
+      "timerSecondsPerQuestion": 45,
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 6
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "quantity-comparison-q-001",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-just-enough",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "40% of 750",
+            "3/8 of 840"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Quantity I: 10% of 750 is 75, so 40% is 300. Quantity II: 840 ÷ 8 = 105, and 3 × 105 = 315. 300 is less than 315, so Quantity I < Quantity II. Each side has exactly one value, so the answer could only have been >, < or =.",
+      "solutionSteps": [
+        "Quantity I: 40% of 750 = 750 × 40 ÷ 100 = 300.",
+        "Quantity II: 3/8 of 840 = 840 ÷ 8 × 3 = 315.",
+        "300 < 315, so Quantity I < Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-options-f",
+        "qtc-families-f"
+      ],
+      "method": "Work each quantity only as far as you need to see which is larger.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work each side out on its own: start with 10% of 750."
+        },
+        {
+          "level": 2,
+          "text": "1/8 of 840 is 105; three of those make Quantity II."
+        }
+      ],
+      "commonMistakes": [
+        "Reading 3/8 as 38% and getting 319.2: the order happens to stay the same, but the method is wrong.",
+        "Picking \"≤\" because it is also true: with one value on each side, choose the strict answer."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-002",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-just-enough",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "35% of 640",
+            "64% of 350"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "a% of b and b% of a are both a × b ÷ 100, so 35% of 640 and 64% of 350 must be equal without working out either: both are 35 × 64 ÷ 10 = 224. When two single values are equal, the answer is the fifth one, \"Quantity I = Quantity II or the relation cannot be established\".",
+      "solutionSteps": [
+        "Quantity I: 35% of 640 = 640 × 35 ÷ 100 = 224.",
+        "Quantity II: 64% of 350 = 350 × 64 ÷ 100 = 224.",
+        "Both are 35 × 64 ÷ 10 = 224: equal, the fifth answer."
+      ],
+      "formulaIds": [
+        "qtc-sc-swap",
+        "qtc-options-f"
+      ],
+      "method": "Work each quantity only as far as you need to see which is larger.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Look at the digits: 35 and 64 appear on both sides."
+        },
+        {
+          "level": 2,
+          "text": "a% of b = a × b ÷ 100 = b% of a."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"≥\" or \"≤\" for two equal single values: bank papers keep those for a quantity that can take more than one value.",
+        "Multiplying both out in full, which wastes half a minute."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-003",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-families",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The profit per cent on an article bought for ₹400 and sold for ₹460",
+            "12%"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Profit = 460 − 400 = ₹60, and profit per cent is taken on the cost price: 60 ÷ 400 × 100 = 15%. 15 is more than 12, so Quantity I > Quantity II.",
+      "solutionSteps": [
+        "Quantity I: Profit = 460 − 400 = ₹60, and 60 ÷ 400 × 100 = 15%.",
+        "Quantity II: It is given: 12%.",
+        "15% > 12%, so Quantity I > Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-families-f"
+      ],
+      "method": "Name the formula for each quantity, put the numbers in, and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Profit per cent is profit ÷ cost price × 100."
+        },
+        {
+          "level": 2,
+          "text": "The profit is ₹60 on a cost of ₹400."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing by the selling price: 60 ÷ 460 × 100 ≈ 13%, which still beats 12 here but is the wrong method.",
+        "Comparing the ₹60 profit with 12."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-004",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-families",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The number of days A and B take to finish a job together, if A alone takes 12 days and B alone takes 24 days",
+            "9 days"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Together A and B take ab ÷ (a + b) = 12 × 24 ÷ 36 = 8 days (A does 1/12 and B 1/24 of the job a day, 3/24 = 1/8 together). 8 is less than 9, so Quantity I < Quantity II.",
+      "solutionSteps": [
+        "Quantity I: Together = ab ÷ (a + b) = 12 × 24 ÷ 36 = 8 days.",
+        "Quantity II: It is given: 9 days.",
+        "8 < 9, so Quantity I < Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-families-f",
+        "qtc-bounds-f"
+      ],
+      "method": "Name the formula for each quantity, put the numbers in, and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Add the work done in one day: 1/12 + 1/24."
+        },
+        {
+          "level": 2,
+          "text": "1/12 + 1/24 = 3/24 = 1/8 of the job a day."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging the two times: (12 + 24) ÷ 2 = 18 days.",
+        "Adding the times: 36 days."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-005",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "x, where x² = 49",
+            "7"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "x² = 49 gives x = 7 or x = −7: both square to 49. Against 7, the value 7 is equal and −7 is less, so Quantity I is never above Quantity II and can equal it: Quantity I ≤ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: x² = 49 gives x = ±7, that is −7 or 7.",
+        "Quantity II: It is given: 7.",
+        "−7 < 7 and 7 = 7: never above, sometimes equal, so Quantity I ≤ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-options-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many numbers square to 49?"
+        },
+        {
+          "level": 2,
+          "text": "Compare both −7 and 7 with Quantity II."
+        }
+      ],
+      "commonMistakes": [
+        "Taking only x = 7 and answering \"=\".",
+        "Answering \"<\" because of −7, forgetting that 7 ties."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-006",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-families",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The area in cm² of a circle of radius 7 cm (take π = 22/7)",
+            "The area in cm² of a rectangle 14 cm long and 11 cm wide"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "Circle: πr² = 22/7 × 7 × 7 = 22 × 7 = 154 cm². Rectangle: 14 × 11 = 154 cm². The two are equal, so the answer is \"Quantity I = Quantity II or the relation cannot be established\".",
+      "solutionSteps": [
+        "Quantity I: πr² = 22/7 × 7 × 7 = 154 cm².",
+        "Quantity II: 14 × 11 = 154 cm².",
+        "154 = 154: the fifth answer."
+      ],
+      "formulaIds": [
+        "qtc-families-f"
+      ],
+      "method": "Name the formula for each quantity, put the numbers in, and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "With r = 7, the 7 in 22/7 cancels."
+        },
+        {
+          "level": 2,
+          "text": "Area of the circle = 22 × 7."
+        }
+      ],
+      "commonMistakes": [
+        "Using 2πr (the circumference, 44 cm) instead of πr².",
+        "Choosing \"≥\" for two equal single values."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-007",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-estimate",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The average speed in km/h of a car that goes from P to Q at 40 km/h and comes back at 60 km/h",
+            "49 km/h"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "For the same distance out and back, the average speed is 2uv ÷ (u + v) = 2 × 40 × 60 ÷ 100 = 48 km/h, not the simple mean 50. The car spends longer at the slower speed, so the average is always below (u + v) ÷ 2. 48 is less than 49, so Quantity I < Quantity II.",
+      "solutionSteps": [
+        "Quantity I: For equal distances, average speed = 2uv ÷ (u + v) = 2 × 40 × 60 ÷ 100 = 48 km/h.",
+        "Quantity II: It is given: 49 km/h.",
+        "48 < 49, so Quantity I < Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-bounds-f",
+        "qtc-families-f"
+      ],
+      "method": "Bound or estimate first; work exactly only when the two are close.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The car spends more time at 40 km/h than at 60 km/h, so the average is below 50."
+        },
+        {
+          "level": 2,
+          "text": "Average speed = 2uv ÷ (u + v) for equal distances."
+        }
+      ],
+      "commonMistakes": [
+        "Taking (40 + 60) ÷ 2 = 50 and answering \">\"."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-008",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "x, where x² = 64",
+            "−8"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "x² = 64 gives x = 8 or x = −8. Against −8: the value 8 is greater and −8 is equal. Quantity I is never below Quantity II and can equal it, so Quantity I ≥ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: x² = 64 gives x = ±8, that is −8 or 8.",
+        "Quantity II: It is given: −8.",
+        "8 > −8 and −8 = −8, so Quantity I ≥ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-options-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "x² = 64 has two answers."
+        },
+        {
+          "level": 2,
+          "text": "Compare 8 and −8 with −8 in turn."
+        }
+      ],
+      "commonMistakes": [
+        "Using only x = 8 and answering \">\".",
+        "Answering \"cannot be established\" because x has two values: here both values agree on \"not below\"."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-009",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-just-enough",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "Compound interest on ₹10,000 at 10% a year for 2 years, compounded yearly",
+            "Simple interest on ₹10,000 at 10.5% a year for 2 years"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "For 2 years, compound interest is simple interest plus interest on the first year’s interest: CI − SI = P × (R/100)² = 10,000 × 0.01 = ₹100. SI at 10% for 2 years is ₹2,000, so CI = ₹2,100. Quantity II: 10,000 × 10.5 × 2 ÷ 100 = ₹2,100. Equal, so the fifth answer.",
+      "solutionSteps": [
+        "Quantity I: CI = P × (1 + R/100)^2 − P = 10,000 × (1.1)^2 − 10,000 = ₹2,100.",
+        "Quantity II: SI = P × R × T ÷ 100 = 10,000 × 10.5 × 2 ÷ 100 = ₹2,100.",
+        "₹2,100 = ₹2,100: the fifth answer."
+      ],
+      "formulaIds": [
+        "qtc-ci-si-f",
+        "qtc-families-f"
+      ],
+      "method": "Work each quantity only as far as you need to see which is larger.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "CI for 2 years = SI + P × (R/100)²."
+        },
+        {
+          "level": 2,
+          "text": "SI at 10% for 2 years on ₹10,000 is ₹2,000."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the extra ₹100 and answering \"<\".",
+        "Working out the amount (₹12,100) instead of the interest."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-010",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "x, where x² − 9x + 20 = 0",
+            "y, where 2y − 3 = 5"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Quantity I: x² − 9x + 20 = (x − 4)(x − 5), so x = 4 or 5. Quantity II: 2y = 8, so y = 4. Against 4: x = 4 is equal and x = 5 is greater. Never below, sometimes equal: Quantity I ≥ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: x² − 9x + 20 = 0 gives x = 4 or 5.",
+        "Quantity II: 2y − 3 = 5 gives y = (5 + 3) ÷ 2 = 4.",
+        "4 = 4 and 5 > 4, so Quantity I ≥ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-families-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two numbers with product 20 and sum 9."
+        },
+        {
+          "level": 2,
+          "text": "The linear equation has one root; compare both x values with it."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing only the larger root, 5, and answering \">\".",
+        "Solving 2y − 3 = 5 as y = 1."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-011",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-families",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "A’s present age in years, if the ages of A and B are in the ratio 3 : 5 now and will be in the ratio 2 : 3 after 6 years",
+            "20 years"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Take the ages as 3m and 5m. After 6 years, (3m + 6) : (5m + 6) = 2 : 3, so 9m + 18 = 10m + 12 and m = 6. A is 3 × 6 = 18 years old, less than 20: Quantity I < Quantity II. Check: in 6 years the ages are 24 and 36, which is 2 : 3.",
+      "solutionSteps": [
+        "Quantity I: Take the ages as 3m and 5m. (3m + 6) : (5m + 6) = 2 : 3 gives m = 6, so A is 18 years old.",
+        "Quantity II: It is given: 20 years.",
+        "18 < 20, so Quantity I < Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-families-f"
+      ],
+      "method": "Name the formula for each quantity, put the numbers in, and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the present ages as 3m and 5m."
+        },
+        {
+          "level": 2,
+          "text": "Cross-multiply: 3(3m + 6) = 2(5m + 6)."
+        }
+      ],
+      "commonMistakes": [
+        "Giving B’s age (30) instead of A’s.",
+        "Adding 6 years to only one person’s age."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-012",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-families",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The litres of water to add to 60 litres of milk and water that is 80% milk, to make it 75% milk",
+            "The litres of water to add to 40 litres of milk and water that is 90% milk, to make it 80% milk"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Adding water leaves the milk unchanged. I: milk = 80% of 60 = 48 litres; at 75% the mixture must be 48 ÷ 0.75 = 64 litres, so add 4 litres. II: milk = 90% of 40 = 36 litres; at 80% the mixture must be 36 ÷ 0.8 = 45 litres, so add 5 litres. 4 < 5, so Quantity I < Quantity II.",
+      "solutionSteps": [
+        "Quantity I: Milk = 48 litres and stays the same. At 75% milk the total must be 48 ÷ 0.75 = 64 litres, so add 4 litres of water.",
+        "Quantity II: Milk = 36 litres and stays the same. At 80% milk the total must be 36 ÷ 0.8 = 45 litres, so add 5 litres of water.",
+        "4 < 5, so Quantity I < Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-families-f"
+      ],
+      "method": "Name the formula for each quantity, put the numbers in, and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The amount of milk does not change when water is added."
+        },
+        {
+          "level": 2,
+          "text": "New total = milk ÷ new milk fraction; water added = new total − old total."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the drop in percentage points as litres (5 and 10).",
+        "Working with the water share but forgetting the water already in the mixture."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-013",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-estimate",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The probability that both balls are red when 2 balls are drawn at random from a bag of 4 red and 6 blue balls",
+            "1/8"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Ways to pick 2 red out of 4: 4C2 = 6; ways to pick any 2 of 10: 10C2 = 45. So Quantity I = 6/45 = 2/15. Compare 2/15 with 1/8 by cross-multiplying: 2 × 8 = 16 and 1 × 15 = 15. 16 > 15, so 2/15 > 1/8: Quantity I > Quantity II.",
+      "solutionSteps": [
+        "Quantity I: 4C2 = 6 ways to pick two red balls out of 10C2 = 45 ways to pick any two: 6/45 = 2/15.",
+        "Quantity II: It is given: 1/8.",
+        "2/15 against 1/8: 16 > 15 on cross-multiplying, so Quantity I > Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-families-f",
+        "qtc-bounds-f"
+      ],
+      "method": "Bound or estimate first; work exactly only when the two are close.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "P(both red) = (ways to pick 2 red) ÷ (ways to pick any 2)."
+        },
+        {
+          "level": 2,
+          "text": "To compare a/b with c/d, compare a × d with c × b."
+        }
+      ],
+      "commonMistakes": [
+        "Using 4/10 × 4/10 (drawing with replacement) = 0.16.",
+        "Comparing denominators only: 15 > 8 so \"smaller\"."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-014",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "x, where x is a prime number between 10 and 20",
+            "15"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "x can be 11, 13, 17 or 19. Two of these are below 15 and two are above, so neither ≥ nor ≤ holds for every value: the relation cannot be established.",
+      "solutionSteps": [
+        "Quantity I: The primes between 10 and 20 are 11, 13, 17 and 19, so x can be any of them.",
+        "Quantity II: It is given: 15.",
+        "11, 13 < 15 < 17, 19: values on both sides, so no relation can be established."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-options-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the primes between 10 and 20."
+        },
+        {
+          "level": 2,
+          "text": "Is 15 below all of them, above all of them, or in between?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking only the first prime, 11, and answering \"<\".",
+        "Counting 15 as a prime."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-015",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-just-enough",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The selling price of an article marked at ₹2,000 after successive discounts of 20% and 10%",
+            "The selling price of an article marked at ₹2,000 after a discount of 30%"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Successive discounts of 20% and 10% are one discount of 20 + 10 − (20 × 10)/100 = 28%, which is smaller than 30%. Same marked price, smaller discount, so Quantity I > Quantity II without working out either price. (I = ₹1,440 and II = ₹1,400.)",
+      "solutionSteps": [
+        "Quantity I: 2,000 × 80/100 × 90/100 = ₹1,440.",
+        "Quantity II: 2,000 × 70/100 = ₹1,400.",
+        "A 28% discount leaves more than a 30% discount on the same ₹2,000, so Quantity I > Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-sc-stop",
+        "qtc-families-f"
+      ],
+      "method": "Work each quantity only as far as you need to see which is larger.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Combine the two discounts into one: a + b − ab/100."
+        },
+        {
+          "level": 2,
+          "text": "With the same marked price, the smaller discount gives the larger selling price."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the discounts to 30% and answering \"=\".",
+        "Taking the second discount on the marked price instead of the reduced price."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-016",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The number of days A and B take to finish a job together, if A alone takes 10 days and B alone takes 15 days",
+            "y, where y² − 13y + 42 = 0"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Quantity I: 10 × 15 ÷ 25 = 6 days. Quantity II: y² − 13y + 42 = (y − 6)(y − 7), so y = 6 or 7. Against 6, y = 6 ties and y = 7 is larger: Quantity I is never above Quantity II and can equal it, so Quantity I ≤ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: Together = ab ÷ (a + b) = 10 × 15 ÷ 25 = 6 days.",
+        "Quantity II: y² − 13y + 42 = 0 gives y = 6 or 7.",
+        "6 = 6 and 6 < 7, so Quantity I ≤ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-families-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Days together = ab ÷ (a + b)."
+        },
+        {
+          "level": 2,
+          "text": "Two numbers with product 42 and sum 13."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing 6 with the larger root only and answering \"<\".",
+        "Averaging the two times: 12.5 days."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-017",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-just-enough",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "Compound interest on ₹12,500 at 8% a year for 2 years, compounded yearly",
+            "Simple interest on ₹13,000 at 8% a year for 2 years"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "Quantity I: SI on ₹12,500 at 8% for 2 years is ₹2,000; CI adds P × (R/100)² = 12,500 × 0.0064 = ₹80, so CI = ₹2,080. Quantity II: 13,000 × 8 × 2 ÷ 100 = ₹2,080. The two are equal, so the fifth answer. The bigger principal in II makes up exactly for the compounding in I.",
+      "solutionSteps": [
+        "Quantity I: CI = P × (1 + R/100)^2 − P = 12,500 × (1.08)^2 − 12,500 = ₹2,080.",
+        "Quantity II: SI = P × R × T ÷ 100 = 13,000 × 8 × 2 ÷ 100 = ₹2,080.",
+        "₹2,080 = ₹2,080: the fifth answer."
+      ],
+      "formulaIds": [
+        "qtc-ci-si-f",
+        "qtc-families-f"
+      ],
+      "method": "Work each quantity only as far as you need to see which is larger.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "CI for 2 years = SI for 2 years + P × (R/100)²."
+        },
+        {
+          "level": 2,
+          "text": "SI on ₹13,000 is SI on ₹12,500 plus 16% of ₹500."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming CI always beats SI, without noticing the larger principal in Quantity II.",
+        "Using (R/100)² × 2 for the extra interest."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-018",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "x, where x² − 7x + 12 = 0",
+            "The number of days A and B take to finish a job together, if A alone takes 6 days and B alone takes 12 days"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Quantity I: x² − 7x + 12 = (x − 3)(x − 4), so x = 3 or 4. Quantity II: 6 × 12 ÷ 18 = 4 days. Against 4, x = 3 is less and x = 4 is equal: never above, sometimes equal, so Quantity I ≤ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: x² − 7x + 12 = 0 gives x = 3 or 4.",
+        "Quantity II: Together = ab ÷ (a + b) = 6 × 12 ÷ 18 = 4 days.",
+        "3 < 4 and 4 = 4, so Quantity I ≤ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-families-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Roots: two numbers with product 12 and sum 7."
+        },
+        {
+          "level": 2,
+          "text": "A and B together: 1/6 + 1/12 = 1/4 of the job a day."
+        }
+      ],
+      "commonMistakes": [
+        "Answering \"<\" by checking only x = 3.",
+        "Taking B’s time alone (12 days) as Quantity II."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-019",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "x, where x is a prime number between 20 and 30",
+            "The average speed in km/h of a car that goes from P to Q at 20 km/h and comes back at 30 km/h"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "Quantity I: the primes between 20 and 30 are 23 and 29. Quantity II: 2 × 20 × 30 ÷ 50 = 24 km/h (below the simple mean 25, as always). 23 is below 24 and 29 is above, so the relation cannot be established. A bound does most of the work: II is between 20 and 25, so 29 is certainly above it; only 23 needs the exact value, 24.",
+      "solutionSteps": [
+        "Quantity I: The primes between 20 and 30 are 23 and 29, so x can be any of them.",
+        "Quantity II: For equal distances, average speed = 2uv ÷ (u + v) = 2 × 20 × 30 ÷ 50 = 24 km/h.",
+        "23 < 24 < 29: values on both sides, so the relation cannot be established."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-bounds-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the primes between 20 and 30: there are only two."
+        },
+        {
+          "level": 2,
+          "text": "Average speed for equal distances = 2uv ÷ (u + v)."
+        }
+      ],
+      "commonMistakes": [
+        "Using 25 km/h for the average speed: the answer is the same here, but the method would fail with other numbers.",
+        "Counting 21 or 27 as prime."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-020",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-estimate",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "Compound interest on ₹8,000 at 5% a year for 3 years, compounded yearly",
+            "Simple interest on ₹8,000 at 5.25% a year for 3 years"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Compare the interest as a percentage of the same ₹8,000. Quantity I: 1.05³ = 1.157625, so CI is 15.7625% of 8,000 = ₹1,261. Quantity II: 5.25 × 3 = 15.75% of 8,000 = ₹1,260. 15.7625% beats 15.75%, so Quantity I > Quantity II, by just ₹1. When the two are this close, rough working is not enough: work the percentages out exactly.",
+      "solutionSteps": [
+        "Quantity I: CI = P × (1 + R/100)^3 − P = 8,000 × (1.05)^3 − 8,000 = ₹1,261.",
+        "Quantity II: SI = P × R × T ÷ 100 = 8,000 × 5.25 × 3 ÷ 100 = ₹1,260.",
+        "₹1,261 > ₹1,260, so Quantity I > Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-ci-si-f",
+        "qtc-bounds-f"
+      ],
+      "method": "Bound or estimate first; work exactly only when the two are close.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The principal is the same, so compare the total interest percentages."
+        },
+        {
+          "level": 2,
+          "text": "1.05² = 1.1025 and 1.1025 × 1.05 = 1.157625."
+        }
+      ],
+      "commonMistakes": [
+        "Rounding 1.05³ to 1.157 or 1.16 and calling the two equal or getting the order wrong.",
+        "Using the 2-year shortcut P × (R/100)² for 3 years: ₹1,200 + ₹20 = ₹1,220, which reverses the answer. For 3 years the gap is P × (R/100)² × (3 + R/100) = ₹61."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-021",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-estimate",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The area in cm² of a circle of radius 14 cm (take π = 22/7)",
+            "The area in cm² of a rectangle 25 cm long and 24 cm wide"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Estimate first: π is just over 3.14 and 14² = 196, so the circle is a little over 3.14 × 196 ≈ 615 cm², clearly above 25 × 24 = 600 cm². Exactly, 22/7 × 196 = 616. So Quantity I > Quantity II.",
+      "solutionSteps": [
+        "Quantity I: πr² = 22/7 × 14 × 14 = 616 cm².",
+        "Quantity II: 25 × 24 = 600 cm².",
+        "616 > 600, so Quantity I > Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-bounds-f",
+        "qtc-families-f"
+      ],
+      "method": "Bound or estimate first; work exactly only when the two are close.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "14² = 196; π is a little more than 3."
+        },
+        {
+          "level": 2,
+          "text": "25 × 24 = 600."
+        }
+      ],
+      "commonMistakes": [
+        "Treating 14 cm as the diameter (r = 7 gives only 154 cm²).",
+        "Using 2πr (88 cm) for the area."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-022",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-estimate",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The probability that both balls are the same colour when 2 balls are drawn at random from a bag of 5 red and 3 green balls",
+            "0.5"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Ways to pick 2 of 8 balls: 8C2 = 28. Both red: 5C2 = 10; both green: 3C2 = 3. So P(same colour) = 13/28. And 1/2 = 14/28, so Quantity I < Quantity II, by 1/28.",
+      "solutionSteps": [
+        "Quantity I: Both red: 5C2 = 10; both green: 3C2 = 3; any two: 8C2 = 28. (10 + 3)/28 = 13/28.",
+        "Quantity II: It is given: 0.5.",
+        "13/28 < 14/28, so Quantity I < Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-families-f",
+        "qtc-bounds-f"
+      ],
+      "method": "Bound or estimate first; work exactly only when the two are close.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Same colour = both red or both green: add the two counts."
+        },
+        {
+          "level": 2,
+          "text": "Write 1/2 with denominator 28."
+        }
+      ],
+      "commonMistakes": [
+        "Using only both red (10/28) — the answer is the same here, but it is not the asked quantity.",
+        "Drawing with replacement: (5/8)² + (3/8)² = 34/64 > 1/2, which flips the answer."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-023",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "A’s present age in years, if the ages of A and B are in the ratio 5 : 7 now and will be in the ratio 3 : 4 after 8 years",
+            "y, where y² = 1,600"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Quantity I: ages 5m and 7m; after 8 years (5m + 8) : (7m + 8) = 3 : 4, so 20m + 32 = 21m + 24 and m = 8: A is 40. Quantity II: y² = 1,600 gives y = 40 or −40. Against 40, y = 40 ties and y = −40 is lower. Quantity I is never below Quantity II: Quantity I ≥ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: Take the ages as 5m and 7m. (5m + 8) : (7m + 8) = 3 : 4 gives m = 8, so A is 40 years old.",
+        "Quantity II: y² = 1,600 gives y = ±40, that is −40 or 40.",
+        "40 = 40 and 40 > −40, so Quantity I ≥ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-families-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Cross-multiply: 4(5m + 8) = 3(7m + 8)."
+        },
+        {
+          "level": 2,
+          "text": "y² = 1,600 has two values."
+        }
+      ],
+      "commonMistakes": [
+        "Using only y = 40 and answering \"=\".",
+        "Writing the later ratio as (5m + 8) : (7m) by adding 8 years to only one age."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quantity-comparison-q-024",
+      "topicId": "quantity-comparison",
+      "conceptId": "qtc-multi",
+      "levelId": "quantity-comparison-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Compare Quantity I and Quantity II. Which is true?",
+      "table": {
+        "caption": "Work out both quantities, then compare them",
+        "headers": [
+          "Quantity I",
+          "Quantity II"
+        ],
+        "rows": [
+          [
+            "The litres of water to add to 75 litres of milk and water that is 60% milk, to make it 50% milk",
+            "y, where y² − 32y + 255 = 0"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity I > Quantity II"
+        },
+        {
+          "id": "b",
+          "text": "Quantity I < Quantity II"
+        },
+        {
+          "id": "c",
+          "text": "Quantity I ≥ Quantity II"
+        },
+        {
+          "id": "d",
+          "text": "Quantity I ≤ Quantity II"
+        },
+        {
+          "id": "e",
+          "text": "Quantity I = Quantity II or the relation cannot be established"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Quantity I: milk = 60% of 75 = 45 litres and does not change; at 50% milk the mixture must be 90 litres, so add 15 litres of water. Quantity II: y² − 32y + 255 = (y − 15)(y − 17), so y = 15 or 17. Against 15, y = 15 ties and y = 17 is higher: Quantity I ≤ Quantity II.",
+      "solutionSteps": [
+        "Quantity I: Milk = 45 litres and stays the same. At 50% milk the total must be 45 ÷ 0.5 = 90 litres, so add 15 litres of water.",
+        "Quantity II: y² − 32y + 255 = 0 gives y = 15 or 17.",
+        "15 = 15 and 15 < 17, so Quantity I ≤ Quantity II."
+      ],
+      "formulaIds": [
+        "qtc-multi-f",
+        "qtc-families-f"
+      ],
+      "method": "List every possible value of each quantity, then compare the smallest of one with the largest of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The milk stays at 45 litres; what total makes it 50%?"
+        },
+        {
+          "level": 2,
+          "text": "Two numbers with product 255 and sum 32: try 15 × 17."
+        }
+      ],
+      "commonMistakes": [
+        "Answering \"<\" by checking only the larger root.",
+        "Taking 10 percentage points of 75 litres (7.5 litres) as the water added."
+      ],
+      "tags": [
+        "bank"
+      ],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

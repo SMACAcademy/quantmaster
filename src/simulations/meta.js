@@ -526,6 +526,14 @@ export const SIMULATION_META = [
     taskIds: ['less', 'shared', 'overlap']
   },
   // --- end of moreTopics.js ---
+  // quantityComparison.js
+  {
+    id: 'quantity-lines',
+    topicId: 'quantity-comparison',
+    title: 'Every value of Quantity I against every value of Quantity II',
+    summary: 'Quantity I is a quadratic whose two roots you set; Quantity II is one number, or the two values of y² = k². Both sit on one scale, and the answer follows from how the two sets of values lie: apart, touching at one end, or overlapping.',
+    taskIds: ['touch', 'between', 'plus-minus', 'equal']
+  },
   // Logical reasoning (reasoning.js), in the order of reasoningSims.
   {
     id: 'seating-clues',
