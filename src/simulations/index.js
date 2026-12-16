@@ -40,6 +40,7 @@ import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
 import { sufficiencySims } from './reasoningSufficiency.js';
 import { argumentSims } from './reasoningArgument.js';
+import { statementSims } from './statementReasoning.js';
 
 export const SIMULATIONS = [
   // Arithmetic
@@ -109,7 +110,9 @@ export const SIMULATIONS = [
   ...machineSims,
   ...sufficiencySims,
   // Critical reasoning (reasoningArgument.js).
-  ...argumentSims
+  ...argumentSims,
+  // Statement reasoning (statementReasoning.js).
+  ...statementSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

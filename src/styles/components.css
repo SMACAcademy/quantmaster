@@ -5485,6 +5485,103 @@ button.mock-dot {
 }
 /* --- end sufficiency --- */
 
+/* ---------------- Statement reasoning (verdicts) ---------------- */
+.verdicts {
+  display: grid;
+  gap: var(--sp-2);
+}
+.verdicts__rule,
+.verdicts__statement,
+.verdicts__answer {
+  margin: 0;
+}
+.verdicts__rule {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.verdicts__statement {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--cat-reasoning);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--cat-reasoning) 8%, transparent);
+  color: var(--fg);
+}
+.verdicts__head,
+.verdicts__label {
+  font-weight: 700;
+}
+.verdicts__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-2);
+}
+.verdicts__card {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+.verdicts__card.is-ok {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 8%, var(--bg-elevated));
+}
+.verdicts__item {
+  margin: 0;
+  color: var(--fg);
+}
+.verdicts__checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+.verdicts__check {
+  color: var(--fg-muted);
+}
+.verdicts__mark {
+  display: inline-block;
+  width: 1.2em;
+  font-weight: 700;
+}
+.verdicts__check.is-neutral .verdicts__mark {
+  color: var(--cat-reasoning);
+}
+.verdicts__check.is-pass .verdicts__mark {
+  color: var(--success);
+}
+.verdicts__check.is-fail .verdicts__mark,
+.verdicts__check.is-fail .verdicts__test {
+  color: var(--danger);
+}
+.verdicts__verdict {
+  margin: 0;
+  font-weight: 700;
+  color: var(--fg);
+}
+.verdicts__card.is-not .verdicts__verdict {
+  color: var(--fg-muted);
+}
+.verdicts__answer {
+  justify-self: start;
+  padding: 1px var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--cat-reasoning) 18%, var(--bg-elevated));
+  color: var(--fg);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdicts__card {
+    transition: none;
+  }
+}
+/* --- end statement reasoning --- */
+
 /* ---------- study plan ---------- */
 .plan-card__head {
   display: flex;

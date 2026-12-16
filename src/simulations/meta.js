@@ -738,6 +738,14 @@ export const SIMULATION_META = [
     title: 'Mind the gap: what moves an argument',
     summary: 'Map a short argument as premises, gap and conclusion, then try five statements against it. Watch how far each one moves the argument, whether it answers the question asked or falls into a classic trap, and use the negation test: only the assumption the argument needs, turned false, breaks it.',
     taskIds: ['close-gap', 'other-cause', 'negation', 'opposite']
+  },
+  // statementReasoning.js
+  {
+    id: 'statement-tests',
+    topicId: 'statement-reasoning',
+    title: 'Put each statement through its tests',
+    summary: 'Choose a family (assumption, conclusion, course of action, argument, or cause and effect), pick two candidates as I and II, and watch each one go through that family\'s tests. The answer, Only I, Only II, Both or Neither, is built from the two separate verdicts.',
+    taskIds: ['both-implicit', 'only-extreme', 'opposite-strong', 'common-cause']
   }
 ];
 
