@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { getPattern } from '../src/mock/patterns.js';
-import { buildPaper } from '../src/views/MockTestsView.js';
+import { buildPaper } from '../src/mock/startMock.js';
 import { generateQuestions, getTemplates } from '../src/generators/index.js';
 import { catHardTemplates } from '../src/generators/templates/catHard.js';
 import { DIFFICULTY_ORDER } from '../src/app/config.js';

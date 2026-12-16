@@ -4,32 +4,32 @@
  * blueprints, so a topic's exam tags always match the papers the app sets.
  */
 
-import { MOCK_PATTERNS } from '../mock/patterns.js';
+import { EXAM_PAPERS, MOCK_PATTERNS } from '../mock/patterns.js';
 
 export const EXAMS = [
   {
     id: 'bank',
     name: 'Bank PO and clerk (IBPS, SBI)',
     short: 'Bank',
-    patterns: ['bank-prelims', 'bank-prelims-reasoning']
+    patterns: EXAM_PAPERS.bank.patterns
   },
   {
     id: 'ssc',
     name: 'SSC CGL',
     short: 'SSC',
-    patterns: ['ssc-cgl', 'ssc-cgl-reasoning']
+    patterns: EXAM_PAPERS.ssc.patterns
   },
   {
     id: 'cat',
     name: 'CAT',
     short: 'CAT',
-    patterns: ['cat-qa']
+    patterns: EXAM_PAPERS.cat.patterns
   },
   {
     id: 'campus',
     name: 'Campus placements',
     short: 'Placements',
-    patterns: ['campus', 'campus-reasoning']
+    patterns: EXAM_PAPERS.campus.patterns
   }
 ];
 
@@ -49,15 +49,17 @@ export function examSections(exam) {
   const sections = [];
   for (const pattern of examPatterns(exam)) {
     const total = pattern.blueprint.reduce((sum, s) => sum + s.count, 0);
-    for (const section of pattern.blueprint) {
+    pattern.blueprint.forEach((section, index) => {
       sections.push({
+        patternId: pattern.id,
+        index,
         label: section.label,
         topics: section.topics,
         count: section.count,
         secondsPerQuestion: Math.round((pattern.minutes * 60) / total),
         patternName: pattern.name
       });
-    }
+    });
   }
   return sections;
 }

@@ -10,7 +10,7 @@ import { displayOptions, keepsStoredOrder } from '../src/services/optionOrder.js
 import { MOCK_PATTERNS, getPattern } from '../src/mock/patterns.js';
 import { analyseAttempt, finishAttempt, goTo, setResponse, startAttempt, toggleMark } from '../src/mock/mockEngine.js';
 import { getActiveMock, getMockResult, resetMockMemory, saveActiveMock, saveMockResult, setActiveMock, unfinishedMock } from '../src/mock/history.js';
-import { buildPaper } from '../src/views/MockTestsView.js';
+import { buildPaper } from '../src/mock/startMock.js';
 import { generateQuestions, questionFromId } from '../src/generators/index.js';
 import { closeOptions } from '../src/generators/engine.js';
 import { createRng } from '../src/generators/core.js';

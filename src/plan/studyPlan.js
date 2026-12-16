@@ -72,8 +72,9 @@ export function splitDays(daysLeft) {
  * @param {Date}   [args.today]
  * @param {Array}  args.topics        playable topics ({ id, name, sortOrder })
  * @param {(id: string) => { status: string, score: number }} args.topicState
+ * @param {boolean} [args.diagnosticTaken]  whether the exam's diagnostic test has been taken
  */
-export function buildStudyPlan({ exam, examDate, startDate = null, today = new Date(), topics, topicState }) {
+export function buildStudyPlan({ exam, examDate, startDate = null, today = new Date(), topics, topicState, diagnosticTaken = true }) {
   const date = parseDayKey(examDate);
   if (!exam || !date) return null;
   const daysLeft = daysBetween(today, date);
@@ -126,6 +127,9 @@ export function buildStudyPlan({ exam, examDate, startDate = null, today = new D
     plan.pace = toLearn.length
       ? `${toLearn.length} topics to go: about ${perWeek} a week to finish learning by ${formatDay(current.end)}.`
       : 'Every exam topic is mastered. Move on to sectional tests early.';
+    if (!diagnosticTaken) {
+      plan.tasks.push({ kind: 'diagnostic', examId: exam.id, label: 'Take the 20-minute diagnostic', detail: 'Every section once, so the plan knows where you stand' });
+    }
     for (const t of toLearn.slice(0, 2)) {
       plan.tasks.push({ kind: 'topic', topicId: t.topic.id, label: `Learn ${t.topic.name}`, detail: started(t) ? 'Carry on' : 'Start' });
     }
@@ -137,7 +141,7 @@ export function buildStudyPlan({ exam, examDate, startDate = null, today = new D
         kind: 'section',
         section,
         label: `Sectional test: ${section.label}`,
-        detail: `${section.count} questions · ${section.secondsPerQuestion} s each`
+        detail: `${section.count} questions at the paper's pace, real marking`
       });
     }
     plan.tasks.push({ kind: 'mistakes', label: 'Fix the mistakes it shows' });

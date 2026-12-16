@@ -6,6 +6,7 @@ import { getTopicSummary } from './learningEngine.js';
 import { dayKey } from '../utils/format.js';
 import { getExam } from '../plan/exams.js';
 import { buildStudyPlan } from '../plan/studyPlan.js';
+import { mockHistory } from '../mock/history.js';
 
 export function getExamChoice() {
   const { examId, examDate, examPlanStart } = getSettings();
@@ -28,6 +29,7 @@ export function getMyPlan(today = new Date()) {
     exam,
     examDate,
     startDate,
+    diagnosticTaken: mockHistory(`diagnostic-${exam.id}`).length > 0,
     today,
     topics: topicRepository.getPlayable(),
     topicState: (topicId) => {

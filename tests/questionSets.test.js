@@ -12,7 +12,7 @@ import { resetProgress } from '../src/repositories/progressRepository.js';
 import { keepSetsTogether, markAuthoredSets, setRun, setRunLabel, setUnits, stimulusKey } from '../src/utils/questionSets.js';
 import { assemblePaper } from '../src/mock/mockEngine.js';
 import { getPattern } from '../src/mock/patterns.js';
-import { buildPaper } from '../src/views/MockTestsView.js';
+import { buildPaper } from '../src/mock/startMock.js';
 import { worksheetQuestions } from '../src/print/sheets.js';
 
 beforeEach(() => resetProgress());

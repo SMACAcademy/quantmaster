@@ -6,64 +6,12 @@
 import { el } from '../utils/dom.js';
 import { plural, relativeTime } from '../utils/format.js';
 import { navigate } from '../app/router.js';
-import { badge, button, linkButton, sectionHead } from '../components/ui.js';
+import { badge, button, disclosure, linkButton, sectionHead } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
-import { MOCK_PATTERNS, maxScore, questionCount } from '../mock/patterns.js';
-import { EXAM_TYPES, assemblePaper, startAttempt } from '../mock/mockEngine.js';
+import { EXAM_PAPERS, MOCK_PATTERNS, diagnosticPattern, getPattern, maxScore, questionCount, sectionPattern } from '../mock/patterns.js';
+import { getExamChoice } from '../services/planService.js';
 import { bestMock, mockHistory, savedResultIds, setActiveMock, unfinishedMock } from '../mock/history.js';
-import { questionRepository } from '../repositories/contentRepository.js';
-import { ensureAllContent } from '../services/contentGate.js';
-import { ensureGenerators, generateQuestions, generateSet, questionSetsFor } from '../generators/gate.js';
-
-const markingText = (pattern) => {
-  const { correct, wrong, typedNoNegative } = pattern.marks;
-  if (!wrong) return `+${correct} per right answer, no negative marking`;
-  return `+${correct} right, ${String(wrong).replace('-', '−')} wrong${typedNoNegative ? ' (typed answers: no penalty)' : ''}`;
-};
-
-/** Build a paper for a pattern from the app's questions and generators. */
-export function buildPaper(pattern) {
-  const authored = (section) =>
-    questionRepository
-      .getAll()
-      .filter((q) => section.topics.includes(q.topicId) && section.difficulties.includes(q.difficulty) && q.active !== false);
-  // Only the section's own difficulties (a CAT section never draws easy templates),
-  // and only the question types the real paper uses.
-  const generated = (section, count, avoid) =>
-    generateQuestions({
-      topicIds: section.topics,
-      count,
-      difficulties: section.difficulties,
-      types: pattern.types || EXAM_TYPES,
-      optionCount: pattern.optionCount || 4
-    }).filter((q) => !avoid.has(q.id));
-  // Whole question sets (one chart, caselet or puzzle) for sections built from sets.
-  const asChoice = (pattern.types || EXAM_TYPES).includes('numerical_input') ? null : pattern.optionCount || 4;
-  const generatedSets = (section, count, size) => {
-    const kinds = questionSetsFor(section.topics).filter((set) => section.difficulties.includes(set.difficulty) && set.size >= size);
-    const order = kinds.map((set) => [Math.random(), set]).sort((a, b) => a[0] - b[0]).map(([, set]) => set);
-    return Array.from({ length: order.length ? count : 0 }, (_, i) => generateSet(order[i % order.length].id, { asChoice })?.slice(0, size)).filter(Boolean);
-  };
-  return assemblePaper(pattern, { authored, generated, generatedSets });
-}
-
-function startPattern(pattern) {
-  const unfinished = unfinishedMock();
-  confirmDialog({
-    title: `Start ${pattern.name}?`,
-    message: `${plural(questionCount(pattern), 'question')} in ${pattern.minutes} minutes. The clock runs for the whole section and cannot be paused. ${markingText(pattern)}.${
-      unfinished ? ` Your unfinished ${unfinished.pattern.name} test will be discarded.` : ''
-    }`,
-    confirmLabel: 'Start the test',
-    cancelLabel: 'Not now',
-    onConfirm: async () => {
-      await Promise.all([ensureAllContent(), ensureGenerators()]);
-      const items = buildPaper(pattern);
-      setActiveMock({ pattern, attempt: startAttempt(pattern, items) });
-      navigate('/mock/run');
-    }
-  });
-}
+import { markingText, startPattern } from '../mock/startMock.js';
 
 function patternCard(pattern) {
   const best = bestMock(pattern.id);
@@ -79,6 +27,7 @@ function patternCard(pattern) {
       el('li', { text: markingText(pattern) }),
       el('li', { text: pattern.blueprint.map((s) => `${s.label} ${s.count}`).join(' · ') })
     ]),
+    pattern.blueprint.length > 1 ? sectionTests(pattern) : null,
     el('div.mock-card__foot', {}, [
       el('span.text-xs.text-subtle', {
         text: best ? `Best ${best.score} / ${maxScore(pattern)} · ${plural(tries, 'attempt')}` : 'Not attempted yet'
@@ -88,6 +37,55 @@ function patternCard(pattern) {
         button('Start', { variant: 'primary', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
       ])
     ])
+  ]);
+}
+
+/** Each section of the paper as its own short timed test, same marking and pace. */
+function sectionTests(pattern) {
+  return disclosure('Sectional tests', () =>
+    el(
+      'div.mock-sections',
+      {},
+      pattern.blueprint.map((section, index) => {
+        const sectionOnly = sectionPattern(pattern, index);
+        const best = bestMock(sectionOnly.id);
+        return el('div.mock-sections__row', {}, [
+          el('span', { text: section.label }),
+          el('span.text-xs.text-subtle', {
+            text: `${section.count} Q · ${sectionOnly.minutes} min${best ? ` · best ${best.score}/${maxScore(sectionOnly)}` : ''}`
+          }),
+          button('Start', { size: 'sm', variant: 'soft', onClick: () => startPattern(sectionOnly) })
+        ]);
+      })
+    )
+  );
+}
+
+/** The 20-minute diagnostics, the learner's own exam first. */
+function diagnosticSection() {
+  const mine = getExamChoice().exam?.id;
+  const ids = Object.keys(EXAM_PAPERS).sort((a, b) => Number(b === mine) - Number(a === mine));
+  return el('section.section', {}, [
+    sectionHead('Diagnostic tests', { hint: '20 minutes across every section of an exam: see where to start' }),
+    el(
+      'div.grid.grid--cards',
+      {},
+      ids.map((id) => {
+        const pattern = diagnosticPattern(id);
+        const best = bestMock(pattern.id);
+        return el('article.card.mock-card', {}, [
+          el('div.mock-card__head', {}, [
+            el('h3', { text: pattern.name }),
+            id === mine ? badge('Your exam', 'accent') : badge(`${questionCount(pattern)} Q · ${pattern.minutes} min`, 'outline')
+          ]),
+          el('p.text-sm', { text: pattern.description }),
+          el('div.mock-card__foot', {}, [
+            el('span.text-xs.text-subtle', { text: best ? `Last taken: ${best.score} / ${maxScore(pattern)}` : 'Not taken yet' }),
+            button('Start', { variant: id === mine ? 'primary' : 'soft', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
+          ])
+        ]);
+      })
+    )
   ]);
 }
 
@@ -132,7 +130,7 @@ function unfinishedBanner() {
 export function MockTestsView() {
   const history = mockHistory().slice(0, 8);
   const kept = savedResultIds();
-  const byId = Object.fromEntries(MOCK_PATTERNS.map((p) => [p.id, p]));
+  const nameOf = (id) => getPattern(id)?.name || id;
   const element = el('div', {}, [
     el('div.page-head', {}, [
       el('div.page-head__text', {}, [
@@ -147,6 +145,7 @@ export function MockTestsView() {
       ])
     ]),
     unfinishedBanner(),
+    diagnosticSection(),
     ...[
       { subject: 'quant', title: 'Quantitative aptitude', hint: 'Bank, SSC, CAT and placement papers' },
       { subject: 'reasoning', title: 'Logical reasoning', hint: 'Bank, SSC and placement papers' }
@@ -164,7 +163,7 @@ export function MockTestsView() {
             {},
             history.map((entry) =>
               el('li', {}, [
-                el('span', { text: byId[entry.patternId]?.name || entry.patternId }),
+                el('span', { text: nameOf(entry.patternId) }),
                 el('strong', { text: `${entry.score} / ${entry.maxScore}` }),
                 el('span.text-subtle', { text: `${entry.accuracy}% accuracy · ${entry.attempted} attempted · ${relativeTime(entry.at)}` }),
                 entry.id && kept.has(entry.id)
