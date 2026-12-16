@@ -3,10 +3,10 @@
  * marking (MockRunView), then an analysis (MockResultView).
  */
 
-import { el } from '../utils/dom.js';
+import { el, render } from '../utils/dom.js';
 import { plural, relativeTime } from '../utils/format.js';
 import { navigate } from '../app/router.js';
-import { badge, button, disclosure, linkButton, sectionHead } from '../components/ui.js';
+import { badge, button, disclosure, linkButton, sectionHead, settingRow } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
 import { EXAM_PAPERS, MOCK_PATTERNS, diagnosticPattern, getPattern, maxScore, questionCount, sectionPattern } from '../mock/patterns.js';
 import { getExamChoice } from '../services/planService.js';
@@ -61,33 +61,43 @@ function sectionTests(pattern) {
   );
 }
 
-/** The 20-minute diagnostics, the learner's own exam first. */
-function diagnosticSection() {
-  const mine = getExamChoice().exam?.id;
-  const ids = Object.keys(EXAM_PAPERS).sort((a, b) => Number(b === mine) - Number(a === mine));
+/** The 20-minute diagnostic for the exam picked above, or a short list of all of them. */
+function diagnosticSection(examId) {
+  const card = (id) => {
+    const pattern = diagnosticPattern(id);
+    const best = bestMock(pattern.id);
+    return el('article.card.mock-card', {}, [
+      el('div.mock-card__head', {}, [el('h3', { text: pattern.name }), badge(`${questionCount(pattern)} Q · ${pattern.minutes} min`, 'outline')]),
+      el('p.text-sm', { text: pattern.description }),
+      el('div.mock-card__foot', {}, [
+        el('span.text-xs.text-subtle', { text: best ? `Last taken: ${best.score} / ${maxScore(pattern)}` : 'Not taken yet' }),
+        button('Start', { variant: 'primary', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
+      ])
+    ]);
+  };
   return el('section.section', {}, [
-    sectionHead('Diagnostic tests', { hint: '20 minutes across every section of an exam: see where to start' }),
-    el(
-      'div.grid.grid--cards',
-      {},
-      ids.map((id) => {
-        const pattern = diagnosticPattern(id);
-        const best = bestMock(pattern.id);
-        return el('article.card.mock-card', {}, [
-          el('div.mock-card__head', {}, [
-            el('h3', { text: pattern.name }),
-            id === mine ? badge('Your exam', 'accent') : badge(`${questionCount(pattern)} Q · ${pattern.minutes} min`, 'outline')
-          ]),
-          el('p.text-sm', { text: pattern.description }),
-          el('div.mock-card__foot', {}, [
-            el('span.text-xs.text-subtle', { text: best ? `Last taken: ${best.score} / ${maxScore(pattern)}` : 'Not taken yet' }),
-            button('Start', { variant: id === mine ? 'primary' : 'soft', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
-          ])
-        ]);
-      })
-    )
+    sectionHead('Diagnostic test', { hint: '20 minutes across every section of an exam: see where to start' }),
+    examId !== 'all'
+      ? el('div.grid.grid--cards', {}, [card(examId)])
+      : el(
+          'div.card.mock-sections',
+          {},
+          Object.entries(EXAM_PAPERS).map(([id, paper]) =>
+            el('div.mock-sections__row', {}, [
+              el('span', { text: paper.name }),
+              el('span.text-xs.text-subtle', { text: bestMock(`diagnostic-${id}`) ? 'Taken' : '20 Q · 20 min' }),
+              button('Start', { size: 'sm', variant: 'soft', onClick: () => startPattern(diagnosticPattern(id)) })
+            ])
+          )
+        )
   ]);
 }
+
+const GROUPS = [
+  { subject: 'quant', title: 'Quantitative aptitude' },
+  { subject: 'reasoning', title: 'Logical reasoning' },
+  { subject: 'combined', title: 'Aptitude and reasoning together', hint: 'Placement tests and papers that mix both' }
+];
 
 /** A test left open by a reload or a closed tab, with a way back to it. */
 function unfinishedBanner() {
@@ -127,10 +137,48 @@ function unfinishedBanner() {
   ]);
 }
 
-export function MockTestsView() {
+export function MockTestsView(ctx = {}) {
   const history = mockHistory().slice(0, 8);
   const kept = savedResultIds();
   const nameOf = (id) => getPattern(id)?.name || id;
+  // Starts on the learner's own exam when they have chosen one.
+  let examId = ctx.query?.exam || getExamChoice().exam?.id || 'all';
+  const papers = el('div');
+
+  function drawPapers() {
+    const wanted = examId === 'all' ? null : new Set(EXAM_PAPERS[examId]?.patterns || []);
+    const shown = MOCK_PATTERNS.filter((p) => !wanted || wanted.has(p.id));
+    render(papers, [
+      diagnosticSection(examId),
+      ...GROUPS.map(({ subject, title, hint }) => {
+        const list = shown.filter((p) => p.subject === subject);
+        return list.length
+          ? el('section.section', {}, [sectionHead(title, { hint: hint || null }), el('div.grid.grid--cards', {}, list.map(patternCard))])
+          : null;
+      })
+    ]);
+  }
+
+  const picker = el(
+    'select.input',
+    {
+      'aria-label': 'Exam',
+      on: {
+        change: (event) => {
+          examId = event.target.value;
+          drawPapers();
+        }
+      }
+    },
+    [
+      el('option', { value: 'all', text: `All exams (${MOCK_PATTERNS.length} papers)` }),
+      ...Object.entries(EXAM_PAPERS).map(([id, paper]) => el('option', { value: id, text: paper.name }))
+    ]
+  );
+  picker.value = EXAM_PAPERS[examId] ? examId : 'all';
+  if (!EXAM_PAPERS[examId]) examId = 'all';
+  drawPapers();
+
   const element = el('div', {}, [
     el('div.page-head', {}, [
       el('div.page-head__text', {}, [
@@ -145,16 +193,8 @@ export function MockTestsView() {
       ])
     ]),
     unfinishedBanner(),
-    diagnosticSection(),
-    ...[
-      { subject: 'quant', title: 'Quantitative aptitude', hint: 'Bank, SSC, CAT and placement papers' },
-      { subject: 'reasoning', title: 'Logical reasoning', hint: 'Bank, SSC and placement papers' }
-    ].map(({ subject, title, hint }) =>
-      el('section.section', {}, [
-        sectionHead(title, { hint }),
-        el('div.grid.grid--cards', {}, MOCK_PATTERNS.filter((p) => p.subject === subject).map(patternCard))
-      ])
-    ),
+    el('div.card', {}, [settingRow({ title: 'Exam', description: 'Show the papers of one exam, or all of them.', control: picker })]),
+    papers,
     history.length
       ? el('section.section', {}, [
           sectionHead('Recent attempts'),

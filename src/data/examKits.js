@@ -11,6 +11,159 @@
  */
 
 export const EXAM_KITS = {
+  'tcs-nqt': {
+    order: ['Numerical Ability', 'Reasoning Ability'],
+    skip: [
+      'A numerical question still unclear after a minute: the section clock will not wait for it.',
+      'An arrangement puzzle with more than six people, until the quick reasoning questions are done.'
+    ],
+    notes: [
+      'Each section has its own clock and closes for good: use all of it, then review before submitting.',
+      'There is no negative marking: answer every question, guessing the last few if you must.',
+      'Some numerical answers are typed: work them out fully, as there are no options to check against.'
+    ]
+  },
+  amcat: {
+    order: ['Quantitative Ability', 'Logical Ability'],
+    skip: ['A question that needs more than about 90 seconds: in a section of a minute a question, it costs two others.'],
+    notes: [
+      'Each section has its own clock and cannot be reopened once it ends.',
+      'No negative marking: never leave a question blank.',
+      'The real test adapts: harder questions after right answers are a good sign, not a reason to panic.'
+    ]
+  },
+  elitmus: {
+    order: ['Problem Solving', 'Quantitative Ability'],
+    skip: [
+      'A question you can solve only by guessing between three or four options: a quarter of your attempts may be wrong for free, no more.',
+      'A long puzzle set late in the paper, when shorter questions are still open.'
+    ],
+    notes: [
+      'Attempt fewer, surer questions: accuracy above 75% in each section keeps every wrong answer free.',
+      'The questions are hard; about 8 to 10 right answers a section is a good score.',
+      'One clock covers both sections: decide your split before you start.'
+    ]
+  },
+  'rrb-ntpc': {
+    order: ['Number system and simplification', 'Arithmetic', 'Mensuration and statistics', 'Algebra and geometry'],
+    skip: ['Geometry needing a construction you cannot see at once.', 'Any arithmetic question with three or more stages, until the short ones are done.'],
+    notes: [
+      'Under a minute a question: simplification and number questions should take 30 seconds.',
+      'A wrong answer costs a third of a mark: guess only after ruling out at least one option.',
+      'The real paper also has 40 general awareness questions: keep to the time you planned for maths.'
+    ]
+  },
+  'rrb-ntpc-reasoning': {
+    order: ['Series, analogy and coding', 'Relations, directions and ranking', 'Syllogism and Venn diagrams', 'Statements and data sufficiency', 'Puzzles and operations'],
+    skip: ['A puzzle that needs a full table: do the one-line questions first.'],
+    notes: [
+      'Draw blood relations and directions as tiny diagrams: it is faster than holding them in your head.',
+      'A wrong answer costs a third of a mark: skip what you cannot settle.'
+    ]
+  },
+  'ssc-chsl': {
+    order: ['Arithmetic', 'Numbers and algebra', 'Data', 'Geometry and mensuration', 'Trigonometry'],
+    skip: ['Geometry needing a construction you cannot see in 20 seconds.', 'Any question you have read twice without a plan.'],
+    notes: [
+      'The section has its own 15-minute clock: 36 seconds a question.',
+      'Test the options in "which value" algebra: it is usually quicker than solving.',
+      'A wrong answer costs a quarter of what a right one earns: guess only after ruling out an option.'
+    ]
+  },
+  'ssc-chsl-reasoning': {
+    order: ['Series, analogy and classification', 'Coding and operations', 'Relations, directions and ranking', 'Syllogism and Venn diagrams', 'Cubes, mirrors and paper folding'],
+    skip: ['A figure question you cannot picture in 30 seconds: come back to it.'],
+    notes: [
+      'Analogies and odd-one-out questions are the quickest marks: take them first.',
+      'Fifteen minutes for 25 questions: do not spend more than a minute on any one.'
+    ]
+  },
+  'sbi-po-mains-di': {
+    order: ['Data interpretation sets', 'Arithmetic and comparison', 'Data sufficiency'],
+    skip: [
+      'A data set whose first question already needs a long calculation: look at the next set.',
+      'Data sufficiency with three statements, until the two-statement ones are done.'
+    ],
+    notes: [
+      'Read a caselet once, writing the numbers into a small table as you go.',
+      'Each right answer is worth 2 marks, a wrong one costs half a mark: accuracy wins.',
+      'Approximate in DI unless the options are close together.'
+    ]
+  },
+  csat: {
+    order: ['Basic numeracy', 'Logical and analytical reasoning'],
+    skip: ['A number puzzle with no plan after a minute: the paper only needs 33%.'],
+    notes: [
+      'The paper is qualifying: aim for a safe 40%, not a top score. Do not risk wrong answers past that.',
+      'A wrong answer costs a third of its marks: guess only after ruling out two options.',
+      'Number-system questions carry the numeracy part: divisibility, remainders and digits.'
+    ]
+  },
+  'cds-maths': {
+    order: ['Number system and arithmetic', 'Statistics', 'Mensuration', 'Trigonometry', 'Algebra', 'Geometry'],
+    skip: ['Geometry proofs you cannot see in 30 seconds.', 'Algebra where putting in a value from the options is faster: do that instead.'],
+    notes: [
+      'A hundred questions in two hours: 72 seconds each, so keep moving.',
+      'A wrong answer costs a third of a mark: skip, rather than guess blindly.',
+      'Standard trigonometry values and identities settle most trigonometry questions in one line.'
+    ]
+  },
+  afcat: {
+    order: ['Numerical ability', 'Reasoning'],
+    skip: ['A spatial question you cannot picture quickly: return to it at the end.'],
+    notes: [
+      '+3 for right and −1 for wrong: a guess pays once you can rule out one option.',
+      'The real paper also sets English and general awareness on the same clock: plan your split before you start.'
+    ]
+  },
+  'gate-ga': {
+    order: ['One-mark questions', 'Two-mark questions'],
+    skip: ['A two-mark question still open after five minutes: the core paper needs that time.'],
+    notes: [
+      'General Aptitude is 15 of 100 marks and shares the 3-hour clock: aim for about 25 minutes on it.',
+      'Typed answers cost nothing when wrong: always enter your best estimate.',
+      'A wrong choice costs a third of its marks: two-mark guesses cost two thirds.'
+    ]
+  },
+  'cuet-gt': {
+    order: ['Logical and analytical reasoning', 'Numerical ability and quantitative reasoning'],
+    skip: ['A question still unclear after 90 seconds.'],
+    notes: [
+      '+5 right, −1 wrong: a guess pays once you can rule out even one option.',
+      'Numerical questions are at Class 8 level: look for the simple route.',
+      'The real test also asks general knowledge: keep to the time you planned for this part.'
+    ]
+  },
+  'ipmat-indore': {
+    order: ['QA multiple choice', 'QA short answer'],
+    skip: ['A multiple-choice question still open after two minutes.', 'A short-answer question you cannot set up: move to the next.'],
+    notes: [
+      'Each section has its own 40 minutes and closes for good.',
+      'Short answers lose nothing when wrong: always type your best answer.',
+      'Multiple choice costs 1 for a wrong answer: guess only with two options left.'
+    ]
+  },
+  'cat-dilr': {
+    order: ['Logical reasoning sets', 'Data interpretation sets'],
+    skip: [
+      'A set you cannot start in two minutes of reading: pick another.',
+      'The last question of a set when the first ones were hard: it is usually the hardest.'
+    ],
+    notes: [
+      'Spend the first few minutes reading every set, then choose two or three to solve fully.',
+      'Typed answers lose nothing when wrong: never leave one blank in a set you have solved.',
+      'Two sets done right is a good score.'
+    ]
+  },
+  'gre-quant': {
+    order: ['Section 1', 'Section 2'],
+    skip: ['A question still open after two and a half minutes: mark it and come back.'],
+    notes: [
+      'Quantity A versus B: try simple, extreme and negative values before you pick "cannot be determined".',
+      'No penalty for wrong answers: answer every question.',
+      'Each section has its own clock; you can move back and forth within a section.'
+    ]
+  },
   'bank-prelims': {
     order: ['Simplification and approximation', 'Quadratic comparison', 'Number series', 'Arithmetic', 'Data interpretation'],
     skip: [

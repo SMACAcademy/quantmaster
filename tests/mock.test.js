@@ -48,7 +48,7 @@ describe('patterns', () => {
     expect(questionCount(getPattern('ssc-cgl-reasoning'))).toBe(25);
     expect(maxScore(getPattern('ssc-cgl-reasoning'))).toBe(50);
     expect(questionCount(getPattern('campus-reasoning'))).toBe(15);
-    for (const pattern of MOCK_PATTERNS) expect(['quant', 'reasoning'], pattern.id).toContain(pattern.subject);
+    for (const pattern of MOCK_PATTERNS) expect(['quant', 'reasoning', 'combined'], pattern.id).toContain(pattern.subject);
   });
 
   it('only use topics the app has', () => {

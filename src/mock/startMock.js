@@ -10,10 +10,28 @@ import { questionRepository } from '../repositories/contentRepository.js';
 import { ensureAllContent } from '../services/contentGate.js';
 import { ensureGenerators, generateQuestions, generateSet, questionSetsFor } from '../generators/gate.js';
 
+/** −1/3 rather than −0.3333…; other marks as they are. */
+export function formatMark(value) {
+  const sign = value < 0 ? '−' : '+';
+  const abs = Math.abs(value);
+  for (const d of [3, 6]) {
+    const n = Math.round(abs * d);
+    if (Math.abs(abs * d - n) < 1e-9 && !Number.isInteger(abs * 2)) return `${sign}${n}/${d}`;
+  }
+  return `${sign}${Math.round(abs * 100) / 100}`;
+}
+
 export const markingText = (pattern) => {
-  const { correct, wrong, typedNoNegative } = pattern.marks;
-  if (!wrong) return `+${correct} per right answer, no negative marking`;
-  return `+${correct} right, ${String(wrong).replace('-', '−')} wrong${typedNoNegative ? ' (typed answers: no penalty)' : ''}`;
+  const { correct, wrong, typedNoNegative, freeWrongShare } = pattern.marks;
+  const extra = pattern.blueprint
+    .filter((section) => section.marks)
+    .map((section) => `; ${section.label}: ${formatMark(section.marks.correct)} right, ${formatMark(section.marks.wrong)} wrong`)
+    .join('');
+  if (!wrong) return `${formatMark(correct)} per right answer, no negative marking${extra}`;
+  if (freeWrongShare) {
+    return `${formatMark(correct)} right; wrong answers up to ${Math.round(freeWrongShare * 100)}% of those attempted in a section cost nothing, each one beyond costs ${formatMark(wrong).slice(1)}`;
+  }
+  return `${formatMark(correct)} right, ${formatMark(wrong)} wrong${typedNoNegative ? ' (typed answers: no penalty)' : ''}${extra}`;
 };
 
 /** Build a paper for a pattern from the app's questions and generators. */
@@ -29,12 +47,13 @@ export function buildPaper(pattern) {
       topicIds: section.topics,
       count,
       difficulties: section.difficulties,
-      types: pattern.types || EXAM_TYPES,
+      types: section.types || pattern.types || EXAM_TYPES,
       optionCount: pattern.optionCount || 4
     }).filter((q) => !avoid.has(q.id));
   // Whole question sets (one chart, caselet or puzzle) for sections built from sets.
-  const asChoice = (pattern.types || EXAM_TYPES).includes('numerical_input') ? null : pattern.optionCount || 4;
+  const asChoiceFor = (section) => ((section.types || pattern.types || EXAM_TYPES).includes('numerical_input') ? null : pattern.optionCount || 4);
   const generatedSets = (section, count, size) => {
+    const asChoice = asChoiceFor(section);
     const kinds = questionSetsFor(section.topics).filter((set) => section.difficulties.includes(set.difficulty) && set.size >= size);
     const order = kinds.map((set) => [Math.random(), set]).sort((a, b) => a[0] - b[0]).map(([, set]) => set);
     return Array.from({ length: order.length ? count : 0 }, (_, i) => generateSet(order[i % order.length].id, { asChoice })?.slice(0, size)).filter(Boolean);
@@ -46,7 +65,11 @@ export function startPattern(pattern) {
   const unfinished = unfinishedMock();
   confirmDialog({
     title: `Start ${pattern.name}?`,
-    message: `${plural(questionCount(pattern), 'question')} in ${pattern.minutes} minutes. The clock runs for the whole section and cannot be paused. ${markingText(pattern)}.${
+    message: `${plural(questionCount(pattern), 'question')} in ${pattern.minutes} minutes. ${
+      pattern.lockedSections
+        ? `Each section has its own clock (${pattern.blueprint.map((s) => `${s.label} ${s.minutes} min`).join(', ')}); once a section is submitted or its time runs out, you cannot go back to it.`
+        : 'The clock runs for the whole section and cannot be paused.'
+    } ${markingText(pattern)}.${
       unfinished ? ` Your unfinished ${unfinished.pattern.name} test will be discarded.` : ''
     }`,
     confirmLabel: 'Start the test',

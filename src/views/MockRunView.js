@@ -14,7 +14,7 @@ import { confirmDialog } from '../components/Modal.js';
 import { questionCard } from '../components/QuestionCard.js';
 import { setRun, setRunLabel } from '../utils/questionSets.js';
 import { requiresFullRerender } from '../components/questionRenderers.js';
-import { analyseAttempt, counts, finishAttempt, goTo, paletteState, setResponse, toggleMark } from '../mock/mockEngine.js';
+import { advanceSection, analyseAttempt, counts, currentSection, deadline, finishAttempt, goTo, paletteState, setResponse, toggleMark } from '../mock/mockEngine.js';
 import { getActiveMock, recordMock, saveActiveMock, saveMockResult, setActiveMock } from '../mock/history.js';
 import { recordQuestionAttempt, completeSession } from '../services/learningEngine.js';
 
@@ -49,11 +49,39 @@ export function MockRunView() {
   }
 
   function paintClock() {
-    const left = Math.max(0, attempt.endsAt - Date.now());
+    const left = Math.max(0, deadline(attempt) - Date.now());
     clock.textContent = formatClock(Math.ceil(left / 1000));
     clock.classList.toggle('is-warning', left <= 2 * 60 * 1000);
+    if (left > 0 || done) return;
+    // A locked section's time is up: the next section opens on its own clock.
+    if (advanceSection(attempt)) {
+      emit(EVENTS.toast, { title: 'Section time is up', body: `On to ${currentSection(attempt).label}.`, variant: 'warning' });
+      drawQuestion();
+      drawPalette();
+      paintClock();
+      return;
+    }
     // Deferred: the clock can already be over when a saved test is reopened.
-    if (left <= 0) setTimeout(() => submit({ timedOut: true }), 0);
+    setTimeout(() => submit({ timedOut: true }), 0);
+  }
+
+  /** Close a locked section early, after a warning that it cannot be reopened. */
+  function submitSection() {
+    const section = currentSection(attempt);
+    const items = attempt.items.slice(section.start, section.end);
+    const answered = items.filter(({ question }) => paletteState(attempt, question).startsWith('answered')).length;
+    confirmDialog({
+      title: `Submit ${section.label}?`,
+      message: `${answered} of ${items.length} answered. You cannot come back to this section; the unused time is not carried over.`,
+      confirmLabel: 'Next section',
+      cancelLabel: 'Keep going',
+      onConfirm: () => {
+        advanceSection(attempt);
+        drawQuestion();
+        drawPalette();
+        paintClock();
+      }
+    });
   }
 
   function drawPalette() {
@@ -76,8 +104,14 @@ export function MockRunView() {
         el('span', { class: 'mock-dot mock-dot--not-visited', text: String(tally.notVisited) }),
         el('span.text-xs', { text: 'Not visited' })
       ]),
-      ...sections.map((section) =>
-        el('div.mock__palette-section', {}, [
+      ...sections.map((section) => {
+        const open = currentSection(attempt);
+        if (open && section.indexes[0] !== open.start) {
+          return el('div.mock__palette-section.is-locked', {}, [
+            el('div.text-xs.text-subtle', { text: `${section.label}: ${section.indexes[0] < open.start ? 'submitted' : 'opens later'}` })
+          ]);
+        }
+        return el('div.mock__palette-section', {}, [
           el('div.text-xs.text-subtle', { text: section.label }),
           el(
             'div.mock__palette-grid',
@@ -94,10 +128,17 @@ export function MockRunView() {
               });
             })
           )
-        ])
-      ),
-      button('Submit test', { variant: 'primary', iconName: 'check', onClick: () => submit({}) })
+        ]);
+      }),
+      lastSection()
+        ? button('Submit test', { variant: 'primary', iconName: 'check', onClick: () => submit({}) })
+        : button('Submit section', { variant: 'primary', iconName: 'check', onClick: submitSection })
     ]);
+  }
+
+  function lastSection() {
+    const open = currentSection(attempt);
+    return !open || attempt.sectionIndex === attempt.sections.length - 1;
   }
 
   function drawQuestion() {
@@ -115,7 +156,9 @@ export function MockRunView() {
       },
       submitted: false
     });
-    const last = attempt.current === attempt.items.length - 1;
+    const open = currentSection(attempt);
+    const first = attempt.current === (open ? open.start : 0);
+    const last = attempt.current === (open ? open.end : attempt.items.length) - 1;
     render(stage, [
       el('div.mock__question-head', {}, [
         el('strong', { text: `Question ${attempt.current + 1} of ${attempt.items.length}` }),
@@ -124,7 +167,7 @@ export function MockRunView() {
       ]),
       card,
       el('div.mock__actions', {}, [
-        button('Previous', { iconName: 'arrowLeft', disabled: attempt.current === 0, onClick: () => move(attempt.current - 1) }),
+        button('Previous', { iconName: 'arrowLeft', disabled: first, onClick: () => move(attempt.current - 1) }),
         button(attempt.marked.has(question.id) ? 'Unmark' : 'Mark for review', {
           variant: 'soft',
           iconName: 'flag',

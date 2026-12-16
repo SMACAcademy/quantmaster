@@ -425,7 +425,7 @@ function ExamKitView(ctx) {
     el('thead', {}, [el('tr', {}, ['Order', 'Section', 'Questions', 'Minutes'].map((h) => el('th', { text: h })))]),
     el('tbody', {}, [
       ...kit.sections.map((s, i) => el('tr', {}, [el('td', { text: String(i + 1) }), el('td', { text: s.label }), el('td', { text: String(s.count) }), el('td', { text: String(s.minutes) })])),
-      el('tr.pk-table__total', {}, [el('td'), el('td', { text: 'Second pass: marked questions, then a final check' }), el('td'), el('td', { text: String(kit.reserve) })])
+      el('tr.pk-table__total', {}, [el('td'), el('td', { text: kit.locked ? 'Second pass, kept at the end of each section: its clock closes for good' : 'Second pass: marked questions, then a final check' }), el('td'), el('td', { text: String(kit.reserve) })])
     ])
   ]);
   const guess = kit.negative
@@ -459,7 +459,11 @@ function ExamKitView(ctx) {
   ]);
   const body = el('div.kit', {}, [
     facts,
-    section('Time plan', [plan, el('p.pk-note', { text: 'Write these times at the top of your rough sheet before you begin. Quick sections come first, so easy marks are banked early.' })]),
+    section('Time plan', [plan, el('p.pk-note', {
+        text: kit.locked
+          ? 'Each section has its own clock and comes in this order. Within a section, take the quick questions first so easy marks are banked early.'
+          : 'Write these times at the top of your rough sheet before you begin. Quick sections come first, so easy marks are banked early.'
+      })]),
     section('When does a guess pay?', [guess]),
     section('How many to attempt', [
       targets,

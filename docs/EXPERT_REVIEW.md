@@ -69,7 +69,7 @@ Effort: S = days, M = a week or two, L = several weeks.
 
 14. Ask for the exam and its date, then build a phased plan (learn → sectional tests → mocks → revise), with exam tags on topics. *(done)* A Plan page (`#/plan`) asks for the exam (Bank PO and clerk, SSC CGL, CAT, campus placements) and its date. The days from that day to the exam are shared out: about half to learning, a fifth each to sectional tests and full mocks, and the last tenth (2 to 14 days) to revision; under a week skips straight to mocks. The phases are fixed from the day the plan is made, so they move on as the days pass. Each day the plan gives tasks for its phase: the next exam topics to learn (foundations first, started ones first) with the pace needed, a timed sectional test on the weakest section at the paper's own pace, a full mock, or formulas and mistakes. The dashboard shows the plan and today's tasks. An exam's topics, and how much each counts, come from its mock patterns, so topic pages say which exams ask them ("Asked in Bank · SSC"), and Topics can be filtered by exam (`src/plan/`).
 15. A 20-minute diagnostic test, sectional tests, and buttons on the mock result to practise weak topics or retry the questions got wrong. *(done)* Each exam has a diagnostic: 20 easy and medium questions in 20 minutes across every section of its papers (at least one a section, the rest by size), with no negative marking. Its answers feed mastery, and the plan asks for it first. Every section of every paper can be taken on its own as a sectional test, with the paper's marking and its share of the time; the plan's sectional phase starts the weakest one. Both are found again by id (`bank-prelims~s3`, `diagnostic-bank`), so history and saved analyses work as for full papers. After any mock, "Next steps" retries every question not answered right (untimed, with hints and solutions), practises the three weakest topics, or starts the same test again.
-16. New mock patterns: TCS NQT (sections locked), AMCAT, eLitmus, RRB NTPC, SSC CHSL, bank mains, CSAT Paper II, CDS, AFCAT, GATE General Aptitude, CUET General Test, IPMAT, CAT DILR, GRE, and GMAT Data Insights (needs its own question formats).
+16. New mock patterns: TCS NQT (sections locked), AMCAT, eLitmus, RRB NTPC, SSC CHSL, bank mains, CSAT Paper II, CDS, AFCAT, GATE General Aptitude, CUET General Test, IPMAT, CAT DILR, GRE, and GMAT Data Insights (needs its own question formats). *(done, except GMAT)* 16 new papers, from published patterns checked in December 2026 (official notices where they could be reached; otherwise coaching sites, and the paper's description says where a figure is uncertain). Only the aptitude and reasoning parts are set; verbal, general-awareness and computer sections are named as left out. New in the engine: sections that each run on their own clock and close for good (TCS NQT, AMCAT, IPMAT Indore, GRE), surviving a reload; marks per section (GATE's one- and two-mark questions); question types per section (IPMAT's multiple-choice and short-answer sections); and eLitmus marking, where wrong answers up to a quarter of those attempted in a section cost nothing. Every exam can be chosen for the study plan and has its own diagnostic, and the Mock tests page filters by exam. Still to do: **GMAT Data Insights** needs two-part, multi-source, table-analysis and graphics-interpretation formats, and adaptive testing (AMCAT, GRE) is not simulated.
 
 ### Wave 4: missing topics
 
@@ -105,7 +105,15 @@ Many exams (CAT, IPMAT, eLitmus) publish no official syllabus, so several lists 
 - SSC CGL: https://satheessc.iitk.ac.in/sathee-ssc/ssc-exams/ssc-cgl/ssc-details/syllabus-of-exam
 - IBPS PO: https://ibps.iitk.ac.in/sathee-bank-exam/exam-preparation-guide/ibps-po/mains-syllabus-and-pattern
 - CUET General Test: https://cuet.iitk.ac.in/sathee-cuet/cuet-ug/general-test/english/syllabus
-- TCS NQT: https://prepinsta.com/tcs-nqt/syllabus/
+- TCS NQT: https://prepinsta.com/tcs-nqt/syllabus/ (no negative marking: https://www.tcsion.com/hub/national-qualifier-test/)
+- SSC CHSL 2026 notice (15-minute sectional timer): https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf
+- eLitmus negative marking: https://adda.elitmus.com/t/is-there-any-negative-marking/177
+- RRB NTPC: https://competition.careers360.com/articles/rrb-ntpc-exam-pattern
+- CSAT 2025 analysis: https://visionias.in/blog/prelims-pyqs/detailed-analysis-of-upsc-paper-2-csat-2025-2
+- CDS and AFCAT: https://competition.careers360.com/articles/cds-exam-pattern, https://competition.careers360.com/articles/afcat-exam-pattern
+- IPMAT Indore: https://www.pw.live/ipmat/exams/ipmat-exam-pattern-2025
+- CAT 2025 DILR: https://www.imsindia.com/cat-2025-slot-1-analysis/
+- GRE test structure: https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html
 - eLitmus: https://faceprep.in/article/elitmus-syllabus-and-test-pattern-for-ph-test-face-prep/
 - MNS B.Sc Nursing: https://www.collegedekho.com/articles/mns-general-intelligence-syllabus/
 - AIIMS B.Sc Nursing: https://medicine.careers360.com/articles/aiims-bsc-nursing-syllabus

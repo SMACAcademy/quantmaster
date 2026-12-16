@@ -6,32 +6,12 @@
 
 import { EXAM_PAPERS, MOCK_PATTERNS } from '../mock/patterns.js';
 
-export const EXAMS = [
-  {
-    id: 'bank',
-    name: 'Bank PO and clerk (IBPS, SBI)',
-    short: 'Bank',
-    patterns: EXAM_PAPERS.bank.patterns
-  },
-  {
-    id: 'ssc',
-    name: 'SSC CGL',
-    short: 'SSC',
-    patterns: EXAM_PAPERS.ssc.patterns
-  },
-  {
-    id: 'cat',
-    name: 'CAT',
-    short: 'CAT',
-    patterns: EXAM_PAPERS.cat.patterns
-  },
-  {
-    id: 'campus',
-    name: 'Campus placements',
-    short: 'Placements',
-    patterns: EXAM_PAPERS.campus.patterns
-  }
-];
+export const EXAMS = Object.entries(EXAM_PAPERS).map(([id, paper]) => ({
+  id,
+  name: paper.name,
+  short: paper.short,
+  patterns: paper.patterns
+}));
 
 export function getExam(examId) {
   return EXAMS.find((exam) => exam.id === examId) || null;
