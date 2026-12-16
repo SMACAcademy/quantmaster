@@ -5758,3 +5758,99 @@ button.mock-dot {
   }
 }
 /* --- end argument --- */
+/* ---------- Selections and groupings: the committee picker (reasoningPlotsSelections.js) ---------- */
+.sel-fig {
+  display: grid;
+  gap: var(--sp-3);
+}
+.sel-row__title {
+  font-weight: 700;
+  color: var(--fg-muted);
+  margin-bottom: var(--sp-1);
+}
+.sel-row__empty {
+  margin: 0;
+  color: var(--fg-subtle);
+}
+.sel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sel-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
+}
+.sel-chip.is-chosen {
+  border-color: var(--cat-reasoning);
+  background: color-mix(in srgb, var(--cat-reasoning) 16%, var(--bg-elevated));
+  color: var(--fg);
+}
+.sel-chip__name {
+  font-weight: 700;
+}
+.sel-chip__tag {
+  font-size: 0.8em;
+  color: var(--fg-subtle);
+}
+.sel-chip__mark {
+  font-size: 0.85em;
+}
+.sel-chip.is-always .sel-chip__mark {
+  color: var(--success);
+}
+.sel-chip.is-never .sel-chip__mark {
+  color: var(--danger);
+}
+.sel-conditions {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--sp-2);
+}
+.sel-condition {
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: 6px;
+  border-left: 3px solid var(--success);
+  background: var(--success-soft);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.sel-condition.is-broken {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.sel-condition__text {
+  display: block;
+}
+.sel-condition__arrows {
+  display: block;
+  font-size: 0.85em;
+  color: var(--fg-muted);
+}
+.sel-condition__state {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--success);
+}
+.sel-condition.is-broken .sel-condition__state {
+  color: var(--danger);
+}
+.sel-counts {
+  margin: 0;
+  color: var(--fg-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sel-condition {
+    transition: none;
+  }
+}

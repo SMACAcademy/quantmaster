@@ -16,6 +16,8 @@
  *                 on a meter (reasoningPlotsArgument.js, critical reasoning)
  *   verdicts      items put through their family's tests, ticked or crossed
  *                 (reasoningPlotsStatements.js)
+ *   committee     people chosen and left out, with each condition kept or broken
+ *                 (reasoningPlotsSelections.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -27,10 +29,11 @@ import { machinePlots } from './reasoningPlotsMachine.js';
 import { sufficiencyPlots } from './reasoningPlotsSufficiency.js';
 import { argumentPlots } from './reasoningPlotsArgument.js';
 import { statementPlots } from './reasoningPlotsStatements.js';
+import { selectionPlots } from './reasoningPlotsSelections.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

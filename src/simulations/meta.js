@@ -746,6 +746,14 @@ export const SIMULATION_META = [
     title: 'Put each statement through its tests',
     summary: 'Choose a family (assumption, conclusion, course of action, argument, or cause and effect), pick two candidates as I and II, and watch each one go through that family\'s tests. The answer, Only I, Only II, Both or Neither, is built from the two separate verdicts.',
     taskIds: ['both-implicit', 'only-extreme', 'opposite-strong', 'common-cause']
+  },
+  // reasoningSelections.js
+  {
+    id: 'committee-picker',
+    topicId: 'selections-groupings',
+    title: 'Pick a committee, watch the conditions',
+    summary: 'Choose four of seven people for a committee. Each condition is shown as its arrow and contrapositive and turns red the moment your pick breaks it. A count shows how many committees keep every condition, how many still contain everyone you picked, and who is in every valid committee or in none.',
+    taskIds: ['valid', 'no-elan', 'one-broken', 'dinesh']
   }
 ];
 

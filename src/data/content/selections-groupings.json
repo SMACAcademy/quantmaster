@@ -1,0 +1,1849 @@
+{
+  "topicId": "selections-groupings",
+  "concepts": [
+    {
+      "id": "sg-rules",
+      "name": "Conditions as if-then rules",
+      "description": "Every condition is an arrow: \"if A is chosen, B is chosen\". Its contrapositive (B out → A out) is the same rule; its converse (B in → A in) is not. \"A only if B\" is A → B; \"A unless B\" means at least one of them.",
+      "topicId": "selections-groupings",
+      "sortOrder": 1
+    },
+    {
+      "id": "sg-pairs",
+      "name": "Together, apart, either-or",
+      "description": "Pair conditions in four shapes: cannot be together (not both), together or not at all (both or neither), exactly one, and at least one. Each is one or two arrows.",
+      "topicId": "selections-groupings",
+      "sortOrder": 2
+    },
+    {
+      "id": "sg-quotas",
+      "name": "Quotas and counting teams",
+      "description": "\"At least two engineers\", \"at most one doctor\": count conditions that limit who fills the seats. Counting valid teams is all teams minus the ones a condition breaks, or a sum over cases.",
+      "topicId": "selections-groupings",
+      "sortOrder": 3
+    },
+    {
+      "id": "sg-cases",
+      "name": "Most restrictive first, then cases",
+      "description": "Start from what is fixed (must, cannot, a tight quota), follow the arrows, and split into cases on the person who appears in the most conditions. \"If X is chosen\" questions are one case.",
+      "topicId": "selections-groupings",
+      "sortOrder": 4
+    },
+    {
+      "id": "sg-groups",
+      "name": "Splitting into groups",
+      "description": "People shared between named teams, rooms or cars: \"same group\", \"different groups\", fixed places and per-group quotas. With two groups, placing one person of a \"different\" pair places the other.",
+      "topicId": "selections-groupings",
+      "sortOrder": 5
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "sg-contra-f",
+      "conceptId": "sg-rules",
+      "title": "The contrapositive",
+      "difficulty": "easy",
+      "prompt": "\"If A is chosen, B must be chosen.\" What follows when B is not chosen?",
+      "formula": "If A in, then B in\n= If B out, then A out (contrapositive)\n≠ If B in, then A in (converse)\n≠ If A out, then B out (inverse)",
+      "explanation": "A rule can only be broken one way: A in with B out. So when B is out, A must be out too. When A is out, or B is in, the rule says nothing.",
+      "example": "\"If Ravi is chosen, Sana is chosen.\" Sana is out → Ravi is out. Sana is in → Ravi may or may not be.",
+      "commonMistake": "Reading the converse: \"Sana is in, so Ravi must be in.\"",
+      "applicationPrompt": "\"If Arun is chosen, Bala is chosen.\" Bala is left out. What about Arun?"
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "sg-onlyif-f",
+      "conceptId": "sg-rules",
+      "title": "\"Only if\" and \"unless\"",
+      "difficulty": "medium",
+      "prompt": "How do you turn \"A only if B\" and \"A unless B\" into arrows?",
+      "formula": "A only if B  =  If A in, then B in\nA will not join without B  =  If A in, then B in\nA unless B  =  If A out, then B in  (at least one of A, B)",
+      "explanation": "\"Only if\" puts the arrow after A: B is the condition A needs, not the other way round. \"A must be chosen unless B is\" means A may be left out only when B is in: one of them is always there.",
+      "example": "\"Deepa only if Ezhil\": Deepa in → Ezhil in. \"Kiran unless Latha\": Kiran out → Latha in, so at least one of them.",
+      "commonMistake": "Reading \"A only if B\" as \"if B then A\".",
+      "applicationPrompt": "Write \"Tara can be chosen only if Mohan is not chosen\" as an arrow and its contrapositive."
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "sg-pairs-f",
+      "conceptId": "sg-pairs",
+      "title": "The four pair conditions",
+      "difficulty": "easy",
+      "prompt": "What does each pair condition allow?",
+      "formula": "Cannot be together: not both (A in → B out)\nTogether or not at all: both or neither (A ↔ B)\nExactly one of A, B: one in, one out\nAt least one of A, B: not both out (A out → B in)",
+      "explanation": "Write each as the arrows it gives. \"Cannot be together\" allows neither of them; \"exactly one\" does not. \"Together\" forces a pair in or a pair out, so it moves two seats at a time.",
+      "example": "Kiran and Latha cannot be together: {Kiran}, {Latha}, {} are fine. Exactly one: only {Kiran} or {Latha}.",
+      "commonMistake": "Treating \"cannot be together\" as \"exactly one\", so that one of the pair is wrongly forced in.",
+      "applicationPrompt": "Which pair condition lets both A and B be left out: \"exactly one\" or \"cannot be together\"?"
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "sg-quota-f",
+      "conceptId": "sg-quotas",
+      "title": "Quotas and counting teams",
+      "difficulty": "medium",
+      "prompt": "How do you count the teams that keep a \"cannot be together\" condition or a quota?",
+      "formula": "Teams of k from n with no condition: nCk\nA and B not together: nCk − (n−2)C(k−2)\nAt least r of a group: add the cases r, r + 1, … or subtract the cases below r",
+      "explanation": "Subtract the teams that break a condition, or add up the cases that keep it. With several conditions, split on one person (or the quota) and count each case.",
+      "example": "3 of 5 with Asha and Babu apart: 5C3 − 3C1 = 10 − 3 = 7.",
+      "commonMistake": "Subtracting the teams with A and B but also every team without them.",
+      "applicationPrompt": "Teams of 4 from 6 where two named people cannot be together?"
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "sg-cases-f",
+      "conceptId": "sg-cases",
+      "title": "Most restrictive first, then cases",
+      "difficulty": "medium",
+      "prompt": "Where do you start with five or six conditions?",
+      "formula": "1. Fix what is fixed (must, cannot).\n2. Use the tightest quota: it often decides who fills the seats.\n3. Follow the arrows forward from anyone in, and contrapositives back from anyone out.\n4. Split into cases on the person in the most conditions.",
+      "explanation": "A chain of arrows settles several people at once. When nothing is fixed, a case split on one busy person turns the puzzle into two small ones; a case that runs out of people is ruled out.",
+      "example": "Priya in → Qadir in → Ram out → Sita out (only if Ram), so the third member is Tarun.",
+      "commonMistake": "Following an arrow backwards (B in, so A in).",
+      "applicationPrompt": "If Qadir is chosen and Qadir rules Ram out, what happens to someone who needs Ram?"
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "sg-groups-f",
+      "conceptId": "sg-groups",
+      "title": "Splitting into groups",
+      "difficulty": "medium",
+      "prompt": "How do you split people into groups under conditions?",
+      "formula": "Place the fixed people first.\nSame group: move the pair as one block.\nDifferent groups (two groups): one placed fixes the other.\nPer-group quotas decide where the rest go.",
+      "explanation": "A block of two needs a group with two free places, which rules places out quickly. With two groups, \"different\" is an either-or, so two people who are both apart from a third must be together.",
+      "example": "Pari and Sunil are both in a different car from Qasim; with two cars, Pari and Sunil share a car.",
+      "commonMistake": "Forgetting a group size, so a block is put where there is no room.",
+      "applicationPrompt": "Two teams; A and B in different teams, C and B in different teams. Where is C?"
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "sg-sc-options",
+      "conceptId": "sg-cases",
+      "kind": "shortcut",
+      "title": "Strike out options condition by condition",
+      "difficulty": "easy",
+      "prompt": "\"Which of the following can be the team?\" What is the fastest way?",
+      "formula": "Take one condition at a time and strike out every option that breaks it.\nStart with the quotas and the \"must\" people: they strike out the most.",
+      "explanation": "Checking each option against all conditions repeats work; checking each condition against all options finds the breakers in one pass. Stop when one option is left.",
+      "example": "At most one doctor: strike out any option with two doctors. Chitra and Gopal not together: strike out any with both.",
+      "commonMistake": "Stopping at the first option that keeps two or three conditions without checking the rest."
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "sg-sc-chain",
+      "conceptId": "sg-rules",
+      "kind": "shortcut",
+      "title": "Run the arrows both ways",
+      "difficulty": "medium",
+      "prompt": "Someone is in, someone else is out. How do you see everyone it settles?",
+      "formula": "From someone in: follow arrows forward (A in → B in → C out …).\nFrom someone out: follow contrapositives back (B out → A out).",
+      "explanation": "Each arrow fires only from its \"if\" side. Contrapositives give the backward arrows, so a person left out can push others out.",
+      "example": "Farah out → Arun out (Arun needs Farah).",
+      "commonMistake": "Firing an arrow from its \"then\" side."
+    },
+    {
+      "topicId": "selections-groupings",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "sg-sc-count",
+      "conceptId": "sg-quotas",
+      "kind": "shortcut",
+      "title": "Count by cases on the busiest person",
+      "difficulty": "medium",
+      "prompt": "How do you count valid teams with several conditions?",
+      "formula": "Split on the person (or pair) in the most conditions: in / out.\nIn each case, fixed seats and quotas usually leave few choices: list them.",
+      "explanation": "Each case drops or forces several people, so the lists stay short; the cases cannot overlap, so the totals add.",
+      "example": "Mohan and Nila together: case both in (6 teams) + case both out (3 teams) = 9.",
+      "commonMistake": "Counting a team in two cases because the cases overlapped."
+    }
+  ],
+  "levels": [
+    {
+      "id": "selections-groupings-level-0",
+      "topicId": "selections-groupings",
+      "order": 0,
+      "title": "Conditions Become Arrows",
+      "description": "If-then rules and their contrapositives, pair conditions, quotas, cases and groups.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "committee-picker"
+          },
+          {
+            "type": "text",
+            "title": "Every condition is an arrow",
+            "body": "Selection puzzles give a list of people and a list of conditions. Rewrite each condition as an arrow before you start. \"If Anu is chosen, Elan must be chosen\" is Anu in → Elan in. The only way to break it is Anu in with Elan out, so it also says Elan out → Anu out: that is the contrapositive, and it is the arrow you need whenever someone is left out. The converse, Elan in → Anu in, is not part of the rule."
+          },
+          {
+            "type": "formula",
+            "title": "Standard wordings as arrows",
+            "body": "If A, then B:  A in → B in  (and B out → A out)\nA only if B:  A in → B in\nA unless B:  A out → B in  (at least one)\nA and B cannot be together:  A in → B out\nTogether or not at all:  A in ↔ B in\nExactly one of A, B:  A in ↔ B out",
+            "caption": "Write these down for every condition, then work with the arrows, not the sentences."
+          },
+          {
+            "type": "check",
+            "questionId": "selections-groupings-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Start where the puzzle is tightest",
+            "body": "Fix the \"must\" and \"cannot\" people first. Then use the tightest quota: \"at most one doctor\" in a team of five with few non-doctors usually decides who fills the seats. Follow the arrows forward from anyone in and the contrapositives back from anyone out. When nothing more is forced, split into cases on the person who appears in the most conditions; a case that runs out of people or breaks a condition is ruled out."
+          },
+          {
+            "type": "example",
+            "title": "A chain settles the team",
+            "body": "Team of 3 from Priya, Qadir, Ram, Sita and Tarun. If Priya is chosen, Qadir is chosen; if Qadir is chosen, Ram is not; Sita only if Ram. Priya in → Qadir in → Ram out → Sita out (contrapositive of \"Sita only if Ram\"). Only Tarun is left: the team is Priya, Qadir, Tarun."
+          },
+          {
+            "type": "text",
+            "title": "Groups work the same way",
+            "body": "When people are split into named teams or rooms, place the fixed people first and move a \"same group\" pair as one block: it needs two free places. With two groups, \"different groups\" is an either-or: two people who are both apart from a third must be together."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "\"Must be true\" means true in every valid team; \"can be true\" means true in at least one. Find all the valid teams (usually only a handful) before you answer either."
+          },
+          {
+            "type": "check",
+            "questionId": "selections-groupings-q-013"
+          }
+        ]
+      },
+      "xpReward": 20,
+      "conceptIds": [
+        "sg-rules",
+        "sg-pairs",
+        "sg-quotas",
+        "sg-cases",
+        "sg-groups"
+      ]
+    },
+    {
+      "id": "selections-groupings-level-1",
+      "topicId": "selections-groupings",
+      "order": 1,
+      "title": "Selection Rules",
+      "description": "Contrapositives, \"only if\" and \"unless\", pair conditions, quotas, cases and groups.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "selections-groupings-level-0"
+      ],
+      "formulaIds": [
+        "sg-contra-f",
+        "sg-onlyif-f",
+        "sg-pairs-f",
+        "sg-quota-f",
+        "sg-cases-f",
+        "sg-groups-f",
+        "sg-sc-options",
+        "sg-sc-chain",
+        "sg-sc-count"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25,
+      "conceptIds": [
+        "sg-rules",
+        "sg-pairs",
+        "sg-quotas",
+        "sg-cases",
+        "sg-groups"
+      ]
+    },
+    {
+      "id": "selections-groupings-level-2",
+      "topicId": "selections-groupings",
+      "order": 2,
+      "title": "Reading the Conditions",
+      "description": "Contrapositives, \"only if\", \"unless\", a simple count and a simple split.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "selections-groupings-level-1"
+      ],
+      "questionIds": [
+        "selections-groupings-q-001",
+        "selections-groupings-q-002",
+        "selections-groupings-q-003",
+        "selections-groupings-q-004",
+        "selections-groupings-q-005",
+        "selections-groupings-q-006",
+        "selections-groupings-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35,
+      "conceptIds": [
+        "sg-rules",
+        "sg-pairs",
+        "sg-quotas",
+        "sg-cases",
+        "sg-groups"
+      ]
+    },
+    {
+      "id": "selections-groupings-level-3",
+      "topicId": "selections-groupings",
+      "order": 3,
+      "title": "Committees",
+      "description": "A full committee puzzle, a chain of conditions, a quota count and three rooms.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "selections-groupings-level-2"
+      ],
+      "questionIds": [
+        "selections-groupings-q-008",
+        "selections-groupings-q-009",
+        "selections-groupings-q-010",
+        "selections-groupings-q-011",
+        "selections-groupings-q-012",
+        "selections-groupings-q-013",
+        "selections-groupings-q-014",
+        "selections-groupings-q-015"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40,
+      "conceptIds": [
+        "sg-rules",
+        "sg-pairs",
+        "sg-quotas",
+        "sg-cases",
+        "sg-groups"
+      ]
+    },
+    {
+      "id": "selections-groupings-level-4",
+      "topicId": "selections-groupings",
+      "order": 4,
+      "title": "Teams and Cases",
+      "description": "Two teams with a bowler quota, and a nine-person selection counted case by case.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 18,
+      "prerequisiteLevelIds": [
+        "selections-groupings-level-3"
+      ],
+      "questionIds": [
+        "selections-groupings-q-016",
+        "selections-groupings-q-017",
+        "selections-groupings-q-018",
+        "selections-groupings-q-019",
+        "selections-groupings-q-020",
+        "selections-groupings-q-021",
+        "selections-groupings-q-022",
+        "selections-groupings-q-023",
+        "selections-groupings-q-024"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45,
+      "conceptIds": [
+        "sg-rules",
+        "sg-pairs",
+        "sg-quotas",
+        "sg-cases",
+        "sg-groups"
+      ]
+    },
+    {
+      "id": "selections-groupings-level-5",
+      "topicId": "selections-groupings",
+      "order": 5,
+      "title": "Mixed Selections",
+      "description": "All selection and grouping patterns, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "questionQuery": {
+        "topicId": "selections-groupings",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "prerequisiteLevelIds": [
+        "selections-groupings-level-4"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50,
+      "conceptIds": [
+        "sg-rules",
+        "sg-pairs",
+        "sg-quotas",
+        "sg-cases",
+        "sg-groups"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-001",
+      "conceptId": "sg-rules",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "A quiz team is being picked under the rule \"If Ravi is chosen, Sana must also be chosen.\" Sana is not chosen. What can you conclude about Ravi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ravi is not chosen."
+        },
+        {
+          "id": "b",
+          "text": "Ravi is chosen."
+        },
+        {
+          "id": "c",
+          "text": "Ravi may or may not be chosen."
+        }
+      ],
+      "explanation": "The rule is broken only by Ravi in with Sana out. Its contrapositive, \"if Sana is not chosen, Ravi is not chosen\", is the same rule read from the other end. Sana is out, so Ravi is out.",
+      "solutionSteps": [
+        "Rule: Ravi in → Sana in.",
+        "Contrapositive: Sana out → Ravi out.",
+        "Sana is out, so Ravi is out."
+      ],
+      "formulaIds": [
+        "sg-contra-f"
+      ],
+      "method": "If A then B is the same as if not B then not A.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which single situation breaks the rule?"
+        },
+        {
+          "level": 2,
+          "text": "Ravi in and Sana out breaks it. Sana is out, so can Ravi be in?"
+        }
+      ],
+      "commonMistakes": [
+        "\"May or may not\": that is the answer when Sana is IN, where the rule says nothing about Ravi.",
+        "Answering \"Ravi is chosen\" by reading the rule backwards."
+      ],
+      "estimatedSeconds": 30,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-002",
+      "conceptId": "sg-rules",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "A selection rule says \"If Arun is chosen, Bala must also be chosen.\" Which statement means exactly the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If Bala is chosen, Arun must also be chosen."
+        },
+        {
+          "id": "b",
+          "text": "If Bala is not chosen, Arun cannot be chosen."
+        },
+        {
+          "id": "c",
+          "text": "If Arun is not chosen, Bala cannot be chosen."
+        },
+        {
+          "id": "d",
+          "text": "Arun and Bala must be chosen together or not at all."
+        }
+      ],
+      "explanation": "The rule allows every case except Arun in with Bala out. \"If Bala is not chosen, Arun cannot be chosen\" rules out exactly that case too: it is the contrapositive. The first option is the converse (it forbids Bala in with Arun out, which the rule allows); the third is the inverse (the same as the converse); the fourth forbids both one-sided cases.",
+      "solutionSteps": [
+        "List the four cases for (Arun, Bala): in–in, in–out, out–in, out–out.",
+        "The rule forbids only in–out.",
+        "Only the contrapositive forbids exactly in–out; the converse and the inverse forbid out–in, and \"together\" forbids both."
+      ],
+      "formulaIds": [
+        "sg-contra-f"
+      ],
+      "method": "Two statements are the same rule when they forbid the same cases.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which case does the rule forbid?"
+        },
+        {
+          "level": 2,
+          "text": "Arun in, Bala out. Which option forbids that case and nothing else?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing the converse, \"if Bala then Arun\".",
+        "Choosing \"together or not at all\", which also forbids Bala in without Arun."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-003",
+      "conceptId": "sg-rules",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "A rule for a project team says \"Deepa can be chosen only if Ezhil is chosen.\" Which statement says the same thing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If Deepa is chosen, Ezhil must also be chosen."
+        },
+        {
+          "id": "b",
+          "text": "If Ezhil is chosen, Deepa must also be chosen."
+        },
+        {
+          "id": "c",
+          "text": "Deepa and Ezhil cannot be chosen together."
+        },
+        {
+          "id": "d",
+          "text": "At least one of Deepa and Ezhil must be chosen."
+        }
+      ],
+      "explanation": "\"Only if\" names what Deepa needs: Deepa can be in only when Ezhil is in, so Deepa in → Ezhil in. Ezhil can still come without Deepa, and both may be left out.",
+      "solutionSteps": [
+        "\"A only if B\" = if A, then B.",
+        "So Deepa in → Ezhil in.",
+        "The other options forbid cases the rule allows (Ezhil without Deepa, both in, both out)."
+      ],
+      "formulaIds": [
+        "sg-onlyif-f"
+      ],
+      "method": "\"A only if B\": the arrow runs from A to B.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Who needs whom: does Deepa need Ezhil, or Ezhil need Deepa?"
+        },
+        {
+          "level": 2,
+          "text": "Deepa can come only when Ezhil comes: Deepa in → Ezhil in."
+        }
+      ],
+      "commonMistakes": [
+        "Reversing the arrow: \"only if\" read as \"if\".",
+        "Reading it as \"at least one of them\"."
+      ],
+      "estimatedSeconds": 35,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-004",
+      "conceptId": "sg-pairs",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "A rule says \"Kiran must be chosen unless Latha is chosen.\" Which statement says the same thing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly one of Kiran and Latha must be chosen."
+        },
+        {
+          "id": "b",
+          "text": "At least one of Kiran and Latha must be chosen."
+        },
+        {
+          "id": "c",
+          "text": "Kiran and Latha cannot be chosen together."
+        },
+        {
+          "id": "d",
+          "text": "If Kiran is not chosen, Latha cannot be chosen."
+        }
+      ],
+      "explanation": "Kiran may be left out only when Latha is in: Kiran out → Latha in. The one case this forbids is both out, so at least one of them is chosen. Both in is allowed, so it is not \"exactly one\".",
+      "solutionSteps": [
+        "\"A unless B\" = if A is out, then B is in.",
+        "The only forbidden case is both out.",
+        "That is \"at least one of Kiran and Latha\"; both in is still allowed."
+      ],
+      "formulaIds": [
+        "sg-onlyif-f",
+        "sg-pairs-f"
+      ],
+      "method": "\"A unless B\" = at least one of A and B.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "When may Kiran be left out?"
+        },
+        {
+          "level": 2,
+          "text": "Only when Latha is in. So which case is impossible?"
+        }
+      ],
+      "commonMistakes": [
+        "\"Exactly one\": the rule does not stop both being chosen.",
+        "Reading \"unless\" as \"cannot be together\"."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "numerical_input",
+      "id": "selections-groupings-q-005",
+      "conceptId": "sg-quotas",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "A team of 3 is to be chosen from Asha, Babu, Charu, Dev and Esha. Asha and Babu cannot be chosen together. How many different teams can be chosen?",
+      "explanation": "Without the condition there are 5C3 = 10 teams. The teams that break it contain both Asha and Babu, with the third member from Charu, Dev and Esha: 3 teams. 10 − 3 = 7.",
+      "solutionSteps": [
+        "All teams: 5C3 = 10.",
+        "Teams with both Asha and Babu: 3C1 = 3.",
+        "Valid teams: 10 − 3 = 7."
+      ],
+      "formulaIds": [
+        "sg-quota-f",
+        "sg-pairs-f"
+      ],
+      "method": "All teams minus the teams that break the condition.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many teams of 3 are there with no condition?"
+        },
+        {
+          "level": 2,
+          "text": "Subtract the teams that contain both Asha and Babu."
+        }
+      ],
+      "commonMistakes": [
+        "Answering 3, the teams that break the condition.",
+        "Answering 4 by also removing teams without either of them."
+      ],
+      "estimatedSeconds": 45,
+      "answer": {
+        "value": 7,
+        "tolerance": 0
+      }
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-006",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A team of 4 is to be chosen from Uma, Vani, Wasim, Xavier, Yash and Zara.\n1. Wasim must be chosen.\n2. Uma and Yash cannot be chosen together.\n3. If Vani is chosen, Zara must also be chosen.",
+      "question": "Which of the following can be the team?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uma, Wasim, Xavier, Yash"
+        },
+        {
+          "id": "b",
+          "text": "Vani, Wasim, Xavier, Yash"
+        },
+        {
+          "id": "c",
+          "text": "Uma, Vani, Wasim, Zara"
+        },
+        {
+          "id": "d",
+          "text": "Uma, Vani, Xavier, Zara"
+        }
+      ],
+      "explanation": "Strike out options one condition at a time. Condition 1 strikes out the last option (no Wasim). Condition 2 strikes out the first (Uma with Yash). Condition 3 strikes out the second (Vani without Zara). Uma, Vani, Wasim, Zara keeps all three.",
+      "solutionSteps": [
+        "Condition 1 (Wasim in): strike out \"Uma, Vani, Xavier, Zara\".",
+        "Condition 2 (not Uma with Yash): strike out \"Uma, Wasim, Xavier, Yash\".",
+        "Condition 3 (Vani needs Zara): strike out \"Vani, Wasim, Xavier, Yash\".",
+        "Left: Uma, Vani, Wasim, Zara."
+      ],
+      "formulaIds": [
+        "sg-pairs-f",
+        "sg-contra-f"
+      ],
+      "method": "Take each condition in turn and strike out every option that breaks it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with condition 1: which option has no Wasim?"
+        },
+        {
+          "level": 2,
+          "text": "Then look for Uma with Yash, and Vani without Zara."
+        }
+      ],
+      "commonMistakes": [
+        "Missing that the second option has Vani but no Zara.",
+        "Checking only the \"cannot be together\" condition."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-007",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "Pari, Qasim, Rani and Sunil travel in two cars, Car 1 and Car 2, two in each car.\n1. Pari and Qasim are in different cars.\n2. Rani is in Car 2.\n3. Sunil and Qasim are in different cars.",
+      "question": "Who travels with Pari?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qasim"
+        },
+        {
+          "id": "b",
+          "text": "Rani"
+        },
+        {
+          "id": "c",
+          "text": "Sunil"
+        },
+        {
+          "id": "d",
+          "text": "Cannot be determined"
+        }
+      ],
+      "explanation": "With only two cars, Pari and Sunil, who are both in a different car from Qasim, must share the other car. Rani is in Car 2, so Qasim and Rani are in Car 2 and Pari and Sunil in Car 1.",
+      "solutionSteps": [
+        "Pari and Sunil are each in the car Qasim is not in.",
+        "Two cars, so Pari and Sunil share a car.",
+        "Rani is in Car 2: Qasim joins her, and Pari and Sunil take Car 1."
+      ],
+      "formulaIds": [
+        "sg-groups-f"
+      ],
+      "method": "With two groups, \"different from the same person\" means \"together\".",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Pari is not with Qasim. Who else is not with Qasim?"
+        },
+        {
+          "level": 2,
+          "text": "There are only two cars."
+        }
+      ],
+      "commonMistakes": [
+        "\"Cannot be determined\": the two \"different\" conditions already pair Pari with Sunil.",
+        "Putting Rani with Pari because neither condition mentions them together."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-008",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A five-member committee is to be chosen from eight people. Arun, Bala and Ezhil are engineers; Chitra, Deepa and Hema are doctors; Farah and Gopal are lawyers. The committee must meet these conditions:\n1. At least two engineers must be chosen.\n2. If Arun is chosen, Farah must also be chosen.\n3. Chitra and Gopal cannot be chosen together.\n4. Deepa can be chosen only if Ezhil is chosen.\n5. Exactly one of Bala and Hema must be chosen.\n6. At most one doctor can be chosen.",
+      "question": "Which of the following can be the committee?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bala, Chitra, Ezhil, Farah, Gopal"
+        },
+        {
+          "id": "b",
+          "text": "Arun, Bala, Chitra, Ezhil, Farah"
+        },
+        {
+          "id": "c",
+          "text": "Arun, Bala, Deepa, Farah, Gopal"
+        },
+        {
+          "id": "d",
+          "text": "Arun, Chitra, Ezhil, Farah, Hema"
+        }
+      ],
+      "explanation": "Test the options condition by condition. Condition 3 strikes out the first (Chitra with Gopal). Condition 4 strikes out the third (Deepa without Ezhil). Condition 6 strikes out the fourth (Chitra and Hema are two doctors). Arun, Bala, Chitra, Ezhil, Farah keeps all six: three engineers, Farah with Arun, no Gopal, no Deepa, Bala without Hema, one doctor.",
+      "solutionSteps": [
+        "Condition 3: \"Bala, Chitra, Ezhil, Farah, Gopal\" has Chitra with Gopal.",
+        "Condition 4: \"Arun, Bala, Deepa, Farah, Gopal\" has Deepa without Ezhil.",
+        "Condition 6: \"Arun, Chitra, Ezhil, Farah, Hema\" has two doctors.",
+        "The remaining option keeps every condition."
+      ],
+      "formulaIds": [
+        "sg-pairs-f",
+        "sg-onlyif-f"
+      ],
+      "method": "Strike out options one condition at a time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Mark the doctors in each option first: who has two?"
+        },
+        {
+          "level": 2,
+          "text": "Then check Chitra with Gopal, and Deepa without Ezhil."
+        }
+      ],
+      "commonMistakes": [
+        "Missing condition 6: Hema is a doctor as well as Chitra.",
+        "Reading condition 4 backwards and striking out options with Ezhil but no Deepa."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "numerical_input",
+      "id": "selections-groupings-q-009",
+      "conceptId": "sg-quotas",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A five-member committee is to be chosen from eight people. Arun, Bala and Ezhil are engineers; Chitra, Deepa and Hema are doctors; Farah and Gopal are lawyers. The committee must meet these conditions:\n1. At least two engineers must be chosen.\n2. If Arun is chosen, Farah must also be chosen.\n3. Chitra and Gopal cannot be chosen together.\n4. Deepa can be chosen only if Ezhil is chosen.\n5. Exactly one of Bala and Hema must be chosen.\n6. At most one doctor can be chosen.",
+      "question": "How many different committees can be formed?",
+      "explanation": "Split on condition 5. Hema in (Bala out): Hema is the one doctor, so Chitra and Deepa are out and the other four seats go to Arun, Ezhil, Farah and Gopal, the only four left: 1 committee. Bala in (Hema out): no doctor gives Arun, Bala, Ezhil, Farah, Gopal; Chitra gives Arun, Bala, Chitra, Ezhil, Farah (Gopal out); Deepa brings Ezhil and then Farah with Arun or with Gopal: 2. Total 1 + 1 + 1 + 2 = 5.",
+      "solutionSteps": [
+        "Case Hema (Bala out): Chitra and Deepa out (one doctor), so Arun, Ezhil, Farah, Gopal fill the seats: 1.",
+        "Case Bala, no doctor: Arun, Ezhil, Farah, Gopal: 1.",
+        "Case Bala and Chitra: Gopal out, so Arun, Ezhil, Farah: 1.",
+        "Case Bala and Deepa: Ezhil in; two of Arun, Farah, Gopal with Farah wherever Arun is: {Arun, Farah} or {Farah, Gopal}: 2.",
+        "Total 5."
+      ],
+      "formulaIds": [
+        "sg-sc-count",
+        "sg-cases-f"
+      ],
+      "method": "Split on the either-or condition, then on the doctor.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Condition 5 gives two cases. Start with Hema."
+        },
+        {
+          "level": 2,
+          "text": "With Hema in, how many doctors may still come, and who is left for the seats?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting {Arun, Gopal} with Deepa: Arun needs Farah.",
+        "Forgetting the case with no doctor at all."
+      ],
+      "estimatedSeconds": 110,
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      }
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-010",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A five-member committee is to be chosen from eight people. Arun, Bala and Ezhil are engineers; Chitra, Deepa and Hema are doctors; Farah and Gopal are lawyers. The committee must meet these conditions:\n1. At least two engineers must be chosen.\n2. If Arun is chosen, Farah must also be chosen.\n3. Chitra and Gopal cannot be chosen together.\n4. Deepa can be chosen only if Ezhil is chosen.\n5. Exactly one of Bala and Hema must be chosen.\n6. At most one doctor can be chosen.",
+      "question": "Who must be on every committee?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arun"
+        },
+        {
+          "id": "b",
+          "text": "Bala"
+        },
+        {
+          "id": "c",
+          "text": "Farah"
+        },
+        {
+          "id": "d",
+          "text": "Gopal"
+        }
+      ],
+      "explanation": "Suppose Farah is left out. Then Arun is out too (contrapositive of condition 2). The five seats must come from Bala, Chitra, Deepa, Ezhil, Gopal and Hema with at most one doctor, but only Bala, Ezhil and Gopal are not doctors: 3 + 1 = 4 people, one short. So Farah is on every committee. Arun, Bala and Gopal are each left out of some committee.",
+      "solutionSteps": [
+        "Farah out → Arun out (condition 2, read backwards as its contrapositive).",
+        "Non-doctors left: Bala, Ezhil, Gopal; plus at most one doctor: 4 people for 5 seats.",
+        "Impossible, so Farah is always chosen.",
+        "Arun, Bala and Gopal each miss at least one valid committee (for example Bala, Deepa, Ezhil, Farah, Gopal has no Arun)."
+      ],
+      "formulaIds": [
+        "sg-contra-f",
+        "sg-cases-f"
+      ],
+      "method": "To show someone must be in, leave them out and run out of people.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Try leaving Farah out. Who goes with her?"
+        },
+        {
+          "level": 2,
+          "text": "Arun goes too. How many people can still fill five seats with at most one doctor?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing Bala: Hema can take the either-or place instead.",
+        "Choosing Arun, who is in most committees but not all."
+      ],
+      "estimatedSeconds": 80,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-011",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A five-member committee is to be chosen from eight people. Arun, Bala and Ezhil are engineers; Chitra, Deepa and Hema are doctors; Farah and Gopal are lawyers. The committee must meet these conditions:\n1. At least two engineers must be chosen.\n2. If Arun is chosen, Farah must also be chosen.\n3. Chitra and Gopal cannot be chosen together.\n4. Deepa can be chosen only if Ezhil is chosen.\n5. Exactly one of Bala and Hema must be chosen.\n6. At most one doctor can be chosen.",
+      "question": "If Hema is chosen, who are the other four members?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arun, Ezhil, Farah, Gopal"
+        },
+        {
+          "id": "b",
+          "text": "Bala, Ezhil, Farah, Gopal"
+        },
+        {
+          "id": "c",
+          "text": "Arun, Chitra, Ezhil, Farah"
+        },
+        {
+          "id": "d",
+          "text": "Deepa, Ezhil, Farah, Gopal"
+        }
+      ],
+      "explanation": "Hema in puts Bala out (condition 5) and, as Hema is a doctor, Chitra and Deepa out (condition 6). That leaves exactly Arun, Ezhil, Farah and Gopal for four seats, and they keep every condition: two engineers, Farah with Arun, no Chitra.",
+      "solutionSteps": [
+        "Hema in → Bala out (5).",
+        "Hema is the one doctor → Chitra, Deepa out (6).",
+        "Left: Arun, Ezhil, Farah, Gopal: exactly four, so all of them."
+      ],
+      "formulaIds": [
+        "sg-cases-f"
+      ],
+      "method": "Fix the given person, then strike out everyone a condition rules out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which condition links Hema to Bala?"
+        },
+        {
+          "level": 2,
+          "text": "Hema is a doctor: which other doctors can still come?"
+        }
+      ],
+      "commonMistakes": [
+        "Keeping Bala, forgetting \"exactly one\" of Bala and Hema.",
+        "Adding a second doctor."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-012",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A five-member committee is to be chosen from eight people. Arun, Bala and Ezhil are engineers; Chitra, Deepa and Hema are doctors; Farah and Gopal are lawyers. The committee must meet these conditions:\n1. At least two engineers must be chosen.\n2. If Arun is chosen, Farah must also be chosen.\n3. Chitra and Gopal cannot be chosen together.\n4. Deepa can be chosen only if Ezhil is chosen.\n5. Exactly one of Bala and Hema must be chosen.\n6. At most one doctor can be chosen.",
+      "question": "If Deepa is chosen, which of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arun is chosen."
+        },
+        {
+          "id": "b",
+          "text": "Bala is chosen."
+        },
+        {
+          "id": "c",
+          "text": "Gopal is chosen."
+        },
+        {
+          "id": "d",
+          "text": "Chitra is chosen."
+        }
+      ],
+      "explanation": "Deepa is a doctor, so Hema is out (condition 6), and then Bala must be in (condition 5). Deepa also brings Ezhil (condition 4). The last two seats are Farah with Arun or Farah with Gopal, so neither Arun nor Gopal is certain, and Chitra is out.",
+      "solutionSteps": [
+        "Deepa in → Ezhil in (4); Chitra and Hema out (6).",
+        "Hema out → Bala in (5).",
+        "Two seats left from Arun, Farah, Gopal, with Farah wherever Arun is: {Arun, Farah} or {Farah, Gopal}.",
+        "Only \"Bala is chosen\" holds in both committees."
+      ],
+      "formulaIds": [
+        "sg-cases-f",
+        "sg-pairs-f"
+      ],
+      "method": "Follow the conditions from Deepa until nothing more is forced.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Deepa is a doctor. Who does condition 6 rule out?"
+        },
+        {
+          "level": 2,
+          "text": "Hema out: what does condition 5 then force?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing Arun or Gopal: each is in one of the two committees, not both.",
+        "Missing that Chitra is a doctor too."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-013",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A team of 3 is to be chosen from Priya, Qadir, Ram, Sita and Tarun.\n1. If Priya is chosen, Qadir must also be chosen.\n2. If Qadir is chosen, Ram cannot be chosen.\n3. Sita can be chosen only if Ram is chosen.",
+      "question": "If Priya is chosen, who are the other two members?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qadir and Tarun"
+        },
+        {
+          "id": "b",
+          "text": "Qadir and Sita"
+        },
+        {
+          "id": "c",
+          "text": "Ram and Tarun"
+        },
+        {
+          "id": "d",
+          "text": "Sita and Tarun"
+        }
+      ],
+      "explanation": "Follow the chain: Priya in → Qadir in (1) → Ram out (2) → Sita out, because Sita needs Ram (contrapositive of 3). Of the five, only Tarun is left for the third seat.",
+      "solutionSteps": [
+        "Priya in → Qadir in.",
+        "Qadir in → Ram out.",
+        "Ram out → Sita out (Sita only if Ram).",
+        "The third member is Tarun."
+      ],
+      "formulaIds": [
+        "sg-cases-f",
+        "sg-contra-f"
+      ],
+      "method": "Chain the arrows forward, and use the contrapositive where someone is out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Priya brings whom?"
+        },
+        {
+          "level": 2,
+          "text": "Qadir rules out Ram. Who needs Ram?"
+        }
+      ],
+      "commonMistakes": [
+        "Keeping Sita: she can come only with Ram.",
+        "Choosing Ram and Tarun, forgetting that Priya brings Qadir."
+      ],
+      "estimatedSeconds": 50,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "numerical_input",
+      "id": "selections-groupings-q-014",
+      "conceptId": "sg-quotas",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A team of 4 is to be chosen from three women, Aditi, Deepika and Fiza, and three men, Bharat, Chandra and Elango.\n1. At least two women must be chosen.\n2. Bharat and Fiza cannot be chosen together.",
+      "question": "How many different teams can be chosen?",
+      "explanation": "Teams of 4 from 6: 15. Teams with fewer than two women have three men and one woman: 3. So 12 teams meet condition 1. Of these, the teams with both Bharat and Fiza take two more from Aditi, Chandra, Deepika and Elango with at least one more woman: 4C2 − 1 = 5 (only Chandra with Elango fails). 12 − 5 = 7.",
+      "solutionSteps": [
+        "All teams: 6C4 = 15.",
+        "Fewer than two women means 3 men + 1 woman: 3 teams; 15 − 3 = 12.",
+        "Bharat and Fiza together, at least one more woman: 4C2 − 1 = 5.",
+        "12 − 5 = 7."
+      ],
+      "formulaIds": [
+        "sg-quota-f",
+        "sg-sc-count"
+      ],
+      "method": "Apply the quota by subtraction, then remove the teams that break the pair condition.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many teams of 4 have at most one woman?"
+        },
+        {
+          "level": 2,
+          "text": "Of the rest, how many contain both Bharat and Fiza?"
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting all 6 teams with Bharat and Fiza, including the one already removed by the quota.",
+        "Counting only teams of exactly two women."
+      ],
+      "estimatedSeconds": 80,
+      "answer": {
+        "value": 7,
+        "tolerance": 0
+      }
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-015",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "Six trainees, Gita, Hari, Indu, Jai, Kala and Lal, share three rooms, Room 1, Room 2 and Room 3, two to a room.\n1. Gita is in Room 2.\n2. Hari and Jai are in different rooms.\n3. Indu is not in Room 1.\n4. If Jai is in Room 1, Kala is in Room 3.\n5. Lal and Hari are in the same room.",
+      "question": "Who are in Room 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hari and Lal"
+        },
+        {
+          "id": "b",
+          "text": "Jai and Kala"
+        },
+        {
+          "id": "c",
+          "text": "Hari and Jai"
+        },
+        {
+          "id": "d",
+          "text": "Indu and Kala"
+        }
+      ],
+      "explanation": "Hari and Lal fill a whole room, and Room 2 already has Gita, so they are in Room 1 or Room 3. If they were in Room 3, Room 1 would need two of Indu, Jai and Kala; Indu cannot be there, so Jai and Kala, but Jai in Room 1 sends Kala to Room 3. So Hari and Lal are in Room 1.",
+      "solutionSteps": [
+        "Hari and Lal need an empty room: Room 1 or Room 3.",
+        "If Room 3: Room 1 gets two of Indu, Jai, Kala, not Indu, so Jai and Kala.",
+        "Jai in Room 1 forces Kala into Room 3: contradiction.",
+        "So Room 1 = Hari and Lal."
+      ],
+      "formulaIds": [
+        "sg-groups-f",
+        "sg-cases-f"
+      ],
+      "method": "Move a \"same room\" pair as one block and try each room it fits.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where can the pair Hari and Lal go?"
+        },
+        {
+          "level": 2,
+          "text": "Try Room 3 for them: who would then be in Room 1?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing Jai and Kala without checking condition 4.",
+        "Putting Hari with Jai, against condition 2."
+      ],
+      "estimatedSeconds": 80,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "numerical_input",
+      "id": "selections-groupings-q-016",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Eight players, Anil, Bhavya, Charan, Divya, Eshwar, Fathima, Ganesh and Hamsa, are split into two teams of four, Team Red and Team Blue. Bhavya, Divya, Eshwar and Hamsa are bowlers; the other four are batters.\n1. Each team has exactly two bowlers.\n2. Anil and Bhavya are in different teams.\n3. Charan and Divya are in the same team.\n4. If Eshwar is in Team Red, Ganesh is in Team Blue.\n5. Fathima and Charan are in different teams.\n6. Hamsa is in Team Blue.",
+      "question": "In how many ways can the two teams be formed?",
+      "explanation": "Charan and Divya cannot be in Blue: Fathima would go to Red with both remaining bowlers, Bhavya and Eshwar, Anil would go Blue (apart from Bhavya), so Ganesh would be Red’s fourth, but Eshwar in Red sends Ganesh to Blue. So Charan and Divya are in Red, Fathima in Blue, and Red’s second bowler is Eshwar (Red = Anil, Charan, Divya, Eshwar) or Bhavya (Red = Bhavya, Charan, Divya, Ganesh). 2 ways.",
+      "solutionSteps": [
+        "Bowlers: Bhavya, Divya, Eshwar, Hamsa, two to a team. Hamsa is in Blue (6).",
+        "If Charan and Divya were in Blue, Fathima (5) would be in Red, and Red’s two bowlers would be Bhavya and Eshwar. Anil (apart from Bhavya) goes Blue, so Red’s fourth is Ganesh. But Eshwar in Red sends Ganesh to Blue (4): a contradiction.",
+        "So Charan and Divya are in Red and Fathima in Blue. Red’s second bowler is Eshwar or Bhavya.",
+        "Eshwar in Red: Ganesh goes Blue (4), so Red’s fourth is Anil, and Bhavya is in Blue. Red = Anil, Charan, Divya, Eshwar.",
+        "Bhavya in Red: Anil goes Blue (2), so Red’s fourth is Ganesh. Red = Bhavya, Charan, Divya, Ganesh."
+      ],
+      "formulaIds": [
+        "sg-groups-f",
+        "sg-cases-f"
+      ],
+      "method": "Split on where the \"same team\" pair goes; a case that breaks a condition is ruled out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Hamsa is a bowler in Blue. Try Charan and Divya in Blue first."
+        },
+        {
+          "level": 2,
+          "text": "In that case who are Red’s two bowlers, and what does condition 4 then say?"
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting condition 1, so the bowlers are not split two and two.",
+        "Counting Team Red and Team Blue swapped as new ways: the teams are named."
+      ],
+      "estimatedSeconds": 120,
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-017",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Eight players, Anil, Bhavya, Charan, Divya, Eshwar, Fathima, Ganesh and Hamsa, are split into two teams of four, Team Red and Team Blue. Bhavya, Divya, Eshwar and Hamsa are bowlers; the other four are batters.\n1. Each team has exactly two bowlers.\n2. Anil and Bhavya are in different teams.\n3. Charan and Divya are in the same team.\n4. If Eshwar is in Team Red, Ganesh is in Team Blue.\n5. Fathima and Charan are in different teams.\n6. Hamsa is in Team Blue.",
+      "question": "Which two players must be in Team Red?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Charan and Divya"
+        },
+        {
+          "id": "b",
+          "text": "Anil and Eshwar"
+        },
+        {
+          "id": "c",
+          "text": "Bhavya and Ganesh"
+        },
+        {
+          "id": "d",
+          "text": "Fathima and Hamsa"
+        }
+      ],
+      "explanation": "Both ways of forming the teams have Charan and Divya in Red: in Blue they leave Red with Bhavya and Eshwar as bowlers, and condition 4 then fails. Anil and Eshwar are in Red in one way only, Bhavya and Ganesh in the other, and Fathima and Hamsa are always in Blue.",
+      "solutionSteps": [
+        "Charan and Divya move as a pair; Hamsa, a bowler, is in Blue, so each team still needs its second bowler from Bhavya, Divya and Eshwar.",
+        "Try Charan and Divya in Blue: Fathima goes to Red (5), Red’s bowlers must be Bhavya and Eshwar, Anil goes to Blue (2), so Ganesh is Red’s fourth; but Eshwar in Red sends Ganesh to Blue (4).",
+        "So Charan and Divya are in Red in every arrangement.",
+        "Anil and Eshwar are in Red in one arrangement only, Bhavya and Ganesh in the other, and Fathima and Hamsa are always in Blue."
+      ],
+      "formulaIds": [
+        "sg-groups-f",
+        "sg-cases-f"
+      ],
+      "method": "Find every way, then read what is common to all of them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where must Hamsa’s fellow bowlers go so that each team has two?"
+        },
+        {
+          "level": 2,
+          "text": "Put Charan and Divya in Blue and follow conditions 5, 2 and 4."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing Anil and Eshwar, which is only one of the two ways.",
+        "Choosing Fathima and Hamsa, who are both in Blue."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-018",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Eight players, Anil, Bhavya, Charan, Divya, Eshwar, Fathima, Ganesh and Hamsa, are split into two teams of four, Team Red and Team Blue. Bhavya, Divya, Eshwar and Hamsa are bowlers; the other four are batters.\n1. Each team has exactly two bowlers.\n2. Anil and Bhavya are in different teams.\n3. Charan and Divya are in the same team.\n4. If Eshwar is in Team Red, Ganesh is in Team Blue.\n5. Fathima and Charan are in different teams.\n6. Hamsa is in Team Blue.",
+      "question": "If Eshwar is in Team Red, who are in Team Blue?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bhavya, Fathima, Ganesh, Hamsa"
+        },
+        {
+          "id": "b",
+          "text": "Anil, Fathima, Ganesh, Hamsa"
+        },
+        {
+          "id": "c",
+          "text": "Bhavya, Charan, Fathima, Hamsa"
+        },
+        {
+          "id": "d",
+          "text": "Anil, Bhavya, Fathima, Hamsa"
+        }
+      ],
+      "explanation": "Eshwar in Red sends Ganesh to Blue (condition 4). Hamsa is in Blue, so Blue’s other bowler is Bhavya and Red’s are Eshwar and Divya, with Charan beside Divya and Fathima away from Charan, in Blue. Anil, apart from Bhavya, is Red’s fourth. Blue = Bhavya, Fathima, Ganesh, Hamsa.",
+      "solutionSteps": [
+        "Eshwar Red → Ganesh Blue (4).",
+        "Bowlers: Red has Eshwar and one of Bhavya, Divya; Blue has Hamsa and the other.",
+        "If Divya were in Blue, Charan would join her and Blue would be Hamsa, Divya, Charan, Ganesh, leaving Anil and Bhavya together in Red, against condition 2.",
+        "So Divya and Charan are Red, Bhavya Blue, Anil Red, Fathima Blue: Blue = Bhavya, Fathima, Ganesh, Hamsa."
+      ],
+      "formulaIds": [
+        "sg-groups-f",
+        "sg-contra-f"
+      ],
+      "method": "Place the given person, fire the conditions it triggers, then fill by the bowler quota.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does condition 4 do once Eshwar is in Red?"
+        },
+        {
+          "level": 2,
+          "text": "Red needs one more bowler: Bhavya or Divya?"
+        }
+      ],
+      "commonMistakes": [
+        "Putting Anil in Blue with Bhavya (condition 2).",
+        "Putting Charan in Blue away from Divya (condition 3)."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-019",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Eight players, Anil, Bhavya, Charan, Divya, Eshwar, Fathima, Ganesh and Hamsa, are split into two teams of four, Team Red and Team Blue. Bhavya, Divya, Eshwar and Hamsa are bowlers; the other four are batters.\n1. Each team has exactly two bowlers.\n2. Anil and Bhavya are in different teams.\n3. Charan and Divya are in the same team.\n4. If Eshwar is in Team Red, Ganesh is in Team Blue.\n5. Fathima and Charan are in different teams.\n6. Hamsa is in Team Blue.",
+      "question": "Which of the following can be Team Red?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anil, Charan, Divya, Ganesh"
+        },
+        {
+          "id": "b",
+          "text": "Bhavya, Charan, Divya, Ganesh"
+        },
+        {
+          "id": "c",
+          "text": "Charan, Divya, Eshwar, Ganesh"
+        },
+        {
+          "id": "d",
+          "text": "Bhavya, Charan, Divya, Fathima"
+        }
+      ],
+      "explanation": "Check each option as Team Red, with the other four in Blue. Anil, Charan, Divya, Ganesh has one bowler, and Blue three (condition 1). Charan, Divya, Eshwar, Ganesh has Eshwar and Ganesh together in Red (condition 4). Bhavya, Charan, Divya, Fathima puts Fathima with Charan (condition 5). Bhavya, Charan, Divya, Ganesh keeps all six.",
+      "solutionSteps": [
+        "\"Anil, Charan, Divya, Ganesh\": Red has one bowler.",
+        "\"Charan, Divya, Eshwar, Ganesh\": Eshwar in Red with Ganesh.",
+        "\"Bhavya, Charan, Divya, Fathima\": Fathima with Charan.",
+        "\"Bhavya, Charan, Divya, Ganesh\" keeps every condition."
+      ],
+      "formulaIds": [
+        "sg-groups-f",
+        "sg-sc-options"
+      ],
+      "method": "Strike out options condition by condition; the rest of the players form the other team.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the bowlers in each option first."
+        },
+        {
+          "level": 2,
+          "text": "Then check condition 4 and condition 5."
+        }
+      ],
+      "commonMistakes": [
+        "Checking only Team Red and forgetting that Blue must have two bowlers too.",
+        "Reading condition 4 as \"Eshwar and Ganesh in different teams\" in every case."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-020",
+      "conceptId": "sg-groups",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Eight players, Anil, Bhavya, Charan, Divya, Eshwar, Fathima, Ganesh and Hamsa, are split into two teams of four, Team Red and Team Blue. Bhavya, Divya, Eshwar and Hamsa are bowlers; the other four are batters.\n1. Each team has exactly two bowlers.\n2. Anil and Bhavya are in different teams.\n3. Charan and Divya are in the same team.\n4. If Eshwar is in Team Red, Ganesh is in Team Blue.\n5. Fathima and Charan are in different teams.\n6. Hamsa is in Team Blue.",
+      "question": "Which of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anil and Ganesh are in different teams."
+        },
+        {
+          "id": "b",
+          "text": "Eshwar and Fathima are in the same team."
+        },
+        {
+          "id": "c",
+          "text": "Anil is in Team Red."
+        },
+        {
+          "id": "d",
+          "text": "Fathima and Ganesh are in different teams."
+        }
+      ],
+      "explanation": "There are two ways: Red = Anil, Charan, Divya, Eshwar (Ganesh in Blue), or Red = Bhavya, Charan, Divya, Ganesh (Anil in Blue). Anil and Ganesh are apart in both. Eshwar is with Fathima only in the second way, Anil is in Red only in the first, and Fathima is apart from Ganesh only in the second.",
+      "solutionSteps": [
+        "Charan and Divya are in Red and Fathima in Blue: with Charan and Divya in Blue, condition 4 breaks.",
+        "Red’s second bowler is Eshwar or Bhavya.",
+        "Eshwar: Ganesh goes Blue (4) and Anil fills Red: Red = Anil, Charan, Divya, Eshwar.",
+        "Bhavya: Anil goes Blue (2) and Ganesh fills Red: Red = Bhavya, Charan, Divya, Ganesh.",
+        "Anil and Ganesh are on opposite sides both times; each other statement fails in one of the two."
+      ],
+      "formulaIds": [
+        "sg-groups-f",
+        "sg-cases-f"
+      ],
+      "method": "\"Must be true\" means true in every valid arrangement.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "First find both ways of forming the teams."
+        },
+        {
+          "level": 2,
+          "text": "Test each statement in both: which never fails?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing a statement true in one arrangement only.",
+        "Missing the second arrangement and taking the first as the only one."
+      ],
+      "estimatedSeconds": 120,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "numerical_input",
+      "id": "selections-groupings-q-021",
+      "conceptId": "sg-quotas",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A five-member project team is to be chosen from nine employees. Kavin, Mohan, Prabhu and Selvam are men; Latha, Nila, Oviya, Revathi and Tara are women.\n1. At least two men must be chosen.\n2. If Kavin is chosen, Latha cannot be chosen.\n3. Mohan and Nila must be chosen together or not at all.\n4. Oviya must be chosen unless Prabhu is chosen.\n5. Revathi will not join without Selvam.\n6. Tara can be chosen only if Mohan is not chosen.\n7. At most two women can be chosen.",
+      "question": "How many different teams can be chosen?",
+      "explanation": "Split on Mohan and Nila, who come together. Both out: at least three men are needed (at most two women), and only Kavin, Prabhu and Selvam are left, so all three come, with two of Oviya, Revathi and Tara (Kavin rules out Latha): 3 teams. Both in: Tara is out and one more woman at most; three men gives 1 team, two men with Latha 1 (Prabhu and Selvam), two men with Oviya 3, two men with Revathi 1 (Prabhu and Selvam). 3 + 6 = 9.",
+      "solutionSteps": [
+        "Split on Mohan, who comes with Nila (3). At most two women (7) means at least three men in five seats.",
+        "Mohan and Nila out: the three men left, Kavin, Prabhu and Selvam, must all be in, plus two women. Kavin rules out Latha (2), so two of Oviya, Revathi and Tara: 3 teams.",
+        "Mohan and Nila in: Tara is out (6), and at most one more woman. Three more seats from Kavin, Prabhu, Selvam (men) and Latha, Oviya, Revathi.",
+        "Three men: Kavin, Prabhu, Selvam: 1 team. Two men and Latha: not Kavin (2), so Prabhu and Selvam: 1 team. Two men and Oviya: any two of the three: 3 teams. Two men and Revathi: Selvam must come (5) and Prabhu must come (Oviya is out, 4): 1 team.",
+        "In all 3 + 6 = 9 teams."
+      ],
+      "formulaIds": [
+        "sg-sc-count",
+        "sg-quota-f"
+      ],
+      "method": "Split on the pair that moves together; in each case let the quotas fix most seats.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Mohan and Nila are in together or out together: two cases."
+        },
+        {
+          "level": 2,
+          "text": "With both out, how many men are left, and how many must be chosen?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting Latha with Kavin (condition 2).",
+        "Counting Revathi without Selvam (condition 5) or Tara with Mohan (condition 6)."
+      ],
+      "estimatedSeconds": 150,
+      "answer": {
+        "value": 9,
+        "tolerance": 0
+      }
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-022",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A five-member project team is to be chosen from nine employees. Kavin, Mohan, Prabhu and Selvam are men; Latha, Nila, Oviya, Revathi and Tara are women.\n1. At least two men must be chosen.\n2. If Kavin is chosen, Latha cannot be chosen.\n3. Mohan and Nila must be chosen together or not at all.\n4. Oviya must be chosen unless Prabhu is chosen.\n5. Revathi will not join without Selvam.\n6. Tara can be chosen only if Mohan is not chosen.\n7. At most two women can be chosen.",
+      "question": "If Prabhu is not chosen, which of the following is the team?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kavin, Mohan, Nila, Oviya, Selvam"
+        },
+        {
+          "id": "b",
+          "text": "Kavin, Mohan, Oviya, Revathi, Selvam"
+        },
+        {
+          "id": "c",
+          "text": "Latha, Mohan, Nila, Oviya, Selvam"
+        },
+        {
+          "id": "d",
+          "text": "Kavin, Mohan, Nila, Revathi, Selvam"
+        }
+      ],
+      "explanation": "Prabhu out brings Oviya in (condition 4). The men left are Kavin, Mohan and Selvam; without Mohan there would be at most two men and so at least three women, against condition 7. So Mohan, and with him Nila, are in; Tara is out (6). Oviya and Nila are the two women, so the last two seats are Kavin and Selvam.",
+      "solutionSteps": [
+        "Prabhu out → Oviya in (4).",
+        "Mohan out would leave at most two men for five seats with at most two women: impossible. So Mohan and Nila are in.",
+        "Women: Nila and Oviya, the limit. Tara is out anyway (6).",
+        "Last two seats from the men: Kavin and Selvam. Team: Kavin, Mohan, Nila, Oviya, Selvam."
+      ],
+      "formulaIds": [
+        "sg-cases-f",
+        "sg-onlyif-f"
+      ],
+      "method": "Fire \"unless\" from the person who is out, then let the quotas fill the seats.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "\"Oviya unless Prabhu\": with Prabhu out, what about Oviya?"
+        },
+        {
+          "level": 2,
+          "text": "How many men are left, and can the team manage without Mohan?"
+        }
+      ],
+      "commonMistakes": [
+        "Leaving Nila out while Mohan is in (condition 3).",
+        "Picking a team with three women."
+      ],
+      "estimatedSeconds": 110,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-023",
+      "conceptId": "sg-cases",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A five-member project team is to be chosen from nine employees. Kavin, Mohan, Prabhu and Selvam are men; Latha, Nila, Oviya, Revathi and Tara are women.\n1. At least two men must be chosen.\n2. If Kavin is chosen, Latha cannot be chosen.\n3. Mohan and Nila must be chosen together or not at all.\n4. Oviya must be chosen unless Prabhu is chosen.\n5. Revathi will not join without Selvam.\n6. Tara can be chosen only if Mohan is not chosen.\n7. At most two women can be chosen.",
+      "question": "If Mohan is not chosen, which of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Selvam is chosen."
+        },
+        {
+          "id": "b",
+          "text": "Tara is chosen."
+        },
+        {
+          "id": "c",
+          "text": "Oviya is chosen."
+        },
+        {
+          "id": "d",
+          "text": "Latha is chosen."
+        }
+      ],
+      "explanation": "Mohan out takes Nila out. At most two women means at least three men, and the only men left are Kavin, Prabhu and Selvam, so all three are in. Kavin rules out Latha. The two women are any two of Oviya, Revathi and Tara, so neither Oviya nor Tara is certain. Selvam always is.",
+      "solutionSteps": [
+        "Mohan out → Nila out (3).",
+        "At least three men: Kavin, Prabhu, Selvam all in.",
+        "Kavin in → Latha out (2).",
+        "Two of Oviya, Revathi, Tara: 3 teams. Selvam is in all of them; Oviya and Tara are not."
+      ],
+      "formulaIds": [
+        "sg-cases-f",
+        "sg-quota-f"
+      ],
+      "method": "Use the quota to force the people who are left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Who goes out with Mohan?"
+        },
+        {
+          "level": 2,
+          "text": "How many men must the team have, and how many are left?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing Tara because condition 6 now allows her: allowed is not forced.",
+        "Choosing Oviya: Prabhu is in, so \"unless\" no longer forces her."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "selections-groupings",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "selections-groupings-q-024",
+      "conceptId": "sg-rules",
+      "levelId": "selections-groupings-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A five-member project team is to be chosen from nine employees. Kavin, Mohan, Prabhu and Selvam are men; Latha, Nila, Oviya, Revathi and Tara are women.\n1. At least two men must be chosen.\n2. If Kavin is chosen, Latha cannot be chosen.\n3. Mohan and Nila must be chosen together or not at all.\n4. Oviya must be chosen unless Prabhu is chosen.\n5. Revathi will not join without Selvam.\n6. Tara can be chosen only if Mohan is not chosen.\n7. At most two women can be chosen.",
+      "question": "Suppose condition 5 is dropped and every other condition stays. Which of the following teams then becomes possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kavin, Oviya, Prabhu, Revathi, Tara"
+        },
+        {
+          "id": "b",
+          "text": "Latha, Mohan, Nila, Oviya, Prabhu"
+        },
+        {
+          "id": "c",
+          "text": "Kavin, Mohan, Nila, Prabhu, Revathi"
+        },
+        {
+          "id": "d",
+          "text": "Mohan, Nila, Prabhu, Revathi, Tara"
+        }
+      ],
+      "explanation": "A team becomes possible only if condition 5 is the one thing it breaks. Kavin, Oviya, Prabhu, Revathi, Tara has three women (condition 7). Latha, Mohan, Nila, Oviya, Prabhu also has three women. Mohan, Nila, Prabhu, Revathi, Tara has Tara with Mohan (condition 6) and three women. Kavin, Mohan, Nila, Prabhu, Revathi breaks only condition 5 (Revathi without Selvam): two men or more, two women, Mohan with Nila, Prabhu in.",
+      "solutionSteps": [
+        "Check every option against conditions 1, 2, 3, 4, 6 and 7.",
+        "Three of the options have three women (condition 7); one of them also has Tara with Mohan.",
+        "Kavin, Mohan, Nila, Prabhu, Revathi keeps all of them and breaks only condition 5."
+      ],
+      "formulaIds": [
+        "sg-sc-options",
+        "sg-quota-f"
+      ],
+      "method": "Look for the option that breaks the dropped condition and nothing else.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the women in each option."
+        },
+        {
+          "level": 2,
+          "text": "Which option breaks only \"Revathi will not join without Selvam\"?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing a team without Selvam that also breaks the women limit.",
+        "Forgetting that Tara cannot join Mohan."
+      ],
+      "estimatedSeconds": 110,
+      "correctAnswer": [
+        "c"
+      ]
+    }
+  ]
+}

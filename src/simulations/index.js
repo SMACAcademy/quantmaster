@@ -41,6 +41,7 @@ import { machineSims } from './reasoningMachine.js';
 import { sufficiencySims } from './reasoningSufficiency.js';
 import { argumentSims } from './reasoningArgument.js';
 import { statementSims } from './statementReasoning.js';
+import { selectionSims } from './reasoningSelections.js';
 
 export const SIMULATIONS = [
   // Arithmetic
@@ -112,7 +113,9 @@ export const SIMULATIONS = [
   // Critical reasoning (reasoningArgument.js).
   ...argumentSims,
   // Statement reasoning (statementReasoning.js).
-  ...statementSims
+  ...statementSims,
+  // Selections and groupings (reasoningSelections.js). Its meta.js entry keeps this order.
+  ...selectionSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));
