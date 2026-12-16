@@ -164,6 +164,15 @@ export async function SettingsView() {
       sectionHead('Practice'),
       el('div.card', {}, [
         settingRow({
+          title: 'Unlock all levels',
+          description: 'Off by default: levels open one after another as you complete them. Turn on to open every level of every topic, so you can go straight to anything you want to see.',
+          control: switchControl({
+            checked: Boolean(settings.unlockAllLevels),
+            label: 'Unlock all levels',
+            onChange: (value) => updateSettings({ unlockAllLevels: value })
+          })
+        }),
+        settingRow({
           title: 'Timer in learning modes',
           description: 'Off by default. When on, practice questions get 90 seconds each. Exam mode is always timed.',
           control: switchControl({

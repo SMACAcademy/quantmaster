@@ -167,6 +167,8 @@ export const DEFAULT_SETTINGS = {
   motion: 'full', // 'full' | 'reduced'
   sound: false,
   timerInLearnMode: false,
+  /** Off: levels open one after another. On: every level of every topic is open. */
+  unlockAllLevels: false,
   // Per question in exam mode: 'target' uses each question's own target time
   // (its estimatedSeconds); 30 s is the bank prelims pace, 36 s the SSC pace.
   examTimerSeconds: 'target',

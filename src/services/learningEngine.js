@@ -8,6 +8,7 @@
 import { DEFAULT_PASS_CRITERIA, XP, MASTERY } from '../app/config.js';
 import { dayKey, daysBetween, round } from '../utils/format.js';
 import { emit, EVENTS } from '../app/eventBus.js';
+import { getSettings } from '../app/state.js';
 import {
   update,
   getUserProgress,
@@ -251,11 +252,16 @@ export function getLevelState(levelId) {
   return getUserProgress().levels[levelId] || null;
 }
 
+/** Whether the learner chose "Unlock all levels" in Settings. */
+export function allLevelsUnlocked() {
+  return Boolean(getSettings()?.unlockAllLevels);
+}
+
 export function getLevelStatus(level, progress = getUserProgress()) {
   const state = progress.levels[level.id];
   if (state?.status === 'completed') return 'completed';
   const prereqs = level.prerequisiteLevelIds || [];
-  const unlocked = prereqs.every((id) => progress.levels[id]?.status === 'completed');
+  const unlocked = allLevelsUnlocked() || prereqs.every((id) => progress.levels[id]?.status === 'completed');
   if (!unlocked) return 'locked';
   if (state?.attempts) return 'in_progress';
   return 'available';
