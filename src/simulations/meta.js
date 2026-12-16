@@ -770,6 +770,14 @@ export const SIMULATION_META = [
     title: 'Three classes, three pairs, one picture',
     summary: 'Choose three classes and set how each pair sits: overlapping, one inside the other, or apart. The circles redraw to match (or the app tells you no picture can do it), and each pair is checked against the real classes.',
     taskIds: ['true-dwm', 'impossible', 'common-part', 'numbers']
+  },
+  // figureSeries.js
+  {
+    id: 'figure-stepper',
+    topicId: 'figure-series',
+    title: 'Step through a figure series',
+    summary: 'Pick a shape, how it turns and how a dot moves round the box. The series is drawn figure by figure with the next one worked out from the rules, and the app tells you when the figure first comes back to how it started, or when a turn cannot be seen at all.',
+    taskIds: ['full-circle', 'invisible', 'down-bottom']
   }
 ];
 
