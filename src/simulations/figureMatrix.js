@@ -69,7 +69,7 @@ export const matrixBuilder = {
       idx[k] = (right[k] + 1) % 3;
       return { cell: cellFrom(idx), right: false, reason: `is wrong: ${reason(f, modes[k], r, c, idx[k])}.` };
     });
-    const rules = FEATURES.map((f, k) => `${f.label.toLowerCase()} ${MODES.find((m) => m.id === modes[k]).label.toLowerCase()}`);
+    const rules = FEATURES.map((f, k) => `${f.label.toLowerCase()}: ${MODES.find((m) => m.id === modes[k]).label.toLowerCase()}`);
     const answer = { cell: cells[hidden], right: true, reason: `is right: it fits every rule (${rules.join('; ')}).` };
     const at = hidden % 4;
     const candidates = [...wrongs.slice(0, at), answer, ...wrongs.slice(at)].map((cand, i) => ({ ...cand, label: LABELS[i] }));
