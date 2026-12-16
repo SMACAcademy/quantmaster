@@ -5553,3 +5553,111 @@ button.mock-dot {
   font-size: var(--text-sm);
 }
 .mock__palette-section.is-locked { opacity: 0.6; }
+
+/* ---------------- Critical reasoning: the argument map (argument) ---------------- */
+.arg-fig {
+  display: grid;
+  gap: var(--sp-3);
+}
+.arg-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--fg);
+}
+.arg-map {
+  display: grid;
+  gap: var(--sp-2);
+}
+.arg-box,
+.arg-bridge,
+.arg-card {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+.arg-box--premise {
+  border-left: 4px solid var(--cat-reasoning);
+}
+.arg-box--conclusion {
+  border-left: 4px solid var(--accent);
+  font-weight: 600;
+}
+.arg-bridge {
+  border: 2px dashed var(--border-strong);
+  background: transparent;
+  color: var(--fg-muted);
+  margin: 0 var(--sp-4);
+}
+.arg-box__label {
+  display: block;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.arg-box__list {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
+.arg-box__text,
+.arg-bridge__text {
+  margin: 4px 0 0;
+}
+.arg-card.is-up {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--bg-elevated));
+}
+.arg-card.is-down {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--bg-elevated));
+}
+.arg-card.is-negated .arg-box__text {
+  font-style: italic;
+}
+.arg-meter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  font-size: var(--text-xs, 0.75rem);
+  text-align: center;
+}
+.arg-meter__step {
+  padding: 6px 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--fg-subtle);
+}
+.arg-meter__step.is-on {
+  color: var(--fg);
+  font-weight: 700;
+  outline: 2px solid var(--fg-muted);
+}
+.arg-meter__step.is-down.is-on {
+  background: color-mix(in srgb, var(--danger) 28%, var(--bg-elevated));
+  outline-color: var(--danger);
+}
+.arg-meter__step.is-up.is-on {
+  background: color-mix(in srgb, var(--success) 28%, var(--bg-elevated));
+  outline-color: var(--success);
+}
+.arg-meter__step.is-level.is-on {
+  background: color-mix(in srgb, var(--cat-reasoning) 18%, var(--bg-elevated));
+}
+.arg-verdict {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.arg-verdict.is-best {
+  color: var(--fg);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arg-card,
+  .arg-meter__step {
+    transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+  }
+}
+/* --- end argument --- */

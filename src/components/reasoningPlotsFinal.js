@@ -12,6 +12,8 @@
  *                 (reasoningPlotsMachine.js)
  *   arrangements  every possible arrangement, struck out statement by statement
  *                 (reasoningPlotsSufficiency.js)
+ *   argument      premises, the gap and the conclusion, with a statement's effect
+ *                 on a meter (reasoningPlotsArgument.js, critical reasoning)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -21,10 +23,11 @@ import { seriesPlots } from './reasoningPlotsSeries.js';
 import { operationsPlots } from './reasoningPlotsOperations.js';
 import { machinePlots } from './reasoningPlotsMachine.js';
 import { sufficiencyPlots } from './reasoningPlotsSufficiency.js';
+import { argumentPlots } from './reasoningPlotsArgument.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

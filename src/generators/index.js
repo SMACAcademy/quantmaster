@@ -77,6 +77,7 @@ import { seriesTemplates } from './templates/reasoningSeries.js';
 import { operationsTemplates } from './templates/reasoningOperations.js';
 import { machineTemplates } from './templates/reasoningMachine.js';
 import { sufficiencyTemplates } from './templates/reasoningSufficiency.js';
+import { criticalReasoningTemplates } from './templates/criticalReasoning.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -151,6 +152,8 @@ const TEMPLATES = [
   ...operationsTemplates,
   ...machineTemplates,
   ...sufficiencyTemplates,
+  // Critical reasoning: a curated bank of arguments whose statements have fixed roles.
+  ...criticalReasoningTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.

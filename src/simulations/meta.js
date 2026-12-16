@@ -731,6 +731,14 @@ export const SIMULATION_META = [
     taskIds: ['one-alone', 'together', 'each', 'never']
   },
   // --- end of the last reasoning topics ---
+  // reasoningArgument.js (critical reasoning)
+  {
+    id: 'argument-gap',
+    topicId: 'critical-reasoning',
+    title: 'Mind the gap: what moves an argument',
+    summary: 'Map a short argument as premises, gap and conclusion, then try five statements against it. Watch how far each one moves the argument, whether it answers the question asked or falls into a classic trap, and use the negation test: only the assumption the argument needs, turned false, breaks it.',
+    taskIds: ['close-gap', 'other-cause', 'negation', 'opposite']
+  }
 ];
 
 const byId = new Map(SIMULATION_META.map((meta) => [meta.id, meta]));
