@@ -37,6 +37,8 @@
  *                 or the truth table of if-then and its relatives (reasoningPlotsTruth.js)
  *   boxdots       a dot plot with its box plot, quartiles, fences and outliers
  *                 (statsPlots.js, for the quartiles-percentiles topic)
+ *   probtree      a probability tree growing stage by stage, and its Bayes reversal
+ *                 (probTreeFigure.js, for the expectation-bayes topic)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -57,10 +59,11 @@ import { imagePlots } from './reasoningPlotsImages.js';
 import { lineFigurePlots } from './reasoningPlotsLineFigures.js';
 import { truthPlots } from './reasoningPlotsTruth.js';
 import { statsPlots } from './statsPlots.js';
+import { probTreePlots } from './probTreeFigure.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...probTreePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'probtree'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
