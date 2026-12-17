@@ -28,6 +28,9 @@
  *   digitrows     five numbers, old → new with ranks, highest and lowest marked
  *   alpharuler    a word's letters on an A–Z ruler, letter pairs drawn as arcs
  *                 (both reasoningPlotsAlphaDigits.js)
+ *   punchsteps    a sheet folded, punched and opened one fold at a time, new holes marked
+ *   mirrorview    a figure beside its mirror or water and the image seen
+ *                 (both reasoningPlotsImages.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -44,10 +47,11 @@ import { classesPlots } from './reasoningPlotsClasses.js';
 import { figurePlots } from './reasoningPlotsFigures.js';
 import { numberFigurePlots } from './reasoningPlotsNumberFigures.js';
 import { alphaDigitPlots } from './reasoningPlotsAlphaDigits.js';
+import { imagePlots } from './reasoningPlotsImages.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

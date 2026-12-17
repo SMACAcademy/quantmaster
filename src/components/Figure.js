@@ -12,6 +12,10 @@
  * `type: 'numberfigure'` draws number matrices and missing numbers in circles,
  * triangles and squares (components/numberFigure.js). This
  * mirrors how Chart.js dispatches on bar/line/pie.
+ * `type: 'mirrorfig'` draws a figure with its mirror or water and its answer
+ * figures, and `type: 'punch'` paper folded, punched or cut, and opened
+ * (components/imagesFigure.js). This mirrors how Chart.js dispatches on
+ * bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -36,6 +40,7 @@ import { renderDice, renderPaper } from './reasoningFigures.js';
 import { renderClasses } from './classesFigure.js';
 import { renderFigures } from './figuresFigure.js';
 import { renderNumberFigure } from './numberFigure.js';
+import { renderMirrorFig, renderPunch } from './imagesFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -338,6 +343,8 @@ export function figureWidget(figure) {
     figure.type === 'classes' ? renderClasses(figure) :
     figure.type === 'figures' ? renderFigures(figure) :
     figure.type === 'numberfigure' ? renderNumberFigure(figure) :
+    figure.type === 'mirrorfig' ? renderMirrorFig(figure) :
+    figure.type === 'punch' ? renderPunch(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

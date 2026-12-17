@@ -1569,6 +1569,86 @@ kbd {
 .nf-caption--focus {
   fill: var(--accent);
 }
+/* Mirror and water images, paper punched and cut (components/imagesFigure.js,
+   reasoningPlotsImages.js). Holes are black like the paper-folding figures;
+   holes just made by opening a fold take the accent and fade in. */
+.punch-svg {
+  max-width: 470px;
+  margin: 0 auto;
+}
+.punch-sim {
+  max-width: 560px;
+}
+.img-sim {
+  max-width: 380px;
+}
+.punch-hole {
+  fill: var(--fg);
+  stroke: var(--fg);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.punch-hole--new {
+  fill: var(--accent);
+  stroke: var(--accent);
+  animation: punch-appear 0.6s ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes punch-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punch-hole--new {
+    animation: none;
+  }
+}
+.punch-arrow {
+  fill: none;
+  stroke: var(--cat-reasoning);
+  stroke-width: 1.6;
+}
+.punch-arrow-head {
+  fill: var(--cat-reasoning);
+}
+.punch-step {
+  fill: var(--fg-subtle);
+  font-size: 18px;
+  font-weight: 700;
+}
+.punch-focus {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.img-mirror {
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+.img-mirror-hatch {
+  stroke: var(--fg-muted);
+  stroke-width: 1.2;
+}
+.img-water {
+  fill: none;
+  stroke: var(--cat-reasoning);
+  stroke-width: 2;
+}
+.img-water--faint {
+  opacity: 0.5;
+}
+.img-tag {
+  fill: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
 
 /* ---------------- Hints ---------------- */
 .hint-panel {

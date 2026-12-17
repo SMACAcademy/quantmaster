@@ -802,6 +802,14 @@ export const SIMULATION_META = [
     title: 'Rearrange digits, measure letters',
     summary: 'Apply a bank operation to five 3-digit numbers and watch the highest and lowest change (or stay), then switch to an alphabet ruler that marks a word\'s letters on A–Z and draws every pair with as many letters between them in the word as in the alphabet, forward and backward.',
     taskIds: ['asc-largest', 'new-lowest', 'backward']
+  },
+  // figureImages.js
+  {
+    id: 'punch-unfold',
+    topicId: 'figure-images-cutting',
+    title: 'Fold, punch, open',
+    summary: 'Fold a square sheet once, twice or along its diagonals, punch a hole or cut a notch where the folds meet, then open it one fold at a time and watch each hole gain its mirror-image twin. A second mode shows a figure in a mirror, in water, or in both.',
+    taskIds: ['eight-holes', 'centre-hole', 'half-turn']
   }
 ];
 

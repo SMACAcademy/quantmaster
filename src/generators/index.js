@@ -86,6 +86,7 @@ import { figureSeriesTemplates } from './templates/figureSeries.js';
 import { figureMatrixTemplates } from './templates/figureMatrix.js';
 import { numberFigureTemplates } from './templates/numberFigures.js';
 import { ALPHA_DIGIT_SETS, alphaDigitTemplates } from './templates/alphaDigits.js';
+import { figureImagesTemplates } from './templates/figureImages.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -176,6 +177,8 @@ const TEMPLATES = [
   ...numberFigureTemplates,
   // Word formation, alphabet test and digit arrangement (a five-number set included).
   ...alphaDigitTemplates,
+  // Mirror and water images of figures, paper cutting and punching.
+  ...figureImagesTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
