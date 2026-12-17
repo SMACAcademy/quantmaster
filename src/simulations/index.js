@@ -53,6 +53,7 @@ import { distributionsSims } from './distributions.js';
 import { eligibilitySims } from './eligibility.js';
 import { timeSequenceSims } from './timeSequence.js';
 import { sineCosineRulesSims } from './sineCosineRules.js';
+import { maximaMinimaSims } from './maximaMinima.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -169,7 +170,9 @@ export const SIMULATIONS = [
   // Time sequence and scheduling (timeSequence.js).
   ...timeSequenceSims,
   // The sine and cosine rules, and the ambiguous case (sineCosineRules.js).
-  ...sineCosineRulesSims
+  ...sineCosineRulesSims,
+  // Maxima, minima and linear programming: the objective line (maximaMinima.js).
+  ...maximaMinimaSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

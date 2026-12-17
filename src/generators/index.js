@@ -94,6 +94,7 @@ import { binomialTheoremTemplates } from './templates/binomialTheorem.js';
 import { expectationBayesTemplates } from './templates/expectationBayes.js';
 import { matricesTemplates } from './templates/matrices.js';
 import { timeSequenceTemplates } from './templates/timeSequence.js';
+import { maximaMinimaTemplates } from './templates/maximaMinima.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -202,6 +203,8 @@ const TEMPLATES = [
   ...binomialTheoremTemplates,
   // Time sequence and scheduling: late arrivals, buses every k minutes, day offsets, memories, watches.
   ...timeSequenceTemplates,
+  // Maxima, minima and linear programming.
+  ...maximaMinimaTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.

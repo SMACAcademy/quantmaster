@@ -905,6 +905,14 @@ export const SIMULATION_META = [
     title: 'Move a corner: the sine and cosine rules hold',
     summary: 'Drag corner C and watch a/sin A, b/sin B and c/sin C stay equal to the circle’s diameter while the cosine rule and three area formulas agree. Then swing side a in the ambiguous case and see no, one or two triangles.',
     taskIds: ['right-at-c', 'diameter-ten', 'two-triangles']
+  },
+  // maximaMinima.js
+  {
+    id: 'objective-line',
+    topicId: 'maxima-minima',
+    title: 'Slide the profit line across the region',
+    summary: 'Set the profit on each product, then slide the line Z = px + qy across the feasible region. The last corner it touches is the best plan; change the profits and watch the best corner move.',
+    taskIds: ['last-touch', 'move-best', 'tie']
   }
 ];
 

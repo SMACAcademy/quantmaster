@@ -35,6 +35,9 @@
  * of dates with each person's allowed dates (components/timelineFigure.js).
  * `type: 'triangle'` draws a labelled triangle to scale, or the ambiguous SSA
  * case (components/triangleFigure.js).
+ * `type: 'feasible'` draws a linear programme's feasible region with its corner
+ * points, and `type: 'parabola'` a quadratic on a range with its vertex
+ * (components/optimisationFigure.js).
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -69,6 +72,7 @@ import { renderMatrix } from './matrixFigure.js';
 import { renderCountGrid } from './countGridFigure.js';
 import { renderTimeline } from './timelineFigure.js';
 import { renderTriangle } from './triangleFigure.js';
+import { renderFeasible, renderParabola } from './optimisationFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -384,6 +388,8 @@ export function figureWidget(figure) {
     figure.type === 'countgrid' ? renderCountGrid(figure) :
     figure.type === 'timeline' ? renderTimeline(figure) :
     figure.type === 'triangle' ? renderTriangle(figure) :
+    figure.type === 'feasible' ? renderFeasible(figure) :
+    figure.type === 'parabola' ? renderParabola(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [
