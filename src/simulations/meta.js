@@ -786,6 +786,14 @@ export const SIMULATION_META = [
     title: 'Build a figure matrix',
     summary: 'Choose how the shape, the shading and the number of dots change over a 3 × 3 matrix, hide one cell, and see which candidate fits it. Each wrong candidate is marked with the rule it breaks.',
     taskIds: ['all-different', 'two-threes', 'column-dots']
+  },
+  // alphaDigits.js
+  {
+    id: 'arrangement-lab',
+    topicId: 'word-alphabet-digits',
+    title: 'Rearrange digits, measure letters',
+    summary: 'Apply a bank operation to five 3-digit numbers and watch the highest and lowest change (or stay), then switch to an alphabet ruler that marks a word\'s letters on A–Z and draws every pair with as many letters between them in the word as in the alphabet, forward and backward.',
+    taskIds: ['asc-largest', 'new-lowest', 'backward']
   }
 ];
 

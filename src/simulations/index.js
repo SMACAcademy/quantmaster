@@ -39,6 +39,7 @@ import { tournamentSims } from './reasoningTournament.js';
 import { classVennSims } from './classVenn.js';
 import { figureSeriesSims } from './figureSeries.js';
 import { figureMatrixSims } from './figureMatrix.js';
+import { alphaDigitSims } from './alphaDigits.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -127,7 +128,9 @@ export const SIMULATIONS = [
   // Figure series, analogy and odd one out (figureSeries.js).
   ...figureSeriesSims,
   // Figure matrices and pattern completion (figureMatrix.js).
-  ...figureMatrixSims
+  ...figureMatrixSims,
+  // Word formation, alphabet test and digit arrangement (alphaDigits.js).
+  ...alphaDigitSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));
