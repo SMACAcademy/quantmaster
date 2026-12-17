@@ -84,9 +84,17 @@ import { SELECTION_SETS, selectionTemplates } from './templates/reasoningSelecti
 import { classVennTemplates } from './templates/classVenn.js';
 import { figureSeriesTemplates } from './templates/figureSeries.js';
 import { figureMatrixTemplates } from './templates/figureMatrix.js';
+import { numberFigureTemplates } from './templates/numberFigures.js';
+import { ALPHA_DIGIT_SETS, alphaDigitTemplates } from './templates/alphaDigits.js';
+import { figureImagesTemplates } from './templates/figureImages.js';
+import { countingFiguresTemplates } from './templates/countingFigures.js';
+import { truthConnectiveTemplates } from './templates/truthConnectives.js';
+import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
+import { threeStatementTemplates } from './templates/threeStatementDS.js';
+import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -170,16 +178,32 @@ const TEMPLATES = [
   // Figure series, analogy and odd one out.
   ...figureSeriesTemplates,
   ...figureMatrixTemplates,
+  // Number matrices and missing numbers in figures.
+  ...numberFigureTemplates,
+  // Word formation, alphabet test and digit arrangement (a five-number set included).
+  ...alphaDigitTemplates,
+  // Mirror and water images of figures, paper cutting and punching.
+  ...figureImagesTemplates,
+  // Counting figures and embedded figures.
+  ...countingFiguresTemplates,
+  // Truth-tellers, liars and logical connectives.
+  ...truthConnectiveTemplates,
+  // Quartiles, percentiles, box plots, the normal curve and scatter plots.
+  ...quartilesPercentilesTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
   ...bankTypeTemplates,
   // The CAT tier: two or more concepts, 2 to 3 minutes each.
-  ...catHardTemplates
+  ...catHardTemplates,
+  // Bank mains: three-statement data sufficiency (reasoning and quant).
+  ...threeStatementTemplates,
+  // New-pattern coding: sentence codes and conditional letter tables (a set included).
+  ...newPatternCodingTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };

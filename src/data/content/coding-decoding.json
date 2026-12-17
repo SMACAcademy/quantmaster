@@ -175,6 +175,60 @@
         "shortcut"
       ],
       "difficulty": "medium"
+    },
+    {
+      "id": "cd-sentence-compare-f",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-sentence",
+      "kind": "formula",
+      "title": "When a code cannot be determined",
+      "prompt": "In sentence coding, when is a word’s code \"Cannot be determined\"? And what code can a new word take?",
+      "formula": "Two words always in the same sentences → their codes cannot be told apart\nA new word → a code not used by any word already decoded",
+      "variables": [],
+      "explanation": "Comparing sentences only separates words that appear in different sets of sentences. If ‘red’ and ‘rose’ are always together, one of their two codes belongs to each, but nothing says which.",
+      "example": "‘red rose’ appears in sentences 1 and 2 together and nowhere else: red = la or ke, so \"Cannot be determined\".",
+      "commonMistake": "Picking one of two inseparable codes instead of \"Cannot be determined\".",
+      "applicationPrompt": "‘sweet’ and ‘mango’ appear only in sentences 2 and 4, always together. What is the code for ‘sweet’?",
+      "tags": [
+        "new-pattern"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cd-conditional-f",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "kind": "formula",
+      "title": "Conditional coding: table first, then the end letters",
+      "prompt": "A letter table comes with conditions on the first and last letters. In what order do you apply them?",
+      "formula": "1. Code every letter from the table.\n2. Classify the first and last letters (vowel or consonant).\n3. Apply the one condition that fits; if none fits, keep the table codes.",
+      "variables": [],
+      "explanation": "Bank conditions look only at the end letters, so the middle codes never change. \"Interchanged\" swaps the two end codes; \"coded as ©\" replaces them; \"coded as the code of the first\" copies one end code to the other.",
+      "example": "A → 7, T → 4; ADMKT = 739@4. A vowel first, T consonant last: interchange the ends → 439@7.",
+      "commonMistake": "Forgetting to check the conditions, or changing a middle letter’s code.",
+      "applicationPrompt": "The table gives BMOKA = #9&@7, and the rule for a consonant first and a vowel last copies the first code to the last. What is the code?",
+      "tags": [
+        "new-pattern"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cd-word-rule-f",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "kind": "formula",
+      "title": "Word-based codes: first letter, length, last letter",
+      "prompt": "New-pattern codes like ‘plan’ → ‘q4m’. How do you read the rule?",
+      "formula": "Code = [part from one end letter] [a count] [part from the other end letter]\nCheck the order, the shifts (±1, ±2 or the opposite letter) and what is counted (letters, vowels, consonants)",
+      "variables": [],
+      "explanation": "Find one word’s code for certain (a word common to two sentences), read each part from it, then check the rule on every other word before using it.",
+      "example": "‘plan’ → ‘q4m’: q = p + 1, 4 letters, m = n − 1. So ‘bridge’ → ‘c6d’.",
+      "commonMistake": "Reading the rule from one word only: check it on a second word, since two rules can fit one example.",
+      "applicationPrompt": "‘future’ is coded ‘f6e’. Which letters of ‘future’ give f and e?",
+      "tags": [
+        "new-pattern"
+      ],
+      "difficulty": "medium"
     }
   ],
   "levels": [
@@ -234,6 +288,21 @@
           {
             "type": "check",
             "questionId": "coding-decoding-q-012"
+          },
+          {
+            "type": "text",
+            "title": "New-pattern coding",
+            "body": "Bank papers since 2020 add three forms: coded sentences where a code may be \"Cannot be determined\", letter tables with conditions on the first and last letters, and word codes built from a word’s letters (‘plan’ → ‘q4m’)."
+          },
+          {
+            "type": "formula",
+            "title": "Conditions act on the end letters",
+            "body": "Table codes first.\nThen: first and last letter, vowel or consonant?\nApply the one condition that fits.",
+            "caption": "The middle codes never change."
+          },
+          {
+            "type": "check",
+            "questionId": "coding-decoding-q-022"
           }
         ]
       },
@@ -266,7 +335,10 @@
         "cd-sentence-f",
         "cd-mixed-f",
         "cd-sc-ejoty",
-        "cd-sc-pairs"
+        "cd-sc-pairs",
+        "cd-sentence-compare-f",
+        "cd-conditional-f",
+        "cd-word-rule-f"
       ],
       "passCriteria": {
         "minimumRecalled": 3
@@ -297,7 +369,10 @@
         "coding-decoding-q-004",
         "coding-decoding-q-005",
         "coding-decoding-q-006",
-        "coding-decoding-q-007"
+        "coding-decoding-q-007",
+        "coding-decoding-q-022",
+        "coding-decoding-q-023",
+        "coding-decoding-q-031"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -331,7 +406,13 @@
         "coding-decoding-q-011",
         "coding-decoding-q-012",
         "coding-decoding-q-013",
-        "coding-decoding-q-014"
+        "coding-decoding-q-014",
+        "coding-decoding-q-024",
+        "coding-decoding-q-026",
+        "coding-decoding-q-027",
+        "coding-decoding-q-028",
+        "coding-decoding-q-029",
+        "coding-decoding-q-030"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -364,7 +445,10 @@
         "coding-decoding-q-018",
         "coding-decoding-q-019",
         "coding-decoding-q-020",
-        "coding-decoding-q-021"
+        "coding-decoding-q-021",
+        "coding-decoding-q-025",
+        "coding-decoding-q-032",
+        "coding-decoding-q-033"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -1595,6 +1679,988 @@
         "Taking T as 6 (26 − 20)."
       ],
       "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-022",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-sentence",
+      "levelId": "coding-decoding-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "In a certain code language (the codes of a sentence are not in the order of its words):\n1. ‘sun is hot’ is written as ‘ka po zi’.\n2. ‘tea is hot’ is written as ‘zi ka lu’.",
+      "question": "What is the code for ‘sun’?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘po’"
+        },
+        {
+          "id": "b",
+          "text": "‘ka’"
+        },
+        {
+          "id": "c",
+          "text": "‘zi’"
+        },
+        {
+          "id": "d",
+          "text": "‘lu’"
+        },
+        {
+          "id": "e",
+          "text": "Cannot be determined"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "‘is hot’ is in both sentences, and so are the codes ka and zi. So ‘is’ and ‘hot’ take ka and zi (in some order), and the code left in sentence 1, po, is ‘sun’.",
+      "solutionSteps": [
+        "Common words: is, hot. Common codes: ka, zi.",
+        "Sentence 1 without ka and zi leaves po.",
+        "sun = po."
+      ],
+      "formulaIds": [
+        "cd-sentence-f",
+        "cd-sentence-compare-f"
+      ],
+      "method": "Remove the common words and their common codes; what is left in a sentence belongs to its remaining word.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which words appear in both sentences?"
+        },
+        {
+          "level": 2,
+          "text": "Take their codes out of sentence 1. What is left?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing ka or zi: those belong to ‘is’ and ‘hot’.",
+        "Choosing \"Cannot be determined\": the codes of is and hot are mixed up, but sun’s code is not."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-023",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-sentence",
+      "levelId": "coding-decoding-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "In a certain code language (the codes of a sentence are not in the order of its words):\n1. ‘good food here’ is written as ‘ne ra so’.\n2. ‘food is cheap’ is written as ‘ra ti vo’.\n3. ‘is good’ is written as ‘ti ne’.",
+      "question": "Which word is written as ‘so’?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘here’"
+        },
+        {
+          "id": "b",
+          "text": "‘good’"
+        },
+        {
+          "id": "c",
+          "text": "‘food’"
+        },
+        {
+          "id": "d",
+          "text": "‘cheap’"
+        },
+        {
+          "id": "e",
+          "text": "Cannot be determined"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Sentences 1 and 2 share only ‘food’ and only ra: food = ra. Sentences 2 and 3 share only ‘is’ and only ti: is = ti, so good = ne (sentence 3). Sentence 1 is ‘good food here’ = ne, ra, so; with good = ne and food = ra, so = ‘here’.",
+      "solutionSteps": [
+        "food = ra (sentences 1 and 2).",
+        "is = ti (2 and 3), so good = ne (3).",
+        "In sentence 1, so is left for ‘here’."
+      ],
+      "formulaIds": [
+        "cd-sentence-f",
+        "cd-sentence-compare-f"
+      ],
+      "method": "Settle the shared words one pair of sentences at a time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which word do sentences 1 and 2 share?"
+        },
+        {
+          "level": 2,
+          "text": "Sentence 3 has only two words. Once you know one, you know the other."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing ‘good’: good = ne, from sentence 3.",
+        "Stopping after sentences 1 and 2, where good and here are still mixed."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-024",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-sentence",
+      "levelId": "coding-decoding-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "In a certain code language (the codes of a sentence are not in the order of its words):\n1. ‘pick the red rose’ is written as ‘la mi do ke’.\n2. ‘the rose is red’ is written as ‘ke do la fu’.\n3. ‘is the’ is written as ‘fu do’.",
+      "question": "What is the code for ‘red’?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘la’"
+        },
+        {
+          "id": "b",
+          "text": "‘ke’"
+        },
+        {
+          "id": "c",
+          "text": "‘do’"
+        },
+        {
+          "id": "d",
+          "text": "‘mi’"
+        },
+        {
+          "id": "e",
+          "text": "Cannot be determined"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "pick = mi (only in sentence 1, and mi only there). ‘the’ and ‘is’ are in sentences 2 and 3, which share do and fu; sentence 1 has ‘the’ but not ‘is’, and do but not fu, so the = do and is = fu. That leaves ‘red’ and ‘rose’ with la and ke. But red and rose appear in exactly the same sentences (1 and 2), so nothing separates their codes: red could be la or ke. The code cannot be determined.",
+      "solutionSteps": [
+        "pick = mi; the = do (in sentence 1 as well), is = fu.",
+        "red and rose take la and ke.",
+        "red and rose are always together, so their codes cannot be split."
+      ],
+      "formulaIds": [
+        "cd-sentence-f",
+        "cd-sentence-compare-f"
+      ],
+      "method": "Two words that always appear together have codes that can never be told apart.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which sentences contain ‘red’? Which contain ‘rose’?"
+        },
+        {
+          "level": 2,
+          "text": "Is there any sentence with one of them but not the other?"
+        }
+      ],
+      "commonMistakes": [
+        "Picking la or ke: either could be red’s code.",
+        "Choosing do: do is in sentence 3, which has no ‘red’."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-025",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-sentence",
+      "levelId": "coding-decoding-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "In a certain code language (the codes of a sentence are not in the order of its words):\n1. ‘market prices rise’ is written as ‘tu ga be’.\n2. ‘prices fall slowly’ is written as ‘be wo ni’.\n3. ‘rise and fall’ is written as ‘ga ni hu’.",
+      "question": "Which of these could be the code for ‘prices rise again’ in that language?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘ga ro be’"
+        },
+        {
+          "id": "b",
+          "text": "‘be ni ro’"
+        },
+        {
+          "id": "c",
+          "text": "‘ga tu ro’"
+        },
+        {
+          "id": "d",
+          "text": "‘be ga hu’"
+        },
+        {
+          "id": "e",
+          "text": "‘wo ga ro’"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "prices = be (sentences 1 and 2), rise = ga (1 and 3), fall = ni (2 and 3), so market = tu, slowly = wo and and = hu. ‘again’ is a new word, so its code must be one not used yet. Only ‘ga ro be’ has be and ga with an unused code (ro). ‘be ni ro’ uses fall’s code, ‘ga tu ro’ market’s, ‘be ga hu’ gives again the code of ‘and’, and ‘wo ga ro’ uses slowly’s.",
+      "solutionSteps": [
+        "prices = be, rise = ga, fall = ni.",
+        "market = tu, slowly = wo, and = hu.",
+        "again needs a new code: be, ga and an unused code. ‘ga ro be’."
+      ],
+      "formulaIds": [
+        "cd-sentence-f",
+        "cd-sentence-compare-f"
+      ],
+      "method": "Known words keep their codes; a new word must get a code not used by any other word.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the codes of prices and rise first."
+        },
+        {
+          "level": 2,
+          "text": "Can ‘again’ take a code that already belongs to another word?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing ‘be ga hu’: hu is already the code of ‘and’.",
+        "Choosing ‘be ni ro’: ni is the code of fall, not rise."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-026",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Study the table and the conditions, and answer the questions that follow.\nIn the table, each letter has a code. A group of letters is coded letter by letter from the table, but if one of the conditions below applies, it changes the code:\n(i) If the first letter is a vowel and the last letter is a consonant, the codes of the first and the last letters are interchanged.\n(ii) If both the first and the last letters are consonants, both are coded as ©.\n(iii) If the first letter is a consonant and the last letter is a vowel, the last letter is coded as the code of the first letter.\nIf no condition applies, the letters are coded as in the table.",
+      "table": {
+        "caption": "Letter codes",
+        "headers": [
+          "Letter",
+          "A",
+          "B",
+          "D",
+          "E",
+          "G",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T",
+          "U"
+        ],
+        "rows": [
+          [
+            "Code",
+            "7",
+            "#",
+            "3",
+            "%",
+            "5",
+            "@",
+            "9",
+            "&",
+            "2",
+            "$",
+            "4",
+            "*"
+          ]
+        ]
+      },
+      "question": "What is the code for ADMKT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "439@7"
+        },
+        {
+          "id": "b",
+          "text": "739@4"
+        },
+        {
+          "id": "c",
+          "text": "©39@©"
+        },
+        {
+          "id": "d",
+          "text": "739@7"
+        },
+        {
+          "id": "e",
+          "text": "4@937"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "From the table, ADMKT is 739@4. The first letter A is a vowel and the last letter T is a consonant, so condition (i) applies: the first and last codes are interchanged. Code: 439@7.",
+      "solutionSteps": [
+        "Table: A 7, D 3, M 9, K @, T 4 → 739@4.",
+        "A vowel, T consonant: condition (i), swap the end codes.",
+        "439@7."
+      ],
+      "formulaIds": [
+        "cd-conditional-f"
+      ],
+      "method": "Code each letter from the table, then check the first and last letters against the conditions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is A a vowel or a consonant? And T?"
+        },
+        {
+          "level": 2,
+          "text": "Condition (i) changes only the first and last codes."
+        }
+      ],
+      "commonMistakes": [
+        "739@4: the condition was not applied.",
+        "©39@©: condition (ii) is for two consonants."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-027",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Study the table and the conditions, and answer the questions that follow.\nIn the table, each letter has a code. A group of letters is coded letter by letter from the table, but if one of the conditions below applies, it changes the code:\n(i) If the first letter is a vowel and the last letter is a consonant, the codes of the first and the last letters are interchanged.\n(ii) If both the first and the last letters are consonants, both are coded as ©.\n(iii) If the first letter is a consonant and the last letter is a vowel, the last letter is coded as the code of the first letter.\nIf no condition applies, the letters are coded as in the table.",
+      "table": {
+        "caption": "Letter codes",
+        "headers": [
+          "Letter",
+          "A",
+          "B",
+          "D",
+          "E",
+          "G",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T",
+          "U"
+        ],
+        "rows": [
+          [
+            "Code",
+            "7",
+            "#",
+            "3",
+            "%",
+            "5",
+            "@",
+            "9",
+            "&",
+            "2",
+            "$",
+            "4",
+            "*"
+          ]
+        ]
+      },
+      "question": "What is the code for GTEPR?",
+      "options": [
+        {
+          "id": "a",
+          "text": "©4%2©"
+        },
+        {
+          "id": "b",
+          "text": "54%2$"
+        },
+        {
+          "id": "c",
+          "text": "$4%25"
+        },
+        {
+          "id": "d",
+          "text": "54%25"
+        },
+        {
+          "id": "e",
+          "text": "©4%2$"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "From the table, GTEPR is 54%2$. G and R are both consonants, so condition (ii) applies: both end letters are coded as ©. Code: ©4%2©.",
+      "solutionSteps": [
+        "Table: G 5, T 4, E %, P 2, R $ → 54%2$.",
+        "G and R are consonants: condition (ii).",
+        "©4%2©."
+      ],
+      "formulaIds": [
+        "cd-conditional-f"
+      ],
+      "method": "Code each letter from the table, then check the first and last letters against the conditions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What kind of letter is G? And R?"
+        },
+        {
+          "level": 2,
+          "text": "Under condition (ii), which codes change?"
+        }
+      ],
+      "commonMistakes": [
+        "$4%25: condition (i) (swapping) is for a vowel first and a consonant last.",
+        "©4%2$: condition (ii) changes both end codes, not just the first."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-028",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Study the table and the conditions, and answer the questions that follow.\nIn the table, each letter has a code. A group of letters is coded letter by letter from the table, but if one of the conditions below applies, it changes the code:\n(i) If the first letter is a vowel and the last letter is a consonant, the codes of the first and the last letters are interchanged.\n(ii) If both the first and the last letters are consonants, both are coded as ©.\n(iii) If the first letter is a consonant and the last letter is a vowel, the last letter is coded as the code of the first letter.\nIf no condition applies, the letters are coded as in the table.",
+      "table": {
+        "caption": "Letter codes",
+        "headers": [
+          "Letter",
+          "A",
+          "B",
+          "D",
+          "E",
+          "G",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T",
+          "U"
+        ],
+        "rows": [
+          [
+            "Code",
+            "7",
+            "#",
+            "3",
+            "%",
+            "5",
+            "@",
+            "9",
+            "&",
+            "2",
+            "$",
+            "4",
+            "*"
+          ]
+        ]
+      },
+      "question": "What is the code for BMOKA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "#9&@#"
+        },
+        {
+          "id": "b",
+          "text": "#9&@7"
+        },
+        {
+          "id": "c",
+          "text": "79&@#"
+        },
+        {
+          "id": "d",
+          "text": "©9&@©"
+        },
+        {
+          "id": "e",
+          "text": "79&@7"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "From the table, BMOKA is #9&@7. B is a consonant and A a vowel, so condition (iii) applies: the last letter takes the code of the first, #. Code: #9&@#.",
+      "solutionSteps": [
+        "Table: B #, M 9, O &, K @, A 7 → #9&@7.",
+        "B consonant, A vowel: condition (iii).",
+        "Last code becomes #: #9&@#."
+      ],
+      "formulaIds": [
+        "cd-conditional-f"
+      ],
+      "method": "Code each letter from the table, then check the first and last letters against the conditions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which condition covers a consonant first and a vowel last?"
+        },
+        {
+          "level": 2,
+          "text": "Which code does the last letter take?"
+        }
+      ],
+      "commonMistakes": [
+        "79&@7: the first letter took the last one’s code, the wrong way round.",
+        "#9&@7: the condition was not applied."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-029",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Study the table and the conditions, and answer the questions that follow.\nIn the table, each letter has a code. A group of letters is coded letter by letter from the table, but if one of the conditions below applies, it changes the code:\n(i) If the first letter is a vowel and the last letter is a consonant, the codes of the first and the last letters are interchanged.\n(ii) If both the first and the last letters are consonants, both are coded as ©.\n(iii) If the first letter is a consonant and the last letter is a vowel, the last letter is coded as the code of the first letter.\nIf no condition applies, the letters are coded as in the table.",
+      "table": {
+        "caption": "Letter codes",
+        "headers": [
+          "Letter",
+          "A",
+          "B",
+          "D",
+          "E",
+          "G",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T",
+          "U"
+        ],
+        "rows": [
+          [
+            "Code",
+            "7",
+            "#",
+            "3",
+            "%",
+            "5",
+            "@",
+            "9",
+            "&",
+            "2",
+            "$",
+            "4",
+            "*"
+          ]
+        ]
+      },
+      "question": "What is the code for URGDE?",
+      "options": [
+        {
+          "id": "a",
+          "text": "*$53%"
+        },
+        {
+          "id": "b",
+          "text": "%$53*"
+        },
+        {
+          "id": "c",
+          "text": "©$53©"
+        },
+        {
+          "id": "d",
+          "text": "*$53*"
+        },
+        {
+          "id": "e",
+          "text": "%35$*"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "U and E are both vowels. None of the three conditions covers a vowel at both ends, so the group is coded straight from the table: U *, R $, G 5, D 3, E % → *$53%.",
+      "solutionSteps": [
+        "U vowel, E vowel.",
+        "No condition is for two vowels.",
+        "Table codes: *$53%."
+      ],
+      "formulaIds": [
+        "cd-conditional-f"
+      ],
+      "method": "Code each letter from the table, then check the first and last letters against the conditions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Check each condition: does any of them cover a vowel at both ends?"
+        }
+      ],
+      "commonMistakes": [
+        "%$53*: condition (i) needs a consonant at the end.",
+        "*$53*: condition (iii) needs a consonant at the start."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-030",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Study the table and the conditions, and answer the questions that follow.\nIn the table, each letter has a code. A group of letters is coded letter by letter from the table, but if one of the conditions below applies, it changes the code:\n(i) If the first letter is a vowel and the last letter is a consonant, the codes of the first and the last letters are interchanged.\n(ii) If both the first and the last letters are consonants, both are coded as ©.\n(iii) If the first letter is a consonant and the last letter is a vowel, the last letter is coded as the code of the first letter.\nIf no condition applies, the letters are coded as in the table.",
+      "table": {
+        "caption": "Letter codes",
+        "headers": [
+          "Letter",
+          "A",
+          "B",
+          "D",
+          "E",
+          "G",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T",
+          "U"
+        ],
+        "rows": [
+          [
+            "Code",
+            "7",
+            "#",
+            "3",
+            "%",
+            "5",
+            "@",
+            "9",
+            "&",
+            "2",
+            "$",
+            "4",
+            "*"
+          ]
+        ]
+      },
+      "question": "Which letter group is coded as 2%4$7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AETRP"
+        },
+        {
+          "id": "b",
+          "text": "PETRA"
+        },
+        {
+          "id": "c",
+          "text": "OETRP"
+        },
+        {
+          "id": "d",
+          "text": "RETPA"
+        },
+        {
+          "id": "e",
+          "text": "None of these"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Code each group. AETRP: table 7%4$2; A vowel, P consonant, condition (i) swaps the ends: 2%4$7. PETRA: table 2%4$7; P consonant, A vowel, condition (iii) makes the last code 2: 2%4$2. OETRP: &%4$2, swapped by (i): 2%4$&. RETPA: $%427, then (iii): $%42$. Only AETRP gives 2%4$7.",
+      "solutionSteps": [
+        "AETRP → 7%4$2 → (i) → 2%4$7.",
+        "PETRA → 2%4$7 → (iii) → 2%4$2.",
+        "OETRP → 2%4$&; RETPA → $%42$.",
+        "Answer: AETRP."
+      ],
+      "formulaIds": [
+        "cd-conditional-f"
+      ],
+      "method": "Code each letter from the table, then check the first and last letters against the conditions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The middle codes %4$ fit several options. Look at the end letters."
+        },
+        {
+          "level": 2,
+          "text": "PETRA’s table code is 2%4$7, but does a condition change it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing PETRA: its table code matches, but condition (iii) changes its last code to 2.",
+        "Choosing \"None of these\" without coding AETRP."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-031",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "In a certain code, ‘plan’ is written as ‘q4m’ and ‘desk’ is written as ‘e4j’. How is ‘bridge’ written in that code?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘c6d’"
+        },
+        {
+          "id": "b",
+          "text": "‘c6f’"
+        },
+        {
+          "id": "c",
+          "text": "‘a6d’"
+        },
+        {
+          "id": "d",
+          "text": "‘c4d’"
+        },
+        {
+          "id": "e",
+          "text": "‘d6c’"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "plan → q4m: q is the letter after p, 4 is the number of letters, m is the letter before n. desk → e4j checks: e after d, 4 letters, j before k. bridge: c (after b), 6 letters, d (before e): ‘c6d’.",
+      "solutionSteps": [
+        "First letter + 1, then the number of letters, then last letter − 1.",
+        "bridge: b → c, 6, e → d.",
+        "‘c6d’."
+      ],
+      "formulaIds": [
+        "cd-word-rule-f"
+      ],
+      "method": "Split each code into its parts and tie each part to the word: first letter, length, last letter.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Compare q with p and m with n."
+        },
+        {
+          "level": 2,
+          "text": "What does the digit 4 count in both words?"
+        }
+      ],
+      "commonMistakes": [
+        "‘c6f’: the last letter moved forward instead of back.",
+        "‘c4d’: counting consonants instead of all the letters."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-032",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "In a certain code language, every word is coded by the same rule on its letters, and the codes of a sentence are not in the order of its words:\n1. ‘bright future ahead’ is written as ‘e5z u6a f6e’.\n2. ‘future plans now’ is written as ‘x3m f6e t5o’.",
+      "question": "What is the code for ‘market’?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘u6l’"
+        },
+        {
+          "id": "b",
+          "text": "‘l6u’"
+        },
+        {
+          "id": "c",
+          "text": "‘u6n’"
+        },
+        {
+          "id": "d",
+          "text": "‘s6l’"
+        },
+        {
+          "id": "e",
+          "text": "‘u2l’"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "‘future’ is in both sentences, and so is f6e: future = f6e. That is f (the letter after its last letter e), 6 (its number of letters), e (the letter before its first letter f). Check: ahead → e5z, now → x3m, plans → t5o. So market → u (after t), 6, l (before m): ‘u6l’.",
+      "solutionSteps": [
+        "future = f6e (common to both sentences).",
+        "Rule: last letter + 1, number of letters, first letter − 1.",
+        "Check with ahead (e5z), now (x3m), plans (t5o).",
+        "market → ‘u6l’."
+      ],
+      "formulaIds": [
+        "cd-word-rule-f",
+        "cd-sentence-f"
+      ],
+      "method": "Find one word’s code from the common word, read the rule from it, then check it on the other words.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which code is in both sentences?"
+        },
+        {
+          "level": 2,
+          "text": "f6e is future’s code. Which letter of future gives f, and which gives e?"
+        }
+      ],
+      "commonMistakes": [
+        "‘l6u’: the parts in the wrong order (first letter’s part first).",
+        "‘u6n’: moving the first letter forward instead of back."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coding-decoding-q-033",
+      "topicId": "coding-decoding",
+      "conceptId": "cd-mixed",
+      "levelId": "coding-decoding-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "In a certain code language, every word is coded by the same rule on its letters, and the codes of a sentence are not in the order of its words:\n1. ‘cold winter nights’ is written as ‘p6s e4d y6r’.\n2. ‘winter sun’ is written as ‘y6r u3n’.",
+      "question": "Which word is written as ‘g5r’ in that code language?",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘enter’"
+        },
+        {
+          "id": "b",
+          "text": "‘cedar’"
+        },
+        {
+          "id": "c",
+          "text": "‘eaten’"
+        },
+        {
+          "id": "d",
+          "text": "‘river’"
+        },
+        {
+          "id": "e",
+          "text": "‘green’"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "winter = y6r (common to both sentences): y is two letters after w, 6 is the number of letters, r is its last letter. Check: sun → u3n, cold → e4d, nights → p6s. So ‘g5r’ is a 5-letter word starting with e (two before g) and ending in r: ‘enter’. cedar → e5r, eaten → g5n, river → t5r, green → i5n.",
+      "solutionSteps": [
+        "winter = y6r, so the rule is first letter + 2, number of letters, last letter.",
+        "g5r: first letter e, 5 letters, last letter r.",
+        "enter fits; the others give e5r, g5n, t5r and i5n."
+      ],
+      "formulaIds": [
+        "cd-word-rule-f",
+        "cd-sentence-f"
+      ],
+      "method": "Decode part by part: undo the shift on the first part, read the length, read the last letter.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find winter’s code from the two sentences."
+        },
+        {
+          "level": 2,
+          "text": "Which letter is two places before g?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing ‘cedar’: its code is e5r; the first letter must be shifted forward two places, not be e itself.",
+        "Choosing ‘river’: r is its last letter, but its first letter gives t."
+      ],
+      "tags": [
+        "new-pattern"
+      ],
       "estimatedSeconds": 100,
       "source": "original",
       "version": 1,

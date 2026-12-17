@@ -39,6 +39,12 @@ import { tournamentSims } from './reasoningTournament.js';
 import { classVennSims } from './classVenn.js';
 import { figureSeriesSims } from './figureSeries.js';
 import { figureMatrixSims } from './figureMatrix.js';
+import { numberFigureSims } from './numberFigures.js';
+import { alphaDigitSims } from './alphaDigits.js';
+import { figureImagesSims } from './figureImages.js';
+import { countingFiguresSims } from './countingFigures.js';
+import { truthSims } from './truthConnectives.js';
+import { quartilesPercentilesSims } from './quartilesPercentiles.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -127,7 +133,19 @@ export const SIMULATIONS = [
   // Figure series, analogy and odd one out (figureSeries.js).
   ...figureSeriesSims,
   // Figure matrices and pattern completion (figureMatrix.js).
-  ...figureMatrixSims
+  ...figureMatrixSims,
+  // Number matrices and missing numbers in figures (numberFigures.js).
+  ...numberFigureSims,
+  // Word formation, alphabet test and digit arrangement (alphaDigits.js).
+  ...alphaDigitSims,
+  // Mirror and water images of figures, paper cutting and punching (figureImages.js).
+  ...figureImagesSims,
+  // Counting figures and embedded figures (countingFigures.js).
+  ...countingFiguresSims,
+  // Truth-tellers, liars and logical connectives (truthConnectives.js).
+  ...truthSims,
+  // Quartiles, percentiles, box plots and the normal curve (quartilesPercentiles.js).
+  ...quartilesPercentilesSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

@@ -41,7 +41,7 @@ const ARITHMETIC = [
 const ARITHMETIC_WITH_TAXES = [...ARITHMETIC, 'taxes-commission'];
 const REASONING_PUZZLES = ['seating-arrangement', 'puzzles'];
 // GRE quantitative: arithmetic, algebra, geometry and data analysis, with Quantity A/B comparisons (under approximation).
-const GRE_QUANT = ['percentages', 'ratio-proportion', 'number-system', 'remainders', 'approximation', 'linear-equations', 'quadratic-equations', 'inequalities', 'functions-graphs', 'triangles', 'circles', 'coordinate-geometry', 'mean-median-mode', 'dispersion', 'probability', 'permutations'];
+const GRE_QUANT = ['percentages', 'ratio-proportion', 'number-system', 'remainders', 'approximation', 'linear-equations', 'quadratic-equations', 'inequalities', 'functions-graphs', 'triangles', 'circles', 'coordinate-geometry', 'mean-median-mode', 'dispersion', 'probability', 'permutations', 'quartiles-percentiles'];
 const DI = ['di-tables', 'di-bar-graphs', 'di-line-graphs', 'di-pie-charts', 'di-caselet', 'di-mixed-radar'];
 
 export const MOCK_PATTERNS = [
@@ -93,7 +93,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 3, wrong: -1, typedNoNegative: true },
     // About a third of the paper is the hard tier (two or more ideas, 2 to 3 minutes each), so the 40 minutes are a race.
     blueprint: [
-      { label: 'Arithmetic', topics: ARITHMETIC, count: 8, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 3 } },
+      { label: 'Arithmetic', topics: [...ARITHMETIC, 'quartiles-percentiles'], count: 8, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 3 } },
       { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
       { label: 'Geometry and mensuration', topics: ['triangles', 'circles', 'coordinate-geometry', 'mensuration-2d', 'mensuration-3d'], count: 4, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
       { label: 'Number system', topics: ['number-system', 'factors-multiples', 'hcf-lcm', 'remainders', 'factorials', 'integer-solutions'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
@@ -131,7 +131,7 @@ export const MOCK_PATTERNS = [
       { label: 'Syllogism', topics: ['syllogism'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Inequalities', topics: ['reasoning-inequalities'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Blood relations and directions', topics: ['blood-relations', 'direction-sense'], count: 4, difficulties: ['easy', 'medium'] },
-      { label: 'Coding, ranking and series', topics: ['coding-decoding', 'order-ranking', 'reasoning-series'], count: 4, difficulties: ['easy', 'medium'] },
+      { label: 'Coding, ranking and series', topics: ['coding-decoding', 'order-ranking', 'reasoning-series', 'word-alphabet-digits'], count: 4, difficulties: ['easy', 'medium'] },
       { label: 'Input-output and data sufficiency', topics: ['input-output', 'reasoning-data-sufficiency'], count: 2, difficulties: ['easy', 'medium'] }
     ]
   },
@@ -148,13 +148,13 @@ export const MOCK_PATTERNS = [
     blueprint: [
       { label: 'Series, analogy and classification', topics: ['reasoning-series', 'figure-series'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Coding-decoding', topics: ['coding-decoding'], count: 3, difficulties: ['easy', 'medium'] },
-      { label: 'Mathematical operations', topics: ['mathematical-operations'], count: 2, difficulties: ['easy', 'medium'] },
+      { label: 'Mathematical operations', topics: ['mathematical-operations', 'number-figures'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Order and ranking', topics: ['order-ranking'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Blood relations', topics: ['blood-relations'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Direction sense', topics: ['direction-sense'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Syllogism and Venn diagrams', topics: ['syllogism', 'venn-diagrams', 'class-venn'], count: 3, difficulties: ['easy', 'medium'] },
       { label: 'Cubes and dice', topics: ['cubes-dice'], count: 3, difficulties: ['easy', 'medium'] },
-      { label: 'Mirror images and paper folding', topics: ['mirror-paper-folding', 'figure-matrix'], count: 3, difficulties: ['easy', 'medium'] }
+      { label: 'Mirror images and paper folding', topics: ['mirror-paper-folding', 'figure-matrix', 'figure-images-cutting', 'counting-figures'], count: 3, difficulties: ['easy', 'medium'] }
     ]
   },
   {
@@ -171,7 +171,7 @@ export const MOCK_PATTERNS = [
       { label: 'Series and analogy', topics: ['reasoning-series'], count: 3, difficulties: ['easy', 'medium'] },
       { label: 'Coding-decoding', topics: ['coding-decoding'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Blood relations and directions', topics: ['blood-relations', 'direction-sense'], count: 2, difficulties: ['easy', 'medium'] },
-      { label: 'Syllogism and ranking', topics: ['syllogism', 'order-ranking'], count: 2, difficulties: ['easy', 'medium'] },
+      { label: 'Syllogism and ranking', topics: ['syllogism', 'order-ranking', 'truth-and-connectives'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Logical sets and data sufficiency', topics: ['logical-sets', 'reasoning-data-sufficiency'], count: 2, difficulties: ['easy', 'medium'] }
     ]
   },
@@ -222,7 +222,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 1, wrong: -0.5, freeWrongShare: 0.25 },
     blueprint: [
       { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression'], count: 20, difficulties: ['medium', 'complex'] },
-      { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables'], count: 20, difficulties: ['medium', 'complex'] }
+      { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables', 'truth-and-connectives'], count: 20, difficulties: ['medium', 'complex'] }
     ]
   },
   {
@@ -253,10 +253,10 @@ export const MOCK_PATTERNS = [
     minutes: 27,
     marks: { correct: 1, wrong: -1 / 3 },
     blueprint: [
-      { label: 'Series, analogy and coding', topics: ['reasoning-series', 'coding-decoding', 'figure-series', 'figure-matrix'], count: 8, difficulties: ['easy', 'medium'] },
+      { label: 'Series, analogy and coding', topics: ['reasoning-series', 'coding-decoding', 'figure-series', 'figure-matrix', 'word-alphabet-digits', 'figure-images-cutting'], count: 8, difficulties: ['easy', 'medium'] },
       { label: 'Relations, directions and ranking', topics: ['blood-relations', 'direction-sense', 'order-ranking'], count: 7, difficulties: ['easy', 'medium'] },
       { label: 'Syllogism and Venn diagrams', topics: ['syllogism', 'venn-diagrams', 'class-venn', 'logical-sets'], count: 5, difficulties: ['easy', 'medium'] },
-      { label: 'Puzzles and operations', topics: ['puzzles', 'seating-arrangement', 'mathematical-operations', 'calendars', 'clocks'], count: 6, difficulties: ['easy', 'medium'] },
+      { label: 'Puzzles and operations', topics: ['puzzles', 'seating-arrangement', 'mathematical-operations', 'calendars', 'clocks', 'number-figures', 'counting-figures'], count: 6, difficulties: ['easy', 'medium'] },
       { label: 'Statements and data sufficiency', topics: ['statement-reasoning', 'reasoning-data-sufficiency', 'reasoning-inequalities'], count: 4, difficulties: ['easy', 'medium'] }
     ]
   },
@@ -289,11 +289,11 @@ export const MOCK_PATTERNS = [
     minutes: 15,
     marks: { correct: 2, wrong: -0.5 },
     blueprint: [
-      { label: 'Series, analogy and classification', topics: ['reasoning-series', 'figure-series'], count: 6, difficulties: ['easy', 'medium'] },
-      { label: 'Coding and operations', topics: ['coding-decoding', 'mathematical-operations'], count: 5, difficulties: ['easy', 'medium'] },
+      { label: 'Series, analogy and classification', topics: ['reasoning-series', 'figure-series', 'word-alphabet-digits'], count: 6, difficulties: ['easy', 'medium'] },
+      { label: 'Coding and operations', topics: ['coding-decoding', 'mathematical-operations', 'number-figures'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Relations, directions and ranking', topics: ['blood-relations', 'direction-sense', 'order-ranking'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Syllogism and Venn diagrams', topics: ['syllogism', 'venn-diagrams', 'class-venn'], count: 4, difficulties: ['easy', 'medium'] },
-      { label: 'Cubes, mirrors and paper folding', topics: ['cubes-dice', 'mirror-paper-folding', 'figure-matrix'], count: 5, difficulties: ['easy', 'medium'] }
+      { label: 'Cubes, mirrors and paper folding', topics: ['cubes-dice', 'mirror-paper-folding', 'figure-matrix', 'figure-images-cutting', 'counting-figures'], count: 5, difficulties: ['easy', 'medium'] }
     ]
   },
   {
@@ -325,7 +325,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 2.5, wrong: -2.5 / 3 },
     blueprint: [
       { label: 'Basic numeracy', topics: ['number-system', 'divisibility', 'remainders', 'hcf-lcm', ...ARITHMETIC, 'data-sufficiency'], count: 30, difficulties: ['easy', 'medium', 'complex'] },
-      { label: 'Logical and analytical reasoning', topics: [...REASONING_PUZZLES, 'syllogism', 'blood-relations', 'direction-sense', 'logical-sets', 'calendars', 'clocks', 'statement-reasoning', 'critical-reasoning'], count: 20, difficulties: ['easy', 'medium', 'complex'] }
+      { label: 'Logical and analytical reasoning', topics: [...REASONING_PUZZLES, 'syllogism', 'blood-relations', 'direction-sense', 'logical-sets', 'calendars', 'clocks', 'statement-reasoning', 'critical-reasoning', 'truth-and-connectives'], count: 20, difficulties: ['easy', 'medium', 'complex'] }
     ]
   },
   {
@@ -359,7 +359,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 3, wrong: -1 },
     blueprint: [
       { label: 'Numerical ability', topics: ['percentages', 'ratio-proportion', 'averages', 'profit-loss-discount', 'simple-interest', 'time-and-work', 'time-speed-distance', 'simplification', 'decimals', 'fractions'], count: 18, difficulties: ['easy', 'medium'] },
-      { label: 'Reasoning', topics: ['reasoning-series', 'coding-decoding', 'blood-relations', 'direction-sense', 'order-ranking', 'cubes-dice', 'mirror-paper-folding', 'venn-diagrams', 'class-venn', 'figure-series', 'figure-matrix'], count: 25, difficulties: ['easy', 'medium'] }
+      { label: 'Reasoning', topics: ['reasoning-series', 'coding-decoding', 'blood-relations', 'direction-sense', 'order-ranking', 'cubes-dice', 'mirror-paper-folding', 'venn-diagrams', 'class-venn', 'figure-series', 'figure-matrix', 'number-figures', 'figure-images-cutting', 'counting-figures'], count: 25, difficulties: ['easy', 'medium'] }
     ]
   },
   {
@@ -404,7 +404,7 @@ export const MOCK_PATTERNS = [
     lockedSections: true,
     marks: { correct: 4, wrong: -1, typedNoNegative: true },
     blueprint: [
-      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
+      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
       { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
     ]
   },
@@ -420,7 +420,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 3, wrong: -1, typedNoNegative: true },
     blueprint: [
       { label: 'Data interpretation sets', topics: DI, count: 10, sets: 2, difficulties: ['easy', 'medium', 'complex'] },
-      { label: 'Logical reasoning sets', topics: [...REASONING_PUZZLES, 'selections-groupings'], count: 12, sets: 3, difficulties: ['easy', 'medium', 'complex'] }
+      { label: 'Logical reasoning sets', topics: [...REASONING_PUZZLES, 'selections-groupings', 'truth-and-connectives'], count: 12, sets: 3, difficulties: ['easy', 'medium', 'complex'] }
     ]
   },
   {

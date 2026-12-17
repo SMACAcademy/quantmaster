@@ -1494,6 +1494,213 @@ kbd {
   font-weight: 800;
 }
 
+/* Number matrices and missing numbers in figures (components/numberFigure.js).
+   Plain lines and numbers so they print; the "?" and the row being filled take the accent. */
+.nf-svg {
+  max-width: 470px;
+  margin: 0 auto;
+}
+.nf-svg--grid {
+  max-width: 240px;
+}
+.nf-svg--row {
+  max-width: 640px;
+}
+.nf-svg--circle,
+.nf-svg--triangle,
+.nf-svg--square {
+  max-width: 230px;
+}
+.nf-sim {
+  max-width: 560px;
+}
+.nf-sim.nf-svg--grid {
+  max-width: 260px;
+}
+.nf-cell {
+  fill: var(--bg-elevated);
+  stroke: var(--fg-muted);
+  stroke-width: 1.2;
+}
+.nf-cell--missing {
+  fill: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
+}
+.nf-cell--focus {
+  fill: var(--accent-soft);
+}
+.nf-outline {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.nf-shape {
+  fill: var(--bg-elevated);
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.nf-inner {
+  fill: var(--bg-sunken);
+}
+.nf-line {
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+.nf-value {
+  fill: var(--fg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nf-value--focus {
+  fill: var(--accent);
+}
+.nf-value--blank {
+  fill: var(--fg-subtle);
+}
+.nf-missing {
+  fill: var(--accent);
+  font-weight: 800;
+}
+.nf-caption {
+  fill: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.nf-caption--focus {
+  fill: var(--accent);
+}
+/* Mirror and water images, paper punched and cut (components/imagesFigure.js,
+   reasoningPlotsImages.js). Holes are black like the paper-folding figures;
+   holes just made by opening a fold take the accent and fade in. */
+.punch-svg {
+  max-width: 470px;
+  margin: 0 auto;
+}
+.punch-sim {
+  max-width: 560px;
+}
+.img-sim {
+  max-width: 380px;
+}
+.punch-hole {
+  fill: var(--fg);
+  stroke: var(--fg);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.punch-hole--new {
+  fill: var(--accent);
+  stroke: var(--accent);
+  animation: punch-appear 0.6s ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes punch-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punch-hole--new {
+    animation: none;
+  }
+}
+.punch-arrow {
+  fill: none;
+  stroke: var(--cat-reasoning);
+  stroke-width: 1.6;
+}
+.punch-arrow-head {
+  fill: var(--cat-reasoning);
+}
+.punch-step {
+  fill: var(--fg-subtle);
+  font-size: 18px;
+  font-weight: 700;
+}
+.punch-focus {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.img-mirror {
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+.img-mirror-hatch {
+  stroke: var(--fg-muted);
+  stroke-width: 1.2;
+}
+.img-water {
+  fill: none;
+  stroke: var(--cat-reasoning);
+  stroke-width: 2;
+}
+.img-water--faint {
+  opacity: 0.5;
+}
+.img-tag {
+  fill: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Counting and embedded figures (components/lineFigure.js, reasoningPlotsLineFigures.js).
+   Black lines so they print; the accent marks the shape being counted. */
+.linefig-svg {
+  max-width: 340px;
+  margin: 0 auto;
+}
+.linefig-svg--embedded {
+  max-width: 470px;
+}
+.lf-line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lf-frame {
+  fill: var(--bg-elevated);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.lf-divider {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.lf-label {
+  fill: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+}
+.lf-point-label {
+  fill: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+}
+.lf-shape {
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+  stroke: var(--accent);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+}
+.lf-faint {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.linefig-sim {
+  max-width: 380px;
+}
+
 /* ---------------- Hints ---------------- */
 .hint-panel {
   display: flex;
@@ -5968,4 +6175,521 @@ button.mock-dot {
   .sel-condition {
     transition: none;
   }
+}
+
+/* ---------------- Word formation, alphabet test and digit arrangement (ad-*) ---------------- */
+.ad-fig {
+  display: grid;
+  gap: var(--sp-2);
+}
+.ad-op {
+  margin: 0;
+  font-weight: 700;
+  color: var(--fg);
+}
+.ad-head,
+.ad-row {
+  display: grid;
+  grid-template-columns: 5rem 1.5rem 5rem 2.5rem minmax(4.5rem, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+}
+.ad-head {
+  padding: 0 calc(var(--sp-2) + 1.5px);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ad-rows {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-row {
+  padding: var(--sp-1) var(--sp-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.ad-row.is-high {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.ad-row.is-low {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.ad-num {
+  display: inline-flex;
+  gap: 2px;
+  font-family: var(--font-mono);
+}
+.ad-digit {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  background: var(--bg-sunken);
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+.ad-num.is-new .ad-digit {
+  background: color-mix(in srgb, var(--cat-reasoning) 20%, var(--bg-elevated));
+  color: var(--fg);
+}
+.ad-arrow {
+  color: var(--fg-subtle);
+  text-align: center;
+}
+.ad-rank {
+  font-weight: 800;
+  color: var(--cat-reasoning);
+}
+.ad-tag {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+.ad-row.is-high .ad-tag {
+  color: var(--success);
+}
+.ad-row.is-low .ad-tag {
+  color: var(--danger);
+}
+.ad-scroll {
+  overflow-x: auto;
+}
+.ad-scroll .ad-svg {
+  min-width: 480px;
+}
+.ad-caption {
+  fill: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.ad-caption.is-forward {
+  fill: var(--cat-reasoning);
+}
+.ad-caption.is-backward {
+  fill: var(--accent);
+}
+.ad-cell {
+  fill: var(--bg-sunken);
+  stroke: var(--border);
+}
+.ad-cell.is-on {
+  fill: color-mix(in srgb, var(--cat-reasoning) 22%, var(--bg-elevated));
+  stroke: var(--cat-reasoning);
+  stroke-width: 1.5;
+}
+.ad-letter {
+  fill: var(--fg-subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ad-letter.is-on {
+  fill: var(--fg);
+  font-weight: 800;
+}
+.ad-pos {
+  fill: var(--fg-subtle);
+  font-size: 10px;
+}
+.ad-pos.is-on {
+  fill: var(--cat-reasoning);
+  font-weight: 800;
+}
+.ad-tile {
+  fill: var(--bg-elevated);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+.ad-tile__letter {
+  fill: var(--fg);
+  font-size: 17px;
+  font-weight: 800;
+}
+.ad-tile__pos {
+  fill: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.ad-arc {
+  fill: none;
+  stroke-width: 2.2;
+}
+.ad-arc.is-forward {
+  stroke: var(--cat-reasoning);
+}
+.ad-arc.is-backward {
+  stroke: var(--accent);
+}
+.ad-arc.is-off {
+  opacity: 0.3;
+  stroke-dasharray: 4 4;
+}
+.ad-gap {
+  font-size: 11px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--bg-elevated);
+  stroke-width: 3px;
+}
+.ad-gap.is-forward {
+  fill: var(--cat-reasoning);
+}
+.ad-gap.is-backward {
+  fill: var(--accent);
+}
+.ad-gap.is-off {
+  opacity: 0.4;
+}
+.ad-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-pair {
+  padding: var(--sp-1) var(--sp-2);
+  border-left: 3px solid var(--cat-reasoning);
+  border-radius: 6px;
+  background: var(--bg-sunken);
+  font-size: var(--text-sm);
+}
+.ad-pair.is-backward {
+  border-left-color: var(--accent);
+}
+.ad-pair.is-off {
+  opacity: 0.55;
+}
+.ad-none {
+  margin: 0;
+  color: var(--fg-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-row {
+    transition: none;
+  }
+}
+/* ------------------------------ truth explorer (reasoningPlotsTruth.js) ------------------------------ */
+.truth-fig {
+  display: grid;
+  gap: var(--sp-3);
+}
+.truth-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.truth-person {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
+}
+.truth-person__name {
+  font-weight: 700;
+  color: var(--fg);
+}
+.truth-person__tag {
+  font-size: var(--text-xs);
+}
+.truth-person.is-truth {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.truth-person.is-liar {
+  border-color: var(--border-strong);
+}
+.truth-person.is-culprit {
+  border-color: var(--cat-reasoning);
+  background: color-mix(in srgb, var(--cat-reasoning) 16%, var(--bg-elevated));
+}
+.truth-statements {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--sp-2);
+}
+.truth-statement {
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--success);
+  background: var(--success-soft);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.truth-statement.is-conflict {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.truth-statement.is-lie {
+  border-left-color: var(--warning);
+  background: var(--warning-soft);
+}
+.truth-statement__text {
+  display: block;
+  color: var(--fg);
+}
+.truth-statement__note {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.truth-statement__state {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--success);
+}
+.truth-statement.is-conflict .truth-statement__state {
+  color: var(--danger);
+}
+.truth-statement.is-lie .truth-statement__state {
+  color: var(--fg);
+}
+.truth-worlds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--sp-1);
+}
+.truth-world {
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.truth-world.is-out {
+  color: var(--fg-subtle);
+}
+.truth-world.is-out .truth-world__label {
+  text-decoration: line-through;
+}
+.truth-world.is-ok {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--fg);
+}
+.truth-world.is-current {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.truth-world__label {
+  display: block;
+  font-weight: 700;
+  font-family: var(--font-math);
+}
+.truth-world__why {
+  display: block;
+}
+.truth-table-wrap {
+  display: grid;
+  gap: var(--sp-2);
+  overflow-x: auto;
+}
+.truth-table {
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  min-width: 100%;
+}
+.truth-table th,
+.truth-table td {
+  border: 1px solid var(--border);
+  padding: var(--sp-1) var(--sp-2);
+  text-align: center;
+}
+.truth-table th {
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+.truth-table td {
+  font-family: var(--font-math);
+  font-weight: 700;
+}
+.truth-table td.is-true {
+  color: var(--success);
+}
+.truth-table td.is-false {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.truth-table tr.is-current td {
+  box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent);
+}
+.truth-sentences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.truth-message {
+  margin: 0;
+  color: var(--fg-muted);
+}
+/* Statistics figures: box plots, scatter plots and the normal curve
+   (components/statsFigure.js) and the box-plot builder (components/statsPlots.js).
+   Black on white so they print; shading is a tint with a hatch, so it reads without colour. */
+.stat-svg {
+  margin: 0 auto;
+}
+.stat-svg--box,
+.stat-svg--normal {
+  max-width: 460px;
+}
+.stat-svg--scatter {
+  max-width: 380px;
+}
+.stat-svg--panels {
+  max-width: 400px;
+}
+.stat-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.stat-grid--major {
+  stroke: var(--border-strong);
+}
+.stat-axis {
+  stroke: var(--fg-muted);
+  stroke-width: 1.4;
+}
+.stat-axis--open {
+  fill: none;
+}
+.stat-tick {
+  fill: var(--fg-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-tick--value {
+  fill: var(--fg);
+  font-weight: 600;
+}
+.stat-title {
+  fill: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.stat-label {
+  fill: var(--fg);
+  font-size: 12px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg-elevated);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.stat-whisker {
+  stroke: var(--fg);
+  stroke-width: 1.8;
+}
+.stat-box {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+  stroke: var(--fg);
+  stroke-width: 1.8;
+}
+.stat-median {
+  stroke: var(--fg);
+  stroke-width: 3.2;
+}
+.stat-outlier,
+.stat-ring {
+  fill: var(--bg-elevated);
+  stroke: var(--fg);
+  stroke-width: 1.8;
+}
+.stat-ring {
+  fill: none;
+  stroke-dasharray: 3 2;
+}
+.stat-point {
+  fill: var(--fg);
+}
+.stat-trend {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-dasharray: 7 4;
+}
+.stat-line-label {
+  fill: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.stat-panel {
+  fill: var(--bg-elevated);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.stat-curve {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.stat-shade {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  stroke: none;
+}
+.stat-shade-hatch {
+  stroke: none;
+}
+.stat-hatch-line {
+  stroke: color-mix(in srgb, var(--accent) 60%, transparent);
+  stroke-width: 1.1;
+}
+.stat-band {
+  fill: var(--fg);
+  font-size: 11px;
+  font-weight: 700;
+}
+.stat-mark {
+  stroke: var(--fg);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+.stat-dot {
+  fill: var(--fg);
+  stroke: var(--bg-elevated);
+  stroke-width: 1.5;
+}
+.stat-dot--out {
+  fill: var(--bg-elevated);
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.stat-fence {
+  stroke: var(--fg-subtle);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.stat-q-label {
+  fill: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+/* In the simulation the picture is shown smaller, so its text is set larger. */
+.stat-sim .stat-tick,
+.stat-sim .stat-title,
+.stat-sim .stat-q-label {
+  font-size: 14px;
 }

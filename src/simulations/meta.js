@@ -786,6 +786,54 @@ export const SIMULATION_META = [
     title: 'Build a figure matrix',
     summary: 'Choose how the shape, the shading and the number of dots change over a 3 × 3 matrix, hide one cell, and see which candidate fits it. Each wrong candidate is marked with the rule it breaks.',
     taskIds: ['all-different', 'two-threes', 'column-dots']
+  },
+  // numberFigures.js
+  {
+    id: 'number-figure-builder',
+    topicId: 'number-figures',
+    title: 'Fill a number matrix, then crack it',
+    summary: 'Choose a rule and watch a matrix (or three triangles) fill row by row with the working shown. Then hide the last number and try rules against the complete rows: the app marks each row fits or fails, and counts how many rules in its catalogue fit the puzzle.',
+    taskIds: ['fill-triangles', 'accident', 'crack']
+  },
+  // alphaDigits.js
+  {
+    id: 'arrangement-lab',
+    topicId: 'word-alphabet-digits',
+    title: 'Rearrange digits, measure letters',
+    summary: 'Apply a bank operation to five 3-digit numbers and watch the highest and lowest change (or stay), then switch to an alphabet ruler that marks a word\'s letters on A–Z and draws every pair with as many letters between them in the word as in the alphabet, forward and backward.',
+    taskIds: ['asc-largest', 'new-lowest', 'backward']
+  },
+  // figureImages.js
+  {
+    id: 'punch-unfold',
+    topicId: 'figure-images-cutting',
+    title: 'Fold, punch, open',
+    summary: 'Fold a square sheet once, twice or along its diagonals, punch a hole or cut a notch where the folds meet, then open it one fold at a time and watch each hole gain its mirror-image twin. A second mode shows a figure in a mirror, in water, or in both.',
+    taskIds: ['eight-holes', 'centre-hole', 'half-turn']
+  },
+  // countingFigures.js
+  {
+    id: 'counting-steps',
+    topicId: 'counting-figures',
+    title: 'Count the shapes one by one',
+    summary: 'Pick a figure and whether to count triangles, squares or rectangles, then step through them, smallest first. Each shape lights up as it is counted, and the running count is kept size by size, with the formula to check it where there is one.',
+    taskIds: ['all-eight', 'first-four', 'twenty']
+  },
+  // truthConnectives.js
+  {
+    id: 'truth-explorer',
+    topicId: 'truth-and-connectives',
+    title: 'Who is lying? A world explorer',
+    summary: 'Set each speaker to truth-teller or liar, or choose a culprit, and watch every statement that its speaker could not have made turn red, until one consistent world is left. Then switch to "if P, then Q" and see which rows make it, its converse, inverse and contrapositive true.',
+    taskIds: ['one-world', 'pen', 'converse-fails']
+  },
+  // quartilesPercentiles.js
+  {
+    id: 'box-plot-builder',
+    topicId: 'quartiles-percentiles',
+    title: 'Build a box plot, then shade the bell curve',
+    summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
+    taskIds: ['outlier', 'same-median', 'top-tail']
   }
 ];
 

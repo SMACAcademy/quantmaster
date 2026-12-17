@@ -13,6 +13,8 @@
  *            (checkedChoice throws otherwise)
  */
 
+import { RDS3 } from '../threeStatements.js';
+import { checkedFamily, familyText } from '../../../src/utils/reasoning/threeStatements.js';
 import {
   DS_CHOICES,
   arrangementAskText,
@@ -175,5 +177,7 @@ export const sets = [
     texts: [...say(P[14], P[14].base), askText(P[14])],
     answer: () => candidatesThatSettle(P[14]).map((clues) => say(P[14], clues).join(' '))
   },
-  { id: id(20), texts: say(P[20], P[20].one), answer: () => possibleWithOne(P[20]).one.length }
+  { id: id(20), texts: say(P[20], P[20].one), answer: () => possibleWithOne(P[20]).one.length },
+  // Three statements (bank mains): the option naming the smallest sufficient sets (tests/fixtures/threeStatements.js).
+  ...RDS3.map((e) => ({ id: e.id, texts: e.texts, answer: () => familyText(checkedFamily(e.problem())) }))
 ];

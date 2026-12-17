@@ -13,8 +13,9 @@
  * - types whose options have a natural order (true/false, assertion-reason,
  *   error spotting, estimates);
  * - standard answer formats (data sufficiency, "Only conclusion I follows",
- *   x > y comparisons, Quantity A/B and Quantity I/II), and any question whose solution names an
- *   option by its letter.
+ *   x > y comparisons, Quantity A/B and Quantity I/II, and the three-statement sets of bank
+ *   mains, "Only I and II together are sufficient", "Any two of the three ..."), and any
+ *   question whose solution names an option by its letter.
  * "None of these" style options stay at the end.
  */
 
@@ -33,6 +34,14 @@ const SHUFFLED_TYPES = new Set([
 const FIXED_FORMAT =
   /\bstatements?\b.*\b(sufficient|alone|together)\b|\bconclusions?\b|\bfollows?\b|^\s*x\s*[<>=≤≥]\s*y\b|relationship cannot|^\s*quantity (?:[ab]|i{1,2})\b|^\s*the two quantities/i;
 
+/**
+ * Three-statement data sufficiency (bank mains): options name statements by Roman
+ * numeral ("Only I and II together are sufficient", "Either I alone or II and III
+ * together are sufficient") or say "any two of the three". Case-sensitive, so the
+ * numerals are capitals and never the word "i".
+ */
+const THREE_STATEMENT_FORMAT = /\b(?:I|II|III)\b.*\b(?:sufficient|needed)\b|\b[Aa]ny (?:one|two) of the three\b|^Even all three\b/;
+
 /** Options that belong at the end of the list. */
 const ANCHOR =
   /^\s*(none of (these|the above|them)|all of (these|the above|them)|cannot be determined|can(not| ?not) be (determined|found)|data (is )?(in)?(adequate|sufficient)|not possible|no solution|insufficient data)\b/i;
@@ -40,10 +49,12 @@ const ANCHOR =
 /** The solution refers to an option by its letter ("Answer C", "option (b)"). */
 const LETTER_REFERENCE = /\b(answer|option|choice)\s*\(?[a-e]\)?(?=[\s,.;:)]|$)/i;
 
+export { FIXED_FORMAT, THREE_STATEMENT_FORMAT };
+
 export function keepsStoredOrder(question) {
   if (!question?.options?.length || question.generated) return true;
   if (!SHUFFLED_TYPES.has(question.type) || question.fixedOptionOrder) return true;
-  if (question.options.some((o) => FIXED_FORMAT.test(o.text || ''))) return true;
+  if (question.options.some((o) => FIXED_FORMAT.test(o.text || '') || THREE_STATEMENT_FORMAT.test(o.text || ''))) return true;
   const solution = [question.explanation, question.method, ...(question.solutionSteps || []), ...(question.hints || []).map((h) => h.text)];
   return solution.some((text) => typeof text === 'string' && LETTER_REFERENCE.test(text));
 }
