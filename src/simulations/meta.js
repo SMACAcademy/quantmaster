@@ -834,6 +834,21 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // distributions.js
+  {
+    id: 'distribution-explorer',
+    topicId: 'distributions-derangements',
+    title: 'Objects into boxes, letters into envelopes',
+    summary: 'Put objects into boxes and switch the objects and the boxes between different and identical to see all four counts side by side. Then put letters into envelopes with exactly some of them right.',
+    taskIds: ['twenty-five', 'five-forty', 'forty-four']
+  },
+  {
+    id: 'grid-routes',
+    topicId: 'distributions-derangements',
+    title: 'Shortest routes on a street grid',
+    summary: 'Change the size of a street grid and count the shortest routes from corner to corner. Then close a crossing, or make one compulsory, move it around, and watch the count split into routes through it and routes around it.',
+    taskIds: ['one-two-six', 'thirty-four', 'eighteen']
   }
 ];
 

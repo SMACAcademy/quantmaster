@@ -1,0 +1,2139 @@
+{
+  "topicId": "distributions-derangements",
+  "concepts": [
+    {
+      "id": "dd-four-cases",
+      "name": "Objects into boxes: the four cases",
+      "description": "Are the objects different or identical? Are the boxes different or identical? May a box stay empty? The answers pick one of four counts: kⁿ, stars and bars, Stirling numbers, or partitions.",
+      "topicId": "distributions-derangements",
+      "sortOrder": 1
+    },
+    {
+      "id": "dd-limits",
+      "name": "Minimums and caps",
+      "description": "Identical objects into different boxes with a least or a most for each box. A minimum is handed out first; a cap is handled by subtracting the cases that break it, with inclusion–exclusion.",
+      "topicId": "distributions-derangements",
+      "sortOrder": 2
+    },
+    {
+      "id": "dd-onto",
+      "name": "Onto distributions and Stirling numbers",
+      "description": "Different objects into boxes with none empty. Into different boxes the count is kⁿ − C(k, 1)(k − 1)ⁿ + C(k, 2)(k − 2)ⁿ − …; into identical boxes it is the Stirling number S(n, k), that count divided by k!.",
+      "topicId": "distributions-derangements",
+      "sortOrder": 3
+    },
+    {
+      "id": "dd-partitions",
+      "name": "Identical objects into identical boxes",
+      "description": "Only the sizes of the piles matter, so the count is the number of ways to write n as a sum of k parts, listed largest first.",
+      "topicId": "distributions-derangements",
+      "sortOrder": 4
+    },
+    {
+      "id": "dd-derangements",
+      "name": "Derangements",
+      "description": "Arrangements in which nothing is in its own place: letters in wrong envelopes, hats to the wrong guests. D(n) = n!(1 − 1/1! + 1/2! − … ± 1/n!); exactly k in the right place is C(n, k) × D(n − k).",
+      "topicId": "distributions-derangements",
+      "sortOrder": 5
+    },
+    {
+      "id": "dd-grids",
+      "name": "Rectangles and squares on a grid",
+      "description": "A rectangle on a grid is fixed by two vertical and two horizontal lines. Squares are counted size by size.",
+      "topicId": "distributions-derangements",
+      "sortOrder": 6
+    },
+    {
+      "id": "dd-paths",
+      "name": "Shortest paths on a street grid",
+      "description": "A shortest route from corner to corner is a string of right and up steps, so it is counted by choosing where the up steps go. Required points multiply; closed points are subtracted.",
+      "topicId": "distributions-derangements",
+      "sortOrder": 7
+    }
+  ],
+  "formulas": [
+    {
+      "id": "dd-four-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-four-cases",
+      "title": "The four cases of objects into boxes",
+      "prompt": "n objects go into k boxes. Which count applies in each of the four cases?",
+      "formula": "Different objects, different boxes: kⁿ (none empty: onto count)\nIdentical objects, different boxes: C(n + k − 1, k − 1) (none empty: C(n − 1, k − 1))\nDifferent objects, identical boxes: S(n, k) for none empty; add S(n, 1) … S(n, k) if empties are allowed\nIdentical objects, identical boxes: partitions of n into k parts (at most k if empties are allowed)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "the number of objects"
+        },
+        {
+          "symbol": "k",
+          "meaning": "the number of boxes"
+        }
+      ],
+      "explanation": "Decide the two questions first: can you tell the objects apart, and can you tell the boxes apart? The identical-objects, different-boxes case is stars and bars, taught in Combinations.",
+      "example": "5 objects, 3 boxes, empties allowed: 3⁵ = 243; C(7, 2) = 21; 1 + 15 + 25 = 41; 5 (5, 4+1, 3+2, 3+1+1, 2+2+1).",
+      "commonMistake": "Using kⁿ when the objects are identical, or nᵏ with the roles swapped.",
+      "applicationPrompt": "Name the case: 7 different letters into 3 identical boxes.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "dd-cap-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-limits",
+      "title": "Minimums and caps",
+      "prompt": "How do you count identical objects into k different boxes when each box has a least and a most?",
+      "formula": "Minimum m: give m to every box first, then share the rest.\nCap: count with no cap, subtract the cases where one box is over its cap,\nadd back the cases where two boxes are over, and so on.",
+      "variables": [],
+      "explanation": "To force a box over its cap c, give it c + 1 first and share the rest freely. Inclusion–exclusion then corrects for boxes counted twice.",
+      "example": "10 sweets, 3 children, at most 4 each: 66 − 3 × C(7, 2) + 3 × C(2, 2) = 66 − 63 + 3 = 6.",
+      "commonMistake": "Stopping after the subtraction, without adding back the cases where two boxes are over.",
+      "applicationPrompt": "How many ways can 9 identical balls go into 3 boxes with at most 4 in each?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dd-onto-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "title": "Onto: different objects, different boxes, none empty",
+      "prompt": "How many ways can n different objects go into k different boxes with no box empty?",
+      "formula": "kⁿ − C(k, 1)(k − 1)ⁿ + C(k, 2)(k − 2)ⁿ − … = k! × S(n, k)",
+      "variables": [],
+      "explanation": "Start from all kⁿ ways, remove those missing a given box, add back those missing two, and so on.",
+      "example": "5 tasks to 3 people, each gets one or more: 243 − 3 × 32 + 3 × 1 = 150.",
+      "commonMistake": "Giving each box one object first and then placing the rest freely; that counts the same distribution many times.",
+      "applicationPrompt": "In how many ways can 4 different balls go into 3 different boxes, none empty?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dd-stirling-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "title": "Stirling numbers of the second kind",
+      "prompt": "How many ways can n different objects be split into k unlabelled non-empty groups?",
+      "formula": "S(n, k) = S(n − 1, k − 1) + k × S(n − 1, k)\nS(n, 2) = 2ⁿ⁻¹ − 1,  S(n, n − 1) = C(n, 2)\nS(4, 2) = 7, S(5, 2) = 15, S(5, 3) = 25, S(6, 3) = 90",
+      "variables": [],
+      "explanation": "The last object either sits alone (S(n − 1, k − 1)) or joins one of the k groups of the others (k × S(n − 1, k)). Naming the groups multiplies by k!.",
+      "example": "4 toys into 2 identical bags, none empty: 3 + 1 splits 4, 2 + 2 splits 3, so S(4, 2) = 7.",
+      "commonMistake": "Forgetting to divide by k! when the groups have no names, or multiplying by it when they do.",
+      "applicationPrompt": "In how many ways can 5 people be split into 2 unnamed non-empty teams?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dd-partition-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-partitions",
+      "title": "Identical into identical: partitions",
+      "prompt": "How do you count n identical objects in k identical boxes?",
+      "formula": "List n as a sum of k positive parts, largest first.\np(n, k) = p(n − 1, k − 1) + p(n − k, k)\nEmpties allowed: add p(n, 1) + … + p(n, k).",
+      "variables": [],
+      "explanation": "Only the pile sizes matter. Listing largest first means each split is written once.",
+      "example": "8 into 3 non-empty: 6+1+1, 5+2+1, 4+3+1, 4+2+2, 3+3+2, so 5.",
+      "commonMistake": "Using stars and bars, which counts the order of the piles.",
+      "applicationPrompt": "How many ways can 7 identical coins be put into 3 identical purses, none empty?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dd-derange-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-derangements",
+      "title": "Derangements",
+      "prompt": "How many arrangements of n items put none in its own place?",
+      "formula": "D(n) = n! (1 − 1/1! + 1/2! − 1/3! + … ± 1/n!)\nD(n) = (n − 1)(D(n − 1) + D(n − 2))\nD(1…7) = 0, 1, 2, 9, 44, 265, 1854",
+      "variables": [],
+      "explanation": "Inclusion–exclusion on the items that are in their own place.",
+      "example": "4 letters, all in wrong envelopes: 24 − 24 + 12 − 4 + 1 = 9.",
+      "commonMistake": "Using n! − 1, which removes only the arrangement with everything right.",
+      "applicationPrompt": "In how many ways can 5 letters all go into wrong envelopes?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "dd-exactly-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-derangements",
+      "title": "Exactly k in the right place",
+      "prompt": "How many arrangements of n items have exactly k in their own place?",
+      "formula": "C(n, k) × D(n − k)",
+      "variables": [],
+      "explanation": "Choose which k are right; every one of the others must then be wrong.",
+      "example": "6 notebooks, exactly 2 returned to their owners: 15 × 9 = 135.",
+      "commonMistake": "Arranging the other n − k freely, which lets more of them be right.",
+      "applicationPrompt": "With 5 letters, in how many ways are exactly 2 in the right envelopes?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dd-rect-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "title": "Rectangles on a grid",
+      "prompt": "How many rectangles (squares included) are on a grid of m × n unit squares?",
+      "formula": "C(m + 1, 2) × C(n + 1, 2)",
+      "variables": [],
+      "explanation": "An m × n grid has m + 1 vertical and n + 1 horizontal lines; any two of each make one rectangle.",
+      "example": "4 × 3 grid: C(5, 2) × C(4, 2) = 10 × 6 = 60.",
+      "commonMistake": "Choosing from the m columns of squares instead of the m + 1 lines.",
+      "applicationPrompt": "How many rectangles are on a 5 × 2 grid?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "dd-squares-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "title": "Squares on a grid",
+      "prompt": "How many squares of all sizes are on an m × n grid (m ≥ n)?",
+      "formula": "Σ (m − s + 1)(n − s + 1) for s = 1 to n\nn × n board: 1² + 2² + … + n² = n(n + 1)(2n + 1) ÷ 6",
+      "variables": [],
+      "explanation": "A square of side s fits in m − s + 1 places across and n − s + 1 places down.",
+      "example": "6 × 4 grid: 24 + 15 + 8 + 3 = 50.",
+      "commonMistake": "Counting only the unit squares, or only the largest size.",
+      "applicationPrompt": "How many squares are on a 5 × 3 grid?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "dd-path-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-paths",
+      "title": "Shortest paths on a grid",
+      "prompt": "How many shortest routes go from one corner of an m × n street grid to the opposite corner?",
+      "formula": "C(m + n, m)",
+      "variables": [],
+      "explanation": "Every shortest route is m right steps and n up steps in some order; choose the places of the m right steps.",
+      "example": "5 × 3 grid: C(8, 3) = 56.",
+      "commonMistake": "Multiplying m × n, or using 2^(m + n), which allows routes that go the wrong way.",
+      "applicationPrompt": "How many shortest routes cross a 4 × 4 grid?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "dd-via-f",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-paths",
+      "title": "Through a point, or avoiding it",
+      "prompt": "How do you count shortest routes from A to B that must pass P, or must avoid X?",
+      "formula": "Through P: paths(A → P) × paths(P → B)\nAvoiding X: all paths − paths through X\nThrough P or Q: through P + through Q − through both",
+      "variables": [],
+      "explanation": "A route through P is a route to P followed by a route from P. Closed crossings are handled by subtracting the routes that use them.",
+      "example": "4 × 4 grid, centre closed: 70 − 6 × 6 = 34.",
+      "commonMistake": "Subtracting 1 for a closed crossing instead of every route that passes it.",
+      "applicationPrompt": "On a 3 × 3 grid, how many shortest routes avoid the crossing (1, 1)?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dd-sc-e",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-derangements",
+      "title": "D(n) is n! ÷ e, rounded",
+      "prompt": "How can you get D(n) in one step?",
+      "formula": "D(n) = the whole number nearest to n! ÷ e  (e ≈ 2.718)\nSo about 37% of all arrangements are derangements",
+      "variables": [],
+      "explanation": "The alternating series is the start of 1/e, and the tail is smaller than ½ for n ≥ 1.",
+      "example": "D(5): 120 ÷ 2.718 ≈ 44.1, so 44. D(6): 720 ÷ 2.718 ≈ 264.9, so 265.",
+      "commonMistake": "Rounding down every time; round to the nearest whole number.",
+      "applicationPrompt": "Find D(7) from 7! = 5040.",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "medium",
+      "kind": "shortcut"
+    },
+    {
+      "id": "dd-sc-chess",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "title": "Chessboard numbers",
+      "prompt": "How many squares and rectangles are on an 8 × 8 chessboard?",
+      "formula": "Squares: 204    Rectangles: 36² = 1296\nRectangles that are not squares: 1092",
+      "variables": [],
+      "explanation": "C(9, 2) = 36 pairs of lines each way; squares are 1² + 2² + … + 8².",
+      "example": "Squares: 8 × 9 × 17 ÷ 6 = 204.",
+      "commonMistake": "Taking 64 for the number of squares.",
+      "applicationPrompt": "How many rectangles on a chessboard are not squares?",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy",
+      "kind": "shortcut"
+    },
+    {
+      "id": "dd-sc-cell",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "title": "Rectangles through one square",
+      "prompt": "How many rectangles on an m × n grid contain the square in column c, row r?",
+      "formula": "c × (m − c + 1) × r × (n − r + 1)",
+      "variables": [],
+      "explanation": "The left side has c lines to choose from, the right side m − c + 1, and the same for top and bottom.",
+      "example": "5 × 4 grid, column 2, row 2: 2 × 4 × 2 × 3 = 48.",
+      "commonMistake": "Counting only the rectangles with that square in a corner.",
+      "applicationPrompt": "On a 4 × 4 grid, how many rectangles contain a corner square?",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "complex",
+      "kind": "shortcut"
+    }
+  ],
+  "levels": [
+    {
+      "id": "distributions-derangements-level-0",
+      "topicId": "distributions-derangements",
+      "order": 0,
+      "title": "Boxes, Envelopes and Grids",
+      "description": "The four cases of objects into boxes, onto counts and Stirling numbers, caps, derangements, rectangles on a grid and shortest paths.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "dd-four-cases",
+        "dd-limits",
+        "dd-onto",
+        "dd-partitions",
+        "dd-derangements",
+        "dd-grids",
+        "dd-paths"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two questions before any formula",
+            "body": "Every \"objects into boxes\" problem asks the same two things. Can you tell the objects apart (different books, or identical chocolates)? Can you tell the boxes apart (named children, or identical bags)? Then: may a box be empty? Different into different is kⁿ, one choice of box for each object. Identical into different is stars and bars, C(n + k − 1, k − 1), which the Combinations and Integer Solutions topics teach; this topic adds caps and the other two cases."
+          },
+          {
+            "type": "example",
+            "title": "The four cases, 5 objects into 3 boxes, empties allowed",
+            "body": "Different → different: 3⁵ = 243\nIdentical → different: C(7, 2) = 21\nDifferent → identical: S(5,1) + S(5,2) + S(5,3) = 1 + 15 + 25 = 41\nIdentical → identical: 5, 4+1, 3+2, 3+1+1, 2+2+1 = 5"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "The same 5 objects and 3 boxes give four different answers. Read the question for \"different\", \"identical\", \"distinct\", \"alike\" and \"at least one\"."
+          },
+          {
+            "type": "check",
+            "questionId": "distributions-derangements-q-001"
+          },
+          {
+            "type": "text",
+            "title": "No box empty: onto counts and Stirling numbers",
+            "body": "Different objects into k different boxes with none empty: start from kⁿ, take away the ways that miss one box, add back the ways that miss two, and so on: kⁿ − C(k, 1)(k − 1)ⁿ + C(k, 2)(k − 2)ⁿ − …. If the boxes are identical (unnamed teams, identical bags), every split was counted k! times, once for each naming: S(n, k) = onto count ÷ k!. Identical objects into identical boxes is a list of partitions: write n as a sum of k parts, largest first."
+          },
+          {
+            "type": "check",
+            "questionId": "distributions-derangements-q-006"
+          },
+          {
+            "type": "text",
+            "title": "Caps on identical objects",
+            "body": "A minimum is handed out first, as in Integer Solutions. A maximum c needs inclusion–exclusion: count with no cap, subtract the cases where a chosen box gets c + 1 or more (give it c + 1 first and share the rest), and add back the cases where two boxes are over."
+          },
+          {
+            "type": "text",
+            "title": "Derangements",
+            "body": "A derangement puts nothing in its own place: every letter in a wrong envelope. D(n) = n!(1 − 1/1! + 1/2! − … ± 1/n!), or step by step D(n) = (n − 1)(D(n − 1) + D(n − 2)): 0, 1, 2, 9, 44, 265, 1854 for n = 1 to 7. \"Exactly k in the right place\" chooses those k and deranges the rest: C(n, k) × D(n − k)."
+          },
+          {
+            "type": "check",
+            "questionId": "distributions-derangements-q-003"
+          },
+          {
+            "type": "simulation",
+            "simulationId": "distribution-explorer"
+          },
+          {
+            "type": "figure",
+            "title": "A rectangle is two pairs of lines",
+            "body": "The outlined rectangle uses the 2nd and 5th of the 6 vertical lines and the 2nd and 4th of the 5 horizontal lines, counting from the bottom. Any pair of vertical lines with any pair of horizontal lines gives one rectangle, so a 5 × 4 grid has C(6, 2) × C(5, 2) = 15 × 10 = 150. Squares are counted size by size: 20 + 12 + 6 + 2 = 40.",
+            "figure": {
+              "type": "countgrid",
+              "cols": 5,
+              "rows": 4,
+              "rects": [
+                {
+                  "x": 1,
+                  "y": 1,
+                  "w": 3,
+                  "h": 2
+                }
+              ],
+              "caption": "A 5 × 4 grid with a 3 × 2 rectangle outlined",
+              "ariaSummary": "A grid five squares wide and four tall. A rectangle three squares wide and two tall is outlined, starting one square in from the left and one square up from the bottom."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "distributions-derangements-q-004"
+          },
+          {
+            "type": "figure",
+            "title": "Shortest routes are strings of R and U",
+            "body": "From A to B on a 4 × 3 street grid every shortest route is 4 right steps and 3 up steps in some order, so there are C(7, 3) = 35. The route drawn, RUURRUR, goes round the closed crossing X. To count the routes that avoid X, take all 35 and subtract the routes through X: C(3, 1) × C(4, 2) = 3 × 6 = 18, leaving 17.",
+            "figure": {
+              "type": "countgrid",
+              "style": "streets",
+              "cols": 4,
+              "rows": 3,
+              "path": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0,
+                  "label": "A",
+                  "mark": "start"
+                },
+                {
+                  "x": 4,
+                  "y": 3,
+                  "label": "B",
+                  "mark": "end"
+                },
+                {
+                  "x": 2,
+                  "y": 1,
+                  "label": "X",
+                  "mark": "blocked"
+                }
+              ],
+              "caption": "A 4 × 3 street grid with a closed crossing and one route around it",
+              "ariaSummary": "Streets four blocks wide and three tall, A at the bottom left and B at the top right. X, two right and one up from A, is closed. The route drawn goes right 1, up 2, right 2, up 1, right 1, passing above X."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A closed crossing removes every route through it, not one route. And a required point multiplies: routes to the point times routes from it."
+          },
+          {
+            "type": "check",
+            "questionId": "distributions-derangements-q-005"
+          },
+          {
+            "type": "simulation",
+            "simulationId": "grid-routes"
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "distributions-derangements-level-1",
+      "topicId": "distributions-derangements",
+      "order": 1,
+      "title": "Distribution and Grid Rules",
+      "description": "kⁿ and onto counts, Stirling numbers, partitions, caps, derangements, rectangles, squares and lattice paths.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "distributions-derangements-level-0"
+      ],
+      "conceptIds": [
+        "dd-four-cases",
+        "dd-limits",
+        "dd-onto",
+        "dd-partitions",
+        "dd-derangements",
+        "dd-grids",
+        "dd-paths"
+      ],
+      "formulaIds": [
+        "dd-four-f",
+        "dd-cap-f",
+        "dd-onto-f",
+        "dd-stirling-f",
+        "dd-partition-f",
+        "dd-derange-f",
+        "dd-exactly-f",
+        "dd-rect-f",
+        "dd-squares-f",
+        "dd-path-f",
+        "dd-via-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "distributions-derangements-level-2",
+      "topicId": "distributions-derangements",
+      "order": 2,
+      "title": "Which Case Is It?",
+      "description": "Books to students, chocolates with a minimum, wrong envelopes, rectangles, routes, toys in bags and chessboard squares.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "distributions-derangements-level-1"
+      ],
+      "conceptIds": [
+        "dd-four-cases",
+        "dd-limits",
+        "dd-onto",
+        "dd-partitions",
+        "dd-derangements",
+        "dd-grids",
+        "dd-paths"
+      ],
+      "questionIds": [
+        "distributions-derangements-q-001",
+        "distributions-derangements-q-002",
+        "distributions-derangements-q-003",
+        "distributions-derangements-q-004",
+        "distributions-derangements-q-005",
+        "distributions-derangements-q-006",
+        "distributions-derangements-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "distributions-derangements-level-3",
+      "topicId": "distributions-derangements",
+      "order": 3,
+      "title": "Onto, Partitions and Detours",
+      "description": "Every box used, exactly two right, partitions, rectangles that are not squares, a closed crossing and a cap.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "distributions-derangements-level-2"
+      ],
+      "conceptIds": [
+        "dd-four-cases",
+        "dd-limits",
+        "dd-onto",
+        "dd-partitions",
+        "dd-derangements",
+        "dd-grids",
+        "dd-paths"
+      ],
+      "questionIds": [
+        "distributions-derangements-q-008",
+        "distributions-derangements-q-009",
+        "distributions-derangements-q-010",
+        "distributions-derangements-q-011",
+        "distributions-derangements-q-012",
+        "distributions-derangements-q-013",
+        "distributions-derangements-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "distributions-derangements-level-4",
+      "topicId": "distributions-derangements",
+      "order": 4,
+      "title": "Conditions on Every Side",
+      "description": "A required and a closed crossing, rectangles through a square, at least four right, a fixed share, two limits, unnamed teams and two marked points.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "distributions-derangements-level-3"
+      ],
+      "conceptIds": [
+        "dd-four-cases",
+        "dd-limits",
+        "dd-onto",
+        "dd-partitions",
+        "dd-derangements",
+        "dd-grids",
+        "dd-paths"
+      ],
+      "questionIds": [
+        "distributions-derangements-q-015",
+        "distributions-derangements-q-016",
+        "distributions-derangements-q-017",
+        "distributions-derangements-q-018",
+        "distributions-derangements-q-019",
+        "distributions-derangements-q-020",
+        "distributions-derangements-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "distributions-derangements-level-5",
+      "topicId": "distributions-derangements",
+      "order": 5,
+      "title": "Mixed Distributions and Grids",
+      "description": "Every kind of distribution, derangement and grid question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "distributions-derangements-level-4"
+      ],
+      "conceptIds": [
+        "dd-four-cases",
+        "dd-limits",
+        "dd-onto",
+        "dd-partitions",
+        "dd-derangements",
+        "dd-grids",
+        "dd-paths"
+      ],
+      "questionQuery": {
+        "topicId": "distributions-derangements",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "distributions-derangements-q-001",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-four-cases",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A teacher hands out 6 different prize books to 3 students. A student may get any number of books, including none. In how many ways can the books be handed out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "729"
+        },
+        {
+          "id": "b",
+          "text": "216"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "120"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Each book is a separate choice of student: 3 choices for each of the 6 books, 3⁶ = 729. 216 = 6³ has the roles swapped, as if each student chose a book. 28 = C(8, 2) is stars and bars, which treats the books as identical. 120 = 6 × 5 × 4 gives each student exactly one book and leaves three books out.",
+      "solutionSteps": [
+        "The books are different, the students are different, and a student may get none.",
+        "Each book goes to one of 3 students: 3 choices per book.",
+        "3 × 3 × 3 × 3 × 3 × 3 = 3⁶ = 729."
+      ],
+      "formulaIds": [
+        "dd-four-f"
+      ],
+      "method": "Different objects into different boxes: boxes to the power of objects.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Decide for each book where it goes."
+        },
+        {
+          "level": 2,
+          "text": "Each of the 6 books has 3 choices."
+        }
+      ],
+      "commonMistakes": [
+        "216: 6³ is objects to the power of boxes, the wrong way round.",
+        "28: C(8, 2) is stars and bars, which is for identical objects."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-002",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-limits",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "12 identical chocolates are shared among 4 children so that every child gets at least 2. In how many ways can this be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "165"
+        },
+        {
+          "id": "b",
+          "text": "35"
+        },
+        {
+          "id": "c",
+          "text": "455"
+        },
+        {
+          "id": "d",
+          "text": "286"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Hand each child 2 first; that uses 8 and leaves 4 chocolates to share with no restriction. 4 identical chocolates among 4 children: C(4 + 3, 3) = C(7, 3) = 35. 165 = C(11, 3) is the count for \"at least 1 each\", 455 = C(15, 3) has no minimum at all, and 286 = C(13, 3) takes away only 2 chocolates in total instead of 2 for each child.",
+      "solutionSteps": [
+        "Give each of the 4 children 2 chocolates: 8 used, 4 left.",
+        "Share 4 identical chocolates among 4 children, any number each: C(4 + 4 − 1, 3).",
+        "C(7, 3) = 35."
+      ],
+      "formulaIds": [
+        "dd-cap-f",
+        "dd-four-f"
+      ],
+      "method": "Hand out the minimum first, then stars and bars (as in Combinations).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Give every child the minimum first."
+        },
+        {
+          "level": 2,
+          "text": "4 chocolates are left for 4 children, with no restriction."
+        }
+      ],
+      "commonMistakes": [
+        "286: subtracting the minimum once (12 − 2) instead of once per child (12 − 8).",
+        "165 or 455: the formula for at least one each, or for no minimum."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-003",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-derangements",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Four letters are written to four different people and the four envelopes are addressed. In how many ways can the letters be put into the envelopes, one in each, so that no letter is in its own envelope?",
+      "options": [
+        {
+          "id": "a",
+          "text": "23"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "This is the derangement number D₄ = 4!(1 − 1/1! + 1/2! − 1/3! + 1/4!) = 24 − 24 + 12 − 4 + 1 = 9. 23 = 4! − 1 removes only the arrangement with all four right, but arrangements with one or two right are not allowed either. 6 = 3! counts only the arrangements that pass the letters round one circle and misses the 3 ways of swapping two pairs. 15 = 24 − 9 counts the arrangements with at least one letter right, the opposite of what is asked.",
+      "solutionSteps": [
+        "D₄ = 4! (1 − 1/1! + 1/2! − 1/3! + 1/4!).",
+        "= 24 − 24 + 12 − 4 + 1 = 9.",
+        "Check: 3 ways to swap two pairs and 6 ways to pass the letters round a circle of four, 9 in all."
+      ],
+      "formulaIds": [
+        "dd-derange-f"
+      ],
+      "method": "Derangement formula, or D(n) = (n − 1)(D(n − 1) + D(n − 2)) = 3 × (2 + 1).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "This is a derangement: nothing in its own place."
+        },
+        {
+          "level": 2,
+          "text": "D₄ = 24 − 24 + 12 − 4 + 1."
+        }
+      ],
+      "commonMistakes": [
+        "23: 4! − 1 removes only the case with every letter right.",
+        "6: (n − 1)! counts only the circular passes, not the pair swaps."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-004",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The figure shows a 4 × 3 grid of unit squares with one rectangle outlined. How many rectangles of any size, squares included, can be traced along the lines of the grid?",
+      "figure": {
+        "type": "countgrid",
+        "cols": 4,
+        "rows": 3,
+        "rects": [
+          {
+            "x": 1,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          }
+        ],
+        "caption": "A 4 × 3 grid with a 3 × 2 rectangle outlined",
+        "ariaSummary": "A grid four squares wide and three squares tall. A rectangle three squares wide and two tall is outlined in the lower right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "18"
+        },
+        {
+          "id": "b",
+          "text": "20"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "60"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "A rectangle is fixed by choosing 2 of the 5 vertical lines and 2 of the 4 horizontal lines: C(5, 2) × C(4, 2) = 10 × 6 = 60. The outlined one uses the 2nd and 5th vertical lines and the bottom and third-from-bottom horizontal lines. 18 = C(4, 2) × C(3, 2) chooses from the 4 columns and 3 rows of squares instead of the lines. 20 counts only the squares (12 + 6 + 2), and 12 only the unit squares.",
+      "solutionSteps": [
+        "A 4 × 3 grid has 5 vertical and 4 horizontal lines.",
+        "Choose 2 vertical lines: C(5, 2) = 10. Choose 2 horizontal lines: C(4, 2) = 6.",
+        "10 × 6 = 60 rectangles."
+      ],
+      "formulaIds": [
+        "dd-rect-f"
+      ],
+      "method": "Two vertical lines and two horizontal lines make one rectangle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A rectangle is set by its two vertical sides and its two horizontal sides."
+        },
+        {
+          "level": 2,
+          "text": "There are 5 vertical lines and 4 horizontal lines."
+        }
+      ],
+      "commonMistakes": [
+        "18: choosing from the 4 columns and 3 rows of squares instead of the 5 and 4 lines.",
+        "20 or 12: counting only the squares, or only the unit squares."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-005",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-paths",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "On the street map shown, you walk from A to B along the streets, always moving right or up. How many different shortest routes are there?",
+      "figure": {
+        "type": "countgrid",
+        "style": "streets",
+        "cols": 5,
+        "rows": 3,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A",
+            "mark": "start"
+          },
+          {
+            "x": 5,
+            "y": 3,
+            "label": "B",
+            "mark": "end"
+          }
+        ],
+        "caption": "A 5 × 3 street grid with one route drawn",
+        "ariaSummary": "Streets five blocks wide and three blocks tall. A is the bottom-left corner and B the top-right. One route is drawn: right 2, up 2, right 3, up 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "56"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "256"
+        },
+        {
+          "id": "d",
+          "text": "336"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Every shortest route is 5 steps right (R) and 3 steps up (U) in some order: 8 steps, and choosing which 3 are U fixes the route, C(8, 3) = 56. The route drawn is RRUURRRU, one of them. 15 = 5 × 3 multiplies the two distances. 256 = 2⁸ lets every step go either way, which includes routes with too many steps one way. 336 = 8 × 7 × 6 orders the three up steps as if they were different.",
+      "solutionSteps": [
+        "A shortest route has 5 R steps and 3 U steps.",
+        "A route is fixed by which 3 of the 8 steps are U.",
+        "C(8, 3) = 56."
+      ],
+      "formulaIds": [
+        "dd-path-f"
+      ],
+      "method": "Arrange the letters RRRRRUUU: 8! ÷ (5! 3!).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write a route as a string of R and U steps."
+        },
+        {
+          "level": 2,
+          "text": "How many R and how many U does every shortest route have?"
+        }
+      ],
+      "commonMistakes": [
+        "15: multiplying the two distances.",
+        "256: 2⁸ treats every step as a free choice of direction."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-006",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In how many ways can 4 different toys be put into 2 identical bags so that neither bag is empty?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The bags look the same, so only the split of the toys matters. A 3 + 1 split: 4 ways (choose the toy that is alone). A 2 + 2 split: C(4, 2) ÷ 2 = 3 (choosing {A, B} is the same split as choosing {C, D}). Total 7 = S(4, 2). 14 = 2⁴ − 2 treats the bags as different, counting each split twice. 16 = 2⁴ also lets a bag be empty. 2 counts the size patterns 3 + 1 and 2 + 2 as if the toys were identical.",
+      "solutionSteps": [
+        "Identical bags: count the splits into two non-empty groups.",
+        "3 + 1: 4 ways. 2 + 2: 6 ÷ 2 = 3 ways.",
+        "Total 7, which is S(4, 2) = 2³ − 1."
+      ],
+      "formulaIds": [
+        "dd-stirling-f",
+        "dd-four-f"
+      ],
+      "method": "Different objects into identical non-empty boxes: a Stirling number.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Swapping the two bags gives the same result."
+        },
+        {
+          "level": 2,
+          "text": "Count the 3 + 1 splits and the 2 + 2 splits."
+        }
+      ],
+      "commonMistakes": [
+        "14: 2⁴ − 2 is for two different bags; halve it when the bags are identical.",
+        "2: counting size patterns, which is the identical-toys case."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-007",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "levelId": "distributions-derangements-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many squares of all sizes are there on an ordinary 8 × 8 chessboard?",
+      "figure": {
+        "type": "countgrid",
+        "cols": 8,
+        "rows": 8,
+        "checker": true,
+        "caption": "An 8 × 8 chessboard",
+        "ariaSummary": "An eight by eight chessboard with alternate squares shaded."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "64"
+        },
+        {
+          "id": "b",
+          "text": "1296"
+        },
+        {
+          "id": "c",
+          "text": "204"
+        },
+        {
+          "id": "d",
+          "text": "140"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "A k × k square fits in (9 − k) positions across and (9 − k) down, so there are (9 − k)² of each size. Over all sizes: 8² + 7² + … + 1² = 8 × 9 × 17 ÷ 6 = 204. 64 counts only the unit squares, 1296 = C(9, 2)² counts every rectangle, and 140 = 1² + … + 7² leaves out the 64 unit squares.",
+      "solutionSteps": [
+        "Side 1: 64 squares; side 2: 49; side 3: 36; … side 8: 1.",
+        "Sum of the squares 1 to 8: 8 × 9 × 17 ÷ 6.",
+        "= 204."
+      ],
+      "formulaIds": [
+        "dd-squares-f"
+      ],
+      "method": "Count each size of square, then add: 1² + 2² + … + 8².",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many 2 × 2 squares fit? How many 7 × 7?"
+        },
+        {
+          "level": 2,
+          "text": "Squares of side k: (9 − k)²."
+        }
+      ],
+      "commonMistakes": [
+        "64: only the unit squares.",
+        "1296: every rectangle, not just the squares."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-008",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Five different tasks are assigned to three interns, and every intern must get at least one task. In how many ways can the tasks be assigned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "243"
+        },
+        {
+          "id": "b",
+          "text": "25"
+        },
+        {
+          "id": "c",
+          "text": "540"
+        },
+        {
+          "id": "d",
+          "text": "150"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Count all 3⁵ = 243 assignments and remove those that leave someone idle, by inclusion–exclusion: 3⁵ − C(3, 1) × 2⁵ + C(3, 2) × 1⁵ = 243 − 96 + 3 = 150. 243 allows an idle intern. 25 = S(5, 3) splits the tasks into three unnamed groups; the interns are different people, so multiply by 3! = 6 to get 150. 540 gives each intern one task first (5 × 4 × 3 = 60) and places the other two freely (× 9), which counts the same assignment several times.",
+      "solutionSteps": [
+        "All assignments: 3⁵ = 243.",
+        "Leaving one named intern idle: 2⁵ = 32, for 3 interns: 96. Two idle: 1 each, 3 ways.",
+        "243 − 96 + 3 = 150."
+      ],
+      "formulaIds": [
+        "dd-onto-f"
+      ],
+      "method": "Inclusion–exclusion on the interns left without a task.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start from all 3⁵ assignments and remove the ones with an idle intern."
+        },
+        {
+          "level": 2,
+          "text": "Removing 3 × 2⁵ takes away the \"two idle\" cases twice; add them back."
+        }
+      ],
+      "commonMistakes": [
+        "540: one each first, then the rest freely, which overcounts.",
+        "25 or 243: forgetting the interns are different, or forgetting the \"at least one\" condition."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-009",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-derangements",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Six students hand in their notebooks, and the notebooks are given back at random, one to each student. In how many ways can exactly two students get their own notebooks back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "135"
+        },
+        {
+          "id": "b",
+          "text": "360"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "270"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Choose the 2 students who get their own: C(6, 2) = 15. Each of the other 4 must get someone else's: D₄ = 9. 15 × 9 = 135. 360 = 15 × 4! lets the other four be handed back in any way, so some of them could get their own too. 15 only chooses the lucky pair. 270 multiplies by 2! for the pair, but each of those two notebooks has only one place to go.",
+      "solutionSteps": [
+        "Choose the two who get their own: C(6, 2) = 15.",
+        "The other four all get the wrong notebook: D₄ = 9.",
+        "15 × 9 = 135."
+      ],
+      "formulaIds": [
+        "dd-exactly-f",
+        "dd-derange-f"
+      ],
+      "method": "Exactly k right: C(n, k) × D(n − k).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Pick the two who are lucky first."
+        },
+        {
+          "level": 2,
+          "text": "The remaining four must all be wrong: a derangement of 4."
+        }
+      ],
+      "commonMistakes": [
+        "360: arranging the other four freely, so some of them may be right too.",
+        "270: ordering the two who are already in place."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-010",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-partitions",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "8 identical marbles are put into 3 identical boxes so that no box is empty. In how many ways can this be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "45"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "With identical marbles and identical boxes only the box sizes matter, so write 8 as a sum of 3 positive parts, largest first: 6+1+1, 5+2+1, 4+3+1, 4+2+2, 3+3+2. That is 5. 21 = C(7, 2) is stars and bars, which treats the boxes as different. 10 also allows empty boxes (adding 8, 7+1, 6+2, 5+3 and 4+4). 45 = C(10, 2) is for different boxes with empties allowed.",
+      "solutionSteps": [
+        "Only the sizes matter: partitions of 8 into 3 parts.",
+        "Largest part 6: 6+1+1. Largest 5: 5+2+1. Largest 4: 4+3+1, 4+2+2. Largest 3: 3+3+2.",
+        "5 ways."
+      ],
+      "formulaIds": [
+        "dd-partition-f",
+        "dd-four-f"
+      ],
+      "method": "List the partitions largest part first, so none is written twice.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Neither the marbles nor the boxes can be told apart."
+        },
+        {
+          "level": 2,
+          "text": "Write 8 as a sum of three positive numbers, largest first."
+        }
+      ],
+      "commonMistakes": [
+        "21: stars and bars counts 6+1+1 and 1+6+1 as different.",
+        "10: allowing empty boxes when the question forbids them."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-011",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many of the rectangles that can be traced on an 8 × 8 chessboard are not squares?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1296"
+        },
+        {
+          "id": "b",
+          "text": "204"
+        },
+        {
+          "id": "c",
+          "text": "1092"
+        },
+        {
+          "id": "d",
+          "text": "1232"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "All rectangles: choose 2 of the 9 vertical and 2 of the 9 horizontal lines, C(9, 2)² = 36² = 1296. Squares: 1² + 2² + … + 8² = 204. Not squares: 1296 − 204 = 1092. 1296 is every rectangle, 204 only the squares, and 1232 = 1296 − 64 removes only the unit squares.",
+      "solutionSteps": [
+        "Rectangles: C(9, 2) × C(9, 2) = 36 × 36 = 1296.",
+        "Squares: 1² + … + 8² = 204.",
+        "1296 − 204 = 1092."
+      ],
+      "formulaIds": [
+        "dd-rect-f",
+        "dd-squares-f"
+      ],
+      "method": "All rectangles minus all squares.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count all rectangles, then subtract the squares."
+        },
+        {
+          "level": 2,
+          "text": "An 8 × 8 board has 9 lines each way; squares total 204."
+        }
+      ],
+      "commonMistakes": [
+        "1232: subtracting only the 64 unit squares.",
+        "1296: forgetting that squares are rectangles too."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-012",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-paths",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The crossing X on the 4 × 4 street grid shown is closed. How many shortest routes are there from A to B that avoid X?",
+      "figure": {
+        "type": "countgrid",
+        "style": "streets",
+        "cols": 4,
+        "rows": 4,
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A",
+            "mark": "start"
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "label": "B",
+            "mark": "end"
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "label": "X",
+            "mark": "blocked"
+          }
+        ],
+        "caption": "A 4 × 4 street grid with the centre closed",
+        "ariaSummary": "Streets four blocks by four. A is the bottom-left corner, B the top-right, and the centre crossing X, two blocks right and two up from A, is closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "70"
+        },
+        {
+          "id": "b",
+          "text": "36"
+        },
+        {
+          "id": "c",
+          "text": "69"
+        },
+        {
+          "id": "d",
+          "text": "34"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "All shortest routes: C(8, 4) = 70. Routes through X: A to X is C(4, 2) = 6 and X to B is C(4, 2) = 6, so 36. Avoiding X: 70 − 36 = 34. 70 ignores the closure. 36 is the number that go through X, not those that avoid it. 69 subtracts just 1 for the closed point, but every one of the 36 routes through it is lost.",
+      "solutionSteps": [
+        "All routes: C(8, 4) = 70.",
+        "Through X: C(4, 2) × C(4, 2) = 36.",
+        "Avoiding X: 70 − 36 = 34."
+      ],
+      "formulaIds": [
+        "dd-path-f",
+        "dd-via-f"
+      ],
+      "method": "All routes minus the routes through the closed point.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count all routes, then those that use X."
+        },
+        {
+          "level": 2,
+          "text": "A route through X is a route A → X followed by a route X → B."
+        }
+      ],
+      "commonMistakes": [
+        "69: subtracting 1 instead of every route through X.",
+        "36: giving the routes through X instead of those that avoid it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-013",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-limits",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "In how many ways can 10 identical sweets be given to 3 children if no child gets more than 4 sweets? A child may get none.",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "66"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Without the cap: C(12, 2) = 66. Remove the cases where a child gets 5 or more: give that child 5 first and share the other 5 freely, C(7, 2) = 21, for each of 3 children, 63. A case where two children each get 5 (5 + 5 + 0) was removed twice; there are 3 such cases, so add them back: 66 − 63 + 3 = 6. Check: (4, 4, 2) and (4, 3, 3), each in 3 orders. 66 has no cap, 3 = 66 − 63 forgets to add back, and 2 counts the patterns without saying which child gets which share.",
+      "solutionSteps": [
+        "No cap: C(10 + 2, 2) = 66.",
+        "One child over: 3 × C(5 + 2, 2) = 63. Two children over: 3 × C(0 + 2, 2) = 3.",
+        "66 − 63 + 3 = 6."
+      ],
+      "formulaIds": [
+        "dd-cap-f"
+      ],
+      "method": "Inclusion–exclusion on the children who go over the cap.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count with no cap, then remove the cases where some child gets 5 or more."
+        },
+        {
+          "level": 2,
+          "text": "Can two children both get 5 or more? Then add those back."
+        }
+      ],
+      "commonMistakes": [
+        "3: subtracting the over-cap cases without adding back the double ones.",
+        "2: listing the patterns (4, 4, 2) and (4, 3, 3) but not their orders."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-014",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "levelId": "distributions-derangements-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Five different files are saved into 3 identical folders, and a folder may be left empty. In how many ways can this be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25"
+        },
+        {
+          "id": "b",
+          "text": "41"
+        },
+        {
+          "id": "c",
+          "text": "243"
+        },
+        {
+          "id": "d",
+          "text": "21"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "With identical folders, count the splits of the files into at most 3 groups. One group: S(5, 1) = 1. Two groups: S(5, 2) = 15. Three groups: S(5, 3) = 25. Total 1 + 15 + 25 = 41. 25 counts only the splits that use all three folders, 243 = 3⁵ treats the folders as different, and 21 = C(7, 2) treats the files as identical and the folders as different.",
+      "solutionSteps": [
+        "Empty folders allowed: 1, 2 or 3 folders are used.",
+        "S(5, 1) = 1, S(5, 2) = 2⁴ − 1 = 15, S(5, 3) = 25.",
+        "1 + 15 + 25 = 41."
+      ],
+      "formulaIds": [
+        "dd-stirling-f",
+        "dd-four-f"
+      ],
+      "method": "Add the Stirling numbers for each number of folders used.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The folders cannot be told apart, so an empty folder just means fewer groups."
+        },
+        {
+          "level": 2,
+          "text": "Add S(5, 1), S(5, 2) and S(5, 3)."
+        }
+      ],
+      "commonMistakes": [
+        "25: forgetting the splits that leave a folder empty.",
+        "243: 3⁵ is for named folders."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-015",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-paths",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "On the 6 × 4 street grid shown, a courier goes from A to B by a shortest route. The route must pass through P, but the crossing X is closed. How many routes are possible?",
+      "figure": {
+        "type": "countgrid",
+        "style": "streets",
+        "cols": 6,
+        "rows": 4,
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A",
+            "mark": "start"
+          },
+          {
+            "x": 6,
+            "y": 4,
+            "label": "B",
+            "mark": "end"
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "label": "P",
+            "mark": "via"
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "label": "X",
+            "mark": "blocked"
+          }
+        ],
+        "caption": "A 6 × 4 street grid with a required crossing P and a closed crossing X",
+        "ariaSummary": "Streets six blocks wide and four tall, A at the bottom left and B at the top right. P, two right and two up from A, must be passed. X, four right and three up from A, is closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "90"
+        },
+        {
+          "id": "b",
+          "text": "105"
+        },
+        {
+          "id": "c",
+          "text": "36"
+        },
+        {
+          "id": "d",
+          "text": "54"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "A to P is 2 right and 2 up: C(4, 2) = 6. P to B is 4 right and 2 up: C(6, 2) = 15, but some of these pass X. P to X is 2 right and 1 up (3 routes) and X to B is 2 right and 1 up (3 routes), so 9 routes from P use X, leaving 15 − 9 = 6. Total 6 × 6 = 36. 90 = 6 × 15 ignores the closure, 105 = 210 − 105 avoids X but drops the condition on P, and 54 = 6 × 9 counts the routes through both P and X.",
+      "solutionSteps": [
+        "A → P: C(4, 2) = 6.",
+        "P → B: C(6, 2) = 15; through X: C(3, 1) × C(3, 1) = 9; so 6 avoid X.",
+        "6 × 6 = 36."
+      ],
+      "formulaIds": [
+        "dd-via-f",
+        "dd-path-f"
+      ],
+      "method": "Split the route at P; on the part that can meet X, subtract the routes through X.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Split every route into A → P and P → B."
+        },
+        {
+          "level": 2,
+          "text": "X can only be met after P. From P, count all routes to B and subtract those through X."
+        }
+      ],
+      "commonMistakes": [
+        "90: forgetting that X is closed.",
+        "54: counting the routes through X instead of those avoiding it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-016",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-grids",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The figure shows a 5 × 4 grid with one square shaded, in column 2 (from the left) and row 2 (from the top). How many rectangles drawn along the grid lines contain the shaded square?",
+      "figure": {
+        "type": "countgrid",
+        "cols": 5,
+        "rows": 4,
+        "labels": true,
+        "rects": [
+          {
+            "x": 1,
+            "y": 2,
+            "w": 1,
+            "h": 1,
+            "tone": "shade"
+          }
+        ],
+        "caption": "A 5 × 4 grid with the square in column 2, row 2 shaded",
+        "ariaSummary": "A grid five squares wide and four tall, columns numbered 1 to 5 from the left and rows 1 to 4 from the top. The square in column 2, row 2 is shaded."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "150"
+        },
+        {
+          "id": "b",
+          "text": "102"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "48"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The left side must be one of the 2 vertical lines on or to the left of the square's left edge, and the right side one of the 4 lines on or to the right of its right edge. In the same way the top has 2 choices and the bottom 3. 2 × 4 × 2 × 3 = 48. 150 = C(6, 2) × C(5, 2) is every rectangle, 102 = 150 − 48 is those that miss the square, and 12 = 4 × 3 counts only the rectangles with the shaded square as their top-left corner.",
+      "solutionSteps": [
+        "Left side: 2 choices; right side: 4 choices.",
+        "Top side: 2 choices; bottom side: 3 choices.",
+        "2 × 4 × 2 × 3 = 48."
+      ],
+      "formulaIds": [
+        "dd-rect-f",
+        "dd-sc-cell"
+      ],
+      "method": "Each side of the rectangle is chosen independently, on its own side of the shaded square.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A rectangle contains the square when its left side is left of the square, its right side right of it, and so on."
+        },
+        {
+          "level": 2,
+          "text": "Count the lines available on each of the four sides."
+        }
+      ],
+      "commonMistakes": [
+        "12: only the rectangles that have the square as one corner.",
+        "102: the rectangles that miss the square."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-017",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-derangements",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Seven guests leave their hats at a cloakroom, and the hats are handed back at random, one to each guest. In how many ways do at least four of the guests get their own hats back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "92"
+        },
+        {
+          "id": "b",
+          "text": "70"
+        },
+        {
+          "id": "c",
+          "text": "91"
+        },
+        {
+          "id": "d",
+          "text": "64"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Exactly k right: choose them and derange the rest, C(7, k) × D(7 − k). k = 4: 35 × D₃ = 35 × 2 = 70. k = 5: 21 × D₂ = 21. k = 6: 7 × D₁ = 0 (if six are right, the seventh is too). k = 7: 1. Total 70 + 21 + 0 + 1 = 92. 70 is exactly four, 91 forgets the case where all seven are right, and 64 = 35 + 21 + 7 + 1 adds the C(7, k) without making the other hats wrong.",
+      "solutionSteps": [
+        "Exactly 4: C(7, 4) × D₃ = 35 × 2 = 70.",
+        "Exactly 5: 21 × 1 = 21; exactly 6: 7 × 0 = 0; exactly 7: 1.",
+        "70 + 21 + 0 + 1 = 92."
+      ],
+      "formulaIds": [
+        "dd-exactly-f",
+        "dd-derange-f"
+      ],
+      "method": "Add \"exactly k right\" for k = 4, 5, 6, 7.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "\"At least four\" means exactly 4, 5, 6 or 7."
+        },
+        {
+          "level": 2,
+          "text": "Exactly k right is C(7, k) × D(7 − k), with D₁ = 0, D₂ = 1, D₃ = 2."
+        }
+      ],
+      "commonMistakes": [
+        "64: choosing the k who are right without deranging the others.",
+        "91: leaving out the case where everyone is right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-018",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Six different books are given to three students, Anu, Bala and Chitra, so that each gets at least one book and Anu gets exactly two. In how many ways can this be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "240"
+        },
+        {
+          "id": "b",
+          "text": "210"
+        },
+        {
+          "id": "c",
+          "text": "540"
+        },
+        {
+          "id": "d",
+          "text": "90"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Choose Anu's two books: C(6, 2) = 15. The other 4 books go to Bala and Chitra with neither left out: 2⁴ − 2 = 14. 15 × 14 = 210. 240 = 15 × 16 lets Bala or Chitra get nothing. 540 = 3⁶ − 3 × 2⁶ + 3 is the count with no condition on Anu. 90 = 15 × C(4, 2) gives Bala and Chitra two books each and misses the 3 + 1 and 1 + 3 splits.",
+      "solutionSteps": [
+        "Anu's books: C(6, 2) = 15.",
+        "The other 4 books to Bala and Chitra, both getting one or more: 2⁴ − 2 = 14.",
+        "15 × 14 = 210."
+      ],
+      "formulaIds": [
+        "dd-onto-f",
+        "dd-four-f"
+      ],
+      "method": "Settle the student with the exact count first, then an onto count for the rest.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Give Anu her two books first."
+        },
+        {
+          "level": 2,
+          "text": "Four different books to two students, neither empty: 2⁴ minus the two one-sided ways."
+        }
+      ],
+      "commonMistakes": [
+        "240: forgetting that Bala and Chitra must each get a book.",
+        "90: assuming Bala and Chitra get two books each."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-019",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-limits",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "15 identical marbles are shared among 4 boys so that each boy gets at least 2 and at most 5 marbles. In how many ways can this be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "120"
+        },
+        {
+          "id": "b",
+          "text": "816"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Give each boy 2 first: 7 marbles are left and each boy can take 0 to 3 more. Without the cap: C(7 + 3, 3) = 120. A boy taking 4 or more extra: give him 4, leaving 3 to share, C(6, 3) = 20, for each of 4 boys, 80. Two boys cannot both take 4 or more extra (8 > 7), so nothing is added back. 120 − 80 = 40. 120 ignores the cap, 816 = C(18, 3) ignores both limits, and 100 = 120 − 20 applies the cap to one boy only.",
+      "solutionSteps": [
+        "Minimum: give 2 each, 7 left; each boy may take at most 3 more.",
+        "No cap: C(10, 3) = 120. One boy over: 4 × C(6, 3) = 80. Two over: impossible.",
+        "120 − 80 = 40."
+      ],
+      "formulaIds": [
+        "dd-cap-f",
+        "dd-four-f"
+      ],
+      "method": "Minimum first, then inclusion–exclusion for the cap.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "After the minimum, each boy can take 0 to 3 more of the 7 left."
+        },
+        {
+          "level": 2,
+          "text": "Subtract the cases where some boy takes 4 or more extra."
+        }
+      ],
+      "commonMistakes": [
+        "100: removing the over-cap cases for only one boy.",
+        "120: handling the minimum but forgetting the maximum."
+      ],
+      "tags": [],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-020",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-onto",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Six people are split into three teams. The teams have no names, every team has at least one person, and the teams may be of different sizes. In how many ways can the split be made?",
+      "options": [
+        {
+          "id": "a",
+          "text": "540"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "90"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "This is S(6, 3). By team sizes: 4 + 1 + 1: C(6, 4) = 15 (the two singles are then fixed); 3 + 2 + 1: C(6, 3) × C(3, 2) = 60; 2 + 2 + 2: 6! ÷ (2!³ × 3!) = 15. Total 90. 540 = 3⁶ − 3 × 2⁶ + 3 names the teams, 90 × 3!. 15 counts only the equal teams of two. 3 counts the size patterns 4+1+1, 3+2+1 and 2+2+2, as if the people were identical.",
+      "solutionSteps": [
+        "Size patterns: 4+1+1, 3+2+1, 2+2+2.",
+        "15 + 60 + 15.",
+        "= 90 = S(6, 3)."
+      ],
+      "formulaIds": [
+        "dd-stirling-f",
+        "dd-onto-f"
+      ],
+      "method": "Count each size pattern, dividing by the orders of equal-sized teams; or 540 ÷ 3!.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the possible team sizes first."
+        },
+        {
+          "level": 2,
+          "text": "For equal-sized teams without names, divide by the number of ways to order them."
+        }
+      ],
+      "commonMistakes": [
+        "540: treating the teams as named.",
+        "15: counting only the 2 + 2 + 2 split."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "distributions-derangements-q-021",
+      "topicId": "distributions-derangements",
+      "conceptId": "dd-paths",
+      "levelId": "distributions-derangements-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "On the 5 × 5 street grid shown, how many shortest routes from A to B pass through at least one of the marked crossings P and Q?",
+      "figure": {
+        "type": "countgrid",
+        "style": "streets",
+        "cols": 5,
+        "rows": 5,
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A",
+            "mark": "start"
+          },
+          {
+            "x": 5,
+            "y": 5,
+            "label": "B",
+            "mark": "end"
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "label": "P",
+            "mark": "via"
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "label": "Q",
+            "mark": "via"
+          }
+        ],
+        "caption": "A 5 × 5 street grid with crossings P and Q marked",
+        "ariaSummary": "Streets five blocks by five, A at the bottom left and B at the top right. P is two right and one up from A; Q is three right and four up from A."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "174"
+        },
+        {
+          "id": "b",
+          "text": "210"
+        },
+        {
+          "id": "c",
+          "text": "36"
+        },
+        {
+          "id": "d",
+          "text": "78"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Through P (2 right, 1 up): C(3, 1) × C(7, 3) = 3 × 35 = 105. Through Q (3 right, 4 up): C(7, 3) × C(3, 1) = 35 × 3 = 105. Through both, P first: 3 × C(4, 1) × 3 = 36. At least one: 105 + 105 − 36 = 174. 210 adds the two without removing the overlap, 36 is the routes through both, and 78 = 252 − 174 is the routes through neither.",
+      "solutionSteps": [
+        "Through P: 3 × 35 = 105. Through Q: 35 × 3 = 105.",
+        "Through both: A → P → Q → B = 3 × 4 × 3 = 36.",
+        "105 + 105 − 36 = 174."
+      ],
+      "formulaIds": [
+        "dd-via-f",
+        "dd-path-f"
+      ],
+      "method": "Inclusion–exclusion: through P + through Q − through both.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the routes through P and through Q separately."
+        },
+        {
+          "level": 2,
+          "text": "Routes through both were counted twice; P comes before Q on them."
+        }
+      ],
+      "commonMistakes": [
+        "210: adding without removing the routes through both.",
+        "78: giving the routes that miss both points."
+      ],
+      "tags": [],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

@@ -95,6 +95,7 @@ import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
 import { threeStatementTemplates } from './templates/threeStatementDS.js';
 import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
+import { distributionsDerangementsTemplates } from './templates/distributionsDerangements.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -199,7 +200,9 @@ const TEMPLATES = [
   // Bank mains: three-statement data sufficiency (reasoning and quant).
   ...threeStatementTemplates,
   // New-pattern coding: sentence codes and conditional letter tables (a set included).
-  ...newPatternCodingTemplates
+  ...newPatternCodingTemplates,
+  // Objects into boxes, derangements, rectangles on a grid and shortest routes.
+  ...distributionsDerangementsTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */

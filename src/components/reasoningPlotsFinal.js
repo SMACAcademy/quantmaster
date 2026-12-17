@@ -37,6 +37,9 @@
  *                 or the truth table of if-then and its relatives (reasoningPlotsTruth.js)
  *   boxdots       a dot plot with its box plot, quartiles, fences and outliers
  *                 (statsPlots.js, for the quartiles-percentiles topic)
+ *   ballboxes     objects in boxes, or letters in envelopes marked right or wrong
+ *   gridwalk      a street grid with a closed or required crossing and one shortest route
+ *                 (both reasoningPlotsDistributions.js, for distributions-derangements)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -57,10 +60,11 @@ import { imagePlots } from './reasoningPlotsImages.js';
 import { lineFigurePlots } from './reasoningPlotsLineFigures.js';
 import { truthPlots } from './reasoningPlotsTruth.js';
 import { statsPlots } from './statsPlots.js';
+import { distributionPlots } from './reasoningPlotsDistributions.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...distributionPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'ballboxes', 'gridwalk'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
