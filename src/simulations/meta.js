@@ -810,6 +810,14 @@ export const SIMULATION_META = [
     title: 'Fold, punch, open',
     summary: 'Fold a square sheet once, twice or along its diagonals, punch a hole or cut a notch where the folds meet, then open it one fold at a time and watch each hole gain its mirror-image twin. A second mode shows a figure in a mirror, in water, or in both.',
     taskIds: ['eight-holes', 'centre-hole', 'half-turn']
+  },
+  // countingFigures.js
+  {
+    id: 'counting-steps',
+    topicId: 'counting-figures',
+    title: 'Count the shapes one by one',
+    summary: 'Pick a figure and whether to count triangles, squares or rectangles, then step through them, smallest first. Each shape lights up as it is counted, and the running count is kept size by size, with the formula to check it where there is one.',
+    taskIds: ['all-eight', 'first-four', 'twenty']
   }
 ];
 

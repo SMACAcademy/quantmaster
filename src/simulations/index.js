@@ -42,6 +42,7 @@ import { figureMatrixSims } from './figureMatrix.js';
 import { numberFigureSims } from './numberFigures.js';
 import { alphaDigitSims } from './alphaDigits.js';
 import { figureImagesSims } from './figureImages.js';
+import { countingFiguresSims } from './countingFigures.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -136,7 +137,9 @@ export const SIMULATIONS = [
   // Word formation, alphabet test and digit arrangement (alphaDigits.js).
   ...alphaDigitSims,
   // Mirror and water images of figures, paper cutting and punching (figureImages.js).
-  ...figureImagesSims
+  ...figureImagesSims,
+  // Counting figures and embedded figures (countingFigures.js).
+  ...countingFiguresSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

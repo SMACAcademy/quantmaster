@@ -16,6 +16,8 @@
  * figures, and `type: 'punch'` paper folded, punched or cut, and opened
  * (components/imagesFigure.js). This mirrors how Chart.js dispatches on
  * bar/line/pie.
+ * `type: 'linefigure'` draws counting figures and embedded figures
+ * (components/lineFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -41,6 +43,7 @@ import { renderClasses } from './classesFigure.js';
 import { renderFigures } from './figuresFigure.js';
 import { renderNumberFigure } from './numberFigure.js';
 import { renderMirrorFig, renderPunch } from './imagesFigure.js';
+import { renderLineFigure } from './lineFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -345,6 +348,7 @@ export function figureWidget(figure) {
     figure.type === 'numberfigure' ? renderNumberFigure(figure) :
     figure.type === 'mirrorfig' ? renderMirrorFig(figure) :
     figure.type === 'punch' ? renderPunch(figure) :
+    figure.type === 'linefigure' ? renderLineFigure(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [
