@@ -786,6 +786,14 @@ export const SIMULATION_META = [
     title: 'Build a figure matrix',
     summary: 'Choose how the shape, the shading and the number of dots change over a 3 × 3 matrix, hide one cell, and see which candidate fits it. Each wrong candidate is marked with the rule it breaks.',
     taskIds: ['all-different', 'two-threes', 'column-dots']
+  },
+  // numberFigures.js
+  {
+    id: 'number-figure-builder',
+    topicId: 'number-figures',
+    title: 'Fill a number matrix, then crack it',
+    summary: 'Choose a rule and watch a matrix (or three triangles) fill row by row with the working shown. Then hide the last number and try rules against the complete rows: the app marks each row fits or fails, and counts how many rules in its catalogue fit the puzzle.',
+    taskIds: ['fill-triangles', 'accident', 'crack']
   }
 ];
 
