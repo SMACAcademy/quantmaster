@@ -212,23 +212,19 @@ const TEMPLATES = [
   // New-pattern coding: sentence codes and conditional letter tables (a set included).
   ...newPatternCodingTemplates,
   // Networks and flow puzzles (a road set and a pipeline set included).
-  ...networkFlowTemplates
+  ...networkFlowTemplates,
   // Conditional probability, Bayes and expected value.
-  ...expectationBayesTemplates
+  ...expectationBayesTemplates,
   // Matrices and determinants: products, determinants, inverses, Cramer's rule and powers.
-  ...matricesTemplates
+  ...matricesTemplates,
   // Objects into boxes, derangements, rectangles on a grid and shortest routes.
-  ...distributionsDerangementsTemplates
-];
-
-/** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS];
+  ...distributionsDerangementsTemplates,
   // Eligibility tests (decision making): one candidate, or five on one block (a set).
   ...eligibilityTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...ELIGIBILITY_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS, ...ELIGIBILITY_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
