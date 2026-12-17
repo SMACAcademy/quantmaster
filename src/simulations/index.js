@@ -52,6 +52,7 @@ import { matricesSims } from './matrices.js';
 import { distributionsSims } from './distributions.js';
 import { eligibilitySims } from './eligibility.js';
 import { timeSequenceSims } from './timeSequence.js';
+import { sineCosineRulesSims } from './sineCosineRules.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -166,7 +167,9 @@ export const SIMULATIONS = [
   // Eligibility tests: conditions, exceptions and the course of action (eligibility.js).
   ...eligibilitySims,
   // Time sequence and scheduling (timeSequence.js).
-  ...timeSequenceSims
+  ...timeSequenceSims,
+  // The sine and cosine rules, and the ambiguous case (sineCosineRules.js).
+  ...sineCosineRulesSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

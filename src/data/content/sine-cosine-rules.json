@@ -1,0 +1,1992 @@
+{
+  "topicId": "sine-cosine-rules",
+  "concepts": [
+    {
+      "id": "scr-sine",
+      "topicId": "sine-cosine-rules",
+      "name": "The sine rule",
+      "description": "Each side divided by the sine of the angle opposite it gives the same number, and that number is the diameter of the circle through the three corners: a/sin A = b/sin B = c/sin C = 2R. Use it when you know an angle and the side opposite it.",
+      "sortOrder": 1
+    },
+    {
+      "id": "scr-cosine",
+      "topicId": "sine-cosine-rules",
+      "name": "The cosine rule",
+      "description": "Pythagoras with a correction for the angle: a² = b² + c² − 2bc cos A. It gives the third side from two sides and the angle between them, and any angle from the three sides. The sign of cos A tells you whether the angle is acute or obtuse.",
+      "sortOrder": 2
+    },
+    {
+      "id": "scr-area",
+      "topicId": "sine-cosine-rules",
+      "name": "Area from two sides and an angle",
+      "description": "Area = ½ × two sides × the sine of the angle between them. Heron’s formula, from the three sides alone, is a check on it.",
+      "sortOrder": 3
+    },
+    {
+      "id": "scr-ambiguous",
+      "topicId": "sine-cosine-rules",
+      "name": "The ambiguous case (SSA)",
+      "description": "Given an angle, the side next to it and the side opposite it, the opposite side can swing to meet the base in no point, one point or two points: no triangle, one, or two different triangles.",
+      "sortOrder": 4
+    },
+    {
+      "id": "scr-projection",
+      "topicId": "sine-cosine-rules",
+      "name": "The projection formula",
+      "description": "Each side is the sum of the shadows of the other two on it: a = b cos C + c cos B.",
+      "sortOrder": 5
+    }
+  ],
+  "formulas": [
+    {
+      "id": "scr-sine-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "title": "The sine rule",
+      "prompt": "What is the sine rule, and what is the common ratio?",
+      "formula": "a/sin A = b/sin B = c/sin C = 2R\n(R = the radius of the circle through A, B and C)",
+      "variables": [
+        {
+          "symbol": "a, b, c",
+          "meaning": "the sides opposite A, B and C"
+        },
+        {
+          "symbol": "R",
+          "meaning": "the circumradius"
+        }
+      ],
+      "explanation": "Use it when a side and the angle opposite it are both known: that pair fixes the common ratio, and any other side or angle follows.",
+      "example": "A = 30°, B = 45°, a = 8: b = 8 × sin 45° ÷ sin 30° = 8 × (√2/2) ÷ (1/2) = 8√2.",
+      "commonMistake": "Turning the fraction upside down: b = a × sin B ÷ sin A, not a × sin A ÷ sin B.",
+      "applicationPrompt": "In triangle ABC, A = 45°, B = 60° and a = 6. Find b.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "scr-cos-side-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "title": "The cosine rule for a side",
+      "prompt": "Two sides and the angle between them are known. How do you find the third side?",
+      "formula": "a² = b² + c² − 2bc cos A\n(b² = c² + a² − 2ca cos B, c² = a² + b² − 2ab cos C)",
+      "variables": [],
+      "explanation": "The angle must be the one between the two known sides. At 90° the last term is 0 and the rule is Pythagoras.",
+      "example": "b = 5, c = 8, A = 60°: a² = 25 + 64 − 2 × 5 × 8 × ½ = 49, so a = 7.",
+      "commonMistake": "Using an angle that is not between the two given sides.",
+      "applicationPrompt": "b = 3, c = 5, A = 120°. Find a.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "scr-cos-angle-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "title": "The cosine rule for an angle",
+      "prompt": "Three sides are known. How do you find an angle?",
+      "formula": "cos A = (b² + c² − a²) ÷ 2bc",
+      "variables": [],
+      "explanation": "Put the side opposite the angle you want last, with the minus sign. A negative cosine means an obtuse angle.",
+      "example": "Sides 3, 5, 7: the angle opposite 7 has cos = (9 + 25 − 49) ÷ 30 = −1/2, so it is 120°.",
+      "commonMistake": "Subtracting the wrong side: the one subtracted is always the side opposite the angle.",
+      "applicationPrompt": "Find the largest angle of a triangle with sides 5, 7 and 8.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "scr-area-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "title": "Area from two sides and the included angle",
+      "prompt": "How do you find the area from two sides and the angle between them?",
+      "formula": "Area = ½ bc sin A = ½ ca sin B = ½ ab sin C\nArea = abc ÷ 4R",
+      "variables": [],
+      "explanation": "Half the base times the height, with the height written as a side times a sine. sin(180° − θ) = sin θ, so 150° gives the same area as 30°.",
+      "example": "Sides 8 and 10 with 150° between them: ½ × 8 × 10 × ½ = 20.",
+      "commonMistake": "Forgetting the ½, or using the cosine of the angle.",
+      "applicationPrompt": "Find the area of a triangle with sides 6 and 9 and 45° between them.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "scr-heron-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "title": "Heron’s formula",
+      "prompt": "How do you find the area from the three sides alone?",
+      "formula": "s = (a + b + c) ÷ 2\nArea = √[s(s − a)(s − b)(s − c)]",
+      "variables": [],
+      "explanation": "A check on ½ab sin C: both must give the same area. Heron needs no angle at all.",
+      "example": "Sides 7, 8, 13: s = 14, Area = √(14 × 7 × 6 × 1) = √588 = 14√3, the same as ½ × 7 × 8 × sin 120°.",
+      "commonMistake": "Using the whole perimeter for s instead of half of it.",
+      "applicationPrompt": "Find the area of a triangle with sides 5, 5 and 6.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "scr-ambiguous-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-ambiguous",
+      "title": "How many triangles from SSA",
+      "prompt": "You know angle A, the side b next to it and the side a opposite it. How many triangles are there?",
+      "formula": "A acute, h = b sin A:\n  a < h → none\n  a = h → one (right-angled)\n  h < a < b → two\n  a ≥ b → one\nA right or obtuse: a > b → one, otherwise none",
+      "variables": [],
+      "explanation": "Side a swings about C like a door. It must be at least the height h to reach the base; if it is shorter than b it reaches the base twice, once on each side of the foot of the height.",
+      "example": "A = 30°, b = 10: h = 5. a = 4 → none; a = 5 → one right triangle; a = 6 → two; a = 12 → one.",
+      "commonMistake": "Taking the acute angle from sin B and forgetting its partner 180° − B.",
+      "applicationPrompt": "A = 45°, b = 8√2, a = 10. How many triangles?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "scr-projection-f",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-projection",
+      "title": "The projection formula",
+      "prompt": "How is a side made up of the other two sides’ projections on it?",
+      "formula": "a = b cos C + c cos B\nb = c cos A + a cos C\nc = a cos B + b cos A",
+      "variables": [],
+      "explanation": "Drop the height from A onto BC: it cuts BC into c cos B (next to B) and b cos C (next to C). An obtuse angle gives a negative cosine and the foot falls outside.",
+      "example": "b = 4, c = 5, cos B = 3/4, cos C = 9/16: a = 4 × 9/16 + 5 × 3/4 = 6.",
+      "commonMistake": "Pairing each side with the cosine of its own opposite angle instead of the other one.",
+      "applicationPrompt": "In triangle ABC, a = 6, b = 5, cos B = 3/4 and cos A = 1/8. Find c.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "scr-sc-60-120",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "kind": "shortcut",
+      "title": "The 60° and 120° forms",
+      "prompt": "What does the cosine rule become at 60° and at 120°?",
+      "formula": "Angle C = 60°: c² = a² + b² − ab\nAngle C = 120°: c² = a² + b² + ab\nWhole-number triangles: 3, 5, 7 (120°); 5, 7, 8 and 3, 7, 8 (60°); 7, 8, 13 (120°)",
+      "variables": [],
+      "explanation": "cos 60° = ½ and cos 120° = −½, so 2ab cos C is just ab, subtracted or added.",
+      "example": "16 km and 5 km at 120°: 256 + 25 + 80 = 361, so 19 km.",
+      "commonMistake": "Subtracting ab at 120°: the cosine is negative, so the term is added.",
+      "applicationPrompt": "Two sides 7 and 8 meet at 120°. Find the third side.",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "scr-sc-largest",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "kind": "shortcut",
+      "title": "The largest angle first",
+      "prompt": "Which angle of a triangle should you find first, and how do you know whether it is obtuse?",
+      "formula": "The largest angle is opposite the longest side.\nlongest² > sum of the other two squared → obtuse\n= → right, < → acute",
+      "variables": [],
+      "explanation": "Only the largest angle can be 90° or more, so test it first; the other two are then acute and the sine rule finds them without ambiguity.",
+      "example": "Sides 6, 10, 14: 196 > 36 + 100, so the angle opposite 14 is obtuse (it is 120°).",
+      "commonMistake": "Testing the angle opposite the shortest side, which is always acute.",
+      "applicationPrompt": "Is the triangle with sides 7, 8, 12 acute, right or obtuse?",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "scr-sc-ratio",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "kind": "shortcut",
+      "title": "Sines in a ratio",
+      "prompt": "If sin A : sin B : sin C is given, what do you know about the sides?",
+      "formula": "a : b : c = sin A : sin B : sin C\n(the common ratio 2R cancels)",
+      "variables": [],
+      "explanation": "The sine rule says every side is 2R times the sine of its angle, so the sides are in the same ratio as the sines.",
+      "example": "sin A : sin B : sin C = 3 : 5 : 7 and the longest side is 21: the sides are 9, 15, 21.",
+      "commonMistake": "Scaling by the wrong part of the ratio.",
+      "applicationPrompt": "A triangle has angles 30°, 60° and 90° and its longest side is 12. Find its shortest side.",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy"
+    }
+  ],
+  "levels": [
+    {
+      "id": "sine-cosine-rules-level-0",
+      "topicId": "sine-cosine-rules",
+      "order": 0,
+      "title": "Triangles Without a Right Angle",
+      "description": "Naming sides and angles, the sine rule and 2R, the cosine rule both ways, area from two sides and an angle, and the ambiguous case.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "scr-sine",
+        "scr-cosine",
+        "scr-area",
+        "scr-ambiguous",
+        "scr-projection"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Names first",
+            "body": "Side a is opposite angle A, b opposite B and c opposite C: a = BC, b = CA, c = AB. The right-angle ratios of Trigonometry and Heights and Distances (SOH CAH TOA) need a 90° angle; the two rules here work in every triangle. Two facts carry them past 90°: sin(180° − θ) = sin θ and cos(180° − θ) = −cos θ, so sin 120° = √3/2, cos 120° = −½, sin 135° = √2/2, cos 150° = −√3/2."
+          },
+          {
+            "type": "figure",
+            "title": "A triangle with whole-number sides",
+            "body": "Sides 5, 7 and 8. The angle opposite 7 is exactly 60°: cos A = (5² + 8² − 7²) ÷ (2 × 5 × 8) = 40/80 = ½. Its circumradius is R = 7 ÷ (2 sin 60°) = 7√3/3, and its area is ½ × 5 × 8 × sin 60° = 10√3.",
+            "figure": {
+              "type": "triangle",
+              "sides": [
+                7,
+                5,
+                8
+              ],
+              "sideLabels": [
+                "a = 7",
+                "b = 5",
+                "c = 8"
+              ],
+              "angleLabels": [
+                "60°",
+                "",
+                ""
+              ],
+              "caption": "Triangle ABC with sides 5, 7 and 8",
+              "ariaSummary": "Triangle ABC with a = 7 opposite A, b = 5 and c = 8, and angle A of 60 degrees."
+            }
+          },
+          {
+            "type": "formula",
+            "title": "The sine rule",
+            "body": "a/sin A = b/sin B = c/sin C = 2R",
+            "caption": "Use it when you know a side and the angle opposite it. 2R is the diameter of the circle through A, B and C."
+          },
+          {
+            "type": "check",
+            "questionId": "sine-cosine-rules-q-001"
+          },
+          {
+            "type": "formula",
+            "title": "The cosine rule",
+            "body": "a² = b² + c² − 2bc cos A\ncos A = (b² + c² − a²) ÷ 2bc",
+            "caption": "Two sides and the angle between them give the third side; three sides give any angle. At 60° the last term is −bc, at 120° it is +bc."
+          },
+          {
+            "type": "check",
+            "questionId": "sine-cosine-rules-q-002"
+          },
+          {
+            "type": "simulation",
+            "simulationId": "sine-cosine-explorer"
+          },
+          {
+            "type": "text",
+            "title": "Area and Heron",
+            "body": "Area = ½ × two sides × the sine of the angle between them. With only the three sides, Heron’s formula √[s(s − a)(s − b)(s − c)] (s = half the perimeter) gives the same area: a quick check. And abc ÷ 4R is the same area again."
+          },
+          {
+            "type": "check",
+            "questionId": "sine-cosine-rules-q-004"
+          },
+          {
+            "type": "figure",
+            "title": "The ambiguous case",
+            "body": "Given ∠A = 45°, AC = 8 and BC = 7. The height from C is 8 × sin 45° = 4√2, about 5.66. BC = 7 is longer than the height but shorter than AC, so it swings to meet the base twice, at B₁ and B₂: two different triangles, one with an acute angle at B and one with the obtuse angle 180° − B. Had BC been shorter than 5.66 it would miss the base (no triangle); at least 8, and the second point falls behind A (one triangle).",
+            "figure": {
+              "type": "triangle",
+              "ssa": {
+                "angle": 45,
+                "adjacent": 8,
+                "opposite": 7,
+                "labels": {
+                  "angle": "45°",
+                  "adjacent": "8",
+                  "opposite": "7",
+                  "height": "h = 4√2"
+                }
+              },
+              "caption": "Side BC = 7 swung about C",
+              "ariaSummary": "Angle A of 45 degrees with AC = 8. A dashed arc of radius 7 about C meets the base line at two points, B1 and B2, each joined to C. A dotted height of 4 root 2 drops from C."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "sine-cosine-rules-q-006"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Find the largest angle first: it is opposite the longest side and is the only one that can be obtuse. The other two are then acute, and the sine rule finds them with no ambiguity."
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "sine-cosine-rules-level-1",
+      "topicId": "sine-cosine-rules",
+      "order": 1,
+      "title": "Sine and Cosine Rule Formulas",
+      "description": "The sine rule and 2R, the cosine rule for a side and an angle, the area formulas, the SSA test and projections.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "sine-cosine-rules-level-0"
+      ],
+      "conceptIds": [
+        "scr-sine",
+        "scr-cosine",
+        "scr-area",
+        "scr-ambiguous",
+        "scr-projection"
+      ],
+      "formulaIds": [
+        "scr-sine-f",
+        "scr-cos-side-f",
+        "scr-cos-angle-f",
+        "scr-area-f",
+        "scr-heron-f",
+        "scr-ambiguous-f",
+        "scr-projection-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "sine-cosine-rules-level-2",
+      "topicId": "sine-cosine-rules",
+      "order": 2,
+      "title": "One Rule at a Time",
+      "description": "A side by the sine rule, a side by the cosine rule, the circumradius, an area, the largest angle and an SSA count.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "sine-cosine-rules-level-1"
+      ],
+      "conceptIds": [
+        "scr-sine",
+        "scr-cosine",
+        "scr-area",
+        "scr-ambiguous"
+      ],
+      "questionIds": [
+        "sine-cosine-rules-q-001",
+        "sine-cosine-rules-q-002",
+        "sine-cosine-rules-q-003",
+        "sine-cosine-rules-q-004",
+        "sine-cosine-rules-q-005",
+        "sine-cosine-rules-q-006",
+        "sine-cosine-rules-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "sine-cosine-rules-level-3",
+      "topicId": "sine-cosine-rules",
+      "order": 3,
+      "title": "Choosing the Rule",
+      "description": "Roads and ships, both angles from one sine, Heron as a check, the circumradius from three sides and projections.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "sine-cosine-rules-level-2"
+      ],
+      "conceptIds": [
+        "scr-sine",
+        "scr-cosine",
+        "scr-area",
+        "scr-ambiguous",
+        "scr-projection"
+      ],
+      "questionIds": [
+        "sine-cosine-rules-q-008",
+        "sine-cosine-rules-q-009",
+        "sine-cosine-rules-q-010",
+        "sine-cosine-rules-q-011",
+        "sine-cosine-rules-q-012",
+        "sine-cosine-rules-q-013",
+        "sine-cosine-rules-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "sine-cosine-rules-level-4",
+      "topicId": "sine-cosine-rules",
+      "order": 4,
+      "title": "Two Rules in One Question",
+      "description": "Counting SSA cases, an altitude, a quadrilateral’s diagonal, an obtuse angle from the area and both triangles of the ambiguous case.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "sine-cosine-rules-level-3"
+      ],
+      "conceptIds": [
+        "scr-sine",
+        "scr-cosine",
+        "scr-area",
+        "scr-ambiguous"
+      ],
+      "questionIds": [
+        "sine-cosine-rules-q-015",
+        "sine-cosine-rules-q-016",
+        "sine-cosine-rules-q-017",
+        "sine-cosine-rules-q-018",
+        "sine-cosine-rules-q-019",
+        "sine-cosine-rules-q-020",
+        "sine-cosine-rules-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "sine-cosine-rules-level-5",
+      "topicId": "sine-cosine-rules",
+      "order": 5,
+      "title": "Mixed Sine and Cosine Rules",
+      "description": "Every kind of sine-rule, cosine-rule, area and ambiguous-case question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "sine-cosine-rules-level-4"
+      ],
+      "conceptIds": [
+        "scr-sine",
+        "scr-cosine",
+        "scr-area",
+        "scr-ambiguous",
+        "scr-projection"
+      ],
+      "questionQuery": {
+        "topicId": "sine-cosine-rules",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "sine-cosine-rules-q-001",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In triangle ABC, ∠A = 30°, ∠B = 45° and BC = 8 cm. How long is CA?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          8,
+          11.313708498984761,
+          15.454813220625091
+        ],
+        "sideLabels": [
+          "8 cm",
+          "?",
+          ""
+        ],
+        "angleLabels": [
+          "30°",
+          "45°",
+          ""
+        ],
+        "caption": "Triangle ABC",
+        "ariaSummary": "Triangle ABC with angle A 30 degrees, angle B 45 degrees, side BC 8 cm and side CA marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "8√2 cm"
+        },
+        {
+          "id": "b",
+          "text": "4√2 cm"
+        },
+        {
+          "id": "c",
+          "text": "16 cm"
+        },
+        {
+          "id": "d",
+          "text": "8√6/3 cm"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "BC = a is opposite A and CA = b is opposite B, so the sine rule gives b = a × sin B ÷ sin A = 8 × (√2/2) ÷ (1/2) = 8√2 cm. 4√2 cm comes from turning the ratio upside down (8 × sin 30° ÷ sin 45°): b must be longer than a, because B is the larger angle. 16 cm is only a ÷ sin A = 2R, the common ratio, not a side. 8√6/3 cm uses the cosines instead of the sines.",
+      "solutionSteps": [
+        "BC = a is opposite ∠A; CA = b is opposite ∠B.",
+        "a/sin A = 8 ÷ ½ = 16.",
+        "b = 16 × sin 45° = 16 × √2/2 = 8√2 cm."
+      ],
+      "formulaIds": [
+        "scr-sine-f"
+      ],
+      "method": "Find the common ratio from the known side–angle pair, then multiply by the sine of the other angle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which side is opposite ∠A, and which is opposite ∠B?"
+        },
+        {
+          "level": 2,
+          "text": "a/sin A = b/sin B, with a = 8, sin A = ½ and sin B = √2/2."
+        }
+      ],
+      "commonMistakes": [
+        "4√2 cm: the ratio turned upside down, sin A ÷ sin B instead of sin B ÷ sin A.",
+        "16 cm: stopping at a ÷ sin A, which is 2R, not the side asked for."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-002",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In triangle ABC, AB = 8, AC = 5 and ∠A = 60°. How long is BC?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          7,
+          5,
+          8
+        ],
+        "sideLabels": [
+          "?",
+          "5",
+          "8"
+        ],
+        "angleLabels": [
+          "60°",
+          "",
+          ""
+        ],
+        "caption": "Triangle ABC",
+        "ariaSummary": "Triangle ABC with AB 8, AC 5, angle A 60 degrees and BC marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "√129"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "√89"
+        },
+        {
+          "id": "d",
+          "text": "√69"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The angle 60° is between the two known sides, so the cosine rule applies: BC² = 8² + 5² − 2 × 8 × 5 × cos 60° = 64 + 25 − 40 = 49, and BC = 7. √129 adds 40 instead of subtracting it (that is the 120° case). √89 leaves out the 2bc cos A term, which is Pythagoras and needs a right angle at A. √69 subtracts only 8 × 5 × ½ = 20, forgetting the 2.",
+      "solutionSteps": [
+        "BC² = AB² + AC² − 2 × AB × AC × cos A.",
+        "= 64 + 25 − 2 × 8 × 5 × ½ = 89 − 40 = 49.",
+        "BC = 7."
+      ],
+      "formulaIds": [
+        "scr-cos-side-f",
+        "scr-sc-60-120"
+      ],
+      "method": "Two sides and the angle between them: the cosine rule for the third side.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The known angle is between the two known sides. Which rule fits?"
+        },
+        {
+          "level": 2,
+          "text": "cos 60° = ½, so 2 × 8 × 5 × cos 60° = 40."
+        }
+      ],
+      "commonMistakes": [
+        "√129: adding the 2bc cos A term instead of subtracting it.",
+        "√89: using Pythagoras when the angle is 60°, not 90°."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-003",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In triangle ABC, BC = 10 cm and ∠A = 30°. What is the radius of the circle that passes through A, B and C?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          10,
+          14.142135623730951,
+          19.318516525781362
+        ],
+        "sideLabels": [
+          "10 cm",
+          "",
+          ""
+        ],
+        "angleLabels": [
+          "30°",
+          "",
+          ""
+        ],
+        "circumcircle": {
+          "label": "R"
+        },
+        "caption": "Triangle ABC and its circumcircle",
+        "ariaSummary": "Triangle ABC drawn inside a dashed circle with centre O. Side BC is 10 cm and angle A is 30 degrees; the radius from O is marked R."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "20 cm"
+        },
+        {
+          "id": "b",
+          "text": "5 cm"
+        },
+        {
+          "id": "c",
+          "text": "10 cm"
+        },
+        {
+          "id": "d",
+          "text": "10√3/3 cm"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The sine rule’s common ratio is the circle’s diameter: a/sin A = 2R. Here 10 ÷ ½ = 20 = 2R, so R = 10 cm. 20 cm is the diameter 2R, not the radius. 5 cm multiplies by sin A (10 × ½) instead of dividing. 10√3/3 cm uses cos 30° in place of sin 30°: 10 ÷ (2 × √3/2).",
+      "solutionSteps": [
+        "a/sin A = 2R.",
+        "10 ÷ sin 30° = 10 ÷ ½ = 20.",
+        "R = 20 ÷ 2 = 10 cm."
+      ],
+      "formulaIds": [
+        "scr-sine-f"
+      ],
+      "method": "A side and its opposite angle give 2R directly.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The sine rule ratio a/sin A is not just a number: it is 2R."
+        },
+        {
+          "level": 2,
+          "text": "10 ÷ sin 30° = 20. Is that R or 2R?"
+        }
+      ],
+      "commonMistakes": [
+        "20 cm: giving 2R, the diameter, as the radius.",
+        "10√3/3 cm: using cos 30° instead of sin 30°."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-004",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Two sides of a triangle are 8 cm and 10 cm, and the angle between them is 150°. What is the area of the triangle, in cm²?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          17.394368761340843,
+          8,
+          10
+        ],
+        "sideLabels": [
+          "",
+          "8 cm",
+          "10 cm"
+        ],
+        "angleLabels": [
+          "150°",
+          "",
+          ""
+        ],
+        "caption": "Triangle with two sides and the angle between them",
+        "ariaSummary": "A flat triangle with sides 8 cm and 10 cm meeting at an angle of 150 degrees."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "40"
+        },
+        {
+          "id": "b",
+          "text": "20√3"
+        },
+        {
+          "id": "c",
+          "text": "80"
+        },
+        {
+          "id": "d",
+          "text": "20"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Area = ½ × 8 × 10 × sin 150°, and sin 150° = sin 30° = ½, so the area is ½ × 80 × ½ = 20 cm². 40 leaves out the ½ in front. 20√3 uses √3/2, the size of cos 150°, instead of its sine. 80 is just 8 × 10, the area of a rectangle.",
+      "solutionSteps": [
+        "Area = ½ × 8 × 10 × sin 150°.",
+        "sin 150° = sin(180° − 30°) = ½.",
+        "Area = ½ × 80 × ½ = 20 cm²."
+      ],
+      "formulaIds": [
+        "scr-area-f"
+      ],
+      "method": "Half the product of two sides times the sine of the angle between them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Area = ½ab sin C with the angle between a and b."
+        },
+        {
+          "level": 2,
+          "text": "sin 150° = sin 30°."
+        }
+      ],
+      "commonMistakes": [
+        "40: forgetting the ½ in ½ab sin C.",
+        "20√3: using cos 150° (size √3/2) instead of sin 150°."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-005",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A triangle has sides 3 cm, 5 cm and 7 cm. What is its largest angle?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          7,
+          3,
+          5
+        ],
+        "names": [
+          "P",
+          "Q",
+          "R"
+        ],
+        "sideLabels": [
+          "7 cm",
+          "3 cm",
+          "5 cm"
+        ],
+        "angleLabels": [
+          "?",
+          "",
+          ""
+        ],
+        "caption": "Triangle PQR",
+        "ariaSummary": "Triangle PQR with sides 7 cm opposite P, 3 cm opposite Q and 5 cm opposite R; the angle at P is marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "120°"
+        },
+        {
+          "id": "b",
+          "text": "60°"
+        },
+        {
+          "id": "c",
+          "text": "90°"
+        },
+        {
+          "id": "d",
+          "text": "150°"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The largest angle is opposite the longest side, 7. cos = (3² + 5² − 7²) ÷ (2 × 3 × 5) = (9 + 25 − 49) ÷ 30 = −15/30 = −1/2, so the angle is 120°. 60° drops the minus sign; a negative cosine means an obtuse angle. 90° would need 7² = 3² + 5², but 49 ≠ 34. 150° has cosine −√3/2, not −1/2.",
+      "solutionSteps": [
+        "The largest angle is opposite 7.",
+        "cos = (9 + 25 − 49) ÷ (2 × 3 × 5) = −15/30 = −½.",
+        "The angle with cosine −½ is 120°."
+      ],
+      "formulaIds": [
+        "scr-cos-angle-f",
+        "scr-sc-largest"
+      ],
+      "method": "Cosine rule for the angle opposite the longest side.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The largest angle faces the longest side."
+        },
+        {
+          "level": 2,
+          "text": "cos = (3² + 5² − 7²) ÷ (2 × 3 × 5). Watch the sign."
+        }
+      ],
+      "commonMistakes": [
+        "60°: dropping the minus sign of cos = −½.",
+        "90°: assuming the longest side makes a right angle without checking 3² + 5² = 7²."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-006",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-ambiguous",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many different triangles ABC have ∠A = 30°, AC = 10 cm and BC = 6 cm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No triangle"
+        },
+        {
+          "id": "b",
+          "text": "Exactly one triangle"
+        },
+        {
+          "id": "c",
+          "text": "Exactly two triangles"
+        },
+        {
+          "id": "d",
+          "text": "Exactly one, right-angled at B"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "This is the ambiguous case: the angle A, the side AC = b = 10 next to it and the side BC = a = 6 opposite it. The height from C to the base is h = b sin A = 10 × ½ = 5. Since 5 < 6 < 10, side BC is long enough to reach the base but shorter than AC, so it meets the base twice: two triangles. \"No triangle\" would need a < 5. \"Exactly one, right-angled at B\" needs a = 5 exactly. \"Exactly one triangle\" (not right-angled) needs a ≥ 10, when the second meeting point falls on or behind A.",
+      "solutionSteps": [
+        "Height from C: h = AC × sin A = 10 × ½ = 5.",
+        "Compare: h = 5 < BC = 6 < AC = 10.",
+        "BC reaches the base on both sides of the foot of the height: two triangles."
+      ],
+      "formulaIds": [
+        "scr-ambiguous-f"
+      ],
+      "method": "Compare the opposite side with the height b sin A and with b.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the height from C to the line AB: AC × sin A."
+        },
+        {
+          "level": 2,
+          "text": "The height is 5. Is BC shorter than 5, equal to it, between 5 and 10, or at least 10?"
+        }
+      ],
+      "commonMistakes": [
+        "Exactly one: solving sin B once and forgetting the obtuse partner 180° − B.",
+        "No triangle: thinking BC must be longer than AC for the triangle to close."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-007",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "levelId": "sine-cosine-rules-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In a triangle, sin A : sin B : sin C = 3 : 5 : 7, and the longest side is 21 cm. How long is the shortest side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 cm"
+        },
+        {
+          "id": "b",
+          "text": "9 cm"
+        },
+        {
+          "id": "c",
+          "text": "7 cm"
+        },
+        {
+          "id": "d",
+          "text": "49 cm"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "By the sine rule the sides are in the same ratio as the sines, so a : b : c = 3 : 5 : 7. The longest side, 7 parts, is 21 cm, so one part is 3 cm and the shortest side is 3 × 3 = 9 cm. 15 cm is the middle side, 5 parts. 7 cm divides 21 by 3 instead of scaling by 3/7. 49 cm scales the wrong way, 21 × 7/3.",
+      "solutionSteps": [
+        "a : b : c = sin A : sin B : sin C = 3 : 5 : 7.",
+        "7 parts = 21 cm, so 1 part = 3 cm.",
+        "Shortest = 3 parts = 9 cm."
+      ],
+      "formulaIds": [
+        "scr-sine-f",
+        "scr-sc-ratio"
+      ],
+      "method": "Sides are proportional to the sines of the opposite angles.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The sine rule makes the sides proportional to the sines."
+        },
+        {
+          "level": 2,
+          "text": "If 7 parts are 21 cm, how long is one part?"
+        }
+      ],
+      "commonMistakes": [
+        "15 cm: giving the middle side instead of the shortest.",
+        "7 cm: dividing 21 by 3 instead of multiplying by 3/7."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-008",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Two straight roads leave a junction J at an angle of 120°. A cyclist rides 16 km along one road and a walker goes 5 km along the other. How far apart are they in a straight line?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          19,
+          5,
+          16
+        ],
+        "names": [
+          "J",
+          "P",
+          "Q"
+        ],
+        "base": 0,
+        "sideLabels": [
+          "?",
+          "5 km",
+          "16 km"
+        ],
+        "angleLabels": [
+          "120°",
+          "",
+          ""
+        ],
+        "caption": "The two roads from J",
+        "ariaSummary": "Triangle JPQ with JP 16 km, JQ 5 km, an angle of 120 degrees at J, and PQ marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "√201 km"
+        },
+        {
+          "id": "b",
+          "text": "√281 km"
+        },
+        {
+          "id": "c",
+          "text": "21 km"
+        },
+        {
+          "id": "d",
+          "text": "19 km"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The 120° angle is between the two distances, so PQ² = 16² + 5² − 2 × 16 × 5 × cos 120° = 256 + 25 + 80 = 361 (cos 120° = −½, so the term is added) and PQ = 19 km. √201 km subtracts the 80, as if the angle were 60°. √281 km leaves the term out, as if the roads met at a right angle. 21 km adds the two distances, which only happens if the roads point in opposite directions (180°).",
+      "solutionSteps": [
+        "PQ² = 16² + 5² − 2 × 16 × 5 × cos 120°.",
+        "cos 120° = −½, so −2 × 16 × 5 × (−½) = +80.",
+        "PQ² = 256 + 25 + 80 = 361, PQ = 19 km."
+      ],
+      "formulaIds": [
+        "scr-cos-side-f",
+        "scr-sc-60-120"
+      ],
+      "method": "Cosine rule; at 120° the term is +ab.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The angle between the two distances is known. Which rule gives the third side?"
+        },
+        {
+          "level": 2,
+          "text": "cos 120° is negative, so the last term is added: 256 + 25 + 80."
+        }
+      ],
+      "commonMistakes": [
+        "√201 km: subtracting ab as if the angle were 60°.",
+        "√281 km: using Pythagoras for a 120° angle."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-009",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-ambiguous",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "In triangle ABC, BC = 5, CA = 5√2 and ∠A = 30°. What can ∠B be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "45° only"
+        },
+        {
+          "id": "b",
+          "text": "45° or 135°"
+        },
+        {
+          "id": "c",
+          "text": "135° only"
+        },
+        {
+          "id": "d",
+          "text": "No such triangle"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Sine rule: sin B = CA × sin A ÷ BC = 5√2 × ½ ÷ 5 = √2/2, so B = 45° or 135°. Both fit: 30° + 135° = 165° leaves 15° for C. (Check with the SSA test: the height 5√2 × ½ ≈ 3.54 is less than BC = 5, which is less than CA ≈ 7.07, so there are two triangles.) \"45° only\" forgets the obtuse angle with the same sine. \"135° only\" forgets the acute one. \"No such triangle\" comes from leaving out sin A = ½ and getting sin B = √2, which is more than 1.",
+      "solutionSteps": [
+        "sin B = b sin A ÷ a = 5√2 × ½ ÷ 5 = √2/2.",
+        "sin B = √2/2 gives B = 45° or B = 180° − 45° = 135°.",
+        "30° + 135° < 180°, so both triangles exist."
+      ],
+      "formulaIds": [
+        "scr-sine-f",
+        "scr-ambiguous-f"
+      ],
+      "method": "Sine rule for the angle, then check whether the obtuse partner also fits.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Use a/sin A = b/sin B to find sin B."
+        },
+        {
+          "level": 2,
+          "text": "sin B = √2/2. Which two angles between 0° and 180° have this sine? Does each leave room for C?"
+        }
+      ],
+      "commonMistakes": [
+        "45° only: forgetting that sin(180° − B) = sin B.",
+        "No such triangle: dropping sin A = ½ and getting sin B = √2 > 1."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-010",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A triangular plot has sides 7 m, 8 m and 13 m. What is its area, in m²?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          13,
+          7,
+          8
+        ],
+        "sideLabels": [
+          "13 m",
+          "7 m",
+          "8 m"
+        ],
+        "angleLabels": [
+          "",
+          "",
+          ""
+        ],
+        "caption": "Triangular plot",
+        "ariaSummary": "A flat triangle with sides 7 m, 8 m and 13 m."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "28√3"
+        },
+        {
+          "id": "b",
+          "text": "420"
+        },
+        {
+          "id": "c",
+          "text": "14√3"
+        },
+        {
+          "id": "d",
+          "text": "28"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The angle between 7 and 8 (opposite 13) has cos = (49 + 64 − 169) ÷ 112 = −1/2, so it is 120°, and the area is ½ × 7 × 8 × sin 120° = 28 × √3/2 = 14√3 m². Heron agrees: s = 14, area = √(14 × 7 × 6 × 1) = √588 = 14√3. 28√3 forgets the ½. 420 uses the whole perimeter 28 for s in Heron’s formula. 28 is ½ × 7 × 8, as if the angle were 90°.",
+      "solutionSteps": [
+        "Angle opposite 13: cos = (7² + 8² − 13²) ÷ (2 × 7 × 8) = −56/112 = −½, so 120°.",
+        "Area = ½ × 7 × 8 × sin 120° = 28 × √3/2 = 14√3.",
+        "Check by Heron: s = 14, √(14 × 7 × 6 × 1) = √588 = 14√3."
+      ],
+      "formulaIds": [
+        "scr-area-f",
+        "scr-heron-f",
+        "scr-cos-angle-f"
+      ],
+      "method": "Find the angle between two sides, then ½ab sin C; Heron as a check.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Either use Heron with s = 14, or find the angle between 7 and 8 first."
+        },
+        {
+          "level": 2,
+          "text": "The angle opposite 13 is 120°; sin 120° = √3/2."
+        }
+      ],
+      "commonMistakes": [
+        "28√3: forgetting the ½ in ½ab sin C.",
+        "420: using the perimeter instead of the semi-perimeter in Heron."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-011",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A triangle has sides 5 cm, 7 cm and 8 cm. What is the radius of its circumcircle?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          7,
+          5,
+          8
+        ],
+        "sideLabels": [
+          "7 cm",
+          "5 cm",
+          "8 cm"
+        ],
+        "angleLabels": [
+          "",
+          "",
+          ""
+        ],
+        "circumcircle": {
+          "label": "R"
+        },
+        "caption": "Triangle and its circumcircle",
+        "ariaSummary": "A triangle with sides 5, 7 and 8 cm inside a dashed circle with centre O and radius R."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "14√3/3 cm"
+        },
+        {
+          "id": "b",
+          "text": "7√3/2 cm"
+        },
+        {
+          "id": "c",
+          "text": "7 cm"
+        },
+        {
+          "id": "d",
+          "text": "7√3/3 cm"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "First an angle: opposite 7, cos A = (25 + 64 − 49) ÷ 80 = 40/80 = ½, so A = 60°. Then 2R = a ÷ sin A = 7 ÷ (√3/2) = 14/√3, and R = 7/√3 = 7√3/3 cm (about 4.04 cm). 14√3/3 cm is 2R, the diameter. 7√3/2 cm multiplies by sin A instead of dividing. 7 cm uses cos 60° = ½ in place of sin 60°.",
+      "solutionSteps": [
+        "Angle opposite 7: cos = (5² + 8² − 7²) ÷ (2 × 5 × 8) = ½, so 60°.",
+        "2R = 7 ÷ sin 60° = 7 ÷ (√3/2) = 14/√3.",
+        "R = 7/√3 = 7√3/3 cm."
+      ],
+      "formulaIds": [
+        "scr-cos-angle-f",
+        "scr-sine-f"
+      ],
+      "method": "Cosine rule for one angle, then the sine rule’s 2R.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "You need one angle and the side opposite it. Find the angle opposite 7."
+        },
+        {
+          "level": 2,
+          "text": "That angle is 60°. Now a ÷ sin A = 2R."
+        }
+      ],
+      "commonMistakes": [
+        "14√3/3 cm: giving 2R instead of R.",
+        "7 cm: using cos 60° instead of sin 60°."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-012",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-projection",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "In triangle ABC, CA = 4, AB = 5, cos B = 3/4 and cos C = 9/16. How long is BC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "93/16"
+        },
+        {
+          "id": "c",
+          "text": "√41"
+        },
+        {
+          "id": "d",
+          "text": "3/2"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The projection formula: BC = a = b cos C + c cos B, where b = CA = 4 and c = AB = 5. So a = 4 × 9/16 + 5 × 3/4 = 9/4 + 15/4 = 6. (Check: cos B = (36 + 25 − 16) ÷ 60 = 3/4.) 93/16 pairs each side with the cosine of its own opposite angle: 4 × 3/4 + 5 × 9/16. √41 treats angle A as a right angle. 3/2 subtracts the two projections instead of adding them.",
+      "solutionSteps": [
+        "Drop the height from A to BC: it splits BC into AB cos B and CA cos C.",
+        "a = c cos B + b cos C = 5 × 3/4 + 4 × 9/16.",
+        "= 15/4 + 9/4 = 6."
+      ],
+      "formulaIds": [
+        "scr-projection-f"
+      ],
+      "method": "a = b cos C + c cos B: each of the other sides projected onto BC.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Drop a perpendicular from A to BC. What are the two pieces of BC?"
+        },
+        {
+          "level": 2,
+          "text": "The piece next to B is AB × cos B; the piece next to C is CA × cos C."
+        }
+      ],
+      "commonMistakes": [
+        "93/16: multiplying each side by the cosine of the angle opposite it.",
+        "3/2: subtracting the projections; both are added when B and C are acute."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-013",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "In triangle ABC, the sides satisfy a² = b² + c² + bc. What is ∠A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60°"
+        },
+        {
+          "id": "b",
+          "text": "90°"
+        },
+        {
+          "id": "c",
+          "text": "120°"
+        },
+        {
+          "id": "d",
+          "text": "150°"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Compare with the cosine rule a² = b² + c² − 2bc cos A: here −2bc cos A = +bc, so cos A = −½ and A = 120°. 60° drops the minus sign (cos 60° = +½ belongs to a² = b² + c² − bc). 90° ignores the bc term; that would be Pythagoras. 150° has cos A = −√3/2, which would need +√3 bc.",
+      "solutionSteps": [
+        "Cosine rule: a² = b² + c² − 2bc cos A.",
+        "Match: −2bc cos A = bc, so cos A = −½.",
+        "A = 120°."
+      ],
+      "formulaIds": [
+        "scr-cos-angle-f",
+        "scr-sc-60-120"
+      ],
+      "method": "Match the given relation with the cosine rule term by term.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the cosine rule for a² and compare the last terms."
+        },
+        {
+          "level": 2,
+          "text": "−2bc cos A = +bc. Solve for cos A."
+        }
+      ],
+      "commonMistakes": [
+        "60°: missing the sign, cos A = +½.",
+        "90°: treating the relation as Pythagoras and ignoring the bc term."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-014",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "levelId": "sine-cosine-rules-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Two coastguard posts A and B are 20 km apart on a straight coast. A ship S is seen with ∠SAB = 45° and ∠SBA = 105°. How far is the ship from B?",
+      "figure": {
+        "type": "triangle",
+        "sides": [
+          28.284271247461902,
+          38.637033051562724,
+          20
+        ],
+        "names": [
+          "A",
+          "B",
+          "S"
+        ],
+        "base": 2,
+        "sideLabels": [
+          "?",
+          "",
+          "20 km"
+        ],
+        "angleLabels": [
+          "45°",
+          "105°",
+          ""
+        ],
+        "caption": "Posts A and B and the ship S",
+        "ariaSummary": "Triangle ABS with AB 20 km along the coast, angle 45 degrees at A, angle 105 degrees at B, and SB marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "10√2 km"
+        },
+        {
+          "id": "b",
+          "text": "20√2 km"
+        },
+        {
+          "id": "c",
+          "text": "10(√6 + √2) km"
+        },
+        {
+          "id": "d",
+          "text": "40 km"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The angle at the ship is 180° − 45° − 105° = 30°, and it is opposite AB = 20 km. So 20 ÷ sin 30° = 40 is the common ratio, and SB (opposite the 45° at A) is 40 × sin 45° = 20√2 km, about 28.3 km. 10√2 km turns the ratio upside down (20 × sin 30° ÷ sin 45°). 10(√6 + √2) km is SA, the side opposite the 105° angle, which is the distance from A. 40 km is the common ratio itself.",
+      "solutionSteps": [
+        "∠S = 180° − 45° − 105° = 30°.",
+        "AB ÷ sin S = 20 ÷ ½ = 40.",
+        "SB = 40 × sin 45° = 20√2 km."
+      ],
+      "formulaIds": [
+        "scr-sine-f"
+      ],
+      "method": "Third angle first, then the sine rule from the known side and its opposite angle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the angle at S first; it is opposite the known side AB."
+        },
+        {
+          "level": 2,
+          "text": "SB is opposite the 45° angle at A: SB ÷ sin 45° = AB ÷ sin 30°."
+        }
+      ],
+      "commonMistakes": [
+        "10(√6 + √2) km: finding SA, the distance from A, instead of SB.",
+        "10√2 km: using sin 30° ÷ sin 45° instead of sin 45° ÷ sin 30°."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-015",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-ambiguous",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In triangle ABC, ∠A = 30° and AC = 12 cm. For how many whole-number values of BC (in cm) are there exactly two different triangles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "11"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "With the angle A, the side AC = b = 12 next to it and the opposite side BC = a, there are two triangles exactly when b sin A < a < b, that is 12 × ½ = 6 < a < 12. The whole numbers are 7, 8, 9, 10 and 11: five values. 6 counts a = 6 as well, but that gives one right-angled triangle. 7 counts both ends, 6 and 12; a = 12 gives one isosceles triangle (the second point falls on A). 11 counts every value below 12, forgetting that a must reach the base at all (a > 6).",
+      "solutionSteps": [
+        "Two triangles need b sin A < a < b.",
+        "b sin A = 12 × ½ = 6, so 6 < a < 12.",
+        "a = 7, 8, 9, 10, 11: five values."
+      ],
+      "formulaIds": [
+        "scr-ambiguous-f"
+      ],
+      "method": "Turn the SSA conditions into a range for the opposite side, then count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two triangles need the opposite side between the height b sin A and the side b."
+        },
+        {
+          "level": 2,
+          "text": "The height is 6. Which whole numbers lie strictly between 6 and 12?"
+        }
+      ],
+      "commonMistakes": [
+        "6: counting a = 6, which gives just one right-angled triangle.",
+        "11: counting all a < 12 without checking that a reaches the base."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-016",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In triangle ABC, AB = 5 cm, AC = 8 cm and ∠A = 60°. How long is the altitude from A to BC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10√3/7 cm"
+        },
+        {
+          "id": "b",
+          "text": "4√3 cm"
+        },
+        {
+          "id": "c",
+          "text": "20√3/7 cm"
+        },
+        {
+          "id": "d",
+          "text": "5√3/2 cm"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "First BC by the cosine rule: BC² = 25 + 64 − 40 = 49, so BC = 7. The area is ½ × 5 × 8 × sin 60° = 10√3. The altitude to BC is 2 × area ÷ BC = 20√3/7 cm (about 4.95 cm). 10√3/7 cm divides the area by BC without doubling it. 4√3 cm (AC × sin A) is the altitude from C to AB, and 5√3/2 cm (AB × sin A) is the altitude from B to AC: both are drawn to the wrong side.",
+      "solutionSteps": [
+        "BC² = 5² + 8² − 2 × 5 × 8 × ½ = 49, BC = 7.",
+        "Area = ½ × 5 × 8 × sin 60° = 10√3.",
+        "Altitude = 2 × 10√3 ÷ 7 = 20√3/7 cm."
+      ],
+      "formulaIds": [
+        "scr-cos-side-f",
+        "scr-area-f"
+      ],
+      "method": "Area two ways: ½ab sin C, and ½ × base × height.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The altitude from A meets BC, so you need BC and the area."
+        },
+        {
+          "level": 2,
+          "text": "BC = 7 and the area is 10√3; area = ½ × BC × altitude."
+        }
+      ],
+      "commonMistakes": [
+        "10√3/7 cm: area ÷ base, forgetting the factor 2 from ½ × base × height.",
+        "4√3 cm: the altitude from C to AB (AC sin A), not from A to BC."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-017",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-sine",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A triangle has sides 6 cm, 10 cm and 14 cm. What is the radius of the circle through its three vertices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14√3/3 cm"
+        },
+        {
+          "id": "b",
+          "text": "7 cm"
+        },
+        {
+          "id": "c",
+          "text": "28√3/3 cm"
+        },
+        {
+          "id": "d",
+          "text": "14 cm"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Use the largest angle, opposite 14: cos = (36 + 100 − 196) ÷ 120 = −60/120 = −½, so it is 120° and sin 120° = √3/2. Then 2R = 14 ÷ (√3/2) = 28/√3, so R = 14/√3 = 14√3/3 cm (about 8.08 cm). 7 cm treats 14 as the hypotenuse of a right triangle (R = half the hypotenuse), but 6² + 10² ≠ 14². 28√3/3 cm is 2R. 14 cm uses cos 60° = ½ in place of sin 120°.",
+      "solutionSteps": [
+        "Angle opposite 14: cos = (6² + 10² − 14²) ÷ (2 × 6 × 10) = −½, so 120°.",
+        "2R = 14 ÷ sin 120° = 14 ÷ (√3/2) = 28/√3.",
+        "R = 14/√3 = 14√3/3 cm."
+      ],
+      "formulaIds": [
+        "scr-cos-angle-f",
+        "scr-sine-f",
+        "scr-sc-largest"
+      ],
+      "method": "One angle by the cosine rule, then a/sin A = 2R.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find any angle with the cosine rule; the one opposite 14 is the neatest."
+        },
+        {
+          "level": 2,
+          "text": "It is 120°. 14 ÷ sin 120° is the diameter."
+        }
+      ],
+      "commonMistakes": [
+        "7 cm: halving the longest side as if the triangle were right-angled.",
+        "28√3/3 cm: stopping at 2R."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-018",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-cosine",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In quadrilateral ABCD, AB = 3 cm, BC = 5 cm, ∠ABC = 120°, CD = 3 cm and ∠ADC = 60°. How long is AD?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 cm"
+        },
+        {
+          "id": "b",
+          "text": "7 cm"
+        },
+        {
+          "id": "c",
+          "text": "√58 cm"
+        },
+        {
+          "id": "d",
+          "text": "8 cm"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The diagonal AC is shared. In triangle ABC: AC² = 9 + 25 + 15 = 49 (cos 120° = −½), so AC = 7. In triangle ACD, with AD = x: 49 = x² + 9 − 2 × 3 × x × ½, so x² − 3x − 40 = 0, (x − 8)(x + 5) = 0 and x = 8 cm. 5 cm is the root of x² + 3x − 40 = 0, which comes from adding the 3x term (using cos 120° in the second triangle too). 7 cm is the diagonal AC itself. √58 cm treats ∠ADC as a right angle (49 + 9).",
+      "solutionSteps": [
+        "Triangle ABC: AC² = 3² + 5² − 2 × 3 × 5 × cos 120° = 49, AC = 7.",
+        "Triangle ACD: 7² = x² + 3² − 2 × 3 × x × cos 60°, so x² − 3x − 40 = 0.",
+        "(x − 8)(x + 5) = 0, and a length is positive: AD = 8 cm."
+      ],
+      "formulaIds": [
+        "scr-cos-side-f",
+        "scr-sc-60-120"
+      ],
+      "method": "Find the shared diagonal in one triangle, then use the cosine rule backwards in the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Draw the diagonal AC. Which triangle gives it directly?"
+        },
+        {
+          "level": 2,
+          "text": "AC = 7. In triangle ACD the unknown AD = x appears in a quadratic."
+        }
+      ],
+      "commonMistakes": [
+        "5 cm: using +3x (the 120° form) in triangle ACD, where the angle is 60°.",
+        "√58 cm: treating the 60° angle at D as a right angle."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-019",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Two sides of a triangle are 6 cm and 10 cm, the angle between them is obtuse, and the area is 15√3 cm². How long is the third side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2√19 cm"
+        },
+        {
+          "id": "b",
+          "text": "14 cm"
+        },
+        {
+          "id": "c",
+          "text": "2√34 cm"
+        },
+        {
+          "id": "d",
+          "text": "16 cm"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Area: ½ × 6 × 10 × sin θ = 15√3 gives sin θ = √3/2, so θ = 60° or 120°; obtuse means θ = 120°. Then the third side² = 36 + 100 + 60 = 196, so it is 14 cm. 2√19 cm uses θ = 60° (136 − 60 = 76), the acute angle with the same sine. 2√34 cm treats the angle as 90° (√136). 16 cm adds the two sides, which would need θ = 180°.",
+      "solutionSteps": [
+        "½ × 6 × 10 × sin θ = 15√3, so sin θ = √3/2.",
+        "θ obtuse: θ = 120°, cos θ = −½.",
+        "Third side² = 36 + 100 − 2 × 6 × 10 × (−½) = 196, so 14 cm."
+      ],
+      "formulaIds": [
+        "scr-area-f",
+        "scr-cos-side-f"
+      ],
+      "method": "Area gives the sine of the angle; the word \"obtuse\" picks the angle; the cosine rule finishes.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Use the area to find sin θ."
+        },
+        {
+          "level": 2,
+          "text": "sin θ = √3/2 and θ is obtuse, so θ = 120°. Now the cosine rule."
+        }
+      ],
+      "commonMistakes": [
+        "2√19 cm: taking θ = 60° and ignoring that the angle is obtuse.",
+        "2√34 cm: using Pythagoras."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-020",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-ambiguous",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In triangle ABC, ∠A = 30°, AC = 8 cm and BC = 5 cm. Two different triangles fit these facts. By how much do the two possible lengths of AB differ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8√3 cm"
+        },
+        {
+          "id": "b",
+          "text": "3 cm"
+        },
+        {
+          "id": "c",
+          "text": "39 cm"
+        },
+        {
+          "id": "d",
+          "text": "6 cm"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Let AB = x. The cosine rule at A: 5² = 8² + x² − 2 × 8 × x × cos 30°, so x² − 8√3x + 39 = 0. Its roots are x = 4√3 ± 3 (about 3.93 and 9.93 cm), both positive, and they differ by 6 cm. In the picture, BC swings about C and meets the base 3 cm either side of the foot of the height. 8√3 cm is the sum of the roots, 3 cm is half the difference, and 39 is the product of the roots.",
+      "solutionSteps": [
+        "Cosine rule at A with AB = x: 25 = 64 + x² − 8√3x.",
+        "x² − 8√3x + 39 = 0, so x = 4√3 ± √(48 − 39) = 4√3 ± 3.",
+        "The two lengths differ by 6 cm."
+      ],
+      "formulaIds": [
+        "scr-cos-side-f",
+        "scr-ambiguous-f"
+      ],
+      "method": "Write the cosine rule with the unknown side; the quadratic has both triangles as its roots.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Let AB = x and write the cosine rule for BC² at angle A."
+        },
+        {
+          "level": 2,
+          "text": "x² − 8√3x + 39 = 0. The difference of the roots is √(sum² − 4 × product)."
+        }
+      ],
+      "commonMistakes": [
+        "8√3 cm: giving the sum of the roots instead of their difference.",
+        "3 cm: taking the ± 3 as the gap, when the two roots are 3 either side of 4√3."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sine-cosine-rules-q-021",
+      "topicId": "sine-cosine-rules",
+      "conceptId": "scr-area",
+      "levelId": "sine-cosine-rules-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The sides of a triangle are in the ratio 5 : 7 : 8 and its perimeter is 40 cm. What is its area, in cm²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40√3"
+        },
+        {
+          "id": "b",
+          "text": "80√3"
+        },
+        {
+          "id": "c",
+          "text": "20√3"
+        },
+        {
+          "id": "d",
+          "text": "40"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "One part is 40 ÷ 20 = 2 cm, so the sides are 10, 14 and 16. The angle opposite 14 has cos = (100 + 256 − 196) ÷ 320 = ½, so it is 60°, and the area is ½ × 10 × 16 × sin 60° = 40√3 cm². (Heron: s = 20, √(20 × 10 × 6 × 4) = √4800 = 40√3.) 80√3 forgets the ½. 20√3 doubles the area of the 5, 7, 8 triangle (10√3), but doubling the sides multiplies the area by 4. 40 uses sin 30° = ½ instead of sin 60°.",
+      "solutionSteps": [
+        "Sides: 5, 7, 8 parts, 20 parts = 40 cm, so 10, 14, 16 cm.",
+        "Angle opposite 14: cos = (10² + 16² − 14²) ÷ (2 × 10 × 16) = ½, so 60°.",
+        "Area = ½ × 10 × 16 × √3/2 = 40√3 cm²."
+      ],
+      "formulaIds": [
+        "scr-cos-angle-f",
+        "scr-area-f",
+        "scr-heron-f"
+      ],
+      "method": "Sides from the ratio, then the angle between two of them, then ½ab sin C.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the actual sides from the ratio and the perimeter first."
+        },
+        {
+          "level": 2,
+          "text": "The sides are 10, 14, 16; the angle opposite 14 is a standard angle."
+        }
+      ],
+      "commonMistakes": [
+        "20√3: scaling the area by 2 when the sides double (area scales by 4).",
+        "40: using sin 30° instead of sin 60°."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

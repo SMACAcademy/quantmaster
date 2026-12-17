@@ -53,6 +53,8 @@
  *                 (reasoningPlotsEligibility.js)
  *   timeline      a time line of departures, a strip of days or a strip of dates
  *                 (reasoningPlotsTime.js, for the time-sequence topic)
+ *   trirules      a triangle with its sides, angles and circumcircle, or the ambiguous
+ *                 SSA case (trianglePlots.js, for the sine-cosine-rules topic)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -80,10 +82,11 @@ import { matrixPlots } from './matrixPlots.js';
 import { distributionPlots } from './reasoningPlotsDistributions.js';
 import { eligibilityPlots } from './reasoningPlotsEligibility.js';
 import { timePlots } from './reasoningPlotsTime.js';
+import { trianglePlots } from './trianglePlots.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...binomialPlots, ...networkPlots, ...probTreePlots, ...matrixPlots, ...distributionPlots, ...eligibilityPlots, ...timePlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...binomialPlots, ...networkPlots, ...probTreePlots, ...matrixPlots, ...distributionPlots, ...eligibilityPlots, ...timePlots, ...trianglePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'pascalrows', 'network', 'probtree', 'matrixmap', 'ballboxes', 'gridwalk', 'eligibility', 'timeline'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'pascalrows', 'network', 'probtree', 'matrixmap', 'ballboxes', 'gridwalk', 'eligibility', 'timeline', 'trirules'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

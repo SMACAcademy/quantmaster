@@ -897,6 +897,14 @@ export const SIMULATION_META = [
     title: 'Time line explorer',
     summary: 'Put the clues on a line. Slide how long ago the last bus left and watch the enquiry clerk move between departures; turn "the day before yesterday was …" into a strip of days; and narrow two people\'s memories to the one date both allow.',
     taskIds: ['clerk-1006', 'tomorrow-sunday', 'only-16th']
+  },
+  // sineCosineRules.js
+  {
+    id: 'sine-cosine-explorer',
+    topicId: 'sine-cosine-rules',
+    title: 'Move a corner: the sine and cosine rules hold',
+    summary: 'Drag corner C and watch a/sin A, b/sin B and c/sin C stay equal to the circle’s diameter while the cosine rule and three area formulas agree. Then swing side a in the ambiguous case and see no, one or two triangles.',
+    taskIds: ['right-at-c', 'diameter-ten', 'two-triangles']
   }
 ];
 

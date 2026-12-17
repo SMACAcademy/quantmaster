@@ -102,6 +102,7 @@ import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCo
 import { NETWORK_SETS, networkFlowTemplates } from './templates/networksFlows.js';
 import { distributionsDerangementsTemplates } from './templates/distributionsDerangements.js';
 import { ELIGIBILITY_SETS, eligibilityTemplates } from './templates/eligibility.js';
+import { sineCosineRulesTemplates } from './templates/sineCosineRules.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -220,7 +221,9 @@ const TEMPLATES = [
   // Objects into boxes, derangements, rectangles on a grid and shortest routes.
   ...distributionsDerangementsTemplates,
   // Eligibility tests (decision making): one candidate, or five on one block (a set).
-  ...eligibilityTemplates
+  ...eligibilityTemplates,
+  // Sine and cosine rules, the ambiguous case, and coordinate-geometry loci and collinearity.
+  ...sineCosineRulesTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */

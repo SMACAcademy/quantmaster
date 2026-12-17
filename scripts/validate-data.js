@@ -28,6 +28,7 @@ import { probTreeProblems } from '../src/utils/probability/probTree.js';
 import { matrixFigureProblems } from '../src/utils/matrices.js';
 import { countGridProblems } from '../src/utils/combinatorics/countGrid.js';
 import { timelineFigureProblems } from '../src/utils/reasoning/timeSequence.js';
+import { triangleFigureProblems } from '../src/utils/triangleRules.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src', 'data');
@@ -416,7 +417,7 @@ function checkSupportingData(question, where) {
 }
 
 function checkFigure(figure, where) {
-  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes', 'figures', 'numberfigure', 'mirrorfig', 'punch', 'linefigure', 'boxplot', 'scatter', 'normal', 'pascal', 'network', 'probtree', 'matrix', 'countgrid', 'timeline'];
+  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes', 'figures', 'numberfigure', 'mirrorfig', 'punch', 'linefigure', 'boxplot', 'scatter', 'normal', 'pascal', 'network', 'probtree', 'matrix', 'countgrid', 'timeline', 'triangle'];
   if (!validTypes.includes(figure.type)) {
     error(where, `figure type must be one of ${validTypes.join(', ')}`);
     return;
@@ -442,6 +443,7 @@ function checkFigure(figure, where) {
   if (figure.type === 'matrix') for (const problem of matrixFigureProblems(figure)) error(where, problem);
   if (figure.type === 'countgrid') for (const problem of countGridProblems(figure)) error(where, problem);
   if (figure.type === 'timeline') for (const problem of timelineFigureProblems(figure)) error(where, problem);
+  if (figure.type === 'triangle') for (const problem of triangleFigureProblems(figure)) error(where, problem);
   if (!figure.ariaSummary || figure.ariaSummary.length < 10) {
     error(where, 'figure needs an ariaSummary of at least 10 characters, for screen readers');
   }

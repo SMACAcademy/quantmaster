@@ -35,6 +35,20 @@
       "name": "Parallel and perpendicular lines",
       "description": "Parallel lines share the same slope; perpendicular lines have slopes that multiply to −1.",
       "sortOrder": 5
+    },
+    {
+      "id": "cg-locus",
+      "topicId": "coordinate-geometry",
+      "name": "Locus of a moving point",
+      "description": "A locus is every point that obeys a rule. Call the point P(x, y), write the rule with the distance formula, square to remove roots, and simplify: equal distances from two points give a straight line, a fixed ratio or a fixed sum of squares gives a circle, equal distances from a point and a line give a parabola.",
+      "sortOrder": 6
+    },
+    {
+      "id": "cg-area",
+      "topicId": "coordinate-geometry",
+      "name": "Area of a triangle and collinear points",
+      "description": "The area of a triangle from its corners, ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|. Zero area means the three points are in a line. An area given with an unknown corner gives two answers, one for each sign inside the absolute value.",
+      "sortOrder": 7
     }
   ],
   "formulas": [
@@ -176,6 +190,58 @@
         "shortcut"
       ],
       "difficulty": "medium"
+    },
+    {
+      "id": "cg-locus-f",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "title": "Finding a locus",
+      "prompt": "A point moves by a rule. How do you find the equation of its path?",
+      "formula": "1. Call the moving point P(x, y).\n2. Write the rule with distances: PA = PB, PA = 2PB, PA² + PB² = k …\n3. Square, expand and simplify.",
+      "variables": [],
+      "explanation": "Squaring removes the square roots of the distance formula. If x² and y² cancel, the path is a straight line; if they stay with equal coefficients, it is a circle.",
+      "example": "PA = PB with A(1, 2), B(5, 2): (x − 1)² + (y − 2)² = (x − 5)² + (y − 2)² gives 8x = 24, so x = 3.",
+      "commonMistake": "Forgetting to square both sides, or expanding (x − a)² as x² − a².",
+      "applicationPrompt": "Find the path of a point equidistant from (0, 0) and (4, 2).",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg-area-f",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-area",
+      "title": "Area from coordinates, with an unknown",
+      "prompt": "A triangle’s area is given and one corner has an unknown coordinate. How do you find it?",
+      "formula": "Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|\nKnown area S: the bracket = +2S or −2S (two answers)\nArea 0: the points are collinear",
+      "variables": [],
+      "explanation": "The absolute value hides a sign, so an area condition gives two values, one on each side of the line through the other two corners.",
+      "example": "A(2, 1), B(6, 3), C(k, 5): the bracket is 20 − 2k. Area 6 gives 20 − 2k = ±12, so k = 4 or 16; k = 10 makes the points collinear.",
+      "commonMistake": "Keeping only the + sign, or forgetting the ½ (setting the bracket equal to S instead of 2S).",
+      "applicationPrompt": "For what k are (1, 3), (3, 7) and (5, k) collinear?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg-sc-locus-shapes",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "kind": "shortcut",
+      "title": "Which rule gives which shape",
+      "prompt": "Without expanding, what shape is the locus?",
+      "formula": "PA = PB → the perpendicular bisector of AB (a line)\nPA = k × PB, k ≠ 1 → a circle\nPA² + PB² = constant → a circle centred at the midpoint of AB\nDistance to a point = distance to a line → a parabola\nArea of PAB fixed → two lines parallel to AB",
+      "variables": [],
+      "explanation": "Knowing the shape first tells you which answer options can be right before you expand anything.",
+      "example": "A(0, 2), B(4, 0), PA² + PB² = 30: a circle centred at (2, 1).",
+      "commonMistake": "Expecting a circle from PA = PB; the squares cancel and a line is left.",
+      "applicationPrompt": "What is the locus of P if PA = 3PB?",
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "medium"
     }
   ],
   "levels": [
@@ -191,7 +257,9 @@
       "prerequisiteLevelIds": [],
       "conceptIds": [
         "cg-distance",
-        "cg-midpoint"
+        "cg-midpoint",
+        "cg-locus",
+        "cg-area"
       ],
       "lesson": {
         "blocks": [
@@ -222,6 +290,30 @@
           {
             "type": "check",
             "questionId": "coordinate-geometry-q-002"
+          },
+          {
+            "type": "text",
+            "title": "Locus: a rule becomes an equation",
+            "body": "A locus is the path of a point that obeys a rule. Call the point P(x, y), write the rule with the distance formula, square, and simplify. Equally far from two points: the x² and y² cancel and a straight line is left, the perpendicular bisector. A fixed ratio PA = k × PB (k ≠ 1), or a fixed sum PA² + PB², keeps x² + y² and gives a circle. As far from a point as from a line gives a parabola."
+          },
+          {
+            "type": "formula",
+            "title": "Finding a locus",
+            "body": "P = (x, y)\nwrite the rule with distances\nsquare, expand, simplify",
+            "caption": "If x² and y² cancel, the path is a line; if they stay with equal coefficients, a circle."
+          },
+          {
+            "type": "check",
+            "questionId": "coordinate-geometry-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Area from the corners",
+            "body": "Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|. Zero area means the three points are in a straight line. When the area is given and a corner is unknown, the absolute value gives two answers, one on each side of the line through the other two corners."
+          },
+          {
+            "type": "check",
+            "questionId": "coordinate-geometry-q-016"
           }
         ]
       },
@@ -243,14 +335,19 @@
         "cg-distance",
         "cg-midpoint",
         "cg-slope",
-        "cg-lineeq"
+        "cg-lineeq",
+        "cg-locus",
+        "cg-area"
       ],
       "formulaIds": [
         "cg-distance-f",
         "cg-midpoint-f",
         "cg-slope-f",
         "cg-lineeq-f",
-        "cg-parallelperp-f"
+        "cg-parallelperp-f",
+        "cg-locus-f",
+        "cg-area-f",
+        "cg-sc-locus-shapes"
       ],
       "passCriteria": {
         "minimumRecalled": 3
@@ -273,14 +370,20 @@
         "cg-distance",
         "cg-midpoint",
         "cg-slope",
-        "cg-parallelperp"
+        "cg-parallelperp",
+        "cg-locus",
+        "cg-area"
       ],
       "questionIds": [
         "coordinate-geometry-q-001",
         "coordinate-geometry-q-002",
         "coordinate-geometry-q-003",
         "coordinate-geometry-q-010",
-        "coordinate-geometry-q-011"
+        "coordinate-geometry-q-011",
+        "coordinate-geometry-q-014",
+        "coordinate-geometry-q-015",
+        "coordinate-geometry-q-016",
+        "coordinate-geometry-q-017"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -305,14 +408,20 @@
         "cg-lineeq",
         "cg-distance",
         "cg-parallelperp",
-        "cg-midpoint"
+        "cg-midpoint",
+        "cg-locus",
+        "cg-area"
       ],
       "questionIds": [
         "coordinate-geometry-q-004",
         "coordinate-geometry-q-005",
         "coordinate-geometry-q-006",
         "coordinate-geometry-q-007",
-        "coordinate-geometry-q-012"
+        "coordinate-geometry-q-012",
+        "coordinate-geometry-q-018",
+        "coordinate-geometry-q-019",
+        "coordinate-geometry-q-020",
+        "coordinate-geometry-q-021"
       ],
       "passCriteria": {
         "minimumAccuracy": 65,
@@ -335,12 +444,17 @@
       "conceptIds": [
         "cg-lineeq",
         "cg-distance",
-        "cg-parallelperp"
+        "cg-parallelperp",
+        "cg-locus",
+        "cg-area"
       ],
       "questionIds": [
         "coordinate-geometry-q-008",
         "coordinate-geometry-q-009",
-        "coordinate-geometry-q-013"
+        "coordinate-geometry-q-013",
+        "coordinate-geometry-q-022",
+        "coordinate-geometry-q-023",
+        "coordinate-geometry-q-024"
       ],
       "passCriteria": {
         "minimumAccuracy": 60,
@@ -1327,6 +1441,762 @@
         "multi-step"
       ],
       "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-014",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A point P moves so that it is always equally far from A(1, 2) and B(5, 2). What is its path?",
+      "figure": {
+        "type": "coordinate-plane",
+        "xRange": [
+          -1,
+          7
+        ],
+        "yRange": [
+          -1,
+          5
+        ],
+        "points": [
+          {
+            "id": "A",
+            "x": 1,
+            "y": 2,
+            "label": "A(1, 2)",
+            "labelOffset": [
+              -10,
+              -10
+            ]
+          },
+          {
+            "id": "B",
+            "x": 5,
+            "y": 2,
+            "label": "B(5, 2)",
+            "labelOffset": [
+              6,
+              -10
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "style": "dashed"
+          }
+        ],
+        "caption": "Points A and B",
+        "ariaSummary": "Points A at (1, 2) and B at (5, 2), joined by a dashed segment."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The line x = 3"
+        },
+        {
+          "id": "b",
+          "text": "The line y = 2"
+        },
+        {
+          "id": "c",
+          "text": "The circle with diameter AB"
+        },
+        {
+          "id": "d",
+          "text": "The line x = 6"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Points equally far from A and B lie on the perpendicular bisector of AB. AB is horizontal with midpoint (3, 2), so the bisector is the vertical line x = 3. Algebra agrees: (x − 1)² + (y − 2)² = (x − 5)² + (y − 2)² gives −2x + 1 = −10x + 25, so x = 3. y = 2 is the line through A and B; only its midpoint is equidistant. The circle with diameter AB is where ∠APB = 90°. x = 6 adds the x-coordinates instead of averaging them.",
+      "solutionSteps": [
+        "PA = PB means P is on the perpendicular bisector of AB.",
+        "Midpoint of AB: ((1 + 5)/2, (2 + 2)/2) = (3, 2).",
+        "AB is horizontal, so the bisector is vertical: x = 3."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-midpoint-f"
+      ],
+      "method": "Equal distances from two points: the perpendicular bisector.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which line is made of all the points equally far from A and from B?"
+        },
+        {
+          "level": 2,
+          "text": "It passes through the midpoint (3, 2) at right angles to AB."
+        }
+      ],
+      "commonMistakes": [
+        "y = 2: giving the line AB itself instead of the line across it.",
+        "x = 6: adding the x-coordinates instead of averaging them."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-015",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-area",
+      "levelId": "coordinate-geometry-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "For what value of k are the points (1, 3), (3, 7) and (5, k) in a straight line?",
+      "answer": {
+        "value": 11,
+        "tolerance": 0
+      },
+      "explanation": "Collinear points make a triangle of zero area: 1(7 − k) + 3(k − 3) + 5(3 − 7) = 7 − k + 3k − 9 − 20 = 2k − 22 = 0, so k = 11. Check by slopes: (7 − 3) ÷ (3 − 1) = 2, and (11 − 7) ÷ (5 − 3) = 2.",
+      "solutionSteps": [
+        "Area = 0: 1(7 − k) + 3(k − 3) + 5(3 − 7) = 0.",
+        "2k − 22 = 0.",
+        "k = 11."
+      ],
+      "formulaIds": [
+        "cg-area-f",
+        "cg-sc-area"
+      ],
+      "method": "Collinear means zero area (or equal slopes).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Three points are in a line when the triangle they form has no area."
+        },
+        {
+          "level": 2,
+          "text": "Or: the slope from (1, 3) to (3, 7) is 2. Keep it the same to (5, k)."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the slope as run over rise (½) and getting k = 8.",
+        "Dropping a sign inside the area formula."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-016",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-area",
+      "levelId": "coordinate-geometry-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the area, in square units, of the triangle with vertices A(1, 2), B(4, 6) and C(7, 1)?",
+      "figure": {
+        "type": "coordinate-plane",
+        "xRange": [
+          -1,
+          8
+        ],
+        "yRange": [
+          -1,
+          8
+        ],
+        "points": [
+          {
+            "id": "A",
+            "x": 1,
+            "y": 2,
+            "label": "A(1, 2)",
+            "labelOffset": [
+              -4,
+              18
+            ]
+          },
+          {
+            "id": "B",
+            "x": 4,
+            "y": 6,
+            "label": "B(4, 6)",
+            "labelOffset": [
+              8,
+              -6
+            ]
+          },
+          {
+            "id": "C",
+            "x": 7,
+            "y": 1,
+            "label": "C(7, 1)",
+            "labelOffset": [
+              -8,
+              16
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          }
+        ],
+        "caption": "Triangle ABC",
+        "ariaSummary": "Triangle with vertices A at (1, 2), B at (4, 6) and C at (7, 1)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "13.5"
+        },
+        {
+          "id": "b",
+          "text": "27"
+        },
+        {
+          "id": "c",
+          "text": "−13.5"
+        },
+        {
+          "id": "d",
+          "text": "6.75"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Area = ½ |1(6 − 1) + 4(1 − 2) + 7(2 − 6)| = ½ |5 − 4 − 28| = ½ × 27 = 13.5. 27 leaves out the ½. −13.5 forgets the absolute value: an area is never negative (the sign only says which way round the corners were listed). 6.75 halves twice.",
+      "solutionSteps": [
+        "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = 1 × 5 + 4 × (−1) + 7 × (−4) = −27.",
+        "Take the absolute value: 27.",
+        "Area = ½ × 27 = 13.5."
+      ],
+      "formulaIds": [
+        "cg-sc-area",
+        "cg-area-f"
+      ],
+      "method": "The shoelace formula: half the absolute value.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|."
+        },
+        {
+          "level": 2,
+          "text": "The bracket comes to −27."
+        }
+      ],
+      "commonMistakes": [
+        "27: forgetting the ½.",
+        "−13.5: forgetting the absolute value."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-017",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A point moves so that it is always 5 units from the point (2, −1). What is the equation of its path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(x + 2)² + (y − 1)² = 25"
+        },
+        {
+          "id": "b",
+          "text": "(x − 2)² + (y + 1)² = 5"
+        },
+        {
+          "id": "c",
+          "text": "(x − 2)² + (y + 1)² = 25"
+        },
+        {
+          "id": "d",
+          "text": "x² + y² = 25"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Distance 5 from (2, −1): √[(x − 2)² + (y + 1)²] = 5, and squaring gives (x − 2)² + (y + 1)² = 25, the circle with centre (2, −1) and radius 5. (x + 2)² + (y − 1)² = 25 has the centre at (−2, 1): the signs are flipped. \"= 5\" forgets to square the radius. x² + y² = 25 puts the centre at the origin.",
+      "solutionSteps": [
+        "Let P = (x, y). PC = 5 with C(2, −1).",
+        "√[(x − 2)² + (y + 1)²] = 5.",
+        "Square: (x − 2)² + (y + 1)² = 25."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-distance-f"
+      ],
+      "method": "Fixed distance from a fixed point: a circle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the distance from P(x, y) to (2, −1) and set it equal to 5."
+        },
+        {
+          "level": 2,
+          "text": "y − (−1) = y + 1. Square both sides."
+        }
+      ],
+      "commonMistakes": [
+        "(x + 2)² + (y − 1)² = 25: flipping the signs of the centre.",
+        "= 5: forgetting to square the radius."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-018",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the equation of the path of a point that is always equally far from A(−1, 3) and B(5, −1)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2x + 3y = 7"
+        },
+        {
+          "id": "b",
+          "text": "3x − 2y = 4"
+        },
+        {
+          "id": "c",
+          "text": "3x − 2y = −4"
+        },
+        {
+          "id": "d",
+          "text": "3x + 2y = 8"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "(x + 1)² + (y − 3)² = (x − 5)² + (y + 1)²: the squares cancel and 2x + 1 − 6y + 9 = −10x + 25 + 2y + 1, so 12x − 8y = 16, that is 3x − 2y = 4. It passes through the midpoint (2, 1) and has slope 3/2, perpendicular to AB (slope −2/3). 2x + 3y = 7 goes through the midpoint but with AB’s own slope, so it is parallel to AB. 3x − 2y = −4 moves the constant across with the wrong sign (it misses the midpoint). 3x + 2y = 8 has a sign slip on y.",
+      "solutionSteps": [
+        "PA² = PB²: (x + 1)² + (y − 3)² = (x − 5)² + (y + 1)².",
+        "2x − 6y + 10 = −10x + 2y + 26, so 12x − 8y = 16.",
+        "3x − 2y = 4. Check: the midpoint (2, 1) gives 6 − 2 = 4."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-parallelperp-f"
+      ],
+      "method": "Square both distances, let x² and y² cancel, simplify.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The path is the perpendicular bisector of AB. Write PA² = PB²."
+        },
+        {
+          "level": 2,
+          "text": "After cancelling: 12x − 8y = 16. Check with the midpoint (2, 1)."
+        }
+      ],
+      "commonMistakes": [
+        "2x + 3y = 7: using the slope of AB, which gives a line parallel to AB.",
+        "3x − 2y = −4: a sign error when moving the constant."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-019",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A(0, 0) and B(3, 0) are fixed. A point P moves so that PA = 2 × PB. What is its path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The perpendicular bisector of AB"
+        },
+        {
+          "id": "b",
+          "text": "The line x = 2"
+        },
+        {
+          "id": "c",
+          "text": "A circle with centre (4, 0) and radius 4"
+        },
+        {
+          "id": "d",
+          "text": "A circle with centre (4, 0) and radius 2"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "PA² = 4PB²: x² + y² = 4[(x − 3)² + y²] = 4x² − 24x + 36 + 4y², so 3x² + 3y² − 24x + 36 = 0, x² + y² − 8x + 12 = 0 and (x − 4)² + y² = 4: a circle with centre (4, 0) and radius 2. It crosses the x-axis at (2, 0) and (6, 0), the points that divide AB in the ratio 2 : 1 inside and outside. The perpendicular bisector is the path for PA = PB. x = 2 is only the line through one of those points. Radius 4 reads r² = 4 as r = 4.",
+      "solutionSteps": [
+        "PA² = 4 PB²: x² + y² = 4(x − 3)² + 4y².",
+        "3x² + 3y² − 24x + 36 = 0, so x² + y² − 8x + 12 = 0.",
+        "Complete the square: (x − 4)² + y² = 4. Centre (4, 0), radius 2."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-sc-locus-shapes"
+      ],
+      "method": "Square the ratio, expand, divide by the common coefficient, complete the square.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Square both sides: PA² = 4 PB²."
+        },
+        {
+          "level": 2,
+          "text": "You get x² + y² − 8x + 12 = 0. Complete the square in x."
+        }
+      ],
+      "commonMistakes": [
+        "The perpendicular bisector: that is the path only when PA = PB.",
+        "Radius 4: forgetting the square root of r² = 4."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-020",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-area",
+      "levelId": "coordinate-geometry-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The triangle with vertices A(2, 1), B(6, 3) and C(k, 5) has an area of 6 square units. What are the possible values of k?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 or 16"
+        },
+        {
+          "id": "b",
+          "text": "4 only"
+        },
+        {
+          "id": "c",
+          "text": "7 or 13"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Area = ½ |2(3 − 5) + 6(5 − 1) + k(1 − 3)| = ½ |20 − 2k| = |10 − k|. Setting |10 − k| = 6 gives k = 4 or k = 16: one point on each side of the line AB. \"4 only\" drops the absolute value and keeps one sign. 7 or 13 forgets the ½ (sets |20 − 2k| = 6). k = 10 is the value that makes the area zero: the three points would be in a line.",
+      "solutionSteps": [
+        "Bracket: 2(3 − 5) + 6(5 − 1) + k(1 − 3) = −4 + 24 − 2k = 20 − 2k.",
+        "Area = ½ |20 − 2k| = |10 − k| = 6.",
+        "10 − k = 6 or 10 − k = −6, so k = 4 or k = 16."
+      ],
+      "formulaIds": [
+        "cg-area-f",
+        "cg-sc-area"
+      ],
+      "method": "Area formula with the unknown, then both signs of the absolute value.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Put C(k, 5) into the area formula; the bracket is linear in k."
+        },
+        {
+          "level": 2,
+          "text": "|10 − k| = 6 has two solutions."
+        }
+      ],
+      "commonMistakes": [
+        "4 only: forgetting the second sign of the absolute value.",
+        "7 or 13: forgetting the ½ in the area formula."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-021",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A(0, 2) and B(4, 0) are fixed, and P moves so that PA² + PB² = 30. What is the path of P?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A circle with centre (4, 2) and radius √30"
+        },
+        {
+          "id": "b",
+          "text": "A circle with centre (2, 1) and radius √30"
+        },
+        {
+          "id": "c",
+          "text": "The perpendicular bisector of AB"
+        },
+        {
+          "id": "d",
+          "text": "A circle with centre (2, 1) and radius √10"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "x² + (y − 2)² + (x − 4)² + y² = 30 gives 2x² + 2y² − 8x − 4y + 20 = 30. Divide by 2: x² + y² − 4x − 2y = 5, so (x − 2)² + (y − 1)² = 10: a circle centred at the midpoint (2, 1) of AB with radius √10. Centre (4, 2) and radius √30 come from completing the square without first dividing by 2. Radius √30 with centre (2, 1) takes the 30 in the question as r². The perpendicular bisector is the path for PA = PB, a difference of squares equal to zero, not a fixed sum.",
+      "solutionSteps": [
+        "x² + (y − 2)² + (x − 4)² + y² = 30.",
+        "2x² + 2y² − 8x − 4y + 20 = 30, so x² + y² − 4x − 2y = 5.",
+        "(x − 2)² + (y − 1)² = 5 + 4 + 1 = 10: centre (2, 1), radius √10."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-sc-locus-shapes"
+      ],
+      "method": "Expand both squared distances, divide by 2, complete the square.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write both squared distances and add them."
+        },
+        {
+          "level": 2,
+          "text": "Divide by 2 before completing the square: x² + y² − 4x − 2y = 5."
+        }
+      ],
+      "commonMistakes": [
+        "Centre (4, 2): completing the square before dividing by 2.",
+        "Radius √30: taking the constant in the question as the radius squared."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-022",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A point P is always exactly as far from the point S(1, 3) as from the line y = −1. What is the equation of its path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(x − 1)² = 8(y − 3)"
+        },
+        {
+          "id": "b",
+          "text": "(x − 1)² = 8(y − 1)"
+        },
+        {
+          "id": "c",
+          "text": "(x − 1)² = 4(y − 1)"
+        },
+        {
+          "id": "d",
+          "text": "(y − 3)² = 8(x − 1)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Distance to S: √[(x − 1)² + (y − 3)²]; distance to the line y = −1: |y + 1|. Squaring and setting them equal: (x − 1)² + y² − 6y + 9 = y² + 2y + 1, so (x − 1)² = 8y − 8 = 8(y − 1). The path is a parabola with its lowest point (1, 1), halfway between S and the line. (x − 1)² = 8(y − 3) puts the vertex at S itself. (x − 1)² = 4(y − 1) uses 4 for 4a, but the vertex is 2 units from S, so 4a = 8. (y − 3)² = 8(x − 1) swaps x and y, a parabola opening sideways.",
+      "solutionSteps": [
+        "PS² = (x − 1)² + (y − 3)²; distance to y = −1 is |y + 1|.",
+        "(x − 1)² + (y − 3)² = (y + 1)².",
+        "(x − 1)² = (y + 1)² − (y − 3)² = 8y − 8 = 8(y − 1)."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-sc-locus-shapes",
+        "cg-distance-f"
+      ],
+      "method": "Distance to a point = distance to a line; square and simplify.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The distance from (x, y) to the line y = −1 is |y + 1|."
+        },
+        {
+          "level": 2,
+          "text": "Square: (x − 1)² + (y − 3)² = (y + 1)². The y² terms cancel."
+        }
+      ],
+      "commonMistakes": [
+        "(x − 1)² = 8(y − 3): taking the vertex at S, but the vertex is midway between S and the line.",
+        "(y − 3)² = 8(x − 1): swapping the roles of x and y."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-023",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-area",
+      "levelId": "coordinate-geometry-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A(1, 2) and B(4, 6) are fixed. A point P moves so that triangle PAB always has an area of 10 square units. What is the path of P?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two lines 4x − 3y = 18 and 4x − 3y = −22"
+        },
+        {
+          "id": "b",
+          "text": "The single line 4x − 3y = 18"
+        },
+        {
+          "id": "c",
+          "text": "The two lines 4x − 3y = 8 and 4x − 3y = −12"
+        },
+        {
+          "id": "d",
+          "text": "A circle centred at the midpoint of AB"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "With P(x, y): area = ½ |x(2 − 6) + 1(6 − y) + 4(y − 2)| = ½ |−4x + 3y − 2|. Area 10 gives |4x − 3y + 2| = 20, so 4x − 3y = 18 or 4x − 3y = −22: two lines parallel to AB, one on each side. (Check: AB = 5, so the height must be 2 × 10 ÷ 5 = 4, and the lines are 40 ÷ 5 = 8 apart, 4 on each side.) One line keeps only one sign. 4x − 3y = 8 and −12 forget the ½. A circle would need a fixed distance from a point, not from the line AB.",
+      "solutionSteps": [
+        "Area = ½ |x(2 − 6) + 1(6 − y) + 4(y − 2)| = ½ |−4x + 3y − 2|.",
+        "|4x − 3y + 2| = 20.",
+        "4x − 3y = 18 or 4x − 3y = −22: two lines parallel to AB."
+      ],
+      "formulaIds": [
+        "cg-area-f",
+        "cg-sc-locus-shapes"
+      ],
+      "method": "Area formula with P(x, y) as a corner; both signs of the absolute value.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A fixed base AB and a fixed area mean a fixed height above or below AB."
+        },
+        {
+          "level": 2,
+          "text": "Put P(x, y) into the area formula: ½ |−4x + 3y − 2| = 10."
+        }
+      ],
+      "commonMistakes": [
+        "One line only: forgetting P can be on either side of AB.",
+        "4x − 3y = 8 or −12: forgetting the ½ in the area formula."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-024",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-locus",
+      "levelId": "coordinate-geometry-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Point P lies on the line through A(2, 3) and B(6, −1), and P is equally far from O(0, 0) and C(6, 2). What are the coordinates of P?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(3, 1)"
+        },
+        {
+          "id": "b",
+          "text": "(4, 1)"
+        },
+        {
+          "id": "c",
+          "text": "(5/2, 5/2)"
+        },
+        {
+          "id": "d",
+          "text": "(15/4, 5/4)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Line AB has slope −4/4 = −1 through (2, 3): x + y = 5. Equally far from O and C means the perpendicular bisector of OC: x² + y² = (x − 6)² + (y − 2)², so 12x + 4y = 40, or 3x + y = 10. Subtracting x + y = 5 gives 2x = 5, so P = (5/2, 5/2). Check: PO² = 12.5 and PC² = 3.5² + 0.5² = 12.5. (3, 1) is the midpoint of OC, which is not on AB. (4, 1) is the midpoint of AB, which is not equidistant. (15/4, 5/4) comes from a sign slip in the bisector, 3x − y = 10.",
+      "solutionSteps": [
+        "AB: slope (−1 − 3) ÷ (6 − 2) = −1, so x + y = 5.",
+        "PO = PC: x² + y² = (x − 6)² + (y − 2)², so 3x + y = 10.",
+        "Solve: 2x = 5, x = 5/2, y = 5/2."
+      ],
+      "formulaIds": [
+        "cg-locus-f",
+        "cg-lineeq-f"
+      ],
+      "method": "Two loci, two equations: the line AB and the perpendicular bisector of OC; P is where they meet.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "P obeys two rules, so it lies on two lines. Find both equations."
+        },
+        {
+          "level": 2,
+          "text": "AB: x + y = 5. Bisector of OC: 3x + y = 10."
+        }
+      ],
+      "commonMistakes": [
+        "(4, 1): the midpoint of AB is on the line but not equidistant from O and C.",
+        "(15/4, 5/4): a sign slip in the bisector, 3x − y = 10."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
       "source": "original",
       "version": 1,
       "active": true
