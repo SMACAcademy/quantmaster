@@ -786,6 +786,14 @@ export const SIMULATION_META = [
     title: 'Build a figure matrix',
     summary: 'Choose how the shape, the shading and the number of dots change over a 3 × 3 matrix, hide one cell, and see which candidate fits it. Each wrong candidate is marked with the rule it breaks.',
     taskIds: ['all-different', 'two-threes', 'column-dots']
+  },
+  // countingFigures.js
+  {
+    id: 'counting-steps',
+    topicId: 'counting-figures',
+    title: 'Count the shapes one by one',
+    summary: 'Pick a figure and whether to count triangles, squares or rectangles, then step through them, smallest first. Each shape lights up as it is counted, and the running count is kept size by size, with the formula to check it where there is one.',
+    taskIds: ['all-eight', 'first-four', 'twenty']
   }
 ];
 

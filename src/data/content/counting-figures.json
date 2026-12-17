@@ -1,0 +1,4283 @@
+{
+  "topicId": "counting-figures",
+  "concepts": [
+    {
+      "id": "cf-by-size",
+      "name": "Count size by size",
+      "description": "Label the corners and crossings, then count the smallest shapes, then those made of two pieces, three pieces and so on up to the whole figure. Adding the sizes up gives a total you can trust.",
+      "topicId": "counting-figures",
+      "sortOrder": 1
+    },
+    {
+      "id": "cf-formulas",
+      "name": "Fan and grid formulas",
+      "description": "Lines from one corner of a triangle, lines across it parallel to the base, and grids of rows and columns follow formulas: choose 2 of the lines through a corner, or 2 lines each way in a grid.",
+      "topicId": "counting-figures",
+      "sortOrder": 2
+    },
+    {
+      "id": "cf-lines",
+      "name": "Counting straight lines",
+      "description": "A straight line is counted once from end to end, however many lines cross it; a line that turns a corner is two lines.",
+      "topicId": "counting-figures",
+      "sortOrder": 3
+    },
+    {
+      "id": "cf-embedded",
+      "name": "Embedded figures",
+      "description": "The given figure is hidden among the lines of one answer figure, the same way up and the same size. Extra lines may cross it, but none of its lines may be missing, turned, mirrored or resized.",
+      "topicId": "counting-figures",
+      "sortOrder": 4
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-size-f",
+      "conceptId": "cf-by-size",
+      "title": "Count by size",
+      "prompt": "How do you count the triangles in a busy figure without missing any?",
+      "formula": "Label every corner and crossing\nCount shapes of 1 piece, then 2 pieces, then 3, ... up to the whole figure\nTotal = sum of the sizes",
+      "explanation": "A piece is one of the smallest regions the lines cut the figure into. Every shape covers a whole number of pieces, so grouping by pieces lists each shape exactly once.",
+      "example": "Triangle with two lines from the top: 3 of 1 piece, 2 of 2 pieces, 1 of 3 pieces = 6.",
+      "commonMistake": "Stopping after the small shapes and forgetting the whole figure, which is often a triangle (or square) too.",
+      "applicationPrompt": "A square has both diagonals. How many one-piece triangles, and how many of two pieces?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-vertex-f",
+      "conceptId": "cf-by-size",
+      "title": "Count by corner",
+      "prompt": "Another way to be sure: count by the corner a triangle uses.",
+      "formula": "Pick a corner where several lines meet\nTriangles with their top there = ways to pick 2 of those lines × the lines that cross both\nRemove that corner and repeat",
+      "explanation": "Every triangle has three corners. Count those that use the first corner, then those that use the second but not the first, and so on.",
+      "example": "In a fan every triangle uses the top corner, so one step counts them all.",
+      "commonMistake": "Counting a triangle again at its second corner.",
+      "applicationPrompt": "Do all triangles in a fan use its top corner? Why?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-fan-f",
+      "conceptId": "cf-formulas",
+      "title": "The fan formula",
+      "prompt": "A triangle has k lines from its top corner to the base and m lines across it, parallel to the base. How many triangles?",
+      "formula": "Triangles = (m + 1) × (k + 1)(k + 2)/2\n(k + 2 lines through the top, sides included; choose 2)\n(m + 1 lines across, base included)",
+      "explanation": "Every triangle has its top at the top corner and its bottom on one line across. Choose its two sides from the k + 2 lines through the top, and its bottom from the m + 1 lines across.",
+      "example": "k = 3, m = 1: 2 × (4 × 5)/2 = 20.",
+      "commonMistake": "Using k instead of k + 2 lines through the top, or forgetting that the base is a line across.",
+      "applicationPrompt": "k = 2 and no lines across: how many triangles?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-grid-rect-f",
+      "conceptId": "cf-formulas",
+      "title": "Rectangles in a grid",
+      "prompt": "How many rectangles are there in a grid of m rows and n columns?",
+      "formula": "Rectangles = C(m + 1, 2) × C(n + 1, 2)\n= m(m + 1)/2 × n(n + 1)/2",
+      "explanation": "A rectangle is fixed by its top and bottom (2 of the m + 1 lines across) and its two sides (2 of the n + 1 lines down). Squares are counted too.",
+      "example": "2 by 3 grid: 3 × 6 = 18. A 1 by 4 strip: 1 × 10 = 10.",
+      "commonMistake": "Choosing from the rows of boxes (m) instead of the lines (m + 1).",
+      "applicationPrompt": "How many rectangles in a 3 by 3 grid?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-grid-sq-f",
+      "conceptId": "cf-formulas",
+      "title": "Squares in a grid",
+      "prompt": "How many squares are there in an n by n grid? In an m by n grid?",
+      "formula": "n by n: 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6\nm by n (m ≤ n): sum of (m − k + 1)(n − k + 1) for k = 1 to m",
+      "explanation": "A k by k square can start in (n − k + 1) places across and (n − k + 1) places down.",
+      "example": "3 by 3: 9 + 4 + 1 = 14. 4 by 4: 30. 2 by 3: 6 + 2 = 8.",
+      "commonMistake": "Counting only the small squares, or only the squares that do not overlap.",
+      "applicationPrompt": "How many squares in a 5 by 5 grid?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-classic-f",
+      "conceptId": "cf-by-size",
+      "title": "Results worth knowing",
+      "prompt": "Which standard figures come up again and again?",
+      "formula": "Square + both diagonals: 8 triangles\n+ both midlines: 16 triangles\n+ the inner diamond: 44 triangles, 10 squares\nFive-pointed star: 10 triangles; star in a pentagon: 35",
+      "explanation": "These figures appear in paper after paper. Knowing the totals lets you check a count made by size.",
+      "example": "Square with diagonals: 4 small + 4 halves = 8.",
+      "commonMistake": "Forgetting the tilted squares (the diamond and those inside it).",
+      "applicationPrompt": "How many triangles does a five-pointed star have?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-lines-f",
+      "conceptId": "cf-lines",
+      "title": "Counting straight lines",
+      "prompt": "How do you count the straight lines in a figure?",
+      "formula": "One straight line = one count, end to end\nCrossings do not cut a line in two\nA shared side is one line",
+      "explanation": "Follow each straight line from one end to the other and mark it as you go. Count a side shared by two shapes only once.",
+      "example": "A square with both diagonals: 4 + 2 = 6 lines (not 8 pieces).",
+      "commonMistake": "Counting the short pieces between crossings as separate lines.",
+      "applicationPrompt": "How many straight lines does a triangle with one line from the top to the base have?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy",
+      "id": "cf-embedded-f",
+      "conceptId": "cf-embedded",
+      "title": "Same way up, same size",
+      "prompt": "When is a figure embedded in another?",
+      "formula": "Every line of the figure is there, the same length and the same direction\nExtra lines may cross it\nNo turning, no mirroring, no resizing",
+      "explanation": "The hidden figure is only moved, never turned, flipped or scaled. A copy that is turned, mirrored, bigger or missing one line does not count.",
+      "example": "A flag flying right is not embedded where only a flag flying left is drawn.",
+      "commonMistake": "Accepting a turned or mirrored copy because it \"looks the same\".",
+      "applicationPrompt": "A square with one diagonal appears with the other diagonal. Is it embedded?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy",
+      "id": "cf-sc-anchor",
+      "conceptId": "cf-embedded",
+      "kind": "shortcut",
+      "title": "Start from the odd corner",
+      "prompt": "How do you find a hidden figure quickly?",
+      "formula": "Pick the most unusual corner or line of the figure (a slant, an odd angle)\nLook for it, the same way round, in each option\nThen check every other line from there",
+      "explanation": "Common pieces such as right angles appear everywhere; an odd slant or a short inner line appears in few places, so it narrows the search at once.",
+      "example": "A flag: look for the cloth flying the right way at the top of a pole.",
+      "commonMistake": "Matching the outline and missing a small line inside the figure.",
+      "applicationPrompt": "Which feature of an envelope would you look for first?"
+    },
+    {
+      "topicId": "counting-figures",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "difficulty": "easy",
+      "id": "cf-sc-check",
+      "conceptId": "cf-by-size",
+      "kind": "shortcut",
+      "title": "Check with a second method",
+      "prompt": "Your count by size gives 19. How do you check it?",
+      "formula": "Formula figures: compare with the fan or grid formula\nOther figures: recount by corner, or count one quarter and multiply",
+      "explanation": "Two methods rarely make the same slip. If they disagree, recount the size that differs.",
+      "example": "Fan with 3 lines and 1 across: by size 20; formula 2 × 10 = 20.",
+      "commonMistake": "Recounting the same way, which repeats the same slip.",
+      "applicationPrompt": "How would you check a count of the squares in a 4 by 4 grid?"
+    }
+  ],
+  "levels": [
+    {
+      "id": "counting-figures-level-0",
+      "topicId": "counting-figures",
+      "order": 0,
+      "title": "Count Without Missing One",
+      "description": "Counting triangles, squares, rectangles and lines size by size, the fan and grid formulas, and finding a hidden figure.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "cf-by-size",
+        "cf-formulas",
+        "cf-lines",
+        "cf-embedded"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "What these questions ask",
+            "body": "A counting-figure question draws a figure of straight lines and asks how many triangles (or squares, rectangles or straight lines) it contains. Counted by eye, almost everyone misses a few. The cure is a method: name the smallest pieces, then count the shapes made of 1 piece, 2 pieces, 3 pieces and so on, up to the whole figure."
+          },
+          {
+            "type": "figure",
+            "title": "Counting by size",
+            "body": "AD and AE cut triangle ABC into 3 pieces. One piece: ABD, ADE, AEC. Two pieces: ABE, ADC. Three pieces: ABC. Total 3 + 2 + 1 = 6.",
+            "figure": {
+              "type": "linefigure",
+              "layout": "count",
+              "lines": [
+                [
+                  12,
+                  0,
+                  24,
+                  12
+                ],
+                [
+                  24,
+                  12,
+                  0,
+                  12
+                ],
+                [
+                  0,
+                  12,
+                  12,
+                  0
+                ],
+                [
+                  12,
+                  0,
+                  8,
+                  12
+                ],
+                [
+                  12,
+                  0,
+                  16,
+                  12
+                ]
+              ],
+              "labels": {
+                "A": [
+                  12,
+                  0
+                ],
+                "B": [
+                  0,
+                  12
+                ],
+                "D": [
+                  8,
+                  12
+                ],
+                "E": [
+                  16,
+                  12
+                ],
+                "C": [
+                  24,
+                  12
+                ]
+              },
+              "caption": "Triangle ABC with lines AD and AE",
+              "ariaSummary": "Triangle ABC with A at the top and B and C at the ends of the base. Points D and E lie on BC, in the order B, D, E, C, and both are joined to A."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "counting-figures-q-002"
+          },
+          {
+            "type": "simulation",
+            "simulationId": "counting-steps"
+          },
+          {
+            "type": "formula",
+            "title": "Formulas that count at once",
+            "body": "Fan (k lines from the top, m across): (m + 1) × (k + 1)(k + 2)/2\nRectangles in an m by n grid: C(m + 1, 2) × C(n + 1, 2)\nSquares in an n by n grid: 1² + 2² + ... + n²",
+            "caption": "Use them to count, or to check a count made by size."
+          },
+          {
+            "type": "text",
+            "title": "Straight lines",
+            "body": "To count straight lines, follow each line from end to end and count it once, however many lines cross it. A side shared by two shapes is one line."
+          },
+          {
+            "type": "text",
+            "title": "Embedded figures",
+            "body": "In an embedded-figure question, a small figure (X) is hidden in one of four answer figures. It must be there exactly: every line present, the same way up and the same size. Extra lines may cross it. The wrong options usually hide it turned, mirrored, larger, or with one line missing."
+          },
+          {
+            "type": "check",
+            "questionId": "counting-figures-q-006"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not forget the whole figure: a triangle cut by lines is still a triangle, and a grid is itself a square or rectangle. And in a hidden-figure question, a mirror image is not the figure."
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "counting-figures-level-1",
+      "topicId": "counting-figures",
+      "order": 1,
+      "title": "Counting Rules",
+      "description": "Counting by size and by corner, the fan and grid formulas, results worth knowing, lines, and hidden figures.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "counting-figures-level-0"
+      ],
+      "conceptIds": [
+        "cf-by-size",
+        "cf-formulas",
+        "cf-lines",
+        "cf-embedded"
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-vertex-f",
+        "cf-fan-f",
+        "cf-grid-rect-f",
+        "cf-grid-sq-f",
+        "cf-classic-f",
+        "cf-lines-f",
+        "cf-embedded-f",
+        "cf-sc-anchor",
+        "cf-sc-check"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "counting-figures-level-2",
+      "topicId": "counting-figures",
+      "order": 2,
+      "title": "Small Figures, Every Piece",
+      "description": "Fans, a square with diagonals, small grids, lines in a house, and simple hidden figures.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "counting-figures-level-1"
+      ],
+      "conceptIds": [
+        "cf-by-size",
+        "cf-formulas",
+        "cf-lines",
+        "cf-embedded"
+      ],
+      "questionIds": [
+        "counting-figures-q-001",
+        "counting-figures-q-002",
+        "counting-figures-q-003",
+        "counting-figures-q-004",
+        "counting-figures-q-005",
+        "counting-figures-q-006",
+        "counting-figures-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "counting-figures-level-3",
+      "topicId": "counting-figures",
+      "order": 3,
+      "title": "Formulas and Crossing Lines",
+      "description": "Fans with a line across, squares with midlines, grids, crossing lines inside a triangle, and turned or mirrored decoys.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "counting-figures-level-2"
+      ],
+      "conceptIds": [
+        "cf-by-size",
+        "cf-formulas",
+        "cf-lines",
+        "cf-embedded"
+      ],
+      "questionIds": [
+        "counting-figures-q-008",
+        "counting-figures-q-009",
+        "counting-figures-q-010",
+        "counting-figures-q-011",
+        "counting-figures-q-012",
+        "counting-figures-q-013",
+        "counting-figures-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "counting-figures-level-4",
+      "topicId": "counting-figures",
+      "order": 4,
+      "title": "Stars, Diamonds and Busy Figures",
+      "description": "The star in a pentagon, the square with its diamond, big fans and grids, and hidden figures among many lines.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "counting-figures-level-3"
+      ],
+      "conceptIds": [
+        "cf-by-size",
+        "cf-formulas",
+        "cf-lines",
+        "cf-embedded"
+      ],
+      "questionIds": [
+        "counting-figures-q-015",
+        "counting-figures-q-016",
+        "counting-figures-q-017",
+        "counting-figures-q-018",
+        "counting-figures-q-019",
+        "counting-figures-q-020",
+        "counting-figures-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "counting-figures-level-5",
+      "topicId": "counting-figures",
+      "order": 5,
+      "title": "Mixed Counting and Hidden Figures",
+      "description": "Every kind of counting-figure and embedded-figure question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "counting-figures-level-4"
+      ],
+      "conceptIds": [
+        "cf-by-size",
+        "cf-formulas",
+        "cf-lines",
+        "cf-embedded"
+      ],
+      "questionQuery": {
+        "topicId": "counting-figures",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "counting-figures-q-001",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            12,
+            0,
+            24,
+            12
+          ],
+          [
+            24,
+            12,
+            0,
+            12
+          ],
+          [
+            0,
+            12,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            8,
+            12
+          ],
+          [
+            12,
+            0,
+            16,
+            12
+          ]
+        ],
+        "labels": {
+          "A": [
+            12,
+            0
+          ],
+          "B": [
+            0,
+            12
+          ],
+          "D": [
+            8,
+            12
+          ],
+          "E": [
+            16,
+            12
+          ],
+          "C": [
+            24,
+            12
+          ]
+        },
+        "caption": "Triangle ABC with lines AD and AE",
+        "ariaSummary": "Triangle ABC with A at the top and B and C at the ends of the base. Points D and E lie on BC, in the order B, D, E, C, and both are joined to A."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Count size by size. One piece: ABD, ADE and AEC (3). Two pieces: ABE and ADC (2). Three pieces: ABC itself (1). Total 3 + 2 + 1 = 6. The fan formula agrees: every triangle has its top at A and its base on BC, and the 4 points B, D, E, C give 4 × 3/2 = 6 bases.",
+      "solutionSteps": [
+        "AD and AE cut triangle ABC into three small triangles: ABD, ADE and AEC.",
+        "Two pieces together: ABE and ADC. All three pieces: ABC.",
+        "Total: 3 + 2 + 1 = 6.",
+        "Why not the others: 3 counts only the three smallest triangles; 5 misses the whole triangle ABC; 4 misses the two triangles made of two pieces, ABE and ADC."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-fan-f"
+      ],
+      "method": "Every triangle has its top at A, so count the ways to choose two of the four base points B, D, E, C: 4 × 3/2 = 6.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Every triangle has its top corner at A. What decides which triangle it is?"
+        },
+        {
+          "level": 2,
+          "text": "Count the one-piece triangles, then the two-piece ones, then the whole triangle."
+        }
+      ],
+      "commonMistakes": [
+        "3: counts only the three smallest triangles.",
+        "5: misses the whole triangle ABC."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-002",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            8,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            0,
+            8
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            0,
+            0,
+            8
+          ]
+        ],
+        "caption": "A square with both diagonals",
+        "ariaSummary": "A square with both its diagonals drawn, crossing at the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "One piece: the diagonals cut the square into 4 small triangles meeting at the centre. Two pieces: each diagonal cuts the square into 2 halves, and each half is a triangle, so 2 + 2 = 4. Three small triangles together make no triangle, and the whole square is not one. Total 4 + 4 = 8.",
+      "solutionSteps": [
+        "One piece: the 4 triangles round the centre.",
+        "Two pieces: each diagonal cuts the square into 2 triangles: 2 + 2 = 4.",
+        "Total: 4 + 4 = 8.",
+        "Why not the others: 4 counts only the four small triangles round the centre; 6 counts the halves made by one diagonal only; 12 counts each half-square twice."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-classic-f"
+      ],
+      "method": "Count by size: the smallest triangles first, then those made of two pieces, until no bigger triangle is left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many small triangles meet at the centre?"
+        },
+        {
+          "level": 2,
+          "text": "Each diagonal cuts the whole square into two big triangles."
+        }
+      ],
+      "commonMistakes": [
+        "4: counts only the four small triangles round the centre.",
+        "6: counts the halves made by one diagonal only."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-003",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many squares are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            2,
+            6,
+            2
+          ],
+          [
+            0,
+            4,
+            6,
+            4
+          ],
+          [
+            0,
+            6,
+            6,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            2,
+            0,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            4,
+            6
+          ],
+          [
+            6,
+            0,
+            6,
+            6
+          ]
+        ],
+        "caption": "A 3 by 3 grid of squares",
+        "ariaSummary": "A square divided into a 3 by 3 grid of equal small squares by two lines across and two lines down."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Count squares by size. 1 by 1: 9. 2 by 2: 4, since such a square can start in 2 places across and 2 places down (they overlap). 3 by 3: 1, the whole figure. Total 9 + 4 + 1 = 14, which is 1² + 2² + 3².",
+      "solutionSteps": [
+        "1 by 1 squares: 3 × 3 = 9.",
+        "2 by 2 squares: 2 × 2 = 4 (they overlap).",
+        "3 by 3: the whole figure, 1.",
+        "Total: 9 + 4 + 1 = 14.",
+        "Why not the others: 9 counts only the nine small squares; 13 misses the whole figure, itself a square; 10 misses the four 2 by 2 squares."
+      ],
+      "formulaIds": [
+        "cf-grid-sq-f",
+        "cf-size-f"
+      ],
+      "method": "In an n by n grid there are n² + (n − 1)² + … + 1² squares.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The squares come in three sizes: 1 by 1, 2 by 2 and 3 by 3."
+        },
+        {
+          "level": 2,
+          "text": "A 2 by 2 square can start in 2 places across and 2 places down."
+        }
+      ],
+      "commonMistakes": [
+        "9: counts only the nine small squares.",
+        "13: misses the whole figure, itself a square."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-004",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many rectangles are there in the figure? (A square is a rectangle too.)",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            9,
+            16,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            4,
+            0,
+            4,
+            9
+          ],
+          [
+            8,
+            0,
+            8,
+            9
+          ],
+          [
+            12,
+            0,
+            12,
+            9
+          ],
+          [
+            16,
+            0,
+            16,
+            9
+          ]
+        ],
+        "caption": "A rectangle cut into four strips",
+        "ariaSummary": "A tall rectangle divided by three upright lines into four equal strips side by side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Every rectangle here uses the top and bottom lines, so it is fixed by its left and right sides: any 2 of the 5 upright lines, 5 × 4/2 = 10 ways. By size: 4 one strip wide, 3 two strips wide, 2 three strips wide and 1 four strips wide: 4 + 3 + 2 + 1 = 10.",
+      "solutionSteps": [
+        "A rectangle runs from the top line to the bottom line; only its sides vary.",
+        "Choose 2 of the 5 upright lines: 5 × 4/2 = 10.",
+        "Check by size: 4 + 3 + 2 + 1 = 10.",
+        "Why not the others: 4 counts only the four strips; 7 stops after rectangles two strips wide; 9 misses the whole figure, itself a rectangle."
+      ],
+      "formulaIds": [
+        "cf-grid-rect-f",
+        "cf-size-f"
+      ],
+      "method": "Choose the two sides of the rectangle from the 5 upright lines: C(5, 2) = 10.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Every rectangle uses the top and the bottom line. What is left to choose?"
+        },
+        {
+          "level": 2,
+          "text": "Choose its left side and its right side from the 5 upright lines."
+        }
+      ],
+      "commonMistakes": [
+        "4: counts only the four strips.",
+        "7: stops after rectangles two strips wide."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-005",
+      "topicId": "counting-figures",
+      "conceptId": "cf-lines",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the least number of straight lines needed to draw the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            8,
+            12,
+            8
+          ],
+          [
+            12,
+            8,
+            12,
+            20
+          ],
+          [
+            12,
+            20,
+            0,
+            20
+          ],
+          [
+            0,
+            20,
+            0,
+            8
+          ],
+          [
+            6,
+            0,
+            0,
+            8
+          ],
+          [
+            6,
+            0,
+            12,
+            8
+          ],
+          [
+            0,
+            8,
+            12,
+            20
+          ],
+          [
+            12,
+            8,
+            0,
+            20
+          ]
+        ],
+        "caption": "A house: a square, its roof and its diagonals",
+        "ariaSummary": "A house shape: a square with a triangular roof standing on its top side, and both diagonals of the square drawn, crossing at its centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Count whole straight lines, however many times another line crosses them. The square has 4 sides, and its top side is also the bottom of the roof, so it is one line. The roof adds its 2 slopes and the square has 2 diagonals. Total 4 + 2 + 2 = 8.",
+      "solutionSteps": [
+        "The square: 4 sides (its top side is also the floor of the roof).",
+        "The roof: 2 slanting lines.",
+        "The diagonals: 2 lines, each crossed at the centre but still one line.",
+        "Total: 4 + 2 + 2 = 8.",
+        "Why not the others: 10 counts the short pieces between crossings, not whole lines; 9 counts the top of the square twice, once for the roof and once for the square; 6 forgets the two diagonals."
+      ],
+      "formulaIds": [
+        "cf-lines-f"
+      ],
+      "method": "Count each straight line once from end to end; a crossing does not cut it into two lines.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A line crossed by another line is still one line."
+        },
+        {
+          "level": 2,
+          "text": "Is the top of the square a different line from the bottom of the roof?"
+        }
+      ],
+      "commonMistakes": [
+        "10: counts the short pieces between crossings, not whole lines.",
+        "9: counts the top of the square twice, once for the roof and once for the square."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-006",
+      "topicId": "counting-figures",
+      "conceptId": "cf-embedded",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Figure (X) is hidden in one of the answer figures. In which one is it embedded, the same way up and the same size (it may not be turned, mirrored or resized)?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "embedded",
+        "target": {
+          "lines": [
+            [
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                4,
+                2,
+                4,
+                5
+              ],
+              [
+                4,
+                5,
+                1,
+                5
+              ],
+              [
+                1,
+                5,
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                6,
+                3
+              ],
+              [
+                3,
+                3,
+                3,
+                6
+              ],
+              [
+                3,
+                3,
+                6,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                5,
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                2,
+                4
+              ],
+              [
+                2,
+                4,
+                5,
+                1
+              ]
+            ]
+          }
+        ],
+        "caption": "Figure (X) and answer figures (a) to (d)",
+        "ariaSummary": "Figure (X): a right-angled triangle with its right angle at the bottom left, its two short sides half as long as the side of an answer frame, and its long side running from its top corner down to the right. Each answer figure is a square frame with lines inside. (a): a small right-angled triangle with its right angle at the bottom right. (b): one diagonal of the frame, from the top left to the bottom right. (c): a line across the middle, a short upright line from its centre down to the bottom, and a slanting line from the centre to the bottom-right corner. (d): a small right-angled triangle with its right angle at the top left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Figure (X) is a right-angled triangle with the right angle at its bottom left and its long side running down to the right. In (c), the short upright line, the bottom of the frame and the slanting line in the bottom-right quarter make exactly that triangle, the same size: option (c).",
+      "solutionSteps": [
+        "Fix the key corner: the right angle is at the bottom left, and the long side runs from the top down to the right.",
+        "In (c), the short upright line, the bottom of the frame and the slanting line in the bottom-right quarter make figure (X), the same size and the same way up.",
+        "Why not the others: (a) hides its mirror image: the right angle is at the bottom right; (b) has the same shape twice as big, and no resizing is allowed; (d) hides it turned a quarter turn: the right angle is at the top left."
+      ],
+      "formulaIds": [
+        "cf-embedded-f",
+        "cf-sc-anchor"
+      ],
+      "method": "Find the most telling corner of figure (X) and look for it, the same way round, in each answer figure.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where is the right angle of figure (X)?"
+        },
+        {
+          "level": 2,
+          "text": "Look for a slanting line that runs down to the right and is as long as the one in figure (X)."
+        }
+      ],
+      "commonMistakes": [
+        "(a): hides its mirror image: the right angle is at the bottom right.",
+        "(b): has the same shape twice as big, and no resizing is allowed."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-007",
+      "topicId": "counting-figures",
+      "conceptId": "cf-embedded",
+      "levelId": "counting-figures-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Figure (X) is hidden in one of the answer figures. In which one is it embedded, the same way up and the same size (it may not be turned, mirrored or resized)?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "embedded",
+        "target": {
+          "lines": [
+            [
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                4,
+                5
+              ],
+              [
+                4,
+                1,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                4,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                4,
+                5,
+                4,
+                1
+              ],
+              [
+                4,
+                5,
+                2,
+                4
+              ],
+              [
+                2,
+                4,
+                4,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6
+              ],
+              [
+                0,
+                0,
+                3,
+                1.5
+              ],
+              [
+                3,
+                1.5,
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                6,
+                3
+              ],
+              [
+                1,
+                1,
+                1,
+                5
+              ],
+              [
+                1,
+                1,
+                3,
+                2
+              ],
+              [
+                3,
+                2,
+                1,
+                3
+              ]
+            ]
+          }
+        ],
+        "caption": "Figure (X) and answer figures (a) to (d)",
+        "ariaSummary": "Figure (X): an upright pole with a triangular flag at its top, flying to the right. Each answer figure is a square frame with lines inside. (a): a flag flying to the left. (b): an upside-down flag, its cloth at the bottom of the pole, flying to the left. (c): a larger flag flying to the right, its pole along the left side of the frame. (d): a flag flying to the right near the left side, with a line across the middle of the frame crossing its pole."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Figure (X) is a pole with a triangular flag at its top, flying to the right. In (d) that flag stands near the left side of the frame; the line across the middle crosses its pole but takes nothing away, so figure (X) is there, the same size and the same way up: option (d).",
+      "solutionSteps": [
+        "Figure (X): pole upright, flag at the top, flying to the right.",
+        "In (d) the same flag, the same size, stands near the left side; an extra line crosses its pole, which is allowed.",
+        "Why not the others: (a) has the flag flying to the left: a mirror image; (b) has the flag upside down: a half turn; (c) has a flag half as big again, and no resizing is allowed."
+      ],
+      "formulaIds": [
+        "cf-embedded-f"
+      ],
+      "method": "Extra lines may cross the hidden figure, but every line of the hidden figure must be there, the same way up and the same size.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which way does the flag fly, and is it at the top or the bottom of the pole?"
+        },
+        {
+          "level": 2,
+          "text": "Compare the size of each flag with figure (X)."
+        }
+      ],
+      "commonMistakes": [
+        "(a): has the flag flying to the left: a mirror image.",
+        "(b): has the flag upside down: a half turn."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-008",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            12,
+            0,
+            24,
+            12
+          ],
+          [
+            24,
+            12,
+            0,
+            12
+          ],
+          [
+            0,
+            12,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            6,
+            12
+          ],
+          [
+            12,
+            0,
+            12,
+            12
+          ],
+          [
+            12,
+            0,
+            18,
+            12
+          ],
+          [
+            6,
+            6,
+            18,
+            6
+          ]
+        ],
+        "caption": "A triangle with three lines from its top corner and one line across",
+        "ariaSummary": "A triangle with its top corner at the top. Three lines run from the top corner down to the base, cutting it into four parts, and one line crosses the triangle parallel to the base, halfway down."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "30"
+        },
+        {
+          "id": "d",
+          "text": "20"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Every triangle has its top at the top corner: the lines from the top all meet there, and the line across is parallel to the base, so no triangle can avoid the top corner. Its bottom side lies on the base or on the line across. On each of these, choose 2 of the 5 points where the two sides and the three lines from the top meet it: 5 × 4/2 = 10. Two such lines: 2 × 10 = 20.",
+      "solutionSteps": [
+        "All triangles have their top at the top corner, and their bottom side on the base or on the line across.",
+        "Triangles standing on the base: 5 points, 5 × 4/2 = 10.",
+        "Triangles standing on the line across: also 10.",
+        "Total: 2 × 10 = 20, the fan formula (m + 1) × (k + 1)(k + 2)/2 with k = 3, m = 1.",
+        "Why not the others: 10 ignores the line across and counts only the triangles standing on the base; 4 counts only the smallest triangles; 30 multiplies by 3, as if there were two lines across."
+      ],
+      "formulaIds": [
+        "cf-fan-f",
+        "cf-vertex-f"
+      ],
+      "method": "Fan formula: (number of lines across, base included) × (number of lines through the top corner, sides included, choose 2).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Can a triangle here avoid the top corner?"
+        },
+        {
+          "level": 2,
+          "text": "Count the triangles standing on the base, then those standing on the line across."
+        }
+      ],
+      "commonMistakes": [
+        "10: ignores the line across and counts only the triangles standing on the base.",
+        "4: counts only the smallest triangles."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-009",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            8,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            0,
+            8
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            0,
+            0,
+            8
+          ],
+          [
+            4,
+            0,
+            4,
+            8
+          ],
+          [
+            0,
+            4,
+            8,
+            4
+          ]
+        ],
+        "caption": "A square with its diagonals and midlines",
+        "ariaSummary": "A square with both diagonals and both midlines (the lines joining the midpoints of opposite sides), all four lines meeting at the centre."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "20"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Count size by size. One piece: the 8 small triangles round the centre. Two pieces: on each side of the square, the two small triangles touching it make a triangle with its top at the centre, 4 in all. Four pieces: each diagonal cuts the square into two halves, 4 in all. Total 8 + 4 + 4 = 16.",
+      "solutionSteps": [
+        "One piece: 8 small triangles.",
+        "Two pieces: a side of the square with its top at the centre: 4.",
+        "Four pieces: the halves of the square cut by a diagonal: 4.",
+        "Total: 8 + 4 + 4 = 16.",
+        "Why not the others: 8 counts only the eight smallest triangles; 12 misses the four half-squares cut off by the diagonals; 20 counts each quarter of the square as a triangle too."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-classic-f"
+      ],
+      "method": "Count by size, from the smallest triangle up, and check that no size is skipped.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many smallest triangles are there?"
+        },
+        {
+          "level": 2,
+          "text": "Which bigger triangles have a whole side of the square as their base?"
+        }
+      ],
+      "commonMistakes": [
+        "8: counts only the eight smallest triangles.",
+        "12: misses the four half-squares cut off by the diagonals."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-010",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many squares are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            2,
+            8,
+            2
+          ],
+          [
+            0,
+            4,
+            8,
+            4
+          ],
+          [
+            0,
+            6,
+            8,
+            6
+          ],
+          [
+            0,
+            8,
+            8,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            4,
+            8
+          ],
+          [
+            6,
+            0,
+            6,
+            8
+          ],
+          [
+            8,
+            0,
+            8,
+            8
+          ]
+        ],
+        "caption": "A 4 by 4 grid of squares",
+        "ariaSummary": "A square divided into a 4 by 4 grid of equal small squares by three lines across and three lines down."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "16"
+        },
+        {
+          "id": "b",
+          "text": "29"
+        },
+        {
+          "id": "c",
+          "text": "26"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "By size: 1 by 1: 16; 2 by 2: 3 places across × 3 down = 9; 3 by 3: 2 × 2 = 4; 4 by 4: 1, the whole figure. Total 16 + 9 + 4 + 1 = 30, which is 1² + 2² + 3² + 4².",
+      "solutionSteps": [
+        "1 by 1: 16. 2 by 2: 9.",
+        "3 by 3: 4. 4 by 4: 1.",
+        "Total: 16 + 9 + 4 + 1 = 30.",
+        "Why not the others: 16 counts only the sixteen small squares; 29 misses the whole figure; 26 misses the four 3 by 3 squares."
+      ],
+      "formulaIds": [
+        "cf-grid-sq-f"
+      ],
+      "method": "Squares in an n by n grid: 1² + 2² + … + n² = n(n + 1)(2n + 1)/6; for n = 4, 4 × 5 × 9/6 = 30.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A 3 by 3 square can start in how many places across, and how many down?"
+        },
+        {
+          "level": 2,
+          "text": "Add the squares: 4² + 3² + 2² + 1²."
+        }
+      ],
+      "commonMistakes": [
+        "16: counts only the sixteen small squares.",
+        "29: misses the whole figure."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-011",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many rectangles are there in the figure? (A square is a rectangle too.)",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            2,
+            6,
+            2
+          ],
+          [
+            0,
+            4,
+            6,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            2,
+            4
+          ],
+          [
+            4,
+            0,
+            4,
+            4
+          ],
+          [
+            6,
+            0,
+            6,
+            4
+          ]
+        ],
+        "caption": "A grid of 2 rows and 3 columns",
+        "ariaSummary": "A rectangle divided into a grid of 2 rows and 3 columns of equal small squares."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "18"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "17"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "A rectangle is fixed by its top and bottom sides, 2 of the 3 lines across (3 ways), and its left and right sides, 2 of the 4 lines down (6 ways). Total 3 × 6 = 18.",
+      "solutionSteps": [
+        "Lines across: 3, so C(3, 2) = 3 choices of top and bottom.",
+        "Lines down: 4, so C(4, 2) = 6 choices of left and right.",
+        "Rectangles: 3 × 6 = 18.",
+        "Why not the others: 6 counts only the six small squares; 8 counts only the squares, but every square is a rectangle and so is every other box; 17 misses the whole figure."
+      ],
+      "formulaIds": [
+        "cf-grid-rect-f",
+        "cf-grid-sq-f"
+      ],
+      "method": "Rectangles in an m by n grid: C(m + 1, 2) × C(n + 1, 2).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A rectangle is set by two lines across and two lines down."
+        },
+        {
+          "level": 2,
+          "text": "How many ways can you choose 2 of the 4 upright lines?"
+        }
+      ],
+      "commonMistakes": [
+        "6: counts only the six small squares.",
+        "8: counts only the squares, but every square is a rectangle and so is every other box."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-012",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            12,
+            0,
+            24,
+            12
+          ],
+          [
+            24,
+            12,
+            0,
+            12
+          ],
+          [
+            0,
+            12,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            12,
+            12
+          ],
+          [
+            0,
+            12,
+            18,
+            6
+          ]
+        ],
+        "labels": {
+          "A": [
+            12,
+            0
+          ],
+          "B": [
+            0,
+            12
+          ],
+          "C": [
+            24,
+            12
+          ],
+          "D": [
+            12,
+            12
+          ],
+          "E": [
+            18,
+            6
+          ],
+          "O": [
+            12,
+            8,
+            "nw"
+          ]
+        },
+        "caption": "Triangle ABC with lines AD and BE crossing at O",
+        "ariaSummary": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. D is the midpoint of BC and E the midpoint of AC. Lines AD and BE cross at O."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The lines cut the triangle into four pieces: triangles ABO, BOD and AOE, and the four-sided piece ODCE. One piece: ABO, BOD, AOE (3). Two pieces: ABD, ABE, ADC and BEC (4). Four pieces: ABC (1). Total 3 + 4 + 1 = 8.",
+      "solutionSteps": [
+        "Pieces: ABO, BOD, AOE are triangles; ODCE has four sides.",
+        "One piece: 3. Two pieces: ABD, ABE, ADC, BEC: 4.",
+        "Four pieces: ABC: 1. Total 8.",
+        "Why not the others: 3 counts only the smallest triangles; 6 misses ABE and BEC, the two triangles with BE as a whole side; 7 misses the whole triangle ABC."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-vertex-f"
+      ],
+      "method": "Label every corner and crossing, then list the triangles by the pieces they cover.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Name the four pieces. Which of them are triangles?"
+        },
+        {
+          "level": 2,
+          "text": "Which triangles have the whole of BE, or the whole of AD, as a side?"
+        }
+      ],
+      "commonMistakes": [
+        "3: counts only the smallest triangles.",
+        "6: misses ABE and BEC, the two triangles with BE as a whole side."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-013",
+      "topicId": "counting-figures",
+      "conceptId": "cf-embedded",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Figure (X) is hidden in one of the answer figures. In which one is it embedded, the same way up and the same size (it may not be turned, mirrored or resized)?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "embedded",
+        "target": {
+          "lines": [
+            [
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              0,
+              3
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              3
+            ]
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                3,
+                6
+              ],
+              [
+                0,
+                3,
+                6,
+                3
+              ],
+              [
+                3,
+                3,
+                6,
+                6
+              ],
+              [
+                6,
+                0,
+                3,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                3,
+                6
+              ],
+              [
+                0,
+                3,
+                6,
+                3
+              ],
+              [
+                3,
+                0,
+                0,
+                3
+              ],
+              [
+                6,
+                0,
+                3,
+                3
+              ],
+              [
+                3,
+                3,
+                0,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                0,
+                0,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                3,
+                6
+              ],
+              [
+                0,
+                0,
+                3,
+                3
+              ],
+              [
+                3,
+                3,
+                6,
+                6
+              ]
+            ]
+          }
+        ],
+        "caption": "Figure (X) and answer figures (a) to (d)",
+        "ariaSummary": "Figure (X): a square with one diagonal, from its top-left corner to its bottom-right corner, half as wide as an answer frame. Each answer figure is a square frame. (a): the frame cut into four quarters, the bottom-right quarter with a diagonal from its top left to its bottom right and the top-right quarter with a diagonal the other way. (b): the frame cut into four quarters, three of them with a diagonal from top right to bottom left. (c): the frame with both its diagonals. (d): the frame cut into left and right halves by an upright line, with one diagonal of the frame from the top left to the bottom right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Figure (X) is a small square whose diagonal runs from its top-left corner to its bottom-right corner. In (a) the bottom-right quarter of the frame is that square, with that diagonal, the same size: option (a).",
+      "solutionSteps": [
+        "Figure (X): a square half the frame wide, its diagonal running from top left to bottom right.",
+        "In (a) the bottom-right quarter is exactly that; the quarter above it has its diagonal the other way, which is figure (X) turned.",
+        "Why not the others: (b) has the square, but every diagonal in it runs the other way: the figure turned; (c) has a square with a diagonal twice as big; (d) has the slanting line, but no line closes the small square under it."
+      ],
+      "formulaIds": [
+        "cf-embedded-f",
+        "cf-sc-anchor"
+      ],
+      "method": "Check the direction of each slanting line: a turned or mirrored copy has it the other way.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which way does the diagonal of figure (X) slope?"
+        },
+        {
+          "level": 2,
+          "text": "Look for a quarter of a frame with its diagonal from top left to bottom right."
+        }
+      ],
+      "commonMistakes": [
+        "(b): has the square, but every diagonal in it runs the other way: the figure turned.",
+        "(c): has a square with a diagonal twice as big."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-014",
+      "topicId": "counting-figures",
+      "conceptId": "cf-embedded",
+      "levelId": "counting-figures-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Figure (X) is hidden in one of the answer figures. In which one is it embedded, the same way up and the same size (it may not be turned, mirrored or resized)?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "embedded",
+        "target": {
+          "lines": [
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                2,
+                6
+              ],
+              [
+                2,
+                6,
+                3,
+                4
+              ],
+              [
+                3,
+                4,
+                0,
+                4
+              ],
+              [
+                0,
+                4,
+                0,
+                6
+              ],
+              [
+                3,
+                0,
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                6,
+                4,
+                4,
+                4
+              ],
+              [
+                4,
+                4,
+                3,
+                2
+              ],
+              [
+                3,
+                2,
+                6,
+                2
+              ],
+              [
+                6,
+                2,
+                6,
+                4
+              ],
+              [
+                0,
+                2,
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                6,
+                2
+              ],
+              [
+                2,
+                0,
+                3,
+                2
+              ],
+              [
+                3,
+                2,
+                3,
+                6
+              ],
+              [
+                3,
+                2,
+                6,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "lines": [
+              [
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                6,
+                0,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                0,
+                6
+              ],
+              [
+                0,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                6,
+                3
+              ],
+              [
+                3,
+                0,
+                4.5,
+                3
+              ],
+              [
+                0,
+                3,
+                3,
+                6
+              ]
+            ]
+          }
+        ],
+        "caption": "Figure (X) and answer figures (a) to (d)",
+        "ariaSummary": "Figure (X): a four-sided shape with an upright left side, a top two units long, a bottom three units long, and a right side slanting down and out to the right; an answer frame is six units wide. (a): the same shape mirrored top to bottom in the bottom-left corner of the frame, its long side on top, with an upright line above it. (b): the shape upside down against the right side of the frame, with a line across from the left side. (c): a line across the frame, a third of the way down, and a short slanting line from the top side down to it, with an upright line and a slanting line below. (d): a line across the frame halfway down, a slanting line from the top side to it, and a slanting line from its left end to the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Figure (X) has an upright left side, a short top, a longer bottom and a right side slanting down and outwards. In (c) the top-left corner of the frame, the line across a third of the way down and the short slanting line make exactly that shape, the same size: option (c).",
+      "solutionSteps": [
+        "Figure (X): upright left side, short top, long bottom, right side slanting outwards going down.",
+        "In (c): the frame's top-left corner, the line across and the short slanting line make it, the same size.",
+        "Why not the others: (a) has it mirrored top to bottom: the slanting side leans the other way; (b) has it turned upside down; (d) has the same shape half as big again."
+      ],
+      "formulaIds": [
+        "cf-embedded-f",
+        "cf-sc-anchor"
+      ],
+      "method": "Fix one telling feature, here the side that slants outwards going down, and look for it the same way round.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is the longer side of figure (X) at the top or the bottom?"
+        },
+        {
+          "level": 2,
+          "text": "Look for a short slanting line that runs down from the top side of a frame."
+        }
+      ],
+      "commonMistakes": [
+        "(a): has it mirrored top to bottom: the slanting side leans the other way.",
+        "(b): has it turned upside down."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-015",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            12,
+            1,
+            17.878,
+            19.09
+          ],
+          [
+            21.511,
+            7.91,
+            6.122,
+            19.09
+          ],
+          [
+            17.878,
+            19.09,
+            2.489,
+            7.91
+          ],
+          [
+            6.122,
+            19.09,
+            12,
+            1
+          ],
+          [
+            2.489,
+            7.91,
+            21.511,
+            7.91
+          ],
+          [
+            12,
+            1,
+            21.511,
+            7.91
+          ],
+          [
+            21.511,
+            7.91,
+            17.878,
+            19.09
+          ],
+          [
+            17.878,
+            19.09,
+            6.122,
+            19.09
+          ],
+          [
+            6.122,
+            19.09,
+            2.489,
+            7.91
+          ],
+          [
+            2.489,
+            7.91,
+            12,
+            1
+          ]
+        ],
+        "caption": "A five-pointed star inside a pentagon",
+        "ariaSummary": "A regular pentagon with all five of its diagonals drawn, which form a five-pointed star whose points are the corners of the pentagon."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "35"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "30"
+        },
+        {
+          "id": "d",
+          "text": "20"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Count by size. One piece: the 5 points of the star and the 5 thin triangles between the star and the pentagon (10). Two pieces: each thin triangle with a star point beside it (10). Three pieces: the 5 big triangles of the star itself and the 5 triangles made of two neighbouring pentagon sides and the star line joining their ends (10). Five pieces: each side of the pentagon with the star point opposite it (5). Total 10 + 10 + 10 + 5 = 35.",
+      "solutionSteps": [
+        "One piece: 5 star points + 5 thin triangles = 10. Two pieces: a thin triangle with a star point beside it: 10.",
+        "Three pieces: 5 star triangles + 5 made of two pentagon sides: 10.",
+        "Five pieces: a pentagon side with the opposite star point: 5.",
+        "Total: 10 + 10 + 10 + 5 = 35.",
+        "Why not the others: 10 counts only the star's own ten triangles and forgets the pentagon round it; 30 misses the five largest triangles, each a side of the pentagon with the star point opposite it; 20 stops after triangles of two pieces."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-classic-f"
+      ],
+      "method": "Count by size, and remember the classic results: a star alone has 10 triangles, a star in a pentagon 35.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The star alone has 10 triangles. What does the pentagon add?"
+        },
+        {
+          "level": 2,
+          "text": "Count the triangles with a side of the pentagon as one of their sides."
+        }
+      ],
+      "commonMistakes": [
+        "10: counts only the star's own ten triangles and forgets the pentagon round it.",
+        "30: misses the five largest triangles, each a side of the pentagon with the star point opposite it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-016",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            12,
+            0,
+            24,
+            12
+          ],
+          [
+            24,
+            12,
+            0,
+            12
+          ],
+          [
+            0,
+            12,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            5,
+            12
+          ],
+          [
+            12,
+            0,
+            10,
+            12
+          ],
+          [
+            12,
+            0,
+            14,
+            12
+          ],
+          [
+            12,
+            0,
+            19,
+            12
+          ],
+          [
+            8,
+            4,
+            16,
+            4
+          ],
+          [
+            4,
+            8,
+            20,
+            8
+          ]
+        ],
+        "caption": "A triangle with four lines from its top corner and two lines across",
+        "ariaSummary": "A triangle with its top corner at the top. Four lines run from the top corner to the base, cutting it into five parts, and two lines cross the triangle parallel to the base, a third and two thirds of the way down."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "30"
+        },
+        {
+          "id": "c",
+          "text": "63"
+        },
+        {
+          "id": "d",
+          "text": "45"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The two sides and the four lines from the top make 6 lines through the top corner, so on each line across there are (6 × 5)/2 = 15 triangles with their top at the top corner. The lines across are the two drawn ones and the base: 3 × 15 = 45. Every triangle must use the top corner, since the lines across are parallel.",
+      "solutionSteps": [
+        "Lines through the top corner: 2 sides + 4 = 6, so each line across carries 6 × 5/2 = 15 triangles.",
+        "Lines across: 2 drawn + the base = 3.",
+        "Total: 3 × 15 = 45.",
+        "Why not the others: 15 ignores the two lines across; 30 multiplies by 2, forgetting that the base is itself one of the lines across; 63 treats the two sides as two more lines from the top: (6 × 7)/2 = 21, times 3."
+      ],
+      "formulaIds": [
+        "cf-fan-f",
+        "cf-vertex-f"
+      ],
+      "method": "Fan formula: (m + 1) × (k + 1)(k + 2)/2 with k = 4 lines from the top and m = 2 lines across.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many lines pass through the top corner, the two sides included?"
+        },
+        {
+          "level": 2,
+          "text": "How many lines across can be the bottom side of a triangle? Do not forget the base."
+        }
+      ],
+      "commonMistakes": [
+        "15: ignores the two lines across.",
+        "30: multiplies by 2, forgetting that the base is itself one of the lines across."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-017",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "How many squares are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            8,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            0,
+            8
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            0,
+            0,
+            8
+          ],
+          [
+            4,
+            0,
+            4,
+            8
+          ],
+          [
+            0,
+            4,
+            8,
+            4
+          ],
+          [
+            4,
+            0,
+            8,
+            4
+          ],
+          [
+            8,
+            4,
+            4,
+            8
+          ],
+          [
+            4,
+            8,
+            0,
+            4
+          ],
+          [
+            0,
+            4,
+            4,
+            0
+          ]
+        ],
+        "caption": "A square with its diagonals, midlines and inner diamond",
+        "ariaSummary": "A square with both diagonals, both midlines, and a tilted square (a diamond) joining the midpoints of its four sides."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Upright squares: the 4 quarters and the whole square (5). Tilted squares: the diamond joining the midpoints of the sides (1), and inside it the 4 small tilted squares made by the diagonals (4). Total 5 + 1 + 4 = 10.",
+      "solutionSteps": [
+        "Upright: 4 quarters + the whole square = 5.",
+        "Tilted: the diamond = 1.",
+        "Tilted, inside the diamond: the diagonals cut it into 4 small squares = 4.",
+        "Total: 5 + 1 + 4 = 10.",
+        "Why not the others: 5 counts only the upright squares and misses all the tilted ones; 6 finds the tilted middle square but not the four small tilted squares inside it; 9 misses the whole figure."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-classic-f"
+      ],
+      "method": "Count upright and tilted squares separately, each by size.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A square standing on its corner still counts."
+        },
+        {
+          "level": 2,
+          "text": "The diagonals of the big square pass through the middle of each side of the diamond."
+        }
+      ],
+      "commonMistakes": [
+        "5: counts only the upright squares and misses all the tilted ones.",
+        "6: finds the tilted middle square but not the four small tilted squares inside it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-018",
+      "topicId": "counting-figures",
+      "conceptId": "cf-by-size",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "How many triangles are there in the figure?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            8,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            0,
+            8
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            0,
+            0,
+            8
+          ],
+          [
+            4,
+            0,
+            4,
+            8
+          ],
+          [
+            0,
+            4,
+            8,
+            4
+          ],
+          [
+            4,
+            0,
+            8,
+            4
+          ],
+          [
+            8,
+            4,
+            4,
+            8
+          ],
+          [
+            4,
+            8,
+            0,
+            4
+          ],
+          [
+            0,
+            4,
+            4,
+            0
+          ]
+        ],
+        "caption": "A square with its diagonals, midlines and inner diamond",
+        "ariaSummary": "A square with both diagonals, both midlines, and a tilted square (a diamond) joining the midpoints of its four sides."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "16"
+        },
+        {
+          "id": "b",
+          "text": "32"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "44"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Count by size. One piece: 16, four in each quarter of the square. Two pieces: 16, the halves of each quarter (each quarter has a diagonal of the big square and a side of the diamond, and each cuts it into two triangles). Four pieces: 8, the four triangles with a side of the square as base and their top at the centre, and the four halves of the diamond. Eight pieces: 4, the halves of the square cut off by its diagonals. Total 16 + 16 + 8 + 4 = 44.",
+      "solutionSteps": [
+        "One piece: 4 in each quarter, 16. Two pieces: 4 halves in each quarter, 16.",
+        "Four pieces: 4 on the sides of the square + 4 halves of the diamond = 8.",
+        "Eight pieces: the 4 halves of the square.",
+        "Total: 16 + 16 + 8 + 4 = 44.",
+        "Why not the others: 16 counts only the sixteen smallest triangles; 32 stops after triangles of two pieces; 40 misses the four half-squares cut off by the diagonals."
+      ],
+      "formulaIds": [
+        "cf-size-f",
+        "cf-classic-f"
+      ],
+      "method": "Count one quarter of the figure carefully, multiply by 4, then add the triangles that cross from one quarter into another.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the triangles inside one quarter of the square first."
+        },
+        {
+          "level": 2,
+          "text": "Then look for triangles that spread over two or more quarters."
+        }
+      ],
+      "commonMistakes": [
+        "16: counts only the sixteen smallest triangles.",
+        "32: stops after triangles of two pieces."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-019",
+      "topicId": "counting-figures",
+      "conceptId": "cf-formulas",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "How many rectangles are there in the figure? (A square is a rectangle too.)",
+      "figure": {
+        "type": "linefigure",
+        "layout": "count",
+        "lines": [
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            2,
+            8,
+            2
+          ],
+          [
+            0,
+            4,
+            8,
+            4
+          ],
+          [
+            0,
+            6,
+            8,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            2,
+            0,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            4,
+            6
+          ],
+          [
+            6,
+            0,
+            6,
+            6
+          ],
+          [
+            8,
+            0,
+            8,
+            6
+          ]
+        ],
+        "caption": "A grid of 3 rows and 4 columns",
+        "ariaSummary": "A rectangle divided into a grid of 3 rows and 4 columns of equal small squares."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "18"
+        },
+        {
+          "id": "c",
+          "text": "60"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "A rectangle is fixed by 2 of the 4 lines across, C(4, 2) = 6 ways, and 2 of the 5 lines down, C(5, 2) = 10 ways. Total 6 × 10 = 60.",
+      "solutionSteps": [
+        "Lines across: 3 rows need 4 lines; C(4, 2) = 6.",
+        "Lines down: 4 columns need 5 lines; C(5, 2) = 10.",
+        "Rectangles: 6 × 10 = 60.",
+        "Why not the others: 20 counts only the squares; 18 chooses 2 of the 3 rows and 2 of the 4 columns of boxes, not 2 of the 4 and 5 lines; 12 counts only the twelve small squares."
+      ],
+      "formulaIds": [
+        "cf-grid-rect-f",
+        "cf-grid-sq-f"
+      ],
+      "method": "Rectangles in an m by n grid: C(m + 1, 2) × C(n + 1, 2) = 6 × 10 = 60.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many lines across and how many lines down does the grid have?"
+        },
+        {
+          "level": 2,
+          "text": "Choose two of each: C(4, 2) × C(5, 2)."
+        }
+      ],
+      "commonMistakes": [
+        "20: counts only the squares.",
+        "18: chooses 2 of the 3 rows and 2 of the 4 columns of boxes, not 2 of the 4 and 5 lines."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-020",
+      "topicId": "counting-figures",
+      "conceptId": "cf-embedded",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Figure (X) is hidden in one of the answer figures. In which one is it embedded, the same way up and the same size (it may not be turned, mirrored or resized)?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "embedded",
+        "target": {
+          "lines": [
+            [
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                4
+              ],
+              [
+                4,
+                0,
+                4,
+                8
+              ],
+              [
+                8,
+                4,
+                4,
+                4
+              ],
+              [
+                8,
+                4,
+                8,
+                6
+              ],
+              [
+                8,
+                6,
+                4,
+                4
+              ],
+              [
+                6,
+                4,
+                6,
+                5
+              ],
+              [
+                0,
+                0,
+                4,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                4
+              ],
+              [
+                4,
+                0,
+                4,
+                8
+              ],
+              [
+                0,
+                2,
+                4,
+                0
+              ],
+              [
+                2,
+                0,
+                2,
+                1
+              ],
+              [
+                4,
+                6,
+                8,
+                4
+              ],
+              [
+                4,
+                4,
+                8,
+                8
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                4
+              ],
+              [
+                4,
+                0,
+                4,
+                8
+              ],
+              [
+                4,
+                6,
+                8,
+                4
+              ],
+              [
+                0,
+                2,
+                4,
+                0
+              ],
+              [
+                6,
+                4,
+                8,
+                8
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                4
+              ],
+              [
+                4,
+                0,
+                4,
+                8
+              ],
+              [
+                8,
+                2,
+                4,
+                2
+              ],
+              [
+                8,
+                2,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                4,
+                2
+              ],
+              [
+                6,
+                2,
+                6,
+                1
+              ],
+              [
+                0,
+                4,
+                4,
+                8
+              ]
+            ]
+          }
+        ],
+        "caption": "Figure (X) and answer figures (a) to (d)",
+        "ariaSummary": "Figure (X): a right-angled triangle with its right angle at the top left, a top side twice as long as its left side, and a slanting side rising from its bottom corner to its right corner; a short upright line runs from the middle of the top side down to the slanting side. Each answer figure is a square frame cut into quarters by an upright line and a line across. (a): in the bottom-right quarter, the mirror image, with its slanting side rising to the left, and a slanting line across the top-left quarter. (b): in the top-left quarter, a slanting line from the left side up to the centre of the top side with a short upright line from the top down to it; in the right half, two more slanting lines. (c): in the top-left quarter, the same slanting line but no short upright line; two more slanting lines in the right half. (d): in the top-right quarter, the triangle upside down, and a slanting line across the bottom-left quarter."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Figure (X) is a right-angled triangle, right angle at the top left, with a short upright line from the middle of its top side down to its slanting side. In (b), the top-left quarter has the frame's top and left sides, the slanting line and the short upright line: all of figure (X), the same size and the same way up: option (b).",
+      "solutionSteps": [
+        "Figure (X): right angle at the top left, slanting side rising to the right, and a short upright line inside.",
+        "In (b), the top-left quarter has every one of its lines, the same size.",
+        "Why not the others: (a) hides its mirror image: the long side slopes down to the left; (c) has the slanting triangle but not the short line inside it; (d) hides it turned upside down."
+      ],
+      "formulaIds": [
+        "cf-embedded-f",
+        "cf-sc-anchor"
+      ],
+      "method": "Check every line of figure (X), the small ones too: a copy without its short line is not the figure.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which way does the slanting side of figure (X) rise?"
+        },
+        {
+          "level": 2,
+          "text": "Does the triangle you found also have the short upright line inside it?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): hides its mirror image: the long side slopes down to the left.",
+        "(c): has the slanting triangle but not the short line inside it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-figures-q-021",
+      "topicId": "counting-figures",
+      "conceptId": "cf-embedded",
+      "levelId": "counting-figures-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Figure (X) is hidden in one of the answer figures. In which one is it embedded, the same way up and the same size (it may not be turned, mirrored or resized)?",
+      "figure": {
+        "type": "linefigure",
+        "layout": "embedded",
+        "target": {
+          "lines": [
+            [
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              4,
+              2
+            ],
+            [
+              4,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              4,
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                4
+              ],
+              [
+                6,
+                6,
+                2,
+                6
+              ],
+              [
+                2,
+                6,
+                2,
+                4
+              ],
+              [
+                2,
+                4,
+                6,
+                4
+              ],
+              [
+                6,
+                4,
+                6,
+                6
+              ],
+              [
+                6,
+                6,
+                4,
+                4
+              ],
+              [
+                2,
+                6,
+                4,
+                4
+              ],
+              [
+                4,
+                0,
+                4,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                8,
+                3
+              ],
+              [
+                1,
+                3,
+                7,
+                3
+              ],
+              [
+                7,
+                3,
+                7,
+                6
+              ],
+              [
+                7,
+                6,
+                1,
+                6
+              ],
+              [
+                1,
+                6,
+                1,
+                3
+              ],
+              [
+                1,
+                3,
+                4,
+                6
+              ],
+              [
+                7,
+                3,
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                8,
+                2
+              ],
+              [
+                4,
+                0,
+                4,
+                8
+              ],
+              [
+                7,
+                2,
+                7,
+                6
+              ],
+              [
+                7,
+                6,
+                5,
+                6
+              ],
+              [
+                5,
+                6,
+                5,
+                2
+              ],
+              [
+                5,
+                2,
+                7,
+                2
+              ],
+              [
+                7,
+                2,
+                5,
+                4
+              ],
+              [
+                7,
+                6,
+                5,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "lines": [
+              [
+                0,
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                0,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                4
+              ],
+              [
+                0,
+                6,
+                8,
+                6
+              ],
+              [
+                2,
+                4,
+                2,
+                8
+              ],
+              [
+                6,
+                4,
+                6,
+                6
+              ],
+              [
+                2,
+                4,
+                4,
+                6
+              ],
+              [
+                6,
+                4,
+                4,
+                6
+              ],
+              [
+                4,
+                0,
+                4,
+                4
+              ]
+            ]
+          }
+        ],
+        "caption": "Figure (X) and answer figures (a) to (d)",
+        "ariaSummary": "Figure (X): an envelope, a rectangle twice as wide as it is tall, with lines from its two top corners meeting at the middle of its bottom side. Each answer figure is a square frame with lines inside. (a): an upside-down envelope, its lines meeting at the middle of its top side, with an upright line above it. (b): a larger envelope, half as big again. (c): an envelope standing on its end, twice as tall as it is wide, its lines meeting at the middle of its left side. (d): two lines across the lower half of the frame, two upright lines joining them, and two slanting lines from their upper corners meeting in the middle of the lower line, with an upright line above."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Figure (X) is a rectangle twice as wide as it is tall, with lines from its top corners meeting at the middle of its bottom side. In (d) the two lines across, the two short upright lines and the two slanting lines make exactly that envelope, the same size and the same way up: option (d).",
+      "solutionSteps": [
+        "Figure (X): a wide rectangle with a V from its top corners down to the middle of its bottom.",
+        "In (d): the two lines across, two upright lines and the V make it, the same size.",
+        "Why not the others: (a) has the envelope upside down: its point is at the top; (b) has an envelope half as big again; (c) has the envelope turned a quarter turn, standing on its end."
+      ],
+      "formulaIds": [
+        "cf-embedded-f",
+        "cf-sc-anchor"
+      ],
+      "method": "Check the shape's proportions and where its lines meet: a turned copy stands on its end; an upside-down one has its V pointing up.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where do the two slanting lines of figure (X) meet: top, bottom or side?"
+        },
+        {
+          "level": 2,
+          "text": "Compare the width of each envelope with figure (X)."
+        }
+      ],
+      "commonMistakes": [
+        "(a): has the envelope upside down: its point is at the top.",
+        "(b): has an envelope half as big again."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

@@ -23,6 +23,8 @@
  *   figurerow     a figure series stepped through, the next figure marked
  *   figuregrid    a figure matrix with a hidden cell and its candidates, each marked
  *                 right or wrong (both reasoningPlotsFigures.js)
+ *   linecount     a line figure with the triangle, square or rectangle being counted
+ *                 filled in (reasoningPlotsLineFigures.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -37,10 +39,11 @@ import { statementPlots } from './reasoningPlotsStatements.js';
 import { selectionPlots } from './reasoningPlotsSelections.js';
 import { classesPlots } from './reasoningPlotsClasses.js';
 import { figurePlots } from './reasoningPlotsFigures.js';
+import { lineFigurePlots } from './reasoningPlotsLineFigures.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...lineFigurePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'linecount'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
