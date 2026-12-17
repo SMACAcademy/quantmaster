@@ -834,6 +834,14 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // networksFlows.js
+  {
+    id: 'network-flow-lab',
+    topicId: 'networks-flows',
+    title: 'Pipes and roads: bottlenecks and detours',
+    summary: 'Widen or shut pipes and watch the maximum flow and its bottleneck cut move; close a road and watch the quickest route find a detour.',
+    taskIds: ['thirty', 'spare', 'detour']
   }
 ];
 

@@ -95,6 +95,7 @@ import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
 import { threeStatementTemplates } from './templates/threeStatementDS.js';
 import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
+import { NETWORK_SETS, networkFlowTemplates } from './templates/networksFlows.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -199,11 +200,13 @@ const TEMPLATES = [
   // Bank mains: three-statement data sufficiency (reasoning and quant).
   ...threeStatementTemplates,
   // New-pattern coding: sentence codes and conditional letter tables (a set included).
-  ...newPatternCodingTemplates
+  ...newPatternCodingTemplates,
+  // Networks and flow puzzles (a road set and a pipeline set included).
+  ...networkFlowTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
