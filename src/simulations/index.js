@@ -47,6 +47,7 @@ import { truthSims } from './truthConnectives.js';
 import { quartilesPercentilesSims } from './quartilesPercentiles.js';
 import { binomialTheoremSims } from './binomialTheorem.js';
 import { networkFlowSims } from './networksFlows.js';
+import { expectationBayesSims } from './expectationBayes.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -151,7 +152,9 @@ export const SIMULATIONS = [
   // The binomial theorem on Pascal's triangle (binomialTheorem.js).
   ...binomialTheoremSims,
   // Networks and flow puzzles (networksFlows.js).
-  ...networkFlowSims
+  ...networkFlowSims,
+  // A probability tree grown stage by stage, then reversed by Bayes (expectationBayes.js).
+  ...expectationBayesSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

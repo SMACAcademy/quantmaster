@@ -41,6 +41,8 @@
  *                 ringed (binomialPlots.js, for the binomial-theorem topic)
  *   network       a pipeline or road map, each link "flow/capacity" or its time, with the
  *                 bottleneck cut, full pipes and quickest route marked (reasoningPlotsNetworks.js)
+ *   probtree      a probability tree growing stage by stage, and its Bayes reversal
+ *                 (probTreeFigure.js, for the expectation-bayes topic)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -63,10 +65,11 @@ import { truthPlots } from './reasoningPlotsTruth.js';
 import { statsPlots } from './statsPlots.js';
 import { binomialPlots } from './binomialPlots.js';
 import { networkPlots } from './reasoningPlotsNetworks.js';
+import { probTreePlots } from './probTreeFigure.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...binomialPlots, ...networkPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...binomialPlots, ...networkPlots, ...probTreePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'pascalrows', 'network'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'pascalrows', 'network', 'probtree'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

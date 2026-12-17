@@ -850,6 +850,14 @@ export const SIMULATION_META = [
     title: 'Pipes and roads: bottlenecks and detours',
     summary: 'Widen or shut pipes and watch the maximum flow and its bottleneck cut move; close a road and watch the quickest route find a detour.',
     taskIds: ['thirty', 'spare', 'detour']
+  },
+  // expectationBayes.js
+  {
+    id: 'bayes-tree',
+    topicId: 'expectation-bayes',
+    title: 'Grow a probability tree, then reverse it',
+    summary: 'Pick a story (a screening test, two machines or a witness), set the chances, and grow the tree a stage at a time: branches, path products, then the reversed tree that is Bayes\' theorem.',
+    taskIds: ['rare-positive', 'even-split', 'half-sure']
   }
 ];
 

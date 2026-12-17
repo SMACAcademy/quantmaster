@@ -186,9 +186,12 @@ function lessonBlock(block) {
       block.body ? el('p', { style: { marginTop: '10px' }, text: block.body }) : null
     ]);
   }
+  // A text block may point to another topic the lesson builds on (`topicLink`: its id).
+  const linked = block.topicLink ? topicRepository.getById(block.topicLink) : null;
   return el('div.lesson__block', {}, [
     block.title ? el('h3', { text: block.title }) : null,
-    el('p', { text: block.body })
+    el('p', { text: block.body }),
+    linked ? el('div', { style: { marginTop: '12px' } }, [linkButton(`Open ${linked.name}`, `/topics/${linked.id}`, { variant: 'soft', size: 'sm', iconAfter: 'arrowRight' })]) : null
   ]);
 }
 

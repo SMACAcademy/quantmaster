@@ -24,6 +24,8 @@
  * triangle with entries highlighted or hidden (components/pascalFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  * shaded bell curve (components/statsFigure.js); `type: 'network'` draws nodes
  * joined by one-way links with their capacities or costs (components/networkFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * shaded bell curve (components/statsFigure.js); `type: 'probtree'` draws a
+ * probability tree (components/probTreeFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -53,6 +55,7 @@ import { renderLineFigure } from './lineFigure.js';
 import { renderBoxplot, renderScatter, renderNormal } from './statsFigure.js';
 import { renderPascal } from './pascalFigure.js';
 import { renderNetwork } from './networkFigure.js';
+import { renderProbTree } from './probTreeFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -363,6 +366,7 @@ export function figureWidget(figure) {
     figure.type === 'normal' ? renderNormal(figure) :
     figure.type === 'pascal' ? renderPascal(figure) :
     figure.type === 'network' ? renderNetwork(figure) :
+    figure.type === 'probtree' ? renderProbTree(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

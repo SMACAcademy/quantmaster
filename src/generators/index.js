@@ -91,6 +91,7 @@ import { countingFiguresTemplates } from './templates/countingFigures.js';
 import { truthConnectiveTemplates } from './templates/truthConnectives.js';
 import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.js';
 import { binomialTheoremTemplates } from './templates/binomialTheorem.js';
+import { expectationBayesTemplates } from './templates/expectationBayes.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -206,6 +207,8 @@ const TEMPLATES = [
   ...newPatternCodingTemplates,
   // Networks and flow puzzles (a road set and a pipeline set included).
   ...networkFlowTemplates
+  // Conditional probability, Bayes and expected value.
+  ...expectationBayesTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
