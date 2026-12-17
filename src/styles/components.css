@@ -6693,3 +6693,121 @@ button.mock-dot {
 .stat-sim .stat-q-label {
   font-size: 14px;
 }
+/* ------------------------------ eligibility checker (reasoningPlotsEligibility.js) ------------------------------ */
+.elig-fig {
+  display: grid;
+  gap: var(--sp-3);
+}
+.elig-block {
+  display: grid;
+  gap: var(--sp-1);
+}
+.elig-block__title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.elig-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-1);
+}
+.elig-row {
+  display: grid;
+  grid-template-columns: 1.6em 2.2em 1fr auto;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--success);
+  background: var(--success-soft);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.elig-row.is-not {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.elig-row.is-unknown {
+  border-left-color: var(--warning);
+  background: var(--warning-soft);
+}
+.elig-row__mark {
+  font-weight: 700;
+  text-align: center;
+  color: var(--success);
+}
+.elig-row.is-not .elig-row__mark {
+  color: var(--danger);
+}
+.elig-row.is-unknown .elig-row__mark {
+  color: var(--fg);
+}
+.elig-row__label {
+  font-family: var(--font-math);
+  color: var(--fg-muted);
+}
+.elig-row__text {
+  color: var(--fg);
+}
+.elig-row__state {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.elig-exception {
+  display: grid;
+  gap: 2px;
+  opacity: 0.6;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.elig-exception.is-used {
+  opacity: 1;
+}
+.elig-exception__note {
+  padding-left: calc(1.6em + 2.2em + 2 * var(--sp-2) + 3px + var(--sp-2));
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.elig-exception.is-used .elig-exception__note {
+  color: var(--fg);
+  font-weight: 600;
+}
+.elig-outcomes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--sp-1);
+  counter-reset: elig;
+}
+.elig-outcome {
+  counter-increment: elig;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  background: var(--bg-sunken);
+}
+.elig-outcome::before {
+  content: '(' counter(elig) ') ';
+  font-family: var(--font-math);
+}
+.elig-outcome.is-chosen {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-weight: 700;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.elig-message {
+  margin: 0;
+  color: var(--fg-muted);
+}

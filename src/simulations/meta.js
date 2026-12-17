@@ -834,6 +834,14 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // eligibility.js
+  {
+    id: 'eligibility-checker',
+    topicId: 'eligibility-tests',
+    title: 'Tick the conditions, see the decision',
+    summary: 'A Probationary Officer notice with five conditions and two exceptions. Mark each condition met, not met or not given for a candidate, and each exception too, and see which of the five courses of action follows, and why.',
+    taskIds: ['refer-gm', 'two-failures', 'missing-decided']
   }
 ];
 

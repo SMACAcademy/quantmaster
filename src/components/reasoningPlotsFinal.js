@@ -37,6 +37,9 @@
  *                 or the truth table of if-then and its relatives (reasoningPlotsTruth.js)
  *   boxdots       a dot plot with its box plot, quartiles, fences and outliers
  *                 (statsPlots.js, for the quartiles-percentiles topic)
+ *   eligibility   a candidate's conditions ticked met, not met or not given, the
+ *                 exceptions, and the course of action that follows
+ *                 (reasoningPlotsEligibility.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -57,10 +60,11 @@ import { imagePlots } from './reasoningPlotsImages.js';
 import { lineFigurePlots } from './reasoningPlotsLineFigures.js';
 import { truthPlots } from './reasoningPlotsTruth.js';
 import { statsPlots } from './statsPlots.js';
+import { eligibilityPlots } from './reasoningPlotsEligibility.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots, ...statsPlots, ...eligibilityPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth', 'boxdots', 'eligibility'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
