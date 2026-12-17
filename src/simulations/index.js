@@ -44,6 +44,7 @@ import { alphaDigitSims } from './alphaDigits.js';
 import { figureImagesSims } from './figureImages.js';
 import { countingFiguresSims } from './countingFigures.js';
 import { truthSims } from './truthConnectives.js';
+import { quartilesPercentilesSims } from './quartilesPercentiles.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -142,7 +143,9 @@ export const SIMULATIONS = [
   // Counting figures and embedded figures (countingFigures.js).
   ...countingFiguresSims,
   // Truth-tellers, liars and logical connectives (truthConnectives.js).
-  ...truthSims
+  ...truthSims,
+  // Quartiles, percentiles, box plots and the normal curve (quartilesPercentiles.js).
+  ...quartilesPercentilesSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

@@ -826,6 +826,14 @@ export const SIMULATION_META = [
     title: 'Who is lying? A world explorer',
     summary: 'Set each speaker to truth-teller or liar, or choose a culprit, and watch every statement that its speaker could not have made turn red, until one consistent world is left. Then switch to "if P, then Q" and see which rows make it, its converse, inverse and contrapositive true.',
     taskIds: ['one-world', 'pen', 'converse-fails']
+  },
+  // quartilesPercentiles.js
+  {
+    id: 'box-plot-builder',
+    topicId: 'quartiles-percentiles',
+    title: 'Build a box plot, then shade the bell curve',
+    summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
+    taskIds: ['outlier', 'same-median', 'top-tail']
   }
 ];
 

@@ -89,6 +89,7 @@ import { ALPHA_DIGIT_SETS, alphaDigitTemplates } from './templates/alphaDigits.j
 import { figureImagesTemplates } from './templates/figureImages.js';
 import { countingFiguresTemplates } from './templates/countingFigures.js';
 import { truthConnectiveTemplates } from './templates/truthConnectives.js';
+import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -185,6 +186,8 @@ const TEMPLATES = [
   ...countingFiguresTemplates,
   // Truth-tellers, liars and logical connectives.
   ...truthConnectiveTemplates,
+  // Quartiles, percentiles, box plots, the normal curve and scatter plots.
+  ...quartilesPercentilesTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
