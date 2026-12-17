@@ -43,6 +43,7 @@ import { numberFigureSims } from './numberFigures.js';
 import { alphaDigitSims } from './alphaDigits.js';
 import { figureImagesSims } from './figureImages.js';
 import { countingFiguresSims } from './countingFigures.js';
+import { truthSims } from './truthConnectives.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -139,7 +140,9 @@ export const SIMULATIONS = [
   // Mirror and water images of figures, paper cutting and punching (figureImages.js).
   ...figureImagesSims,
   // Counting figures and embedded figures (countingFigures.js).
-  ...countingFiguresSims
+  ...countingFiguresSims,
+  // Truth-tellers, liars and logical connectives (truthConnectives.js).
+  ...truthSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

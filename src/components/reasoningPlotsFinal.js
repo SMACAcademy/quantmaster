@@ -33,6 +33,8 @@
  *                 (both reasoningPlotsImages.js)
  *   linecount     a line figure with the triangle, square or rectangle being counted
  *                 filled in (reasoningPlotsLineFigures.js)
+ *   truth         speakers' statements marked fitting or contradictory in a chosen world,
+ *                 or the truth table of if-then and its relatives (reasoningPlotsTruth.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -51,10 +53,11 @@ import { numberFigurePlots } from './reasoningPlotsNumberFigures.js';
 import { alphaDigitPlots } from './reasoningPlotsAlphaDigits.js';
 import { imagePlots } from './reasoningPlotsImages.js';
 import { lineFigurePlots } from './reasoningPlotsLineFigures.js';
+import { truthPlots } from './reasoningPlotsTruth.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...numberFigurePlots, ...alphaDigitPlots, ...imagePlots, ...lineFigurePlots, ...truthPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'numberfig', 'digitrows', 'alpharuler', 'punchsteps', 'mirrorview', 'linecount', 'truth'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];
