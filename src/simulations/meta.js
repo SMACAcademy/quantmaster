@@ -834,6 +834,14 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // binomialTheorem.js
+  {
+    id: 'binomial-builder',
+    topicId: 'binomial-theorem',
+    title: 'Build (ax + b)ⁿ on Pascal’s triangle',
+    summary: 'Set a, b and n, then slide r to pick the general term Tᵣ₊₁. Its coefficient ⁿCᵣ lights up in Pascal’s triangle, with the two entries above that add to it, and the readouts work out the term, the middle term and the sum of the coefficients.',
+    taskIds: ['middle-eight', 'x-squared', 'sum-243']
   }
 ];
 

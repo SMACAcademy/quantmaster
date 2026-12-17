@@ -94,7 +94,7 @@ export const MOCK_PATTERNS = [
     // About a third of the paper is the hard tier (two or more ideas, 2 to 3 minutes each), so the 40 minutes are a race.
     blueprint: [
       { label: 'Arithmetic', topics: [...ARITHMETIC, 'quartiles-percentiles'], count: 8, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 3 } },
-      { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
+      { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression', 'binomial-theorem'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
       { label: 'Geometry and mensuration', topics: ['triangles', 'circles', 'coordinate-geometry', 'mensuration-2d', 'mensuration-3d'], count: 4, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
       { label: 'Number system', topics: ['number-system', 'factors-multiples', 'hcf-lcm', 'remainders', 'factorials', 'integer-solutions'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
       { label: 'Modern maths', topics: ['permutations', 'combinations', 'probability', 'set-theory'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } }
@@ -404,8 +404,8 @@ export const MOCK_PATTERNS = [
     lockedSections: true,
     marks: { correct: 4, wrong: -1, typedNoNegative: true },
     blueprint: [
-      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
-      { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
+      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'binomial-theorem'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
+      { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d', 'binomial-theorem'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
     ]
   },
   {
