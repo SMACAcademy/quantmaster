@@ -194,6 +194,25 @@
         "shortcut"
       ],
       "difficulty": "easy"
+    },
+    {
+      "id": "rds-three-f",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-choices",
+      "kind": "formula",
+      "title": "Three statements: singles, pairs, then all three",
+      "prompt": "A question has three statements I, II and III. In what order do you test them, and what does an option name?",
+      "formula": "1. Test I, II and III alone.\n2. Test the pairs I+II, I+III, II+III, starting afresh each time.\n3. Test all three only if no pair works.\nThe answer names the SMALLEST sets that answer the question.",
+      "variables": [],
+      "explanation": "Seven sets can be tested: three singles, three pairs and all three. A pair that contains a sufficient single is never \"needed\". \"Only I and II\" means I and II together work and nothing smaller, or any other pair, does. \"Any two\" means every pair works but no single statement does.",
+      "example": "II alone fixes the answer and no other single does, while I and III together also fix it: \"Either II alone or I and III together\".",
+      "commonMistake": "Stopping at the first pair that works without testing the other two pairs.",
+      "applicationPrompt": "I alone fails, II alone fails, III alone fails; I+II works, I+III works, II+III works. Which option?",
+      "tags": [
+        "core",
+        "three-statements"
+      ],
+      "difficulty": "medium"
     }
   ],
   "levels": [
@@ -253,6 +272,21 @@
           {
             "type": "check",
             "questionId": "reasoning-data-sufficiency-q-007"
+          },
+          {
+            "type": "text",
+            "title": "Bank mains: three statements",
+            "body": "SBI PO, IBPS PO and RBI papers often give three statements, I, II and III, and options such as \"Only I and II together are sufficient\", \"Any two of the three are sufficient\" or \"Even all three together are not sufficient\". The idea of \"sufficient\" is the same: every case left must give one answer."
+          },
+          {
+            "type": "formula",
+            "title": "Singles, pairs, then all three",
+            "body": "Test I, II, III alone.\nThen I+II, I+III, II+III.\nThen all three.",
+            "caption": "The option names the smallest sets that answer the question."
+          },
+          {
+            "type": "check",
+            "questionId": "reasoning-data-sufficiency-q-022"
           }
         ]
       },
@@ -286,7 +320,8 @@
         "rds-sc-definite-no",
         "rds-sc-cases",
         "rds-sc-chain",
-        "rds-sc-gender"
+        "rds-sc-gender",
+        "rds-three-f"
       ],
       "passCriteria": {
         "minimumRecalled": 3
@@ -319,7 +354,11 @@
         "reasoning-data-sufficiency-q-004",
         "reasoning-data-sufficiency-q-005",
         "reasoning-data-sufficiency-q-006",
-        "reasoning-data-sufficiency-q-007"
+        "reasoning-data-sufficiency-q-007",
+        "reasoning-data-sufficiency-q-022",
+        "reasoning-data-sufficiency-q-023",
+        "reasoning-data-sufficiency-q-024",
+        "reasoning-data-sufficiency-q-025"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -353,7 +392,11 @@
         "reasoning-data-sufficiency-q-011",
         "reasoning-data-sufficiency-q-012",
         "reasoning-data-sufficiency-q-013",
-        "reasoning-data-sufficiency-q-014"
+        "reasoning-data-sufficiency-q-014",
+        "reasoning-data-sufficiency-q-026",
+        "reasoning-data-sufficiency-q-027",
+        "reasoning-data-sufficiency-q-028",
+        "reasoning-data-sufficiency-q-029"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -387,7 +430,11 @@
         "reasoning-data-sufficiency-q-018",
         "reasoning-data-sufficiency-q-019",
         "reasoning-data-sufficiency-q-020",
-        "reasoning-data-sufficiency-q-021"
+        "reasoning-data-sufficiency-q-021",
+        "reasoning-data-sufficiency-q-030",
+        "reasoning-data-sufficiency-q-031",
+        "reasoning-data-sufficiency-q-032",
+        "reasoning-data-sufficiency-q-033"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -1769,6 +1816,843 @@
       ],
       "tags": [],
       "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-022",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-arrangements",
+      "levelId": "reasoning-data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Five people, Anil, Bela, Chirag, Dhruv and Ekta, live on the 5 floors of a building, one on each floor. The bottom floor is the first floor and the top floor is the fifth. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "Who lives on the top floor?\nI. Ekta lives two floors above Chirag.\nII. Chirag lives on the third floor.\nIII. Bela lives on the bottom floor.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Singles: I allows Chirag on floor 1, 2 or 3 with Ekta two floors higher, so the top floor could be anyone. II and III each place one person only. Pairs: I and II put Chirag on 3 and Ekta on 5, so Ekta is on top: sufficient. I and III: Chirag on 2 or 3, so Ekta on 4 or 5, and with Ekta on 4 the top floor is Anil or Dhruv: not sufficient. II and III fix floors 1 and 3 only: not sufficient. The only smallest sufficient set is I and II.",
+      "solutionSteps": [
+        "I alone, II alone, III alone: the top floor is still open.",
+        "I + II: Chirag 3, Ekta 5. Sufficient. I + III: Ekta on 4 or 5. Not sufficient. II + III: not sufficient.",
+        "Answer: only I and II together."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-arrangements-f"
+      ],
+      "method": "Test each statement alone, then each pair, starting afresh each time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "With only I, where can Chirag be, and where is Ekta then?"
+        },
+        {
+          "level": 2,
+          "text": "Which other statement fixes Chirag’s floor?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing I and III: with Bela on the bottom floor Chirag can still be on floor 2, putting Ekta on floor 4.",
+        "Choosing \"all three\": III adds nothing once I and II are known."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-023",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-ranking",
+      "levelId": "reasoning-data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Five students, Farah, Gautam, Hema, Irfan and Jaya, scored different marks in a test. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "Who scored the highest marks?\nI. Farah scored more than Gautam and more than Hema.\nII. Only Jaya scored more than Irfan.\nIII. Hema scored the lowest marks.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only III alone is sufficient"
+        },
+        {
+          "id": "d",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "II alone: if only Jaya scored more than Irfan, Irfan is second and Jaya is first. Sufficient on its own. I alone: Farah beats Gautam and Hema, but Irfan or Jaya may beat Farah, so the top scorer is Farah, Irfan or Jaya. III alone says nothing about the top. I and III together still leave Farah, Irfan or Jaya. So II alone is sufficient and nothing else is needed.",
+      "solutionSteps": [
+        "II: Irfan second, Jaya first. Sufficient alone.",
+        "I: Farah, Irfan or Jaya can be top. III: says nothing about the top. I + III: still Farah, Irfan or Jaya.",
+        "Answer: only II alone."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-ranking-f"
+      ],
+      "method": "\"Only X scored more than Y\" puts Y second and X first.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If exactly one person is ahead of Irfan, what is Irfan’s rank?"
+        },
+        {
+          "level": 2,
+          "text": "With I alone, could Jaya have more marks than Farah?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"any two\": I and III together leave three possible toppers.",
+        "Reading I as making Farah the topper: Irfan and Jaya are not compared with her."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-024",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-directions",
+      "levelId": "reasoning-data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Village Q lies due north, south, east or west of village P, and village R lies due north, south, east or west of village Q. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "In which direction is village R from village P?\nI. Village Q is 4 km from village P.\nII. Village R is 4 km to the east of village Q.\nIII. Village Q is to the north of village P.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Singles: none fixes both legs. I and II: Q is 4 km from P in an unknown direction and R is 4 km east of Q, so R is north-east, south-east or east of P, or even at P itself (if Q is west of P): not sufficient. I and III: Q is 4 km north of P, but R’s position from Q is unknown: not sufficient. II and III: Q is north of P (any distance) and R is east of Q, so R is north-east of P: sufficient. Only II and III together.",
+      "solutionSteps": [
+        "I + II: Q’s direction open, so R is NE, SE, E or at P. Not sufficient.",
+        "I + III: R’s direction from Q open. Not sufficient. II + III: north, then east: north-east. Sufficient.",
+        "Answer: only II and III together."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-directions-f"
+      ],
+      "method": "The direction needs the direction of both legs; the distances matter only for the exact angle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which statements tell you the direction of each leg, P to Q and Q to R?"
+        },
+        {
+          "level": 2,
+          "text": "Does the distance P to Q change \"north-east\" into anything else?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing I and II: the 4 km distances do not say which way Q is from P.",
+        "Choosing all three: the distance in I is not needed for the direction."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-025",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-choices",
+      "levelId": "reasoning-data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Kavya and her brother Ravi each visited a museum on one day of the same week, which runs from Monday to Sunday. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "On which day did Kavya visit the museum?\nI. Kavya visited the museum after Wednesday.\nII. Kavya did not visit it on a Saturday or a Sunday.\nIII. Ravi visited the museum on Wednesday or Thursday, exactly one day before Kavya.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "I leaves Thursday to Sunday; II leaves Monday to Friday; III leaves Thursday or Friday. Every pair, and all three together, still leave both Thursday and Friday. Even all three statements are not sufficient.",
+      "solutionSteps": [
+        "I: Thu, Fri, Sat, Sun. II: Mon to Fri. III: Thu or Fri.",
+        "Any pair: Thu or Fri.",
+        "All three: Thu or Fri. Not sufficient."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-choices-f"
+      ],
+      "method": "Write the days each statement allows and intersect them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the days III allows for Kavya."
+        },
+        {
+          "level": 2,
+          "text": "Does I or II remove Thursday or Friday?"
+        }
+      ],
+      "commonMistakes": [
+        "Assuming three statements must be enough between them.",
+        "Choosing \"any two\": every pair leaves Thursday and Friday."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-026",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-arrangements",
+      "levelId": "reasoning-data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Five friends, Ojas, Pari, Qadir, Rhea and Sahil, sit in a row facing north. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "Who sits exactly in the middle of the row?\nI. Pari is an immediate neighbour of Rhea. Qadir sits at the extreme left end of the row.\nII. Pari sits second to the right of Qadir. Ojas is not an immediate neighbour of Sahil.\nIII. Ojas is an immediate neighbour of Pari. Pari sits second to the left of Sahil.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Singles: each leaves several people who could be in the middle (I alone: Pari, Rhea, Ojas or Sahil). I and II: Qadir is in seat 1, so Pari is in seat 3: sufficient. I and III: Qadir is in seat 1, Pari has Rhea and Ojas on her two sides and Sahil two seats to her right; Pari in seat 2 would need seat 1 for a neighbour, so Pari is in seat 3: sufficient. II and III: Pari is two seats right of Qadir and two seats left of Sahil, so Qadir 1, Pari 3, Sahil 5: sufficient. Every pair works and no single statement does: any two of the three.",
+      "solutionSteps": [
+        "I, II, III alone: not sufficient.",
+        "I + II: Qadir 1, Pari 3. Sufficient.",
+        "I + III: Pari needs neighbours on both sides and Sahil two to her right: Pari 3. Sufficient.",
+        "II + III: Qadir 1, Pari 3, Sahil 5. Sufficient.",
+        "Answer: any two of the three."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-arrangements-f"
+      ],
+      "method": "Find the person each pair pins down; the middle seat follows from one fixed position.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In II and III, how far is Qadir from Sahil?"
+        },
+        {
+          "level": 2,
+          "text": "In I and III, Pari has Rhea and Ojas beside her: which seats can she be in?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"only I and II\": I and III, and II and III, also settle the middle.",
+        "Choosing \"all three\": stopping after finding that all three work, without testing the pairs."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-027",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-choices",
+      "levelId": "reasoning-data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "In a certain code language each word has its own code, and the codes of a sentence are not written in the order of its words. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is the code for ‘rain’ in that language?\nI. In the code, ‘heavy rain today’ is written as ‘mo ki la’.\nII. In the code, ‘heavy rain is’ is written as ‘ki la zu’.\nIII. In the code, ‘rain is welcome’ is written as ‘zu pe ki’.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Each statement alone gives three codes for three words. I and II share ‘heavy’ and ‘rain’ and the codes ki and la, so rain is ki or la: not sufficient. II and III share ‘rain’ and ‘is’ and the codes ki and zu: not sufficient. I and III share only the word ‘rain’ and only the code ki, so rain = ki: sufficient. Only I and III together.",
+      "solutionSteps": [
+        "I + II: common words heavy, rain; common codes ki, la. Not sufficient.",
+        "II + III: common words rain, is; common codes ki, zu. Not sufficient.",
+        "I + III: common word rain; common code ki. Sufficient.",
+        "Answer: only I and III together."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-choices-f"
+      ],
+      "method": "Two sentences settle a word only when it is the one word they share.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which words does each pair of sentences have in common?"
+        },
+        {
+          "level": 2,
+          "text": "A pair settles ‘rain’ only if ‘rain’ is their only common word."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing I and II: they share two words, so ki and la cannot be split.",
+        "Choosing \"all three\": I and III already settle it."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 95,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-028",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-relations",
+      "levelId": "reasoning-data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "P, Q, R and S are a family of four: a married couple and their two children. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "How is Q related to S?\nI. S is the son of Q’s husband.\nII. P is the father of R.\nIII. R and S are brothers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "I alone: Q has a husband, so Q is the mother, and S is a child of the couple: Q is S’s mother. Sufficient. II alone: P is the father and R a child, but the mother could be Q or S, so Q could be S’s mother, son or daughter: not sufficient. III alone: R and S are the children, so Q is a parent, but father or mother is open: not sufficient. II and III: P is the father, R and S are the children, so Q is the mother: sufficient. So either I alone or II and III together.",
+      "solutionSteps": [
+        "I: Q is the wife, so the mother of S. Sufficient.",
+        "II alone: Q might be a child. III alone: Q’s gender open.",
+        "II + III: P father, R and S children, Q mother. Sufficient.",
+        "Answer: either I alone or II and III together."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-relations-f"
+      ],
+      "method": "A family of four has exactly one father, one mother and two children: place whoever the statements fix, and the rest follow.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If Q has a husband, which of the four roles is Q?"
+        },
+        {
+          "level": 2,
+          "text": "With II and III, who is left to be the mother?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"only I and II\": I is sufficient without II.",
+        "Choosing \"any two\": I and II work, but II and III also work, and I works alone."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-029",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-arrangements",
+      "levelId": "reasoning-data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Six friends, Uma, Varun, Wasim, Xavier, Yash and Zara, sit around a circular table facing the centre, equally spaced. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "Who sits opposite Uma?\nI. Varun sits second to the left of Uma.\nII. Yash sits immediately to the right of Varun.\nIII. Wasim sits third to the right of Uma.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only III alone is sufficient"
+        },
+        {
+          "id": "d",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "III alone: with six seats, the third person to anyone’s right sits opposite them, so Wasim is opposite Uma. Sufficient. I alone places only Varun; II alone ties Yash to Varun; I and II together place Varun and Yash, both beside or near Uma, and the seat opposite Uma can still go to Wasim, Xavier or Zara. So only III alone is sufficient.",
+      "solutionSteps": [
+        "III: third to the right in a circle of six = opposite. Sufficient.",
+        "I, II alone: not sufficient.",
+        "I + II: Varun two seats from Uma, Yash between them; the opposite seat is open. Not sufficient.",
+        "Answer: only III alone."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-arrangements-f"
+      ],
+      "method": "In a circle of six, the person three places away on either side is opposite.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count three seats to Uma’s right in a circle of six. Where are you?"
+        },
+        {
+          "level": 2,
+          "text": "Do I and II together say anything about the seat opposite Uma?"
+        }
+      ],
+      "commonMistakes": [
+        "Not noticing that \"third to the right\" in a circle of six is the opposite seat.",
+        "Choosing \"any two\": I and II together leave the opposite seat open."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-030",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-arrangements",
+      "levelId": "reasoning-data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "Seven people, Amar, Bhanu, Chitra, Daksh, Elina, Firoz and Gita, live on the 7 floors of a building, one on each floor. The bottom floor is the first floor and the top floor is the seventh. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "Who lives on the fourth floor?\nI. Daksh lives immediately below Gita.\nII. Elina lives two floors above Gita. Chitra lives two floors above Bhanu.\nIII. Gita lives three floors below Bhanu. Elina lives two floors below Firoz.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Put Gita on floor g. II and III together: Elina g + 2, Bhanu g + 3, Chitra g + 5, Firoz g + 4, so g is 1 or 2; the fourth floor is Bhanu (g = 1) or Elina (g = 2): not sufficient. I and II: Daksh g − 1, Elina g + 2, and the Bhanu–Chitra pair fits several ways: not sufficient. I and III: Daksh g − 1, Bhanu g + 3, Elina and Firoz two apart: several cases. All three: Daksh below Gita rules out g = 1, so g = 2: Daksh 1, Gita 2, Elina 4, Bhanu 5, Firoz 6, Chitra 7, Amar 3. Elina is on the fourth floor. All three are needed.",
+      "solutionSteps": [
+        "Let Gita be on floor g.",
+        "II + III: Elina g+2, Bhanu g+3, Firoz g+4, Chitra g+5, so g = 1 or 2. Not sufficient.",
+        "I + II and I + III also leave more than one person on floor 4.",
+        "All three: I needs a floor below Gita, so g = 2 and Elina is on floor 4.",
+        "Answer: all three are needed."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-arrangements-f"
+      ],
+      "method": "Write everyone’s floor in terms of one person’s floor, then use the building’s limits.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write each statement’s people as Gita’s floor plus or minus a number."
+        },
+        {
+          "level": 2,
+          "text": "With II and III, how many values can Gita’s floor take? What does I rule out?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"only II and III\": they leave Gita on floor 1 or 2.",
+        "Forgetting that \"immediately below Gita\" means Gita cannot be on the first floor."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 150,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-031",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-arrangements",
+      "levelId": "reasoning-data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "Six friends, Hari, Isha, Jai, Kusum, Lalit and Mitali, sit in a row facing north. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is Hari’s position from the left end of the row?\nI. Isha sits second to the left of Hari. Isha sits second from the left end of the row.\nII. Hari is not an immediate neighbour of Jai. Kusum sits immediately to the right of Hari.\nIII. Isha does not sit at an end of the row.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only III alone is sufficient"
+        },
+        {
+          "id": "d",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "I alone: Isha is in seat 2 and Hari two seats to her right, in seat 4. Sufficient. II alone: Kusum is just right of Hari, so Hari is in seats 1 to 5: not sufficient. III alone says nothing about Hari. II and III together still leave Hari in seat 1, 2, 3, 4 or 5. So only I alone is sufficient.",
+      "solutionSteps": [
+        "I: Isha 2, Hari 4. Sufficient.",
+        "II: Hari 1 to 5. III: nothing on Hari.",
+        "II + III: still several seats. Not sufficient.",
+        "Answer: only I alone."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-arrangements-f"
+      ],
+      "method": "Facing north, \"to the left\" is towards the left end of the row: count seats from that end.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In I, which seat is Isha in? Count two seats to her right."
+        },
+        {
+          "level": 2,
+          "text": "Do II and III together tie Hari to a fixed seat?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"any two\": II and III together leave Hari in several seats.",
+        "Counting \"second to the left\" as the seat next to Hari."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-032",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-arrangements",
+      "levelId": "reasoning-data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "Eight friends, Naina, Omkar, Prem, Ritu, Sameer, Tanu, Uday and Vani, sit around a circular table facing the centre, equally spaced. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "Who sits opposite Omkar?\nI. Naina sits second to the left of Uday.\nII. Sameer sits second to the right of Uday.\nIII. Ritu sits third to the left of Sameer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "All three together fix only a chain: Sameer two seats to Uday’s right, Naina two to his left (so Sameer and Naina are opposite each other), and Ritu three seats to Sameer’s left, which is next to Naina. Omkar is not mentioned at all, so he can take any of the four free seats, and the person opposite him changes with his seat. Even all three statements are not sufficient.",
+      "solutionSteps": [
+        "All three: Sameer, Uday, Naina and Ritu fixed relative to each other.",
+        "Omkar is in no statement: he can sit in any of the four empty seats.",
+        "The person opposite him changes. Not sufficient even with all three."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-arrangements-f"
+      ],
+      "method": "If the asked person is in no statement, check whether the free seats fix him; usually they do not.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is Omkar named in any statement?"
+        },
+        {
+          "level": 2,
+          "text": "After placing everyone the statements name, how many seats are left for Omkar?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"all three\": the chain does not reach Omkar.",
+        "Treating a long chain of clues as a complete seating."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 130,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-data-sufficiency-q-033",
+      "topicId": "reasoning-data-sufficiency",
+      "conceptId": "rds-directions",
+      "levelId": "reasoning-data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "Meera starts from a point facing north, south, east or west. She walks 5 km, turns 90° and walks 3 km, turns 90° again and walks 5 km. Each turn is to her left or to her right. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "In which direction is Meera now from her starting point?\nI. Her second walk was towards the east.\nII. Her last walk was towards the south.\nIII. She turned to the same side both times.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "If both turns are to the same side, the first and last walks are opposite and cancel, leaving only the 3 km walk. I and III: that 3 km walk was towards the east, so she is due east of the start: sufficient. I and II: second walk east, last walk south; she started north (turns right, right: due east) or south (turns left, right: south-east): not sufficient. II and III: the last walk is south and the first north, but the middle walk could be east or west: not sufficient. Only I and III together.",
+      "solutionSteps": [
+        "Same side twice: first and last walks cancel; only the middle walk counts.",
+        "I + III: middle walk east, so due east. Sufficient.",
+        "I + II: east or south-east. II + III: east or west. Not sufficient.",
+        "Answer: only I and III together."
+      ],
+      "formulaIds": [
+        "rds-three-f",
+        "rds-directions-f"
+      ],
+      "method": "Two turns to the same side reverse the walker; equal walks in opposite directions cancel.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If she turns right twice, how is her last walk related to her first?"
+        },
+        {
+          "level": 2,
+          "text": "Which statement tells you the direction of the walk that does not cancel?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing I and II: she might have started facing south and ended south-east.",
+        "Choosing \"all three\": II is not needed once I and III are known."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 130,
       "source": "original",
       "version": 1,
       "active": true

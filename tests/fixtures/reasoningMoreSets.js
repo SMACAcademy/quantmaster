@@ -16,6 +16,7 @@
  */
 
 import { DIRS, directionOf, facingFromShadowBrute, stepText, walkRouteComplex } from '../../src/utils/reasoning/direction.js';
+import { NEW_CODING } from './newPatternCoding.js';
 import { codesFor, numberCodeByTable, opposite, pos, shiftLetter, solveSentences, wordsFor, ALPHABET, NUMBER_KINDS } from '../../src/utils/reasoning/coding.js';
 import { countBetween, countFrom, layOut, ordinal, orderByChaining, solveComparisons, solveRow } from '../../src/utils/reasoning/ranking.js';
 import { netOppositesByRolling, oppositeOfByVectors, paintedCounts, solveDiceByVectors } from '../../src/utils/reasoning/cubes.js';
@@ -187,7 +188,9 @@ export const codingSets = [
   // Each letter becomes its opposite, then moves one place forward.
   { id: 'coding-decoding-q-020', texts: ['opposite', 'one place forward', 'KING'], answer: () => [...'KING'].map((ch) => shiftLetter(opposite(ch), 1)).join('') },
   // A = 26, B = 25, ..., Z = 1.
-  { id: 'coding-decoding-q-021', texts: ['A = 26', 'Z = 1', 'BAT'], answer: () => [...'BAT'].reduce((sum, ch) => sum + 27 - pos(ch), 0) }
+  { id: 'coding-decoding-q-021', texts: ['A = 26', 'Z = 1', 'BAT'], answer: () => [...'BAT'].reduce((sum, ch) => sum + 27 - pos(ch), 0) },
+  // New-pattern coding: sentence codes, a conditional letter table and word rules (tests/fixtures/newPatternCoding.js).
+  ...NEW_CODING.map(({ id, texts, answer }) => ({ id, texts, answer }))
 ];
 
 /* ------------------------------ order and ranking ------------------------------ */

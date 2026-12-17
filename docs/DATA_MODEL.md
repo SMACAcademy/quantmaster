@@ -178,7 +178,7 @@ Type-specific fields:
 | `assertion_reason` | as above, plus `assertion`, `reason` |
 | `multiple_choice` | `options`, `correctAnswer: [id, id, …]` (exact set required) |
 
-**Option order.** Choice options are shown in a shuffled order that is fixed per question (seeded by its id and version), so write the right answer in any position. "None of these" style options stay last. Standard formats keep their order (data sufficiency, "Only conclusion I follows", x-y comparison, Quantity A/B), as does any question whose solution names an option letter, or that sets `"fixedOptionOrder": true` (`src/services/optionOrder.js`).
+**Option order.** Choice options are shown in a shuffled order that is fixed per question (seeded by its id and version), so write the right answer in any position. "None of these" style options stay last. Standard formats keep their order (data sufficiency, including the bank-mains three-statement options such as "Only I and II together are sufficient", "Only conclusion I follows", x-y comparison, Quantity A/B), as does any question whose solution names an option letter, or that sets `"fixedOptionOrder": true` (`src/services/optionOrder.js`).
 
 **Generated ids.** `gen:<template>:<version>:<seed>` rebuilds a generated question exactly. A typed-answer template shown as a choice question (in SSC and bank mock papers) adds `:mc4` or `:mc5`, the number of close options.
 | `numerical_input` | `answer: { value, tolerance, unit? }` — commas, spaces, ₹ and % in the typed answer are ignored |

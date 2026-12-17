@@ -158,6 +158,49 @@
         "shortcut"
       ],
       "difficulty": "medium"
+    },
+    {
+      "id": "dsq-three-f",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "kind": "formula",
+      "title": "Three statements: singles, pairs, then all three",
+      "prompt": "Bank mains data sufficiency gives three statements. How do you test them systematically?",
+      "formula": "1. Each statement alone.\n2. Each pair: I+II, I+III, II+III.\n3. All three together.\nKeep the smallest sets that fix the answer; the option names exactly those.",
+      "variables": [],
+      "explanation": "Turn every statement into an equation or a condition, then count: n unknowns need n independent equations. Two statements that reduce to the same equation count as one; inequalities and \"is even\" only narrow the range.",
+      "example": "Unknowns L, v, P (train, speed, platform). Pole: L = 10v; platform: L + P = 25v; P = 180. Each pair leaves one unknown free, so all three are needed.",
+      "commonMistake": "Counting two statements that say the same thing (c − b = 20 and 2c − 2b = 40) as two equations.",
+      "applicationPrompt": "Two unknown ages; I gives their sum, II their difference, III their ratio. Which option?",
+      "tags": [
+        "core",
+        "three-statements"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "dsq-sc-three-count",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "kind": "shortcut",
+      "title": "Count unknowns before you solve",
+      "prompt": "Without solving, how can you tell whether a pair of statements could be enough?",
+      "formula": "Unknowns in the question and statements = k\nIndependent equations in the set ≥ k ⇒ may be sufficient\nFewer ⇒ not sufficient",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "the number of unknown quantities involved"
+        }
+      ],
+      "explanation": "Sufficiency needs only whether a unique value exists, not the value. Count the unknowns, count independent equations, and solve only if the counts match.",
+      "example": "Three cousins’ ages, statements: the average, one difference, one ratio. Three unknowns, one equation per statement: only all three can work.",
+      "commonMistake": "Solving every pair in full when counting would have ruled most of them out.",
+      "applicationPrompt": "A question has two unknowns. Statement I gives one equation, II an inequality, III one equation independent of I. Which sets can be sufficient?",
+      "tags": [
+        "shortcut",
+        "three-statements"
+      ],
+      "difficulty": "medium"
     }
   ],
   "levels": [
@@ -204,6 +247,21 @@
           {
             "type": "check",
             "questionId": "data-sufficiency-q-004"
+          },
+          {
+            "type": "text",
+            "title": "Three statements (bank mains)",
+            "body": "Bank mains papers give three statements instead of two, with options such as \"Only I and II together\", \"Any two of the three\" or \"All three are needed\". Test each statement alone, then each pair, then all three, and pick the option that names exactly the smallest sets that work."
+          },
+          {
+            "type": "formula",
+            "title": "Count, then test",
+            "body": "n unknowns need n independent equations.\nSame equation twice counts once.\nInequalities only narrow the range.",
+            "caption": "Counting rules most sets out before any solving."
+          },
+          {
+            "type": "check",
+            "questionId": "data-sufficiency-q-014"
           }
         ]
       },
@@ -232,7 +290,9 @@
         "dsq-strategy-f",
         "dsq-single-f",
         "dsq-combined-f",
-        "dsq-neither-f"
+        "dsq-neither-f",
+        "dsq-three-f",
+        "dsq-sc-three-count"
       ],
       "passCriteria": {
         "minimumRecalled": 3
@@ -261,7 +321,10 @@
         "data-sufficiency-q-002",
         "data-sufficiency-q-003",
         "data-sufficiency-q-004",
-        "data-sufficiency-q-005"
+        "data-sufficiency-q-005",
+        "data-sufficiency-q-014",
+        "data-sufficiency-q-015",
+        "data-sufficiency-q-016"
       ],
       "passCriteria": {
         "minimumAccuracy": 70,
@@ -291,7 +354,10 @@
         "data-sufficiency-q-007",
         "data-sufficiency-q-008",
         "data-sufficiency-q-009",
-        "data-sufficiency-q-010"
+        "data-sufficiency-q-010",
+        "data-sufficiency-q-017",
+        "data-sufficiency-q-018",
+        "data-sufficiency-q-019"
       ],
       "passCriteria": {
         "minimumAccuracy": 65,
@@ -319,7 +385,10 @@
       "questionIds": [
         "data-sufficiency-q-011",
         "data-sufficiency-q-012",
-        "data-sufficiency-q-013"
+        "data-sufficiency-q-013",
+        "data-sufficiency-q-020",
+        "data-sufficiency-q-021",
+        "data-sufficiency-q-022"
       ],
       "passCriteria": {
         "minimumAccuracy": 60,
@@ -1142,6 +1211,632 @@
         "trap"
       ],
       "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-014",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Ravi and Sunil are brothers. All ages are in whole years. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is Ravi’s present age?\nI. Ravi is 6 years older than Sunil.\nII. The sum of their present ages is 50 years.\nIII. Sunil’s present age is an even number.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "I gives R − S = 6 and II gives R + S = 50: two equations in two ages, so R = 28. I and II together are sufficient. Alone, each is one equation in two unknowns. III is not an equation at all: I and III leave every even S with R = S + 6, and II and III leave many pairs. So only I and II together.",
+      "solutionSteps": [
+        "I: R − S = 6. II: R + S = 50. III: S even.",
+        "I + II: R = 28. Sufficient. I + III, II + III: many pairs left. Not sufficient.",
+        "Answer: only I and II together."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "Two unknown ages need two independent equations.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many unknown ages are there? How many equations does each statement give?"
+        },
+        {
+          "level": 2,
+          "text": "Does \"an even number\" fix a value?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"any two\": III is a condition, not an equation, so it cannot replace I or II.",
+        "Choosing \"all three\": I and II already give 28."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-015",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "A and B are positive whole numbers. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is the value of A?\nI. A is a multiple of 7.\nII. B is 14 more than A.\nIII. A + B = 56.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "II and III: B = A + 14 and A + B = 56 give 2A + 14 = 56, so A = 21. Sufficient. I and II: A can be 7, 14, 21, ... with B 14 more: not sufficient. I and III: A = 7, 14, 21, 28, ... with B = 56 − A: not sufficient. Only II and III together.",
+      "solutionSteps": [
+        "II + III: 2A + 14 = 56, A = 21. Sufficient.",
+        "I + II: any multiple of 7. Not sufficient. I + III: A = 7, 14, 21, 28, 35, 42 or 49. Not sufficient.",
+        "Answer: only II and III together."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "A divisibility condition narrows the values but rarely fixes one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which two statements are equations?"
+        },
+        {
+          "level": 2,
+          "text": "With I and III, list the multiples of 7 below 56."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing I and III: several multiples of 7 add to 56 with some B.",
+        "Choosing \"all three\": I is not needed."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-016",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-single",
+      "levelId": "data-sufficiency-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "A car and a bus each travel at a steady speed. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is the speed of the car?\nI. The car covers 180 km in 3 hours.\nII. The car is 20 km/h faster than the bus.\nIII. In 2 hours the car covers 40 km more than the bus.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only III alone is sufficient"
+        },
+        {
+          "id": "d",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "I alone: 180 ÷ 3 = 60 km/h. Sufficient. II says car − bus = 20; III says 2(car − bus) = 40, which is the same equation. So II and III together are still one equation in two speeds: not sufficient. Only I alone.",
+      "solutionSteps": [
+        "I: 180 ÷ 3 = 60 km/h. Sufficient.",
+        "II: c − b = 20. III: 2c − 2b = 40, the same equation. II + III: one equation, two unknowns. Not sufficient.",
+        "Answer: only I alone."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-single-f"
+      ],
+      "method": "Two statements that reduce to the same equation count as one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Divide III by 2. What do you get?"
+        },
+        {
+          "level": 2,
+          "text": "Is I enough by itself?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"either I alone or II and III together\": II and III are the same equation.",
+        "Choosing \"any two\": counting II and III as two equations."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-017",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "An article is sold at a profit. Prices are in whole rupees. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is the cost price of the article?\nI. The profit is 25% of the cost price.\nII. The article was sold for more than ₹500.\nIII. The profit is ₹120.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "I and III: 25% of the cost price is ₹120, so the cost price is ₹480. Sufficient. I and II: selling price = 1.25 × cost price > 500 only says the cost price is more than ₹400: not sufficient. II and III: cost price = selling price − 120 > 380, many values: not sufficient. Only I and III together.",
+      "solutionSteps": [
+        "I + III: 0.25 × CP = 120, CP = ₹480. Sufficient.",
+        "I + II: CP > ₹400. Not sufficient.",
+        "II + III: CP > ₹380. Not sufficient.",
+        "Answer: only I and III together."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "A profit percent and a profit amount together give the cost price; an inequality only gives a range.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which two statements give the profit both as a percent and in rupees?"
+        },
+        {
+          "level": 2,
+          "text": "Does \"more than ₹500\" fix any price?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing I and II: an inequality gives a range, not a value.",
+        "Choosing \"all three\": II is not needed."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 85,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-018",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "Meena has one daughter. All ages are in whole years. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is Meena’s present age?\nI. Four years ago, Meena was 32 years old.\nII. Meena is three times as old as her daughter.\nIII. Six years from now, the sum of their ages will be 60 years.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "I alone: 32 + 4 = 36. Sufficient. II alone and III alone are one equation each in two ages. II and III together: M = 3D and M + D + 12 = 60 give 4D = 48, D = 12, M = 36. Sufficient. So either I alone or II and III together.",
+      "solutionSteps": [
+        "I: M = 36. Sufficient.",
+        "II: M = 3D. III: M + D = 48. Neither alone.",
+        "II + III: D = 12, M = 36. Sufficient.",
+        "Answer: either I alone or II and III together."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "Test singles first: once a single statement works, look for pairs without it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is any statement enough on its own?"
+        },
+        {
+          "level": 2,
+          "text": "Without I, which two statements give two equations?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"only I and II\": I is enough alone, and II with III also works.",
+        "In III, adding 6 years only once instead of to both ages."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-019",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "context": "A train runs at a steady speed. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is the length of the train?\nI. The train crosses a signal pole in 10 seconds.\nII. The train crosses a platform in 25 seconds.\nIII. The platform is 180 m long.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only II and III together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Only I and III together are sufficient"
+        },
+        {
+          "id": "d",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Let the train be L m long and run at v m/s. I: L = 10v. II: L + P = 25v. III: P = 180. Three unknowns (L, v, P) need all three equations. Any pair leaves one unknown free: I and II give P = 15v; I and III say nothing linking v to 180; II and III give L = 25v − 180. All three: 15v = 180, v = 12, L = 120 m. All three are needed.",
+      "solutionSteps": [
+        "Unknowns: L, v, P. I: L = 10v. II: L + P = 25v. III: P = 180.",
+        "Each pair leaves one unknown free. Not sufficient.",
+        "All three: P = 15v = 180, v = 12, L = 120 m.",
+        "Answer: all three are needed."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "Count unknowns: crossing a pole involves L and v; crossing a platform adds P.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many unknowns are there: the train’s length, its speed, the platform’s length?"
+        },
+        {
+          "level": 2,
+          "text": "Which pair, if any, links the platform’s 180 m to the speed?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"only II and III\": without the pole time, the speed is unknown.",
+        "Forgetting that crossing a platform means covering train plus platform."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-020",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-neither",
+      "levelId": "data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "A and B each work at a steady rate, and each alone would take a whole number of days to finish the work. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "In how many days can A alone finish the work?\nI. A and B together can finish the work in 12 days.\nII. B is more efficient than A.\nIII. B alone would take more than 15 days but fewer than 25 days.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "e"
+      ],
+      "explanation": "I gives 1/a + 1/b = 1/12, one equation in two unknowns. II and III are only inequalities. Together they leave b = 16 with a = 48, b = 18 with a = 36, b = 20 with a = 30, and b = 21 with a = 28. Even all three statements are not sufficient.",
+      "solutionSteps": [
+        "I: 1/a + 1/b = 1/12. II: b < a. III: 15 < b < 25.",
+        "Whole-number solutions with 15 < b < 25 and b < a: (48, 16), (36, 18), (30, 20), (28, 21).",
+        "Four answers remain. Not sufficient."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-neither-f"
+      ],
+      "method": "Inequalities narrow the field but cannot replace a second equation.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many equations do the three statements give between them?"
+        },
+        {
+          "level": 2,
+          "text": "Try b = 16, 18, 20: does each give a whole number for a?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"all three\": assuming three statements must settle it.",
+        "Treating \"more efficient\" as a ratio of efficiencies."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-021",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "Arjun, Bhavna and Charu are cousins. All ages are in whole years. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is Charu’s present age?\nI. The average present age of Arjun, Bhavna and Charu is 20 years.\nII. Arjun is 4 years older than Bhavna.\nIII. The ratio of Bhavna’s present age to Charu’s is 5 : 4.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Three unknown ages need three equations. I: A + B + C = 60. II: A = B + 4. III: 4B = 5C. Any pair leaves one age free (for example II and III: B = 5k, C = 4k, A = 5k + 4 for any k). All three: (5k + 4) + 5k + 4k = 60, so 14k = 56, k = 4, Charu is 16. All three are needed.",
+      "solutionSteps": [
+        "I: A + B + C = 60. II: A = B + 4. III: B : C = 5 : 4.",
+        "Each pair: two equations in three ages. Not sufficient.",
+        "All three: B = 5k, C = 4k, A = 5k + 4; 14k + 4 = 60, k = 4, C = 16.",
+        "Answer: all three are needed."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "Count unknowns and independent equations: three ages, three equations.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many unknown ages are there?"
+        },
+        {
+          "level": 2,
+          "text": "Write B and C as 5k and 4k, and A from II."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"any two\": each pair still leaves one age free.",
+        "Using the average 20 as the sum instead of multiplying by 3."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-022",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "context": "A sum of money is lent at a rate of interest that is the same in every statement and is a whole number per cent per annum. Decide which of the statements I, II and III is/are sufficient to answer the question.",
+      "question": "What is the principal?\nI. The simple interest on it for 3 years is ₹1,200.\nII. The compound interest on it for 2 years, compounded yearly, exceeds the simple interest for 2 years by ₹32.\nIII. The rate of interest is 8% per annum.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only I and II together are sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Any two of the three statements together are sufficient"
+        },
+        {
+          "id": "c",
+          "text": "All three, I, II and III, are needed together"
+        },
+        {
+          "id": "d",
+          "text": "Either I alone or II and III together are sufficient"
+        },
+        {
+          "id": "e",
+          "text": "Even all three statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "I: P × r × 3 / 100 = 1200, so Pr = 40,000. II: the difference between CI and SI for 2 years is P(r/100)², so Pr² = 3,20,000. III: r = 8. Alone, I and II each tie P to the unknown r. I and II: dividing, r = 8, so P = ₹5,000. I and III: P = 40,000 ÷ 8 = ₹5,000. II and III: P = 3,20,000 ÷ 64 = ₹5,000. Every pair works and no single statement does: any two of the three.",
+      "solutionSteps": [
+        "I: Pr = 40,000. II: Pr² = 3,20,000. III: r = 8.",
+        "I + II: r = 8, P = 5,000. I + III: P = 5,000. II + III: P = 5,000.",
+        "No statement alone fixes P.",
+        "Answer: any two of the three."
+      ],
+      "formulaIds": [
+        "dsq-three-f",
+        "dsq-combined-f"
+      ],
+      "method": "CI − SI for 2 years = P(r/100)². With SI for a known time, the two give r.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write each statement as an equation in P and r."
+        },
+        {
+          "level": 2,
+          "text": "What do you get by dividing II by I?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"only I and III\": I and II, and II and III, also work.",
+        "Using P × r × 2 / 100 for the CI − SI difference instead of P(r/100)²."
+      ],
+      "tags": [
+        "three-statements",
+        "bank-mains"
+      ],
+      "estimatedSeconds": 140,
       "source": "original",
       "version": 1,
       "active": true
