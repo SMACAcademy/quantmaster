@@ -1,0 +1,1766 @@
+{
+  "topicId": "truth-and-connectives",
+  "concepts": [
+    {
+      "id": "tc-types",
+      "name": "Truth-tellers and liars",
+      "description": "A truth-teller says only true things and a liar only false things. Assume one person's type, follow what that forces, and drop the case that runs into a contradiction. Nobody can say \"I am a liar\".",
+      "topicId": "truth-and-connectives",
+      "sortOrder": 1
+    },
+    {
+      "id": "tc-culprit",
+      "name": "Who did it: exactly one is lying",
+      "description": "Suspects each make one statement and the puzzle says how many are lying. Try each suspect as the culprit, count the false statements, and keep the one case that matches.",
+      "topicId": "truth-and-connectives",
+      "sortOrder": 2
+    },
+    {
+      "id": "tc-alternators",
+      "name": "Alternators and CAT-style sets",
+      "description": "An alternator's statements alternate true and false, so two statements from one alternator always differ. CAT sets mix all three types with \"exactly one of each\" rules and ask several questions on one puzzle.",
+      "topicId": "truth-and-connectives",
+      "sortOrder": 3
+    },
+    {
+      "id": "tc-conditionals",
+      "name": "If-then, only if, unless",
+      "description": "\"If P, Q\" is the same as its contrapositive \"if not Q, not P\", but not its converse or inverse. \"P only if Q\" is \"if P, Q\"; \"P unless Q\" is \"if not Q, P\".",
+      "topicId": "truth-and-connectives",
+      "sortOrder": 4
+    },
+    {
+      "id": "tc-either",
+      "name": "Either-or, neither-nor, all and no",
+      "description": "\"Either P or Q\" gives \"not P, so Q\" and \"not Q, so P\". \"Neither P nor Q\" denies both. \"All A are B\" and \"No A are B\" are if-then rules about one person. The CAT and CSAT pair questions test exactly these moves.",
+      "topicId": "truth-and-connectives",
+      "sortOrder": 5
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-case-f",
+      "conceptId": "tc-types",
+      "title": "Assume and test",
+      "difficulty": "easy",
+      "prompt": "How do you solve a truth-teller and liar puzzle without guessing?",
+      "formula": "Assume one person is a truth-teller: everything they say is true.\nFollow what that forces about the others.\nA contradiction kills the case; then that person is a liar.\nAnswer only when exactly one case survives.",
+      "explanation": "A truth-teller's statement is true and a liar's is false, so a statement about someone else fixes that person's type once the speaker's type is assumed. With two people there are 4 cases, with three 8, with four 16; one assumption usually cuts them to one.",
+      "example": "Asha: \"Bala is a liar.\" If Asha tells the truth, Bala is a liar. If Asha lies, Bala is a truth-teller. Either way they are of different types.",
+      "commonMistake": "Stopping at the first case that works without checking that the other case fails.",
+      "applicationPrompt": "Kala says \"Mani is a truth-teller\". What does that tell you about Kala and Mani together?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-self-f",
+      "conceptId": "tc-types",
+      "title": "What nobody can say",
+      "difficulty": "easy",
+      "prompt": "Which statement can neither a truth-teller nor a liar make?",
+      "formula": "\"I am a liar\": impossible for both types.\n\"I am a truth-teller\": possible for both, so it tells you nothing.\n\"X and I are of the same type\" (said by anyone) means X is a truth-teller.",
+      "explanation": "A truth-teller saying \"I am a liar\" would be saying something false; a liar saying it would be saying something true. \"I am a truth-teller\" is true from a truth-teller and false from a liar, so both can say it. If anyone says \"X and I are of the same type\": a truth-teller makes X a truth-teller; a liar makes X of the other type, again a truth-teller.",
+      "example": "Tara says \"Imran and I are of the same type\". Imran is a truth-teller whatever Tara is.",
+      "commonMistake": "Treating \"I am a truth-teller\" as evidence that the speaker is honest.",
+      "applicationPrompt": "Someone says \"I am a truth-teller\". What do you learn?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-onelie-f",
+      "conceptId": "tc-culprit",
+      "title": "Exactly one is lying",
+      "difficulty": "medium",
+      "prompt": "Each suspect makes one statement and exactly one of them is lying. How do you find the culprit?",
+      "formula": "For each suspect as the culprit, mark every statement true or false.\nKeep the suspect for whom exactly one statement is false.\nTwo statements that contradict each other: one of them is the lie, so all the others are true.",
+      "explanation": "The culprit decides every \"X did it\" and \"X did not do it\" statement, so each choice of culprit gives a count of false statements. Only the count the puzzle states can be right.",
+      "example": "A: \"B did it.\" B: \"I did not.\" C: \"B did it.\" If B did it, only B lies: one lie. If A or C did it, the statements of A and C are both false: two lies. So B did it.",
+      "commonMistake": "Assuming the person who sounds guilty is the liar instead of counting the false statements.",
+      "applicationPrompt": "Two suspects say \"I did not do it\" and the third says \"The second one did it\". Exactly one lies. Who did it?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-alt-f",
+      "conceptId": "tc-alternators",
+      "title": "Alternators",
+      "difficulty": "medium",
+      "prompt": "How does an alternator speak, and how do you spot one?",
+      "formula": "Alternator: true, false, true … or false, true, false …\nTwo statements from an alternator: one true, one false.\nBoth true → truth-teller. Both false → liar.\nWith \"exactly one of each type\", fix the alternator first.",
+      "explanation": "An alternator never makes two true statements in a row or two false ones in a row. So the moment you find a speaker whose two statements have the same truth value, that speaker is not the alternator.",
+      "example": "One truth-teller, one liar, one alternator. Deepa: \"Fathima is a liar. Elango is a liar.\" With only one liar, both cannot be true, so Deepa is not the truth-teller.",
+      "commonMistake": "Assuming an alternator must start with a true statement: either order is allowed.",
+      "applicationPrompt": "A speaker's two statements are both false. Can the speaker be the alternator?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-contra-f",
+      "conceptId": "tc-conditionals",
+      "title": "If-then and its relatives",
+      "difficulty": "easy",
+      "prompt": "\"If P, then Q.\" Which of the converse, inverse and contrapositive says the same thing?",
+      "formula": "If P, Q\n= If not Q, not P   (contrapositive: same meaning)\n≠ If Q, P   (converse)\n≠ If not P, not Q   (inverse)",
+      "explanation": "\"If P, Q\" is broken only by P true with Q false. The contrapositive is broken by exactly the same row, so it says the same. The converse and the inverse are broken by P false with Q true, a row the original allows.",
+      "example": "\"If it rains, the match is cancelled.\" Same: \"If the match is not cancelled, it does not rain.\" Not the same: \"If the match is cancelled, it rains.\"",
+      "commonMistake": "Reading the converse into the rule: the match can be cancelled for other reasons.",
+      "applicationPrompt": "\"If the alarm rings, the guard wakes up.\" The guard did not wake up. What follows?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-onlyif-f",
+      "conceptId": "tc-conditionals",
+      "title": "Only if and unless",
+      "difficulty": "medium",
+      "prompt": "How do \"P only if Q\" and \"P unless Q\" become if-then rules?",
+      "formula": "P only if Q  =  If P, Q\nP unless Q  =  If not Q, P   (= either P or Q, at least one)\nUnless means \"if not\"; it says nothing when Q happens.",
+      "explanation": "\"Only if\" puts a condition the main event cannot happen without: P needs Q, so P gives Q. \"Unless Q\" names the one thing that can stop P: without Q, P happens. When Q does happen, the sentence promises nothing either way.",
+      "example": "\"The shop opens unless it is a holiday\": not a holiday → the shop opens. On a holiday the shop may or may not open.",
+      "commonMistake": "Reading \"unless\" as \"if and only if not\": \"it is a holiday, so the shop is shut\" does not follow.",
+      "applicationPrompt": "\"The crops fail unless it rains in July.\" The crops did not fail. What follows?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-either-f",
+      "conceptId": "tc-either",
+      "title": "Either-or and neither-nor",
+      "difficulty": "easy",
+      "prompt": "What do \"Either P or Q\" and \"Neither P nor Q\" let you conclude?",
+      "formula": "Either P or Q:  not P → Q,  not Q → P\nNeither P nor Q:  not P, and not Q\nNot both P and Q ≠ neither P nor Q",
+      "explanation": "\"Either … or\" promises at least one. Denying one side therefore gives the other. Whether both could be true is often unclear, so a safe answer never depends on it: \"P, so not Q\" is not a safe conclusion.",
+      "example": "\"Either the pump is faulty or the pipe is blocked.\" The pump is not faulty → the pipe is blocked.",
+      "commonMistake": "Concluding \"the pump is faulty, so the pipe is not blocked\": both could be at fault.",
+      "applicationPrompt": "\"Neither Arun nor Bina passed the test.\" Is \"Arun and Bina did not both pass\" the same statement?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-pairs-f",
+      "conceptId": "tc-either",
+      "title": "Consistent pairs (main statement and A–D)",
+      "difficulty": "medium",
+      "prompt": "A main statement is followed by A–D (P, Q, not P, not Q). Which ordered pairs follow?",
+      "formula": "If P, Q:          (P, Q) and (not Q, not P)\nP unless Q:        (not Q, P) and (not P, Q)\nEither P or Q:     (not P, Q) and (not Q, P)\nP only if Q:       (P, Q) and (not Q, not P)",
+      "explanation": "Each main statement gives exactly two safe moves: the rule itself and its contrapositive. Every other pair is a converse, an inverse or, for \"either\", the doubtful \"one side, so not the other\".",
+      "example": "\"The crops fail unless it rains in July\": \"It does not rain in July, so the crops fail\" and \"The crops do not fail, so it rains in July\".",
+      "commonMistake": "Choosing \"it rains in July, so the crops do not fail\": unless says nothing about July rain.",
+      "applicationPrompt": "\"If the alarm rings, the guard wakes up.\" With A = alarm rings, B = guard wakes, C = no alarm, D = guard does not wake: which two pairs?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "tc-all-f",
+      "conceptId": "tc-either",
+      "title": "All and no, for one person",
+      "difficulty": "easy",
+      "prompt": "How do \"All A are B\" and \"No A are B\" work on one named person?",
+      "formula": "All A are B:  if X is an A, X is a B  (and: not a B → not an A)\nNo A are B:   if X is an A, X is not a B\nChain them: A → B → not C.",
+      "explanation": "A statement about every member of a class is an if-then rule for each person. Chains work as in syllogisms, but here you follow one person through them.",
+      "example": "\"All members are graduates. No graduates are smokers. Ravi is a member.\" Ravi is a graduate, so Ravi is not a smoker.",
+      "commonMistake": "Reading \"All A are B\" backwards: a graduate need not be a member.",
+      "applicationPrompt": "\"All pilots are licensed.\" Meera is not licensed. What follows?"
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "tc-sc-contradict",
+      "conceptId": "tc-culprit",
+      "kind": "shortcut",
+      "title": "Find the two that clash",
+      "difficulty": "medium",
+      "prompt": "Exactly one suspect is lying. What is the fastest first step?",
+      "formula": "Find two statements that cannot both be true.\nThe liar is one of those two, so every other statement is true.\nUse the true ones to name the culprit.",
+      "explanation": "If two statements contradict, at least one is false; with only one lie in all, the rest are certainly true. That usually names the culprit at once.",
+      "example": "Lata: \"Kiran took the keys.\" Neha: \"Lata took the keys.\" They clash, so Kiran's and Mohan's statements are true.",
+      "commonMistake": "Picking two statements that merely differ but could both be true."
+    }
+  ],
+  "levels": [
+    {
+      "id": "truth-and-connectives-level-0",
+      "topicId": "truth-and-connectives",
+      "order": 0,
+      "title": "Who Is Lying?",
+      "description": "Truth-tellers, liars and alternators; if-then and its relatives; unless, either-or and the CAT pair questions.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "truth-explorer"
+          },
+          {
+            "type": "text",
+            "title": "Three kinds of speaker",
+            "body": "A truth-teller only says true things, a liar only says false things, and an alternator switches between true and false with each statement (starting either way). A puzzle gives you their statements. Do not believe anyone: assume one person's type, see what that forces about everyone else, and throw out any case that contradicts itself. When exactly one case survives, that is the answer."
+          },
+          {
+            "type": "formula",
+            "title": "What each type can say",
+            "body": "Truth-teller: every statement true\nLiar: every statement false\nAlternator: true, false, true … or false, true, false …\nNobody can say \"I am a liar\".\n\"X and I are of the same type\" always means X is a truth-teller.",
+            "caption": "With two people there are 4 cases, with three 8: test them, do not guess."
+          },
+          {
+            "type": "check",
+            "questionId": "truth-and-connectives-q-004"
+          },
+          {
+            "type": "text",
+            "title": "Who did it: count the lies",
+            "body": "In \"exactly one of them is lying\" puzzles each suspect makes one statement. Make each suspect the culprit in turn and mark every statement true or false. Only one suspect gives the number of false statements the puzzle states. A quicker start: find two statements that clash; the liar is one of them, so all the others are true."
+          },
+          {
+            "type": "example",
+            "title": "A short who-did-it",
+            "body": "A ruler is missing. Exactly one of three is lying. Owen: \"Priya took it.\" Priya: \"I did not take it.\" Raju: \"Owen did not take it.\" If Priya took it, only Priya lies: one lie. If Owen took it, Owen and Raju lie: two. If Raju took it, Owen lies: one lie too! Two suspects fit, so this puzzle cannot be answered as it stands. Real puzzles are built so that exactly one case survives: always check them all."
+          },
+          {
+            "type": "text",
+            "title": "If-then and its three relatives",
+            "body": "\"If it rains, the match is cancelled\" is broken by one situation only: rain with the match played. Its contrapositive, \"if the match is not cancelled, it does not rain\", is broken by the same situation, so it says the same thing. The converse (\"if cancelled, it rained\") and the inverse (\"no rain, so no cancellation\") are different statements: the match could be cancelled for another reason."
+          },
+          {
+            "type": "formula",
+            "title": "Standard wordings as arrows",
+            "body": "If P, Q:  P → Q  (and not Q → not P)\nP only if Q:  P → Q\nP unless Q:  not Q → P\nEither P or Q:  not P → Q, not Q → P\nNeither P nor Q:  not P and not Q\nAll A are B:  A → B   No A are B:  A → not B",
+            "caption": "Rewrite every sentence as arrows before you look at the options."
+          },
+          {
+            "type": "check",
+            "questionId": "truth-and-connectives-q-001"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "\"Unless\" means \"if not\". \"The shop opens unless it is a holiday\" tells you what happens on an ordinary day; on a holiday it promises nothing. And \"either … or\" promises at least one, so \"P, therefore not Q\" is never a safe answer."
+          },
+          {
+            "type": "text",
+            "title": "The CAT and CSAT pair questions",
+            "body": "A main statement is followed by A, B, C and D: usually P, Q, not P and not Q. You choose the ordered pairs where the first statement, with the main one, makes the second certain. Every main statement gives exactly two such pairs: the rule and its contrapositive. For \"if P, Q\" those are (P, Q) and (not Q, not P); for \"either P or Q\" they are (not P, Q) and (not Q, P)."
+          },
+          {
+            "type": "check",
+            "questionId": "truth-and-connectives-q-003"
+          }
+        ]
+      },
+      "xpReward": 20,
+      "conceptIds": [
+        "tc-types",
+        "tc-culprit",
+        "tc-alternators",
+        "tc-conditionals",
+        "tc-either"
+      ]
+    },
+    {
+      "id": "truth-and-connectives-level-1",
+      "topicId": "truth-and-connectives",
+      "order": 1,
+      "title": "Logic Rules",
+      "description": "Assume and test, alternators, exactly one lying, contrapositives, only if, unless, either-or and the pair questions.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "truth-and-connectives-level-0"
+      ],
+      "formulaIds": [
+        "tc-case-f",
+        "tc-self-f",
+        "tc-onelie-f",
+        "tc-alt-f",
+        "tc-contra-f",
+        "tc-onlyif-f",
+        "tc-either-f",
+        "tc-pairs-f",
+        "tc-all-f",
+        "tc-sc-contradict"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25,
+      "conceptIds": [
+        "tc-types",
+        "tc-culprit",
+        "tc-alternators",
+        "tc-conditionals",
+        "tc-either"
+      ]
+    },
+    {
+      "id": "truth-and-connectives-level-2",
+      "topicId": "truth-and-connectives",
+      "order": 2,
+      "title": "First Puzzles and Rules",
+      "description": "A contrapositive, only if, unless, two speakers, what nobody can say, a who-did-it and an all-and-no chain.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "truth-and-connectives-level-1"
+      ],
+      "questionIds": [
+        "truth-and-connectives-q-001",
+        "truth-and-connectives-q-002",
+        "truth-and-connectives-q-003",
+        "truth-and-connectives-q-004",
+        "truth-and-connectives-q-005",
+        "truth-and-connectives-q-006",
+        "truth-and-connectives-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35,
+      "conceptIds": [
+        "tc-types",
+        "tc-culprit",
+        "tc-alternators",
+        "tc-conditionals",
+        "tc-either"
+      ]
+    },
+    {
+      "id": "truth-and-connectives-level-3",
+      "topicId": "truth-and-connectives",
+      "order": 3,
+      "title": "Pairs, Groups and Alternators",
+      "description": "The CAT pair questions for if-then, unless and either-or; neither-nor; three speakers; four suspects; an alternator.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "truth-and-connectives-level-2"
+      ],
+      "questionIds": [
+        "truth-and-connectives-q-008",
+        "truth-and-connectives-q-009",
+        "truth-and-connectives-q-010",
+        "truth-and-connectives-q-011",
+        "truth-and-connectives-q-012",
+        "truth-and-connectives-q-013",
+        "truth-and-connectives-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40,
+      "conceptIds": [
+        "tc-types",
+        "tc-culprit",
+        "tc-alternators",
+        "tc-conditionals",
+        "tc-either"
+      ]
+    },
+    {
+      "id": "truth-and-connectives-level-4",
+      "topicId": "truth-and-connectives",
+      "order": 4,
+      "title": "A CAT Set and Long Chains",
+      "description": "A four-person set with an alternator and a culprit, two-rule chains, and four speakers to count.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 18,
+      "prerequisiteLevelIds": [
+        "truth-and-connectives-level-3"
+      ],
+      "questionIds": [
+        "truth-and-connectives-q-015",
+        "truth-and-connectives-q-016",
+        "truth-and-connectives-q-017",
+        "truth-and-connectives-q-018",
+        "truth-and-connectives-q-019",
+        "truth-and-connectives-q-020",
+        "truth-and-connectives-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45,
+      "conceptIds": [
+        "tc-types",
+        "tc-culprit",
+        "tc-alternators",
+        "tc-conditionals",
+        "tc-either"
+      ]
+    },
+    {
+      "id": "truth-and-connectives-level-5",
+      "topicId": "truth-and-connectives",
+      "order": 5,
+      "title": "Mixed Logic",
+      "description": "Truth-tellers, liars and connectives, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "questionQuery": {
+        "topicId": "truth-and-connectives",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "prerequisiteLevelIds": [
+        "truth-and-connectives-level-4"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50,
+      "conceptIds": [
+        "tc-types",
+        "tc-culprit",
+        "tc-alternators",
+        "tc-conditionals",
+        "tc-either"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-001",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Given: \"If it rains, the match is cancelled.\" Which of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the match is not cancelled, it does not rain."
+        },
+        {
+          "id": "b",
+          "text": "If the match is cancelled, it rains."
+        },
+        {
+          "id": "c",
+          "text": "If it does not rain, the match is not cancelled."
+        },
+        {
+          "id": "d",
+          "text": "Either it rains or the match is cancelled."
+        }
+      ],
+      "explanation": "The rule is broken only when it rains and the match is not cancelled. \"If the match is not cancelled, it does not rain\" is broken by exactly that row, so it is the same rule (the contrapositive) and must be true. \"If the match is cancelled, it rains\" is the converse: the match may be cancelled for another reason. \"If it does not rain, the match is not cancelled\" is the inverse, wrong for the same reason. \"Either it rains or the match is cancelled\" fails on a dry day when the match goes ahead, which the rule allows.",
+      "solutionSteps": [
+        "Rule: rain → cancelled. Only \"rain and not cancelled\" breaks it.",
+        "Contrapositive: not cancelled → no rain. Broken by the same row, so equivalent.",
+        "Converse (cancelled → rain) and inverse (no rain → not cancelled) both fail when there is no rain but the match is cancelled anyway.",
+        "The either-or fails on a dry day with the match played."
+      ],
+      "formulaIds": [
+        "tc-contra-f"
+      ],
+      "method": "If P, Q is the same as if not Q, not P.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which single situation breaks the rule?"
+        },
+        {
+          "level": 2,
+          "text": "Find the option that is broken by exactly that situation and no other."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing the converse: the rule says rain is enough to cancel, not that only rain cancels.",
+        "Choosing the inverse \"no rain, so the match goes ahead\"."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-002",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Which of the following means the same as \"Meena gets the scholarship only if Meena scores above 90.\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If Meena scores above 90, Meena gets the scholarship."
+        },
+        {
+          "id": "b",
+          "text": "If Meena gets the scholarship, Meena scores above 90."
+        },
+        {
+          "id": "c",
+          "text": "If Meena does not get the scholarship, Meena does not score above 90."
+        },
+        {
+          "id": "d",
+          "text": "If Meena does not score above 90, Meena gets the scholarship."
+        }
+      ],
+      "explanation": "\"P only if Q\" means P cannot happen without Q: if P, then Q. So the statement is \"If Meena gets the scholarship, Meena scores above 90.\" \"If Meena scores above 90, Meena gets the scholarship\" is the converse: a high score is needed, not promised to be enough. \"If Meena does not get the scholarship, Meena does not score above 90\" is the inverse, which says the same as the converse. \"If Meena does not score above 90, Meena gets the scholarship\" contradicts the rule: that is exactly the case that rules her out.",
+      "solutionSteps": [
+        "\"Only if\" introduces a necessary condition: P only if Q = if P, Q.",
+        "Scholarship → score above 90.",
+        "The converse and the inverse turn the condition into a guarantee.",
+        "The last option gives the scholarship in the one case the rule forbids."
+      ],
+      "formulaIds": [
+        "tc-onlyif-f"
+      ],
+      "method": "P only if Q = if P, Q.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which is the condition here: the scholarship or the score?"
+        },
+        {
+          "level": 2,
+          "text": "Can Meena get the scholarship without scoring above 90?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading \"only if\" as \"if\": \"a score above 90 gets the scholarship\".",
+        "Thinking the inverse is a safe restatement."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-003",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Which of the following means the same as \"The shop opens unless it is a holiday.\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If it is a holiday, the shop does not open."
+        },
+        {
+          "id": "b",
+          "text": "If the shop opens, it is not a holiday."
+        },
+        {
+          "id": "c",
+          "text": "If it is not a holiday, the shop opens."
+        },
+        {
+          "id": "d",
+          "text": "If the shop does not open, it is not a holiday."
+        }
+      ],
+      "explanation": "\"Unless\" means \"if not\": the shop opens if it is not a holiday. On a holiday the sentence promises nothing, so \"If it is a holiday, the shop does not open\" adds something the sentence never said. \"If the shop opens, it is not a holiday\" is the converse of the right answer: the shop might open on a holiday too. \"If the shop does not open, it is not a holiday\" turns it round wrongly: by the rule, a closed shop means it must be a holiday.",
+      "solutionSteps": [
+        "P unless Q = if not Q, P.",
+        "Not a holiday → the shop opens.",
+        "On a holiday the shop may open or stay shut.",
+        "Contrapositive check: shop shut → holiday. The last option says the opposite."
+      ],
+      "formulaIds": [
+        "tc-onlyif-f"
+      ],
+      "method": "Replace \"unless\" by \"if not\".",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Rewrite the sentence with \"if not\" in place of \"unless\"."
+        },
+        {
+          "level": 2,
+          "text": "Does the sentence say anything about what happens on a holiday?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading \"unless\" as \"if and only if not\" and choosing \"on a holiday the shop does not open\".",
+        "Choosing the converse of the right answer."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-004",
+      "conceptId": "tc-types",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Each of two people is either a truth-teller (always tells the truth) or a liar (always lies).\nAsha: \"Bala is a liar.\"\nBala: \"Asha is a truth-teller, and I am a truth-teller.\"\nWho is a truth-teller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bala only"
+        },
+        {
+          "id": "b",
+          "text": "Both of them"
+        },
+        {
+          "id": "c",
+          "text": "Neither of them"
+        },
+        {
+          "id": "d",
+          "text": "Asha only"
+        }
+      ],
+      "explanation": "If Bala were a truth-teller, both would be truth-tellers, and then Asha's \"Bala is a liar\" would be a truth-teller saying something false. So Bala is a liar. Then Asha's statement is true, so Asha is a truth-teller (a liar could not say it). \"Bala only\" fails because Bala's own claim would then be false. \"Both of them\" fails because Asha would be calling a truth-teller a liar. \"Neither of them\" fails because Asha, a liar, would be saying something true.",
+      "solutionSteps": [
+        "Suppose Bala tells the truth: then Asha is a truth-teller too.",
+        "But Asha says Bala is a liar, which would be false. Contradiction: Bala is a liar.",
+        "\"Bala is a liar\" is then true, so Asha is a truth-teller.",
+        "Check: Bala's claim \"both are truth-tellers\" is false, as a liar's must be."
+      ],
+      "formulaIds": [
+        "tc-case-f"
+      ],
+      "method": "Assume a type, follow it, drop the case that contradicts itself.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Suppose Bala is telling the truth. What would that make Asha?"
+        },
+        {
+          "level": 2,
+          "text": "Then is Asha's statement true or false?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking Bala's claim about both of them at face value.",
+        "Deciding Asha is a liar because she accuses someone."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-005",
+      "conceptId": "tc-types",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "On an island every person is either a truth-teller (always tells the truth) or a liar (always lies). Kumar meets Lalitha. Which of these statements can Kumar never make, whatever the two of them are?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"I am a liar.\""
+        },
+        {
+          "id": "b",
+          "text": "\"I am a truth-teller.\""
+        },
+        {
+          "id": "c",
+          "text": "\"Lalitha is a liar.\""
+        },
+        {
+          "id": "d",
+          "text": "\"Lalitha and I are of the same type.\""
+        }
+      ],
+      "explanation": "\"I am a liar\" from a truth-teller would be false, and from a liar would be true, so nobody can say it. \"I am a truth-teller\" is true when a truth-teller says it and false when a liar says it, so anyone can. \"Lalitha is a liar\" can come from a truth-teller if Lalitha is a liar, or from a liar if she is not. \"Lalitha and I are of the same type\" can likewise be said by either, depending on Lalitha.",
+      "solutionSteps": [
+        "A truth-teller saying \"I am a liar\" would be telling a lie.",
+        "A liar saying it would be telling the truth.",
+        "So neither type can say it.",
+        "Each other statement is possible for some choice of Kumar's and Lalitha's types."
+      ],
+      "formulaIds": [
+        "tc-self-f"
+      ],
+      "method": "Test the statement in the mouth of each type.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Try \"I am a liar\" from a truth-teller, then from a liar."
+        },
+        {
+          "level": 2,
+          "text": "For the others, can you find any pair of types that allows them?"
+        }
+      ],
+      "commonMistakes": [
+        "Thinking a liar would say \"I am a truth-teller\" but a truth-teller could not: both can.",
+        "Ruling out statements about Lalitha without trying both of her types."
+      ],
+      "estimatedSeconds": 30,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-006",
+      "conceptId": "tc-culprit",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "One of three children ate the last laddu. Each child is either a truth-teller or a liar. Exactly one of them is a liar. Each makes one statement:\nFarhan: \"Either Gita or Hari ate the last laddu.\"\nGita: \"Farhan did not eat the last laddu.\"\nHari: \"I did not eat the last laddu.\"\nWho ate the last laddu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Farhan"
+        },
+        {
+          "id": "b",
+          "text": "Hari"
+        },
+        {
+          "id": "c",
+          "text": "Gita"
+        },
+        {
+          "id": "d",
+          "text": "Cannot be determined"
+        }
+      ],
+      "explanation": "Try each child. Hari: Farhan's statement is true, Gita's is true, Hari's \"I did not\" is false: exactly one lie, so Hari did it. Farhan: Farhan's own statement is false and Gita's \"Farhan did not\" is false: two lies. Gita: Farhan's statement is true, Gita's is true and Hari's is true: no lie at all. Only Hari gives exactly one lie, so the answer is determined.",
+      "solutionSteps": [
+        "Hari did it: false statements = Hari's only → 1.",
+        "Farhan did it: Farhan's and Gita's are false → 2.",
+        "Gita did it: none is false → 0.",
+        "Exactly one lie only when Hari did it."
+      ],
+      "formulaIds": [
+        "tc-onelie-f"
+      ],
+      "method": "Try each suspect as the culprit and count the false statements.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Suppose Farhan ate it. Which statements become false?"
+        },
+        {
+          "level": 2,
+          "text": "You need the case with exactly one false statement."
+        }
+      ],
+      "commonMistakes": [
+        "Picking Gita because nobody accuses her by name: then nobody would be lying.",
+        "Answering \"cannot be determined\" without trying all three cases."
+      ],
+      "estimatedSeconds": 50,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-007",
+      "conceptId": "tc-either",
+      "levelId": "truth-and-connectives-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Given:\nAll members of the club are graduates.\nNo graduates are smokers.\nRavi is a member of the club.\nWhich of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ravi is a smoker."
+        },
+        {
+          "id": "b",
+          "text": "Ravi may or may not be a smoker."
+        },
+        {
+          "id": "c",
+          "text": "Ravi is not a smoker."
+        },
+        {
+          "id": "d",
+          "text": "Ravi is not a graduate."
+        }
+      ],
+      "explanation": "Ravi is a member, and all members are graduates, so Ravi is a graduate. No graduates are smokers, so Ravi is not a smoker. \"Ravi is a smoker\" contradicts this. \"Ravi may or may not be a smoker\" is wrong because the two rules settle it. \"Ravi is not a graduate\" contradicts the first rule.",
+      "solutionSteps": [
+        "Member → graduate (all members are graduates).",
+        "Graduate → not a smoker (no graduates are smokers).",
+        "Ravi is a member, so Ravi is a graduate and not a smoker."
+      ],
+      "formulaIds": [
+        "tc-all-f"
+      ],
+      "method": "Turn \"all\" and \"no\" into if-then rules for Ravi and chain them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does the first statement tell you about Ravi?"
+        },
+        {
+          "level": 2,
+          "text": "Now apply the second statement to a graduate."
+        }
+      ],
+      "commonMistakes": [
+        "Answering \"may or may not\": that is for a chain with a gap, and this one has none.",
+        "Reading \"No graduates are smokers\" as \"no smokers are graduates\" and stopping there: it is the same, and it still settles Ravi."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-008",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "A main statement is followed by four statements A, B, C and D. Choose the option whose ordered pairs are exactly the pairs in which the first statement, together with the main statement, makes the second certain.\nMain statement: If the alarm rings, the guard wakes up.\nA. The alarm rings.\nB. The guard wakes up.\nC. The alarm does not ring.\nD. The guard does not wake up.",
+      "options": [
+        {
+          "id": "a",
+          "text": "AB only"
+        },
+        {
+          "id": "b",
+          "text": "AB and CD"
+        },
+        {
+          "id": "c",
+          "text": "BA and DC"
+        },
+        {
+          "id": "d",
+          "text": "AB and DC"
+        }
+      ],
+      "explanation": "The main statement gives two moves: the alarm rings, so the guard wakes up (AB); and its contrapositive, the guard does not wake up, so the alarm did not ring (DC). \"AB only\" leaves out the contrapositive. CD (\"no alarm, so the guard does not wake\") is the inverse: the guard may wake for another reason. BA (\"the guard wakes, so the alarm rang\") is the converse.",
+      "solutionSteps": [
+        "Rule: A → B.",
+        "Contrapositive: not B → not A, which is D → C.",
+        "C → D is the inverse; B → A is the converse: neither follows.",
+        "So the pairs are AB and DC."
+      ],
+      "formulaIds": [
+        "tc-pairs-f",
+        "tc-contra-f"
+      ],
+      "method": "If P, Q gives (P, Q) and (not Q, not P), nothing else.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the rule as an arrow, then write its contrapositive."
+        },
+        {
+          "level": 2,
+          "text": "Which letters are \"not Q\" and \"not P\"?"
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at AB and missing the contrapositive DC.",
+        "Including the converse BA."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-009",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "A main statement is followed by four statements A, B, C and D. Choose the option whose ordered pairs are exactly the pairs in which the first statement, together with the main statement, makes the second certain.\nMain statement: The crops fail unless it rains in July.\nA. It rains in July.\nB. The crops fail.\nC. It does not rain in July.\nD. The crops do not fail.",
+      "options": [
+        {
+          "id": "a",
+          "text": "CB and DA"
+        },
+        {
+          "id": "b",
+          "text": "AD and CB"
+        },
+        {
+          "id": "c",
+          "text": "CB only"
+        },
+        {
+          "id": "d",
+          "text": "AD and BC"
+        }
+      ],
+      "explanation": "\"The crops fail unless it rains in July\" means: if it does not rain in July, the crops fail (CB). Its contrapositive: if the crops do not fail, it rained in July (DA). AD (\"it rains in July, so the crops do not fail\") reads unless as if-and-only-if: rain in July removes the threat but does not guarantee a good harvest. BC (\"the crops fail, so it did not rain\") is the converse. \"CB only\" leaves out the contrapositive.",
+      "solutionSteps": [
+        "Unless = if not: not J → F, which is C → B.",
+        "Contrapositive: not F → J, which is D → A.",
+        "A → D and B → C do not follow.",
+        "So the pairs are CB and DA."
+      ],
+      "formulaIds": [
+        "tc-pairs-f",
+        "tc-onlyif-f"
+      ],
+      "method": "Rewrite unless as \"if not\", then add the contrapositive.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Rewrite the main statement with \"if … not\" in place of \"unless\"."
+        },
+        {
+          "level": 2,
+          "text": "Now write its contrapositive and find its letters."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing AD: \"unless\" says nothing about what happens when it does rain.",
+        "Missing DA."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-010",
+      "conceptId": "tc-either",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "A main statement is followed by four statements A, B, C and D. In which ordered pair does the first statement, together with the main statement, make the second certain?\nMain statement: Either the pump is faulty or the pipe is blocked.\nA. The pump is faulty.\nB. The pipe is blocked.\nC. The pump is not faulty.\nD. The pipe is not blocked.",
+      "options": [
+        {
+          "id": "a",
+          "text": "AB"
+        },
+        {
+          "id": "b",
+          "text": "CB"
+        },
+        {
+          "id": "c",
+          "text": "BA"
+        },
+        {
+          "id": "d",
+          "text": "DC"
+        }
+      ],
+      "explanation": "At least one of the two is at fault. If the pump is not faulty (C), the pipe must be blocked (B): CB follows. AB and BA join the two faults as if one caused the other, but either can be at fault alone. DC is backwards: if the pipe is not blocked, the pump must be faulty, not \"not faulty\". (DA would also follow, but it is not offered; AD would rely on the two faults never happening together, which the statement does not say.)",
+      "solutionSteps": [
+        "Either P or Q: not P → Q and not Q → P.",
+        "Not P → Q is C → B.",
+        "AB, BA: one fault does not bring or require the other.",
+        "DC contradicts the main statement: with no blocked pipe the pump must be faulty."
+      ],
+      "formulaIds": [
+        "tc-pairs-f",
+        "tc-either-f"
+      ],
+      "method": "Deny one side of an either-or to get the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If the pump is fine, what must be true?"
+        },
+        {
+          "level": 2,
+          "text": "Which pair starts with \"the pump is not faulty\"?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing DC: denying one side gives the other side, not its denial.",
+        "Treating either-or as a cause and effect (AB or BA)."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-011",
+      "conceptId": "tc-either",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Which of the following means the same as \"Neither Arun nor Bina passed the test.\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If Arun passed the test, Bina did not pass the test."
+        },
+        {
+          "id": "b",
+          "text": "Arun passed the test only if Bina passed the test."
+        },
+        {
+          "id": "c",
+          "text": "Arun did not pass the test, and Bina did not pass the test."
+        },
+        {
+          "id": "d",
+          "text": "Either Arun did not pass the test or Bina did not pass the test."
+        }
+      ],
+      "explanation": "\"Neither Arun nor Bina passed\" denies both: Arun did not pass, and Bina did not pass. \"If Arun passed the test, Bina did not pass the test\" only rules out both passing: one of them could still have passed. \"Arun passed the test only if Bina passed the test\" allows Bina to pass alone. \"Either Arun did not pass the test or Bina did not pass the test\" is again \"not both\": it allows one of them to pass.",
+      "solutionSteps": [
+        "Neither P nor Q = not P and not Q.",
+        "The second and fourth options say only \"not both\".",
+        "The third says \"Arun → Bina\", which a pass by Bina alone satisfies.",
+        "Only the first rules out every pass."
+      ],
+      "formulaIds": [
+        "tc-either-f"
+      ],
+      "method": "Neither-nor denies both; \"not both\" denies only the pair.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Could Bina have passed under each option?"
+        },
+        {
+          "level": 2,
+          "text": "The original allows no pass at all."
+        }
+      ],
+      "commonMistakes": [
+        "Confusing \"neither … nor\" with \"not both\".",
+        "Taking \"Either Arun did not pass or Bina did not pass\" as the same: it allows one pass."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-012",
+      "conceptId": "tc-types",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Each of three people is either a truth-teller (always tells the truth) or a liar (always lies).\nUma: \"Wasim and I are of the same type.\"\nVarun: \"Uma and Wasim are of the same type.\"\nWasim: \"Exactly two of us are liars.\"\nWho is a truth-teller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uma and Varun"
+        },
+        {
+          "id": "b",
+          "text": "Uma only"
+        },
+        {
+          "id": "c",
+          "text": "None of them"
+        },
+        {
+          "id": "d",
+          "text": "Wasim only"
+        }
+      ],
+      "explanation": "Uma says she and Wasim are of the same type. Whatever Uma is, this makes Wasim a truth-teller (a truth-teller's partner is honest; a liar's \"same type\" is false, so Wasim is the opposite of a liar). So Wasim's \"Exactly two of us are liars\" is true: Uma and Varun are liars. Check: Uma, a liar, says \"same type\", which is false (liar and truth-teller); Varun, a liar, says Uma and Wasim are the same type, which is false. Every other option (\"Uma and Varun\", \"Uma only\", \"None of them\") makes Wasim a liar, which Uma's statement rules out: a truthful Uma would be calling a liar her own type, and a lying Uma would be telling the truth that she and Wasim are both liars.",
+      "solutionSteps": [
+        "\"X and I are the same type\" from anyone makes X a truth-teller, so Wasim tells the truth.",
+        "Wasim: exactly two liars, so Uma and Varun are liars.",
+        "Check Uma: \"Wasim and I are the same type\" is false. Check Varun: \"Uma and Wasim are the same type\" is false.",
+        "The only truth-teller is Wasim."
+      ],
+      "formulaIds": [
+        "tc-case-f",
+        "tc-self-f"
+      ],
+      "method": "Use what \"X and I are of the same type\" always tells you.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If Uma tells the truth, what is Wasim? If Uma lies, what is Wasim?"
+        },
+        {
+          "level": 2,
+          "text": "Now use Wasim's statement."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming Uma and Varun agree, so they must both be honest.",
+        "Missing that a liar's \"same type\" makes the other person the opposite type."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-013",
+      "conceptId": "tc-culprit",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "One of four colleagues took the keys. Each is either a truth-teller or a liar. Exactly one of them is a liar. Each makes one statement:\nKiran: \"Neha did not take the keys.\"\nLata: \"Kiran took the keys.\"\nMohan: \"Either Kiran or Neha took the keys.\"\nNeha: \"Lata took the keys.\"\nWho took the keys?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kiran"
+        },
+        {
+          "id": "b",
+          "text": "Lata"
+        },
+        {
+          "id": "c",
+          "text": "Mohan"
+        },
+        {
+          "id": "d",
+          "text": "Neha"
+        }
+      ],
+      "explanation": "Lata and Neha accuse different people, so at most one of them is true. Kiran: Lata's and Mohan's statements are true, Kiran's \"Neha did not\" is true, and only Neha's is false: one lie. Lata: Lata's and Mohan's statements are false: two lies. Mohan: Lata's, Mohan's and Neha's are false: three. Neha: Kiran's, Lata's and Neha's are false: three. Only Kiran gives exactly one lie.",
+      "solutionSteps": [
+        "Kiran took them: only Neha's statement is false → 1 lie.",
+        "Lata: Lata's and Mohan's are false → 2.",
+        "Mohan: Lata's, Mohan's, Neha's are false → 3.",
+        "Neha: Kiran's, Lata's, Neha's are false → 3."
+      ],
+      "formulaIds": [
+        "tc-onelie-f",
+        "tc-sc-contradict"
+      ],
+      "method": "Count the false statements for each possible culprit.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Lata and Neha accuse different people. What does that tell you about the liar?"
+        },
+        {
+          "level": 2,
+          "text": "Try Kiran as the culprit and count the false statements."
+        }
+      ],
+      "commonMistakes": [
+        "Picking Lata because Neha accuses her: then two statements are false.",
+        "Picking Neha because she is the one lying: the liar need not be the culprit."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-014",
+      "conceptId": "tc-alternators",
+      "levelId": "truth-and-connectives-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Each of three people is a truth-teller (always tells the truth), a liar (always lies) or an alternator (statements alternate between true and false, starting either way). Exactly one of them is a truth-teller. Exactly one of them is a liar. Exactly one of them is an alternator.\nDeepa: \"Fathima is a liar. Elango is a liar.\"\nElango: \"Deepa is an alternator. Deepa and I are of different types.\"\nFathima: \"Elango and I are of the same type. Deepa is a truth-teller.\"\nWho is the alternator?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elango"
+        },
+        {
+          "id": "b",
+          "text": "Deepa"
+        },
+        {
+          "id": "c",
+          "text": "Fathima"
+        },
+        {
+          "id": "d",
+          "text": "Cannot be determined"
+        }
+      ],
+      "explanation": "Deepa calls both others liars, but there is only one liar, so her two statements cannot both be true: Deepa is not the truth-teller. If Deepa were the liar, Elango's \"Deepa is an alternator\" would be false and his \"Deepa and I are of different types\" true, making him the alternator; then Fathima is the truth-teller, but her \"Deepa is a truth-teller\" would be false. So Deepa is the alternator. Then Elango's two statements are both true, so Elango is the truth-teller and Fathima the liar. Check: Deepa says \"Fathima is a liar\" (true) then \"Elango is a liar\" (false): alternating. Fathima's \"Elango and I are of the same type\" and \"Deepa is a truth-teller\" are both false. It is determined.",
+      "solutionSteps": [
+        "One liar only, so Deepa's two \"liar\" claims cannot both be true: Deepa is not the truth-teller.",
+        "Deepa as the liar makes Elango the alternator and Fathima the truth-teller, but Fathima's \"Deepa is a truth-teller\" is false. Contradiction.",
+        "So Deepa is the alternator; Elango's statements are both true (truth-teller); Fathima is the liar.",
+        "Check every statement against its speaker."
+      ],
+      "formulaIds": [
+        "tc-alt-f",
+        "tc-case-f"
+      ],
+      "method": "Rule out types speaker by speaker; an alternator's two statements differ.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Can both of Deepa's statements be true when there is only one liar?"
+        },
+        {
+          "level": 2,
+          "text": "Try Deepa as the liar and see what Fathima would have to be."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming the alternator's first statement must be true.",
+        "Picking Elango because his first statement is about the alternator."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-015",
+      "conceptId": "tc-alternators",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Four colleagues, Pallavi, Qasim, Reema and Sunil, are each a truth-teller (always tells the truth), a liar (always lies) or an alternator (statements alternate between true and false, starting either way). Exactly one of them is an alternator. Exactly one of them is a truth-teller. One of the four deleted a file, and each makes two statements:\nPallavi: \"Qasim is a liar. Sunil is not a truth-teller.\"\nQasim: \"Pallavi is not a liar. Sunil did not delete the file.\"\nReema: \"Qasim is an alternator. Pallavi deleted the file.\"\nSunil: \"Reema is a truth-teller. Qasim did not delete the file.\"",
+      "question": "Who is the alternator?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qasim"
+        },
+        {
+          "id": "b",
+          "text": "Reema"
+        },
+        {
+          "id": "c",
+          "text": "Pallavi"
+        },
+        {
+          "id": "d",
+          "text": "Sunil"
+        }
+      ],
+      "explanation": "Test each person as the one truth-teller. Reema fails (Pallavi would be the culprit, making both of Sunil's statements true: a second truth-teller), Sunil fails (he calls Reema a truth-teller: a second one), and Pallavi fails (Qasim would be a liar, so his \"Pallavi is not a liar\" would make her a liar). So Qasim is the truth-teller, Pallavi, who is not a liar, is the alternator, and Reema and Sunil are liars. Pallavi's statements run false (\"Qasim is a liar\") then true (\"Sunil is not a truth-teller\"). Qasim is the truth-teller, not the alternator, so Reema's claim is false. Reema's and Sunil's statements are all false, so neither of them alternates.",
+      "solutionSteps": [
+        "There is exactly one truth-teller. Test each person in that role.",
+        "Reema: then Pallavi deleted the file, so both of Sunil's statements (\"Reema is a truth-teller\", \"Qasim did not delete the file\") are true, a second truth-teller. Impossible.",
+        "Sunil: then \"Reema is a truth-teller\" makes a second truth-teller. Impossible. Pallavi: then Qasim is a liar, so his \"Pallavi is not a liar\" is false and Pallavi is a liar. Impossible.",
+        "So Qasim tells the truth: Pallavi is not a liar, so she is the alternator, and Reema and Sunil are the liars.",
+        "Sunil's \"Qasim did not delete the file\" is false, so Qasim deleted it. Check: Pallavi says false (\"Qasim is a liar\") then true (\"Sunil is not a truth-teller\"); Reema's and Sunil's statements are all false."
+      ],
+      "formulaIds": [
+        "tc-alt-f",
+        "tc-case-f"
+      ],
+      "method": "Fix the single truth-teller case by case; the alternator is the one whose two statements differ.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "There is exactly one truth-teller. Try Qasim, since two statements mention him."
+        },
+        {
+          "level": 2,
+          "text": "Whose two statements turn out to be one true and one false?"
+        }
+      ],
+      "commonMistakes": [
+        "Believing Reema's claim that Qasim is the alternator.",
+        "Assuming an alternator starts with a true statement."
+      ],
+      "estimatedSeconds": 150,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-016",
+      "conceptId": "tc-alternators",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Four colleagues, Pallavi, Qasim, Reema and Sunil, are each a truth-teller (always tells the truth), a liar (always lies) or an alternator (statements alternate between true and false, starting either way). Exactly one of them is an alternator. Exactly one of them is a truth-teller. One of the four deleted a file, and each makes two statements:\nPallavi: \"Qasim is a liar. Sunil is not a truth-teller.\"\nQasim: \"Pallavi is not a liar. Sunil did not delete the file.\"\nReema: \"Qasim is an alternator. Pallavi deleted the file.\"\nSunil: \"Reema is a truth-teller. Qasim did not delete the file.\"",
+      "question": "Who deleted the file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pallavi"
+        },
+        {
+          "id": "b",
+          "text": "Reema"
+        },
+        {
+          "id": "c",
+          "text": "Sunil"
+        },
+        {
+          "id": "d",
+          "text": "Qasim"
+        }
+      ],
+      "explanation": "In the only consistent world Sunil is a liar, so his \"Qasim did not delete the file\" is false: Qasim deleted it. Pallavi is accused only by Reema, a liar, so she did not. Had Reema done it, Sunil's \"Qasim did not delete the file\" would be true, but Sunil is a liar. Sunil is cleared by Qasim, the truth-teller.",
+      "solutionSteps": [
+        "Settle the types first: Qasim truth-teller, Pallavi alternator, Reema and Sunil liars.",
+        "Sunil (liar): \"Qasim did not delete the file\" is false, so Qasim did.",
+        "Check: Qasim (truth-teller) says \"Sunil did not delete the file\": true. Reema (liar) says \"Pallavi deleted the file\": false."
+      ],
+      "formulaIds": [
+        "tc-alt-f",
+        "tc-onelie-f"
+      ],
+      "method": "Find the types, then read the culprit from a liar's denial or a truth-teller's claim.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Settle who is the truth-teller first."
+        },
+        {
+          "level": 2,
+          "text": "What does a liar's \"Qasim did not delete the file\" tell you?"
+        }
+      ],
+      "commonMistakes": [
+        "Trusting Qasim's denial about Sunil and stopping there: it clears Sunil, not Qasim.",
+        "Believing Reema's accusation of Pallavi."
+      ],
+      "estimatedSeconds": 120,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-017",
+      "conceptId": "tc-alternators",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Four colleagues, Pallavi, Qasim, Reema and Sunil, are each a truth-teller (always tells the truth), a liar (always lies) or an alternator (statements alternate between true and false, starting either way). Exactly one of them is an alternator. Exactly one of them is a truth-teller. One of the four deleted a file, and each makes two statements:\nPallavi: \"Qasim is a liar. Sunil is not a truth-teller.\"\nQasim: \"Pallavi is not a liar. Sunil did not delete the file.\"\nReema: \"Qasim is an alternator. Pallavi deleted the file.\"\nSunil: \"Reema is a truth-teller. Qasim did not delete the file.\"",
+      "question": "Which two of them are liars?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reema and Sunil"
+        },
+        {
+          "id": "b",
+          "text": "Qasim and Reema"
+        },
+        {
+          "id": "c",
+          "text": "Pallavi and Sunil"
+        },
+        {
+          "id": "d",
+          "text": "Pallavi and Reema"
+        }
+      ],
+      "explanation": "With one truth-teller and one alternator, the other two are liars. In the only consistent world those are Reema (both her statements are false: Qasim is not the alternator and Pallavi did not delete the file) and Sunil (both false: Reema is not a truth-teller and Qasim did delete it). Qasim is the truth-teller, so any pair with him is wrong. Pallavi is the alternator (her second statement is true), so any pair with her is wrong.",
+      "solutionSteps": [
+        "One truth-teller + one alternator leaves two liars.",
+        "Qasim is the truth-teller and Pallavi the alternator.",
+        "Reema: both statements false. Sunil: both statements false.",
+        "Liars: Reema and Sunil."
+      ],
+      "formulaIds": [
+        "tc-alt-f",
+        "tc-case-f"
+      ],
+      "method": "A liar's statements are all false: check both of them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many liars must there be?"
+        },
+        {
+          "level": 2,
+          "text": "Whose two statements are both false?"
+        }
+      ],
+      "commonMistakes": [
+        "Calling Pallavi a liar because her first statement is false: her second is true.",
+        "Calling Qasim a liar because Pallavi says so."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-018",
+      "conceptId": "tc-alternators",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Four colleagues, Pallavi, Qasim, Reema and Sunil, are each a truth-teller (always tells the truth), a liar (always lies) or an alternator (statements alternate between true and false, starting either way). Exactly one of them is an alternator. Exactly one of them is a truth-teller. One of the four deleted a file, and each makes two statements:\nPallavi: \"Qasim is a liar. Sunil is not a truth-teller.\"\nQasim: \"Pallavi is not a liar. Sunil did not delete the file.\"\nReema: \"Qasim is an alternator. Pallavi deleted the file.\"\nSunil: \"Reema is a truth-teller. Qasim did not delete the file.\"",
+      "question": "Which of the following is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pallavi deleted the file."
+        },
+        {
+          "id": "b",
+          "text": "Sunil is not a truth-teller."
+        },
+        {
+          "id": "c",
+          "text": "Reema is a truth-teller."
+        },
+        {
+          "id": "d",
+          "text": "Qasim is an alternator."
+        }
+      ],
+      "explanation": "In the only consistent world Sunil is a liar, so \"Sunil is not a truth-teller\" is true (it is Pallavi's second statement, the true one of her pair). \"Pallavi deleted the file\" is false: Qasim did. \"Reema is a truth-teller\" is false: Reema is a liar. \"Qasim is an alternator\" is false: Qasim is the truth-teller.",
+      "solutionSteps": [
+        "Types: Qasim truth-teller, Pallavi alternator, Reema and Sunil liars; Qasim deleted the file.",
+        "Sunil is a liar, so he is not a truth-teller: true.",
+        "The other three were said by the liars Reema and Sunil, and are false."
+      ],
+      "formulaIds": [
+        "tc-alt-f",
+        "tc-case-f"
+      ],
+      "method": "Solve the set once, then test each claim in the one world.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Solve for the types and the culprit first."
+        },
+        {
+          "level": 2,
+          "text": "Which of these was said by a liar? Those are false."
+        }
+      ],
+      "commonMistakes": [
+        "Believing Sunil's and Reema's statements because they agree with each other.",
+        "Taking Pallavi's first statement as true because she is not a liar."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-019",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Given:\nIf the budget is approved, the bridge is built.\nThe bridge is built only if the contractor is paid.\nThe contractor is not paid.\nWhich of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The budget is approved, and the bridge is not built."
+        },
+        {
+          "id": "b",
+          "text": "The bridge is built."
+        },
+        {
+          "id": "c",
+          "text": "The budget is not approved."
+        },
+        {
+          "id": "d",
+          "text": "The budget may or may not be approved."
+        }
+      ],
+      "explanation": "\"The bridge is built only if the contractor is paid\" is: bridge built → contractor paid. Its contrapositive: contractor not paid → bridge not built. The first rule's contrapositive: bridge not built → budget not approved. So the budget is not approved. \"The budget is approved, and the bridge is not built\" breaks the first rule. \"The bridge is built\" contradicts the chain. \"The budget may or may not be approved\" is wrong because the chain settles it.",
+      "solutionSteps": [
+        "Budget → bridge; bridge → paid (only if).",
+        "Contractor not paid → bridge not built (contrapositive).",
+        "Bridge not built → budget not approved (contrapositive).",
+        "So the budget is not approved."
+      ],
+      "formulaIds": [
+        "tc-contra-f",
+        "tc-onlyif-f"
+      ],
+      "method": "Chain the arrows, then walk back along contrapositives from the fact.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write both statements as arrows."
+        },
+        {
+          "level": 2,
+          "text": "Start from \"not paid\" and walk the arrows backwards with contrapositives."
+        }
+      ],
+      "commonMistakes": [
+        "Reading \"only if\" as \"if\" and getting \"paid → bridge\", which gives nothing here.",
+        "Answering \"may or may not\" after stopping at the bridge."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-020",
+      "conceptId": "tc-conditionals",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Given:\nRavi does not go to the party unless Sita goes to the party.\nSita goes to the party only if the exam season is over.\nWhich of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the exam season is over, Ravi goes to the party."
+        },
+        {
+          "id": "b",
+          "text": "If Ravi does not go to the party, Sita does not go to the party."
+        },
+        {
+          "id": "c",
+          "text": "If Sita goes to the party, Ravi goes to the party."
+        },
+        {
+          "id": "d",
+          "text": "If Ravi goes to the party, the exam season is over."
+        }
+      ],
+      "explanation": "\"Ravi does not go unless Sita goes\" is: if Sita does not go, Ravi does not go, whose contrapositive is: if Ravi goes, Sita goes. \"Sita goes only if the exam season is over\" is: Sita goes → the exam season is over. Chained: if Ravi goes, the exam season is over. \"If the exam season is over, Ravi goes\" is the converse of the chain. \"If Ravi does not go, Sita does not go\" is the inverse of Ravi → Sita. \"If Sita goes, Ravi goes\" is its converse: Sita can go without Ravi.",
+      "solutionSteps": [
+        "Unless = if not: Sita not going → Ravi not going.",
+        "Contrapositive: Ravi goes → Sita goes.",
+        "Only if: Sita goes → exam season over.",
+        "Chain: Ravi goes → exam season over."
+      ],
+      "formulaIds": [
+        "tc-onlyif-f",
+        "tc-contra-f"
+      ],
+      "method": "Rewrite unless and only if as arrows, then chain them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Rewrite the first statement with \"if not\" and take its contrapositive."
+        },
+        {
+          "level": 2,
+          "text": "Can the two arrows be joined end to start?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading the first statement as \"if Sita goes, Ravi goes\".",
+        "Choosing the converse of the chain."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "truth-and-connectives",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "truth-and-connectives-q-021",
+      "conceptId": "tc-types",
+      "levelId": "truth-and-connectives-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Each of four people is either a truth-teller (always tells the truth) or a liar (always lies).\nTara: \"Exactly one of us is a liar.\"\nImran: \"Tara and Jaya are of the same type.\"\nJaya: \"Yusuf is a liar.\"\nYusuf: \"Imran and I are of different types.\"\nHow many of the four are liars?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "explanation": "Suppose Jaya tells the truth: Yusuf is a liar, so his \"Imran and I are of different types\" is false and Imran is a liar too. Imran's \"Tara and Jaya are of the same type\" is then false, so Tara is a liar, and her \"Exactly one of us is a liar\" is indeed false (there are three). Everything fits: 3 liars. Suppose Jaya lies instead: Yusuf is a truth-teller, so Imran is a liar, so Tara and Jaya are of different types and Tara is a truth-teller; but then Tara's \"exactly one liar\" fails (Jaya and Imran lie). So only the first case works. 1 is Tara's own (false) claim; 2 is the count in the second case, which breaks Tara's statement there; 4 would make Jaya, a liar, say something true (\"Yusuf is a liar\").",
+      "solutionSteps": [
+        "Case Jaya truthful: Yusuf liar → Imran liar (Yusuf's \"different\" is false) → Tara liar (Imran's \"same\" is false).",
+        "Tara's \"exactly one liar\" is false: consistent. Three liars.",
+        "Case Jaya lying: Yusuf truthful → Imran liar → Tara truthful, but then there are two liars, not one. Contradiction.",
+        "Answer: 3."
+      ],
+      "formulaIds": [
+        "tc-case-f",
+        "tc-self-f"
+      ],
+      "method": "Assume one person's type and follow the chain round all four.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with Jaya: if she tells the truth, what is Yusuf?"
+        },
+        {
+          "level": 2,
+          "text": "Follow Yusuf's and Imran's statements, then test Tara's."
+        }
+      ],
+      "commonMistakes": [
+        "Believing Tara's count of one liar.",
+        "Stopping after one case without checking that the other fails."
+      ],
+      "estimatedSeconds": 120,
+      "correctAnswer": [
+        "a"
+      ]
+    }
+  ]
+}

@@ -786,6 +786,14 @@ export const SIMULATION_META = [
     title: 'Build a figure matrix',
     summary: 'Choose how the shape, the shading and the number of dots change over a 3 × 3 matrix, hide one cell, and see which candidate fits it. Each wrong candidate is marked with the rule it breaks.',
     taskIds: ['all-different', 'two-threes', 'column-dots']
+  },
+  // truthConnectives.js
+  {
+    id: 'truth-explorer',
+    topicId: 'truth-and-connectives',
+    title: 'Who is lying? A world explorer',
+    summary: 'Set each speaker to truth-teller or liar, or choose a culprit, and watch every statement that its speaker could not have made turn red, until one consistent world is left. Then switch to "if P, then Q" and see which rows make it, its converse, inverse and contrapositive true.',
+    taskIds: ['one-world', 'pen', 'converse-fails']
   }
 ];
 

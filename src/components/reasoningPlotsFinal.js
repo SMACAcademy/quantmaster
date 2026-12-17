@@ -23,6 +23,8 @@
  *   figurerow     a figure series stepped through, the next figure marked
  *   figuregrid    a figure matrix with a hidden cell and its candidates, each marked
  *                 right or wrong (both reasoningPlotsFigures.js)
+ *   truth         speakers' statements marked fitting or contradictory in a chosen world,
+ *                 or the truth table of if-then and its relatives (reasoningPlotsTruth.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -37,10 +39,11 @@ import { statementPlots } from './reasoningPlotsStatements.js';
 import { selectionPlots } from './reasoningPlotsSelections.js';
 import { classesPlots } from './reasoningPlotsClasses.js';
 import { figurePlots } from './reasoningPlotsFigures.js';
+import { truthPlots } from './reasoningPlotsTruth.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...truthPlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'truth'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

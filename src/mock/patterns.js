@@ -171,7 +171,7 @@ export const MOCK_PATTERNS = [
       { label: 'Series and analogy', topics: ['reasoning-series'], count: 3, difficulties: ['easy', 'medium'] },
       { label: 'Coding-decoding', topics: ['coding-decoding'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Blood relations and directions', topics: ['blood-relations', 'direction-sense'], count: 2, difficulties: ['easy', 'medium'] },
-      { label: 'Syllogism and ranking', topics: ['syllogism', 'order-ranking'], count: 2, difficulties: ['easy', 'medium'] },
+      { label: 'Syllogism and ranking', topics: ['syllogism', 'order-ranking', 'truth-and-connectives'], count: 2, difficulties: ['easy', 'medium'] },
       { label: 'Logical sets and data sufficiency', topics: ['logical-sets', 'reasoning-data-sufficiency'], count: 2, difficulties: ['easy', 'medium'] }
     ]
   },
@@ -222,7 +222,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 1, wrong: -0.5, freeWrongShare: 0.25 },
     blueprint: [
       { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression'], count: 20, difficulties: ['medium', 'complex'] },
-      { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables'], count: 20, difficulties: ['medium', 'complex'] }
+      { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables', 'truth-and-connectives'], count: 20, difficulties: ['medium', 'complex'] }
     ]
   },
   {
@@ -325,7 +325,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 2.5, wrong: -2.5 / 3 },
     blueprint: [
       { label: 'Basic numeracy', topics: ['number-system', 'divisibility', 'remainders', 'hcf-lcm', ...ARITHMETIC, 'data-sufficiency'], count: 30, difficulties: ['easy', 'medium', 'complex'] },
-      { label: 'Logical and analytical reasoning', topics: [...REASONING_PUZZLES, 'syllogism', 'blood-relations', 'direction-sense', 'logical-sets', 'calendars', 'clocks', 'statement-reasoning', 'critical-reasoning'], count: 20, difficulties: ['easy', 'medium', 'complex'] }
+      { label: 'Logical and analytical reasoning', topics: [...REASONING_PUZZLES, 'syllogism', 'blood-relations', 'direction-sense', 'logical-sets', 'calendars', 'clocks', 'statement-reasoning', 'critical-reasoning', 'truth-and-connectives'], count: 20, difficulties: ['easy', 'medium', 'complex'] }
     ]
   },
   {
@@ -420,7 +420,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 3, wrong: -1, typedNoNegative: true },
     blueprint: [
       { label: 'Data interpretation sets', topics: DI, count: 10, sets: 2, difficulties: ['easy', 'medium', 'complex'] },
-      { label: 'Logical reasoning sets', topics: [...REASONING_PUZZLES, 'selections-groupings'], count: 12, sets: 3, difficulties: ['easy', 'medium', 'complex'] }
+      { label: 'Logical reasoning sets', topics: [...REASONING_PUZZLES, 'selections-groupings', 'truth-and-connectives'], count: 12, sets: 3, difficulties: ['easy', 'medium', 'complex'] }
     ]
   },
   {
