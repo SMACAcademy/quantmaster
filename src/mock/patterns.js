@@ -341,7 +341,7 @@ export const MOCK_PATTERNS = [
     blueprint: [
       { label: 'Number system and arithmetic', topics: ['number-system', 'hcf-lcm', 'surds-indices', 'logarithms', ...ARITHMETIC], count: 30, difficulties: ['easy', 'medium'] },
       { label: 'Algebra', topics: ['algebraic-identities', 'linear-equations', 'simultaneous-equations', 'quadratic-equations', 'polynomials', 'inequalities', 'set-theory'], count: 20, difficulties: ['easy', 'medium', 'complex'] },
-      { label: 'Trigonometry', topics: ['trigonometry', 'heights-distances'], count: 15, difficulties: ['easy', 'medium'] },
+      { label: 'Trigonometry', topics: ['trigonometry', 'heights-distances', 'sine-cosine-rules'], count: 15, difficulties: ['easy', 'medium'] },
       { label: 'Geometry', topics: ['lines-angles', 'triangles', 'quadrilaterals', 'polygons', 'circles'], count: 15, difficulties: ['easy', 'medium'] },
       { label: 'Mensuration', topics: ['mensuration-2d', 'mensuration-3d', 'perimeter-area'], count: 12, difficulties: ['easy', 'medium'] },
       { label: 'Statistics', topics: ['mean-median-mode', 'grouped-data', 'dispersion', 'di-bar-graphs', 'di-pie-charts'], count: 8, difficulties: ['easy', 'medium'] }
@@ -404,7 +404,7 @@ export const MOCK_PATTERNS = [
     lockedSections: true,
     marks: { correct: 4, wrong: -1, typedNoNegative: true },
     blueprint: [
-      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
+      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'sine-cosine-rules'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
       { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
     ]
   },

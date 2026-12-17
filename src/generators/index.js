@@ -95,6 +95,7 @@ import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
 import { threeStatementTemplates } from './templates/threeStatementDS.js';
 import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
+import { sineCosineRulesTemplates } from './templates/sineCosineRules.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -199,7 +200,9 @@ const TEMPLATES = [
   // Bank mains: three-statement data sufficiency (reasoning and quant).
   ...threeStatementTemplates,
   // New-pattern coding: sentence codes and conditional letter tables (a set included).
-  ...newPatternCodingTemplates
+  ...newPatternCodingTemplates,
+  // Sine and cosine rules, the ambiguous case, and coordinate-geometry loci and collinearity.
+  ...sineCosineRulesTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */

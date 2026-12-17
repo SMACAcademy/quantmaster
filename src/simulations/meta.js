@@ -834,6 +834,14 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // sineCosineRules.js
+  {
+    id: 'sine-cosine-explorer',
+    topicId: 'sine-cosine-rules',
+    title: 'Move a corner: the sine and cosine rules hold',
+    summary: 'Drag corner C and watch a/sin A, b/sin B and c/sin C stay equal to the circle’s diameter while the cosine rule and three area formulas agree. Then swing side a in the ambiguous case and see no, one or two triangles.',
+    taskIds: ['right-at-c', 'diameter-ten', 'two-triangles']
   }
 ];
 

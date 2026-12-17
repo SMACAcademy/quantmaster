@@ -21,6 +21,8 @@
  * patterns with their answer figures (components/figuresFigure.js); `type:
  * 'boxplot'`, `'scatter'` and `'normal'` draw box plots, scatter plots and a
  * shaded bell curve (components/statsFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * `type: 'triangle'` draws a labelled triangle to scale, or the ambiguous SSA
+ * case (components/triangleFigure.js).
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -48,6 +50,7 @@ import { renderNumberFigure } from './numberFigure.js';
 import { renderMirrorFig, renderPunch } from './imagesFigure.js';
 import { renderLineFigure } from './lineFigure.js';
 import { renderBoxplot, renderScatter, renderNormal } from './statsFigure.js';
+import { renderTriangle } from './triangleFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -356,6 +359,7 @@ export function figureWidget(figure) {
     figure.type === 'boxplot' ? renderBoxplot(figure) :
     figure.type === 'scatter' ? renderScatter(figure) :
     figure.type === 'normal' ? renderNormal(figure) :
+    figure.type === 'triangle' ? renderTriangle(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

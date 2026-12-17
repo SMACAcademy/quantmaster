@@ -348,6 +348,7 @@ describe('fixed option order', () => {
       'rds-gen-yes-no',
       'rds3-gen-arrangement',
       'rds3-gen-circle',
+      'scr-gen-ssa',
       'se-check-pair-status',
       'se-special-count',
       'str-gen-action',
