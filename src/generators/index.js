@@ -90,6 +90,7 @@ import { figureImagesTemplates } from './templates/figureImages.js';
 import { countingFiguresTemplates } from './templates/countingFigures.js';
 import { truthConnectiveTemplates } from './templates/truthConnectives.js';
 import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.js';
+import { timeSequenceTemplates } from './templates/timeSequence.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -190,6 +191,8 @@ const TEMPLATES = [
   ...truthConnectiveTemplates,
   // Quartiles, percentiles, box plots, the normal curve and scatter plots.
   ...quartilesPercentilesTemplates,
+  // Time sequence and scheduling: late arrivals, buses every k minutes, day offsets, memories, watches.
+  ...timeSequenceTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.

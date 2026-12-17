@@ -834,6 +834,14 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // timeSequence.js
+  {
+    id: 'time-sequence-explorer',
+    topicId: 'time-sequence',
+    title: 'Time line explorer',
+    summary: 'Put the clues on a line. Slide how long ago the last bus left and watch the enquiry clerk move between departures; turn "the day before yesterday was …" into a strip of days; and narrow two people\'s memories to the one date both allow.',
+    taskIds: ['clerk-1006', 'tomorrow-sunday', 'only-16th']
   }
 ];
 
