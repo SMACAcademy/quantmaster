@@ -27,6 +27,9 @@
  * joined by one-way links with their capacities or costs (components/networkFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  * shaded bell curve (components/statsFigure.js); `type: 'probtree'` draws a
  * probability tree (components/probTreeFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * shaded bell curve (components/statsFigure.js); `type: 'countgrid'` draws a
+ * board of squares or a street grid with rectangles, a route and marked points
+ * (components/countGridFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -58,6 +61,7 @@ import { renderPascal } from './pascalFigure.js';
 import { renderNetwork } from './networkFigure.js';
 import { renderProbTree } from './probTreeFigure.js';
 import { renderMatrix } from './matrixFigure.js';
+import { renderCountGrid } from './countGridFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -370,6 +374,7 @@ export function figureWidget(figure) {
     figure.type === 'network' ? renderNetwork(figure) :
     figure.type === 'probtree' ? renderProbTree(figure) :
     figure.type === 'matrix' ? renderMatrix(figure) :
+    figure.type === 'countgrid' ? renderCountGrid(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

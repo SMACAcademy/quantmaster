@@ -99,6 +99,7 @@ import { catHardTemplates } from './templates/catHard.js';
 import { threeStatementTemplates } from './templates/threeStatementDS.js';
 import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
 import { NETWORK_SETS, networkFlowTemplates } from './templates/networksFlows.js';
+import { distributionsDerangementsTemplates } from './templates/distributionsDerangements.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -212,6 +213,8 @@ const TEMPLATES = [
   ...expectationBayesTemplates
   // Matrices and determinants: products, determinants, inverses, Cramer's rule and powers.
   ...matricesTemplates
+  // Objects into boxes, derangements, rectangles on a grid and shortest routes.
+  ...distributionsDerangementsTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */

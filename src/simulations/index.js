@@ -49,6 +49,7 @@ import { binomialTheoremSims } from './binomialTheorem.js';
 import { networkFlowSims } from './networksFlows.js';
 import { expectationBayesSims } from './expectationBayes.js';
 import { matricesSims } from './matrices.js';
+import { distributionsSims } from './distributions.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -157,7 +158,9 @@ export const SIMULATIONS = [
   // A probability tree grown stage by stage, then reversed by Bayes (expectationBayes.js).
   ...expectationBayesSims,
   // What a 2 × 2 matrix does to the unit square (matrices.js).
-  ...matricesSims
+  ...matricesSims,
+  // Distributions, derangements and grid counting (distributions.js).
+  ...distributionsSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

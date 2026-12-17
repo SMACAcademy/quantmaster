@@ -866,6 +866,21 @@ export const SIMULATION_META = [
     title: 'What a matrix does to a square',
     summary: 'Set the four entries of a 2 × 2 matrix and watch the unit square become a parallelogram whose area is the determinant. Make it flip, flatten it to a line (a singular matrix), and find a matrix that is its own inverse.',
     taskIds: ['singular', 'flip-six', 'own-inverse']
+  },
+  // distributions.js
+  {
+    id: 'distribution-explorer',
+    topicId: 'distributions-derangements',
+    title: 'Objects into boxes, letters into envelopes',
+    summary: 'Put objects into boxes and switch the objects and the boxes between different and identical to see all four counts side by side. Then put letters into envelopes with exactly some of them right.',
+    taskIds: ['twenty-five', 'five-forty', 'forty-four']
+  },
+  {
+    id: 'grid-routes',
+    topicId: 'distributions-derangements',
+    title: 'Shortest routes on a street grid',
+    summary: 'Change the size of a street grid and count the shortest routes from corner to corner. Then close a crossing, or make one compulsory, move it around, and watch the count split into routes through it and routes around it.',
+    taskIds: ['one-two-six', 'thirty-four', 'eighteen']
   }
 ];
 

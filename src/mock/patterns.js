@@ -97,7 +97,7 @@ export const MOCK_PATTERNS = [
       { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression', 'binomial-theorem'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
       { label: 'Geometry and mensuration', topics: ['triangles', 'circles', 'coordinate-geometry', 'mensuration-2d', 'mensuration-3d'], count: 4, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
       { label: 'Number system', topics: ['number-system', 'factors-multiples', 'hcf-lcm', 'remainders', 'factorials', 'integer-solutions'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
-      { label: 'Modern maths', topics: ['permutations', 'combinations', 'probability', 'set-theory', 'expectation-bayes'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } }
+      { label: 'Modern maths', topics: ['permutations', 'combinations', 'probability', 'set-theory', 'expectation-bayes', 'distributions-derangements'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } }
     ]
   },
   {
@@ -112,7 +112,7 @@ export const MOCK_PATTERNS = [
     blueprint: [
       { label: 'Arithmetic', topics: ARITHMETIC, count: 10, difficulties: ['easy', 'medium'] },
       { label: 'Numbers', topics: ['number-system', 'hcf-lcm', 'divisibility', 'remainders', 'cryptarithmetic'], count: 3, difficulties: ['easy', 'medium'] },
-      { label: 'Counting and probability', topics: ['permutations', 'combinations', 'probability', 'expectation-bayes'], count: 3, difficulties: ['easy', 'medium'] },
+      { label: 'Counting and probability', topics: ['permutations', 'combinations', 'probability', 'expectation-bayes', 'distributions-derangements'], count: 3, difficulties: ['easy', 'medium'] },
       { label: 'Series and data', topics: ['sequences', 'di-tables', 'di-bar-graphs'], count: 4, difficulties: ['easy', 'medium'] }
     ]
   },
@@ -221,7 +221,7 @@ export const MOCK_PATTERNS = [
     minutes: 80,
     marks: { correct: 1, wrong: -0.5, freeWrongShare: 0.25 },
     blueprint: [
-      { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression', 'expectation-bayes'], count: 20, difficulties: ['medium', 'complex'] },
+      { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression', 'expectation-bayes', 'distributions-derangements'], count: 20, difficulties: ['medium', 'complex'] },
       { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables', 'truth-and-connectives', 'networks-flows'], count: 20, difficulties: ['medium', 'complex'] }
     ]
   },
@@ -404,7 +404,7 @@ export const MOCK_PATTERNS = [
     lockedSections: true,
     marks: { correct: 4, wrong: -1, typedNoNegative: true },
     blueprint: [
-      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'binomial-theorem', 'expectation-bayes', 'matrices-determinants'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
+      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'binomial-theorem', 'expectation-bayes', 'matrices-determinants', 'distributions-derangements'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
       { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d', 'binomial-theorem', 'matrices-determinants'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
     ]
   },
