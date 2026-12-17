@@ -8,8 +8,9 @@
  * utils/solidGeometry.js); `type: 'classes'` draws Venn diagrams of classes,
  * nested, overlapping or apart (components/classesFigure.js); `type: 'figures'`
  * draws figure series, analogies, odd-one-out sets, figure matrices and
- * patterns with their answer figures (components/figuresFigure.js). This
- * mirrors how Chart.js dispatches on bar/line/pie.
+ * patterns with their answer figures (components/figuresFigure.js); `type:
+ * 'boxplot'`, `'scatter'` and `'normal'` draw box plots, scatter plots and a
+ * shaded bell curve (components/statsFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -33,6 +34,7 @@ import { renderClock, renderNumberLine } from './clockFigure.js';
 import { renderDice, renderPaper } from './reasoningFigures.js';
 import { renderClasses } from './classesFigure.js';
 import { renderFigures } from './figuresFigure.js';
+import { renderBoxplot, renderScatter, renderNormal } from './statsFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -334,6 +336,9 @@ export function figureWidget(figure) {
     figure.type === 'paper' ? renderPaper(figure) :
     figure.type === 'classes' ? renderClasses(figure) :
     figure.type === 'figures' ? renderFigures(figure) :
+    figure.type === 'boxplot' ? renderBoxplot(figure) :
+    figure.type === 'scatter' ? renderScatter(figure) :
+    figure.type === 'normal' ? renderNormal(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

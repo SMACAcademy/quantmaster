@@ -786,6 +786,14 @@ export const SIMULATION_META = [
     title: 'Build a figure matrix',
     summary: 'Choose how the shape, the shading and the number of dots change over a 3 × 3 matrix, hide one cell, and see which candidate fits it. Each wrong candidate is marked with the rule it breaks.',
     taskIds: ['all-different', 'two-threes', 'column-dots']
+  },
+  // quartilesPercentiles.js
+  {
+    id: 'box-plot-builder',
+    topicId: 'quartiles-percentiles',
+    title: 'Build a box plot, then shade the bell curve',
+    summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
+    taskIds: ['outlier', 'same-median', 'top-tail']
   }
 ];
 

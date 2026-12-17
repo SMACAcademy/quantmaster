@@ -1,0 +1,2222 @@
+{
+  "topicId": "quartiles-percentiles",
+  "concepts": [
+    {
+      "id": "qp-quartiles",
+      "name": "Quartiles and the IQR",
+      "description": "Q1, the median and Q3 cut sorted data into four equal parts. This topic uses one method throughout: the median of each half, leaving the median out when the count is odd. The interquartile range Q3 − Q1 is the spread of the middle half.",
+      "topicId": "quartiles-percentiles",
+      "sortOrder": 1
+    },
+    {
+      "id": "qp-percentiles",
+      "name": "Percentiles and percentile rank",
+      "description": "A percentile rank says what percentage of the data lies below a value. With n values and no ties, a value ranked r from the top has n − r values below it.",
+      "topicId": "quartiles-percentiles",
+      "sortOrder": 2
+    },
+    {
+      "id": "qp-boxplots",
+      "name": "Five-number summaries and box plots",
+      "description": "Minimum, Q1, median, Q3 and maximum draw a box plot: the box is the middle half, the whiskers run to the most extreme values that are not outliers, and outliers lie more than 1.5 × IQR beyond the box.",
+      "topicId": "quartiles-percentiles",
+      "sortOrder": 3
+    },
+    {
+      "id": "qp-normal",
+      "name": "The normal curve and z-scores",
+      "description": "In a normal distribution about 68%, 95% and 99.7% of values lie within 1, 2 and 3 standard deviations of the mean. A z-score, (x − mean) ÷ SD, puts scores from different tests on one scale.",
+      "topicId": "quartiles-percentiles",
+      "sortOrder": 4
+    },
+    {
+      "id": "qp-scatter",
+      "name": "Scatter plots and trend lines",
+      "description": "A scatter plot shows two measurements per item. The direction (rising or falling) gives the sign of the correlation, and how tightly the points hug a line gives its strength. A trend line predicts; actual minus predicted is the residual.",
+      "topicId": "quartiles-percentiles",
+      "sortOrder": 5
+    },
+    {
+      "id": "qp-transform",
+      "name": "Adding to and multiplying the data",
+      "description": "Adding c to every value moves the mean, median and quartiles by c and leaves every spread alone. Multiplying by k multiplies centres by k and spreads by |k|. z-scores and percentile ranks do not change when k is positive.",
+      "topicId": "quartiles-percentiles",
+      "sortOrder": 6
+    }
+  ],
+  "formulas": [
+    {
+      "id": "qp-quartile-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-quartiles",
+      "title": "Quartiles by the median of halves",
+      "prompt": "How do you find Q1 and Q3 by the median-of-halves method?",
+      "formula": "Sort the data; the median M splits it in two.\nOdd count: leave M out of both halves.\nQ1 = median of the lower half\nQ3 = median of the upper half",
+      "variables": [],
+      "explanation": "This is the method the GRE uses. Spreadsheet methods interpolate and can differ slightly; questions here use data where it does not matter, or say which method to use.",
+      "example": "3, 5, 7, 8, 9, 12, 14: M = 8; lower half 3, 5, 7 → Q1 = 5; upper half 9, 12, 14 → Q3 = 12.",
+      "commonMistake": "Forgetting to sort, or keeping the median in the halves when the question says to leave it out.",
+      "applicationPrompt": "Find Q1 and Q3 of 2, 4, 4, 6, 9, 10, 11, 15.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-iqr-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-quartiles",
+      "title": "Interquartile range",
+      "prompt": "What does the interquartile range measure, and how is it found?",
+      "formula": "IQR = Q3 − Q1\n(the spread of the middle 50% of the data)",
+      "variables": [],
+      "explanation": "Unlike the range, the IQR ignores the top and bottom quarters, so one extreme value cannot stretch it.",
+      "example": "Q1 = 5, Q3 = 12 → IQR = 7.",
+      "commonMistake": "Giving the range (max − min), or Q3 − median, instead.",
+      "applicationPrompt": "Q1 = 18 and Q3 = 31. What is the IQR?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-percentile-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-percentiles",
+      "title": "Percentile rank",
+      "prompt": "What is the percentile rank of a value?",
+      "formula": "Percentile rank of x = (number of values below x) ÷ n × 100",
+      "variables": [],
+      "explanation": "Some books count \"at or below\"; read the definition the question gives. Here \"below\" means strictly below.",
+      "example": "40 students, 30 scored below Asha → 30 ÷ 40 × 100 = 75th percentile.",
+      "commonMistake": "Counting the person themself among those below.",
+      "applicationPrompt": "In a group of 25 with no ties, 20 scored below Dev. What is his percentile rank?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-rank-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-percentiles",
+      "title": "Rank and percentile",
+      "prompt": "Among N candidates with no ties, how are rank from the top and percentile linked?",
+      "formula": "Below = N − rank\nPercentile = (N − rank) ÷ N × 100\nRank = N − (percentile ÷ 100 × N)",
+      "variables": [],
+      "explanation": "The candidates ahead of you are rank − 1; you are neither above nor below yourself.",
+      "example": "N = 200, rank 31 → 169 below → 84.5 percentile.",
+      "commonMistake": "Writing below = N − rank + 1, or forgetting the candidate in the middle when counting between two people.",
+      "applicationPrompt": "Rank 51 of 400 (no ties): what percentile?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-five-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-boxplots",
+      "title": "Five-number summary and box plot",
+      "prompt": "Which five numbers does a box plot show?",
+      "formula": "Minimum, Q1, median, Q3, maximum\nBox: Q1 to Q3, line at the median\nWhiskers: to the most extreme values that are not outliers",
+      "variables": [],
+      "explanation": "The box holds the middle half of the data, each whisker about a quarter. A long whisker means a spread-out quarter, not more data.",
+      "example": "Box 35 to 60 with the median at 45, whiskers 20 to 85: IQR 25, range 65.",
+      "commonMistake": "Reading the IQR from the whiskers instead of the box.",
+      "applicationPrompt": "A box runs from 42 to 58. What is the IQR?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-outlier-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-boxplots",
+      "title": "The 1.5 × IQR outlier rule",
+      "prompt": "When is a value an outlier?",
+      "formula": "Lower fence = Q1 − 1.5 × IQR\nUpper fence = Q3 + 1.5 × IQR\nOutlier: below the lower fence or above the upper fence",
+      "variables": [],
+      "explanation": "A value exactly on a fence is not an outlier. Fences are not drawn; the whisker stops at the last value inside them.",
+      "example": "Q1 = 9, Q3 = 15, IQR = 6: fences 0 and 24, so 31 is an outlier and 23 is not.",
+      "commonMistake": "Using 1 × IQR or 3 × IQR, or calling the maximum an outlier without checking.",
+      "applicationPrompt": "Q1 = 40, Q3 = 60. Is 95 an outlier?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-empirical-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "title": "The 68–95–99.7 rule",
+      "prompt": "What share of a normal distribution lies within 1, 2 and 3 standard deviations of the mean?",
+      "formula": "Within ±1 SD: 68%   ±2 SD: 95%   ±3 SD: 99.7%\nEach side: 0 to 1 SD 34%, 1 to 2 SD 13.5%, 2 to 3 SD 2.35%, beyond 3 SD 0.15%",
+      "variables": [],
+      "explanation": "Split any range at the mean and add the bands on each side.",
+      "example": "Mean 500, SD 100: 400 to 700 is 34% + 34% + 13.5% = 81.5%.",
+      "commonMistake": "Adding the 95% and 68% figures, which overlap, instead of adding bands.",
+      "applicationPrompt": "Mean 60, SD 5: what percent lie between 55 and 70?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "qp-z-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "title": "z-score",
+      "prompt": "How do you compare scores from tests with different means and spreads?",
+      "formula": "z = (x − mean) ÷ SD",
+      "variables": [],
+      "explanation": "z counts standard deviations above (+) or below (−) the mean. The larger z is the better relative performance.",
+      "example": "82 with mean 70, SD 8 → z = 1.5; 88 with mean 76, SD 6 → z = 2.",
+      "commonMistake": "Comparing marks above the mean without dividing by the SD.",
+      "applicationPrompt": "Which is better: 65 (mean 50, SD 10) or 72 (mean 60, SD 6)?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-scatter-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-scatter",
+      "title": "Correlation and the trend line",
+      "prompt": "How do you read a scatter plot and use its trend line?",
+      "formula": "Rising → positive; falling → negative; no trend → about 0\nTight about a line → strong (|r| near 1); loose → weak\nPredicted ŷ = a + b·x; residual = actual − predicted",
+      "variables": [],
+      "explanation": "The coefficient r runs from −1 to 1. Here |r| ≥ 0.8 is called strong, 0.5 to 0.8 moderate, 0.2 to 0.5 weak.",
+      "example": "Line score = 40 + 5 × hours, 6 hours and 62 marks: predicted 70, residual −8.",
+      "commonMistake": "Taking a steep slope for strong correlation, or dropping a residual's sign.",
+      "applicationPrompt": "Line y = 10 + 2x; the point (5, 23). What is its residual?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-transform-f",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-transform",
+      "title": "Adding to and multiplying every value",
+      "prompt": "What happens to the measures when every value x becomes kx + c?",
+      "formula": "Mean, median, quartiles → k × old + c\nRange, IQR, SD → |k| × old\nVariance → k² × old\nz-scores, percentile ranks: unchanged (k > 0)",
+      "variables": [],
+      "explanation": "A constant slides the whole data set along; a multiplier stretches the gaps between values.",
+      "example": "Median 40, IQR 12, SD 5, then ×3 − 10: median 110, IQR 36, SD 15.",
+      "commonMistake": "Adding the constant to a spread, or forgetting that a negative k still gives a positive spread.",
+      "applicationPrompt": "SD 4. Every value is halved and 7 added. New SD?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "qp-sc-tails",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "title": "One-tail shortcuts",
+      "prompt": "What share of a normal distribution is above +1, +2 and +3 SD?",
+      "formula": "Above +1 SD: 16%   above +2 SD: 2.5%   above +3 SD: 0.15%\n(the same below −1, −2, −3 SD)",
+      "variables": [],
+      "explanation": "Each tail is half of what lies outside the middle band: (100 − 68) ÷ 2 = 16.",
+      "example": "Mean 1,200, SD 150: above 1,500 (z = 2) is about 2.5%.",
+      "commonMistake": "Taking the whole outside share (5%) for one tail.",
+      "applicationPrompt": "Mean 70, SD 10: what percent score above 80?",
+      "tags": [],
+      "difficulty": "easy",
+      "kind": "shortcut"
+    },
+    {
+      "id": "qp-sc-halves",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-quartiles",
+      "title": "When quartile methods agree",
+      "prompt": "When do the different quartile methods give the same answer?",
+      "formula": "Count a multiple of 4: both median-of-halves methods agree.\nEqual values on either side of each quartile position: every method agrees.",
+      "variables": [],
+      "explanation": "With 4k values the halves split cleanly into 2k and 2k. Ties beside a quartile make the interpolating methods land on the same value.",
+      "example": "4, 9, 9, 13, 16, 21, 21, 25: Q1 = 9 and Q3 = 21 by every method.",
+      "commonMistake": "Mixing methods within one question.",
+      "applicationPrompt": "Do all methods agree on Q1 for 2, 5, 5, 8, 10, 13, 13, 17?",
+      "tags": [],
+      "difficulty": "easy",
+      "kind": "shortcut"
+    }
+  ],
+  "levels": [
+    {
+      "id": "quartiles-percentiles-level-0",
+      "topicId": "quartiles-percentiles",
+      "order": 0,
+      "title": "Where a Value Stands",
+      "description": "Quartiles and the IQR, box plots and outliers, percentiles, the normal curve, scatter plots and rescaling.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "qp-quartiles",
+        "qp-percentiles",
+        "qp-boxplots",
+        "qp-normal",
+        "qp-scatter",
+        "qp-transform"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Quartiles: one method, used throughout",
+            "body": "Sort the data and find the median. If the count is odd, leave the median out. Q1 is the median of the lower half and Q3 the median of the upper half; Q1, the median and Q3 cut the data into four quarters. The interquartile range, IQR = Q3 − Q1, is the spread of the middle half. Other methods (keeping the median in the halves, or the spreadsheet formulas) can give slightly different quartiles; questions here use data where every method agrees, or say how the quartiles are found."
+          },
+          {
+            "type": "check",
+            "questionId": "quartiles-percentiles-q-001"
+          },
+          {
+            "type": "figure",
+            "title": "A box plot with an outlier",
+            "body": "Delivery times 2, 8, 9, 9, 10, 12, 13, 15, 15, 23, 31: Q1 = 9, median 12, Q3 = 15, IQR = 6. The fences are 1.5 × IQR = 9 beyond the box, at 0 and 24, so 31 is an outlier: the whisker stops at 23, the last value inside, and 31 gets its own ring.",
+            "figure": {
+              "type": "boxplot",
+              "axis": {
+                "min": 0,
+                "max": 35,
+                "step": 5,
+                "label": "Delivery time (minutes)"
+              },
+              "plots": [
+                {
+                  "min": 2,
+                  "q1": 9,
+                  "median": 12,
+                  "q3": 15,
+                  "max": 23,
+                  "outliers": [
+                    31
+                  ]
+                }
+              ],
+              "caption": "Box plot of 11 delivery times",
+              "ariaSummary": "Box from 9 to 15 with the median at 12, whiskers from 2 to 23, and one outlier at 31."
+            }
+          },
+          {
+            "type": "simulation",
+            "simulationId": "box-plot-builder"
+          },
+          {
+            "type": "text",
+            "title": "Percentiles",
+            "body": "A percentile rank is the percentage of values below a given one. With N candidates and no ties, the one ranked r from the top has N − r below: rank 31 of 200 is (200 − 31) ÷ 200 = 84.5th percentile. Count carefully: the candidate is neither above nor below themself."
+          },
+          {
+            "type": "check",
+            "questionId": "quartiles-percentiles-q-003"
+          },
+          {
+            "type": "figure",
+            "title": "The 68–95–99.7 rule",
+            "body": "In a normal distribution, 34% of values lie between the mean and one SD on each side, 13.5% between one and two SDs, 2.35% between two and three, and 0.15% beyond three. So ±1 SD holds 68%, ±2 SD 95% and ±3 SD 99.7%. Any range with whole-SD ends is a sum of these bands; z = (x − mean) ÷ SD tells you which band a score is in.",
+            "figure": {
+              "type": "normal",
+              "shade": [
+                {
+                  "from": -1,
+                  "to": 1
+                }
+              ],
+              "bandLabels": true,
+              "caption": "The normal curve with ±1 SD shaded",
+              "ariaSummary": "A bell curve marked at the mean and 1, 2 and 3 standard deviations either side; the middle band from −1 to +1 SD is shaded. Bands are labelled 34%, 13.5% and 2.35% on each side."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "quartiles-percentiles-q-005"
+          },
+          {
+            "type": "text",
+            "title": "Scatter plots",
+            "body": "Points rising to the right show positive correlation, falling show negative. How tightly they hug a straight line shows the strength. A trend line ŷ = a + bx predicts one measure from the other; the residual, actual − predicted, is positive above the line and negative below it."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Adding the same number to every value moves the centre but not the spread. Multiplying by k multiplies both, and every spread by |k|. A z-score does not change when the data is rescaled by a positive k."
+          },
+          {
+            "type": "check",
+            "questionId": "quartiles-percentiles-q-007"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quartiles-percentiles-level-1",
+      "topicId": "quartiles-percentiles",
+      "order": 1,
+      "title": "Quartile and Distribution Rules",
+      "description": "Quartiles, IQR, percentiles, fences, the 68–95–99.7 rule, z-scores, trend lines and rescaling.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "quartiles-percentiles-level-0"
+      ],
+      "conceptIds": [
+        "qp-quartiles",
+        "qp-percentiles",
+        "qp-boxplots",
+        "qp-normal",
+        "qp-scatter",
+        "qp-transform"
+      ],
+      "formulaIds": [
+        "qp-quartile-f",
+        "qp-iqr-f",
+        "qp-percentile-f",
+        "qp-rank-f",
+        "qp-five-f",
+        "qp-outlier-f",
+        "qp-empirical-f",
+        "qp-z-f",
+        "qp-scatter-f",
+        "qp-transform-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "quartiles-percentiles-level-2",
+      "topicId": "quartiles-percentiles",
+      "order": 2,
+      "title": "Reading the Measures",
+      "description": "Quartiles of a list, percentile rank, a box plot, the 68% band, a scatter plot and a shift.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "quartiles-percentiles-level-1"
+      ],
+      "conceptIds": [
+        "qp-quartiles",
+        "qp-percentiles",
+        "qp-boxplots",
+        "qp-normal",
+        "qp-scatter",
+        "qp-transform"
+      ],
+      "questionIds": [
+        "quartiles-percentiles-q-001",
+        "quartiles-percentiles-q-002",
+        "quartiles-percentiles-q-003",
+        "quartiles-percentiles-q-004",
+        "quartiles-percentiles-q-005",
+        "quartiles-percentiles-q-006",
+        "quartiles-percentiles-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "quartiles-percentiles-level-3",
+      "topicId": "quartiles-percentiles",
+      "order": 3,
+      "title": "Outliers, Ranks and z-Scores",
+      "description": "Outlier fences, rank from percentile, comparing box plots and tests, bands of the normal curve, rescaling.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "quartiles-percentiles-level-2"
+      ],
+      "conceptIds": [
+        "qp-quartiles",
+        "qp-percentiles",
+        "qp-boxplots",
+        "qp-normal",
+        "qp-scatter",
+        "qp-transform"
+      ],
+      "questionIds": [
+        "quartiles-percentiles-q-008",
+        "quartiles-percentiles-q-009",
+        "quartiles-percentiles-q-010",
+        "quartiles-percentiles-q-011",
+        "quartiles-percentiles-q-012",
+        "quartiles-percentiles-q-013",
+        "quartiles-percentiles-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "quartiles-percentiles-level-4",
+      "topicId": "quartiles-percentiles",
+      "order": 4,
+      "title": "Working Backwards",
+      "description": "A missing value from the IQR, counts between percentiles, the least outlier, ranking by z, residuals and a quantity comparison.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "quartiles-percentiles-level-3"
+      ],
+      "conceptIds": [
+        "qp-quartiles",
+        "qp-percentiles",
+        "qp-boxplots",
+        "qp-normal",
+        "qp-scatter",
+        "qp-transform"
+      ],
+      "questionIds": [
+        "quartiles-percentiles-q-015",
+        "quartiles-percentiles-q-016",
+        "quartiles-percentiles-q-017",
+        "quartiles-percentiles-q-018",
+        "quartiles-percentiles-q-019",
+        "quartiles-percentiles-q-020",
+        "quartiles-percentiles-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "quartiles-percentiles-level-5",
+      "topicId": "quartiles-percentiles",
+      "order": 5,
+      "title": "Mixed Statistics",
+      "description": "Every kind of quartile, percentile, box-plot, normal-curve and scatter question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "quartiles-percentiles-level-4"
+      ],
+      "conceptIds": [
+        "qp-quartiles",
+        "qp-percentiles",
+        "qp-boxplots",
+        "qp-normal",
+        "qp-scatter",
+        "qp-transform"
+      ],
+      "questionQuery": {
+        "topicId": "quartiles-percentiles",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "quartiles-percentiles-q-001",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-quartiles",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Eight students read these numbers of books in a year: 21, 9, 16, 4, 25, 13, 9, 21. What is the interquartile range (IQR)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "21"
+        },
+        {
+          "id": "c",
+          "text": "6.5"
+        },
+        {
+          "id": "d",
+          "text": "14.5"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Sorted: 4, 9, 9, 13 | 16, 21, 21, 25. With 8 values the halves are the first four and the last four. Q1 = median of 4, 9, 9, 13 = 9; Q3 = median of 16, 21, 21, 25 = 21. IQR = 21 − 9 = 12. 21 is the range (25 − 4), 6.5 is Q3 − median (21 − 14.5), only the upper part of the box, and 14.5 is the median itself.",
+      "solutionSteps": [
+        "Sort: 4, 9, 9, 13, 16, 21, 21, 25.",
+        "Lower half 4, 9, 9, 13 → Q1 = (9 + 9) ÷ 2 = 9.",
+        "Upper half 16, 21, 21, 25 → Q3 = (21 + 21) ÷ 2 = 21.",
+        "IQR = 21 − 9 = 12."
+      ],
+      "formulaIds": [
+        "qp-quartile-f",
+        "qp-iqr-f"
+      ],
+      "method": "Sort, split into halves, take the median of each half, subtract.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Sort the eight values first; Q1 and Q3 are the medians of the lower four and the upper four."
+        },
+        {
+          "level": 2,
+          "text": "Q1 is the median of 4, 9, 9, 13."
+        }
+      ],
+      "commonMistakes": [
+        "21: the range, largest minus smallest, not Q3 − Q1.",
+        "6.5: Q3 minus the median, only the upper half of the box. 14.5: the median, not a spread."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-002",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-quartiles",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Eleven runners finished a race in these times, in minutes: 23, 12, 29, 18, 31, 15, 34, 20, 18, 25, 29. What is the first quartile, Q1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "23"
+        },
+        {
+          "id": "b",
+          "text": "18"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "29"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Sorted: 12, 15, 18, 18, 20, 23, 25, 29, 29, 31, 34. The median is the 6th value, 23. With an odd count the median is left out, so the lower half is 12, 15, 18, 18, 20 and Q1 is its middle value, 18. (Keeping 23 in the half gives (18 + 18) ÷ 2 = 18 as well.) 23 is the median, 12 the minimum and 29 the third quartile.",
+      "solutionSteps": [
+        "Sort the 11 times.",
+        "Median = 6th value = 23.",
+        "Lower half (median left out): 12, 15, 18, 18, 20.",
+        "Q1 = middle of the lower half = 18."
+      ],
+      "formulaIds": [
+        "qp-quartile-f"
+      ],
+      "method": "Sort, find the median, then the median of the lower half.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Sort the times and find the median first."
+        },
+        {
+          "level": 2,
+          "text": "Q1 is the middle of the five values below the median."
+        }
+      ],
+      "commonMistakes": [
+        "23: the median, the middle of all the data.",
+        "12: the minimum, the end of the lower whisker. 29: Q3, the middle of the upper half."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-003",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-percentiles",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In a class of 40 students, no two scored the same and exactly 9 scored higher than Asha. Her percentile rank is the percentage of the class who scored below her. What is her percentile rank?",
+      "options": [
+        {
+          "id": "a",
+          "text": "77.5"
+        },
+        {
+          "id": "b",
+          "text": "22.5"
+        },
+        {
+          "id": "c",
+          "text": "75"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Below Asha: 40 − 9 − 1 = 30 students (everyone except the 9 above and Asha herself). 30 ÷ 40 × 100 = 75, so she is at the 75th percentile. 77.5 counts Asha among those below her (31 ÷ 40), 22.5 is the percentage above her (9 ÷ 40), and 30 is the number below, not a percentage.",
+      "solutionSteps": [
+        "Students below = 40 − 9 above − Asha = 30.",
+        "Percentile rank = 30 ÷ 40 × 100 = 75."
+      ],
+      "formulaIds": [
+        "qp-percentile-f"
+      ],
+      "method": "Count those below, divide by the total, times 100.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many students scored below her? Do not count Asha herself."
+        },
+        {
+          "level": 2,
+          "text": "40 − 9 − 1 = 30 are below. What percent of 40 is that?"
+        }
+      ],
+      "commonMistakes": [
+        "77.5: counted Asha as one of those below her.",
+        "22.5: the percentage above her, not below. 30: the count of students below, not the percentage."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-004",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-boxplots",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The box plot shows the number of units a shop sold each day for a month. What is the interquartile range?",
+      "figure": {
+        "type": "boxplot",
+        "axis": {
+          "min": 10,
+          "max": 90,
+          "step": 10,
+          "minor": 5,
+          "label": "Units sold per day"
+        },
+        "plots": [
+          {
+            "min": 20,
+            "q1": 35,
+            "median": 45,
+            "q3": 60,
+            "max": 85
+          }
+        ],
+        "caption": "Daily sales for one month",
+        "ariaSummary": "A box plot: whiskers from 20 to 85, box from 35 to 60, median at 45."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "65"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The box runs from Q1 = 35 to Q3 = 60, so IQR = 60 − 35 = 25. 65 is the range (85 − 20), the whole length of the plot; 15 is Q3 − median (60 − 45) and 10 is median − Q1 (45 − 35), each only one part of the box.",
+      "solutionSteps": [
+        "Left edge of the box: Q1 = 35.",
+        "Right edge of the box: Q3 = 60.",
+        "IQR = 60 − 35 = 25."
+      ],
+      "formulaIds": [
+        "qp-iqr-f",
+        "qp-five-f"
+      ],
+      "method": "The IQR is the length of the box.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which two values are the edges of the box?"
+        },
+        {
+          "level": 2,
+          "text": "The box runs from 35 to 60."
+        }
+      ],
+      "commonMistakes": [
+        "65: the range, whisker end to whisker end.",
+        "15: only the part of the box right of the median. 10: only the part of the box left of the median."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-005",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The heights of adult women in a town are approximately normally distributed with mean 160 cm and standard deviation 8 cm. About what percent of these women are between 152 cm and 168 cm tall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "68%"
+        },
+        {
+          "id": "b",
+          "text": "95%"
+        },
+        {
+          "id": "c",
+          "text": "34%"
+        },
+        {
+          "id": "d",
+          "text": "99.7%"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "152 = 160 − 8 and 168 = 160 + 8, so the range is within one standard deviation of the mean on both sides: about 68% by the 68–95–99.7 rule. 95% is within two standard deviations (144 to 176), 99.7% within three, and 34% is only one side (160 to 168).",
+      "solutionSteps": [
+        "z for 152 = (152 − 160) ÷ 8 = −1; z for 168 = +1.",
+        "Within ±1 SD → about 68%."
+      ],
+      "formulaIds": [
+        "qp-empirical-f",
+        "qp-z-f"
+      ],
+      "method": "Turn the ends into z-scores, then use 68–95–99.7.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many standard deviations from the mean are 152 and 168?"
+        },
+        {
+          "level": 2,
+          "text": "Each is one SD from 160, one below and one above."
+        }
+      ],
+      "commonMistakes": [
+        "95%: the share within two standard deviations.",
+        "34%: only the half from the mean to one side. 99.7%: the share within three standard deviations."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-006",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-scatter",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The scatter plot shows, for 11 students, hours of phone use a day and hours of sleep. Which best describes the relationship?",
+      "figure": {
+        "type": "scatter",
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Phone use (hours a day)"
+        },
+        "y": {
+          "min": 4,
+          "max": 10,
+          "step": 1,
+          "label": "Sleep (hours)"
+        },
+        "points": [
+          [
+            0.5,
+            9.3
+          ],
+          [
+            1,
+            8.6
+          ],
+          [
+            1.5,
+            8.7
+          ],
+          [
+            2,
+            7.8
+          ],
+          [
+            2.5,
+            7.8
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3.5,
+            7.2
+          ],
+          [
+            4,
+            6.6
+          ],
+          [
+            4.5,
+            6.1
+          ],
+          [
+            5,
+            6.2
+          ],
+          [
+            5.5,
+            5.5
+          ]
+        ],
+        "caption": "Phone use and sleep",
+        "ariaSummary": "Eleven points falling steadily from about 9 hours of sleep at half an hour of phone use to about 5.5 hours at five and a half hours, all close to a straight line."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Strong positive correlation"
+        },
+        {
+          "id": "b",
+          "text": "Strong negative correlation"
+        },
+        {
+          "id": "c",
+          "text": "Weak negative correlation"
+        },
+        {
+          "id": "d",
+          "text": "No clear correlation"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "As phone use rises the sleep falls, so the correlation is negative, and the points lie close to a straight line, so it is strong. Positive would need the points to rise to the right; weak would mean a loose cloud around the trend; no correlation would show no trend at all.",
+      "solutionSteps": [
+        "Direction: points fall from left to right → negative.",
+        "Strength: every point is close to one straight line → strong."
+      ],
+      "formulaIds": [
+        "qp-scatter-f"
+      ],
+      "method": "Read the direction from the slope of the cloud and the strength from how tightly it hugs a line.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "As you move right, do the points go up or down?"
+        },
+        {
+          "level": 2,
+          "text": "Do the points sit close to a line or spread widely around it?"
+        }
+      ],
+      "commonMistakes": [
+        "Strong positive: read the direction backwards.",
+        "Weak negative: the points are tight around the line, not loose. No clear correlation: there is an obvious downward trend."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-007",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-transform",
+      "levelId": "quartiles-percentiles-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A data set has first quartile 14 and third quartile 26. If 5 is added to every value, what is the new interquartile range?",
+      "options": [
+        {
+          "id": "a",
+          "text": "17"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "31"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Adding 5 moves every value, and so both quartiles, up by 5: Q1 = 19 and Q3 = 31. The gap between them does not change: IQR = 31 − 19 = 12, as before. 17 adds 5 to the IQR, 60 multiplies it by 5, and 31 is the new Q3.",
+      "solutionSteps": [
+        "Old IQR = 26 − 14 = 12.",
+        "New quartiles 19 and 31.",
+        "New IQR = 31 − 19 = 12: adding a constant does not change a spread."
+      ],
+      "formulaIds": [
+        "qp-transform-f",
+        "qp-iqr-f"
+      ],
+      "method": "A constant added to every value shifts centres, not spreads.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What happens to Q1 and to Q3 when 5 is added to every value?"
+        },
+        {
+          "level": 2,
+          "text": "Both move up by 5. Does their difference change?"
+        }
+      ],
+      "commonMistakes": [
+        "17: added 5 to the spread as well as to the values.",
+        "60: multiplied by 5 instead of adding. 31: the new Q3, not the IQR."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-008",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-boxplots",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Eleven deliveries took these times, in minutes: 15, 2, 9, 31, 12, 8, 23, 10, 15, 9, 13. By the 1.5 × IQR rule, which of the times are outliers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2, 23 and 31"
+        },
+        {
+          "id": "b",
+          "text": "No time is an outlier"
+        },
+        {
+          "id": "c",
+          "text": "31 only"
+        },
+        {
+          "id": "d",
+          "text": "2 and 31"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Sorted: 2, 8, 9, 9, 10, 12, 13, 15, 15, 23, 31. Median 12; lower half 2, 8, 9, 9, 10 gives Q1 = 9; upper half 13, 15, 15, 23, 31 gives Q3 = 15. IQR = 6, so the fences are 9 − 9 = 0 and 15 + 9 = 24. Only 31 lies beyond a fence. \"2, 23 and 31\" uses fences of 1 × IQR (3 and 21); \"no outlier\" uses 3 × IQR (−9 and 33); \"2 and 31\" just picks the smallest and largest values.",
+      "solutionSteps": [
+        "Sort and find the median, 12.",
+        "Q1 = 9, Q3 = 15, IQR = 6.",
+        "1.5 × IQR = 9: fences 0 and 24.",
+        "Only 31 is beyond a fence."
+      ],
+      "formulaIds": [
+        "qp-outlier-f",
+        "qp-quartile-f"
+      ],
+      "method": "Quartiles, then IQR, then fences 1.5 × IQR beyond the box.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find Q1 and Q3 by the median of halves, leaving out the median 12."
+        },
+        {
+          "level": 2,
+          "text": "IQR = 6, so the fences are 1.5 × 6 = 9 beyond the box: 0 and 24."
+        }
+      ],
+      "commonMistakes": [
+        "Using 1 × IQR for the fences, which also flags 2 and 23.",
+        "Using 3 × IQR (the \"extreme outlier\" fences), which flags nothing. Calling the smallest and largest values outliers without testing them."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-009",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-percentiles",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "2,400 candidates took a test and no two scored the same. Ravi's percentile is 92.5, meaning 92.5% of the candidates scored below him. What is his rank from the top?",
+      "options": [
+        {
+          "id": "a",
+          "text": "180"
+        },
+        {
+          "id": "b",
+          "text": "179"
+        },
+        {
+          "id": "c",
+          "text": "181"
+        },
+        {
+          "id": "d",
+          "text": "2220"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Below Ravi: 92.5% of 2,400 = 2,220. Above him: 2,400 − 2,220 − 1 (Ravi) = 179. So 179 candidates are ahead of him and his rank is 180. 179 is the number ahead of him, 181 forgets that Ravi himself is not below him (2,400 − 2,220 + 1), and 2,220 is the count below.",
+      "solutionSteps": [
+        "Below = 0.925 × 2,400 = 2,220.",
+        "Above = 2,400 − 2,220 − 1 = 179.",
+        "Rank = 179 + 1 = 180."
+      ],
+      "formulaIds": [
+        "qp-rank-f",
+        "qp-percentile-f"
+      ],
+      "method": "Number below from the percentile; the rank is everyone not below him.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many candidates scored below Ravi?"
+        },
+        {
+          "level": 2,
+          "text": "2,220 are below. Ravi's rank counts everyone who is not below him, including himself."
+        }
+      ],
+      "commonMistakes": [
+        "179: the number of candidates ahead of him, not his rank.",
+        "181: added 1 to 2,400 − 2,220 instead of noticing Ravi is already in the 180. 2,220: the number below him."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-010",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-boxplots",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The box plots compare the marks of two classes. Which statement is true?",
+      "figure": {
+        "type": "boxplot",
+        "axis": {
+          "min": 10,
+          "max": 100,
+          "step": 10,
+          "minor": 5,
+          "label": "Marks"
+        },
+        "plots": [
+          {
+            "label": "Class A",
+            "min": 30,
+            "q1": 45,
+            "median": 55,
+            "q3": 70,
+            "max": 90
+          },
+          {
+            "label": "Class B",
+            "min": 20,
+            "q1": 50,
+            "median": 60,
+            "q3": 65,
+            "max": 95
+          }
+        ],
+        "caption": "Marks of Class A and Class B",
+        "ariaSummary": "Class A: whiskers 30 to 90, box 45 to 70, median 55. Class B: whiskers 20 to 95, box 50 to 65, median 60."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Class A has the higher median."
+        },
+        {
+          "id": "b",
+          "text": "Class B has the higher median but the smaller IQR."
+        },
+        {
+          "id": "c",
+          "text": "Class B has the larger IQR, since its whiskers are longer."
+        },
+        {
+          "id": "d",
+          "text": "Class A has the larger range."
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Medians: A 55, B 60, so B is higher. IQRs: A 70 − 45 = 25, B 65 − 50 = 15, so B's is smaller. Ranges: A 90 − 30 = 60, B 95 − 20 = 75, so B's range is larger. The IQR is the box, not the whiskers: B has longer whiskers but a shorter box.",
+      "solutionSteps": [
+        "Medians: A 55, B 60.",
+        "IQRs: A 25, B 15.",
+        "Ranges: A 60, B 75.",
+        "Only \"B has the higher median but the smaller IQR\" fits."
+      ],
+      "formulaIds": [
+        "qp-five-f",
+        "qp-iqr-f"
+      ],
+      "method": "Read the five numbers of each plot and compare measure by measure.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The median is the line inside each box; the IQR is the length of the box."
+        },
+        {
+          "level": 2,
+          "text": "A's box is 45 to 70, B's is 50 to 65."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the middle of the box (both 57.5 here) for the median.",
+        "Judging the IQR by the whiskers instead of the box. Comparing the ranges without reading both ends."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-011",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Meena scored 82 in Physics, where the class mean was 70 and the standard deviation 8, and 88 in Chemistry, where the mean was 76 and the standard deviation 6. Relative to her class, in which subject did she do better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Physics, because 82 ÷ 70 is more than 88 ÷ 76"
+        },
+        {
+          "id": "b",
+          "text": "Equally well: she is 12 marks above the mean in both"
+        },
+        {
+          "id": "c",
+          "text": "Physics, because its standard deviation is larger"
+        },
+        {
+          "id": "d",
+          "text": "Chemistry: 2 standard deviations above the mean, against 1.5 in Physics"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Compare z-scores. Physics: (82 − 70) ÷ 8 = 1.5. Chemistry: (88 − 76) ÷ 6 = 2. She is further above her class, in standard deviations, in Chemistry. Being 12 marks above the mean means less where marks are more spread out; the ratio to the mean and the size of the SD alone ignore how spread out the class is.",
+      "solutionSteps": [
+        "Physics z = 12 ÷ 8 = 1.5.",
+        "Chemistry z = 12 ÷ 6 = 2.",
+        "2 > 1.5, so Chemistry."
+      ],
+      "formulaIds": [
+        "qp-z-f"
+      ],
+      "method": "Turn each score into a z-score and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many standard deviations above the mean is each score?"
+        },
+        {
+          "level": 2,
+          "text": "Both are 12 marks above, but divide by different SDs: 8 and 6."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing score ÷ mean, which ignores the spread.",
+        "Comparing raw marks above the mean (12 in both). Thinking a larger SD makes the same gap more impressive; it makes it less."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-012",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Scores on a national aptitude test are approximately normal with mean 500 and standard deviation 100. About what percent of test-takers score between 400 and 700?",
+      "options": [
+        {
+          "id": "a",
+          "text": "81.5%"
+        },
+        {
+          "id": "b",
+          "text": "95%"
+        },
+        {
+          "id": "c",
+          "text": "68%"
+        },
+        {
+          "id": "d",
+          "text": "47.5%"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "400 is z = −1 and 700 is z = +2. From −1 to 0 holds 34%; from 0 to +2 holds 34% + 13.5% = 47.5%. Total 34% + 47.5% = 81.5%. 95% is the whole band from −2 to +2, 68% from −1 to +1, and 47.5% only the part from 500 to 700.",
+      "solutionSteps": [
+        "z(400) = −1, z(700) = +2.",
+        "−1 to 0: 34%.",
+        "0 to +2: 34% + 13.5% = 47.5%.",
+        "Total 81.5%."
+      ],
+      "formulaIds": [
+        "qp-empirical-f",
+        "qp-z-f"
+      ],
+      "method": "Split at the mean and add the bands on each side.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many SDs below the mean is 400, and how many above is 700?"
+        },
+        {
+          "level": 2,
+          "text": "Add the band from −1 to 0 to the bands from 0 to +2."
+        }
+      ],
+      "commonMistakes": [
+        "95%: treated the range as symmetric, ±2 SD.",
+        "68%: treated it as ±1 SD. 47.5%: counted only from the mean up to 700."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-013",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-scatter",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Which scatter plot shows a correlation coefficient closest to −0.9?",
+      "figure": {
+        "type": "scatter",
+        "panels": [
+          {
+            "label": "(a)",
+            "points": [
+              [
+                1,
+                3.3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4.7
+              ],
+              [
+                4,
+                5.8
+              ],
+              [
+                5,
+                5.6
+              ],
+              [
+                6,
+                6.3
+              ],
+              [
+                7,
+                8.2
+              ],
+              [
+                8,
+                8.1
+              ],
+              [
+                9,
+                9.6
+              ],
+              [
+                10,
+                9.5
+              ]
+            ]
+          },
+          {
+            "label": "(b)",
+            "points": [
+              [
+                1,
+                9.4
+              ],
+              [
+                2,
+                4.4
+              ],
+              [
+                3,
+                7.4
+              ],
+              [
+                4,
+                3.4
+              ],
+              [
+                5,
+                8.4
+              ],
+              [
+                6,
+                6.4
+              ],
+              [
+                7,
+                4.2
+              ],
+              [
+                8,
+                8.2
+              ],
+              [
+                9,
+                2.6
+              ],
+              [
+                10,
+                5.4
+              ]
+            ]
+          },
+          {
+            "label": "(c)",
+            "points": [
+              [
+                1,
+                8.6
+              ],
+              [
+                2,
+                8.8
+              ],
+              [
+                3,
+                8.1
+              ],
+              [
+                4,
+                6.2
+              ],
+              [
+                5,
+                6.3
+              ],
+              [
+                6,
+                4.8
+              ],
+              [
+                7,
+                4.9
+              ],
+              [
+                8,
+                3.1
+              ],
+              [
+                9,
+                3.4
+              ],
+              [
+                10,
+                1.7
+              ]
+            ]
+          },
+          {
+            "label": "(d)",
+            "points": [
+              [
+                1,
+                0.2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                1.5
+              ],
+              [
+                4,
+                3.6
+              ],
+              [
+                5,
+                0.4
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                1.2
+              ],
+              [
+                8,
+                4.2
+              ],
+              [
+                9,
+                0.8
+              ],
+              [
+                10,
+                2.6
+              ]
+            ]
+          }
+        ],
+        "caption": "Scatter plots (a) to (d)",
+        "ariaSummary": "(a): points rising steeply and tightly. (b): a wide cloud drifting slightly downward. (c): points falling steadily, close to a line. (d): points scattered with no trend."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "A coefficient of −0.9 is strong and negative: points falling from left to right, close to a line. That is plot (c), option (c). Plot (a) is just as tight but rises (close to +1); plot (b) falls but loosely (a weak negative correlation); plot (d) has no trend (near 0).",
+      "solutionSteps": [
+        "−0.9: negative direction, strong.",
+        "(a) rises; (d) has no trend.",
+        "(b) falls but is a loose cloud; (c) falls tightly → (c)."
+      ],
+      "formulaIds": [
+        "qp-scatter-f"
+      ],
+      "method": "The sign is the direction; the size is how tightly the points hug a line.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which plots fall from left to right?"
+        },
+        {
+          "level": 2,
+          "text": "Of those, which is close to a straight line?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): the right strength but the wrong direction.",
+        "(b): negative, but the loose spread means a weak correlation, nearer −0.3. (d): no trend at all, a correlation near 0."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-014",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-transform",
+      "levelId": "quartiles-percentiles-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A data set has median 40, interquartile range 12 and standard deviation 5. Every value is multiplied by 3 and then 10 is subtracted. What are the new median, interquartile range and standard deviation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "110, 26 and 5"
+        },
+        {
+          "id": "b",
+          "text": "110, 36 and 15"
+        },
+        {
+          "id": "c",
+          "text": "110, 36 and 5"
+        },
+        {
+          "id": "d",
+          "text": "120, 36 and 15"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The median goes through the same change as the values: 3 × 40 − 10 = 110. Spreads are multiplied by 3 and ignore the −10: IQR = 3 × 12 = 36 and SD = 3 × 5 = 15. \"110, 26 and 5\" applies ×3 − 10 to the spreads too; \"110, 36 and 5\" leaves the SD unchanged by the multiplying; \"120, 36 and 15\" forgets to subtract 10 from the median.",
+      "solutionSteps": [
+        "Median: 3 × 40 − 10 = 110.",
+        "IQR: 3 × 12 = 36 (the −10 cancels in Q3 − Q1).",
+        "SD: 3 × 5 = 15."
+      ],
+      "formulaIds": [
+        "qp-transform-f"
+      ],
+      "method": "Centres take the whole change; spreads take only the multiplier.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does subtracting 10 from every value change how spread out they are?"
+        },
+        {
+          "level": 2,
+          "text": "Spreads are multiplied by 3; the median is multiplied by 3 and then has 10 taken off."
+        }
+      ],
+      "commonMistakes": [
+        "Applying \"× 3 − 10\" to the IQR and SD as if they were values.",
+        "Thinking the SD is unchanged by multiplying. Forgetting the −10 for the median."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-015",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-quartiles",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Eight values in increasing order are 3, 5, 8, 11, 13, 16, x, 24, where 16 < x < 24. With the quartiles found as the medians of the lower and upper halves, the interquartile range is 12. What is x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "18.5"
+        },
+        {
+          "id": "c",
+          "text": "32"
+        },
+        {
+          "id": "d",
+          "text": "21"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Lower half 3, 5, 8, 11: Q1 = (5 + 8) ÷ 2 = 6.5. Upper half 13, 16, x, 24: Q3 = (16 + x) ÷ 2. IQR = 12 gives Q3 = 18.5, so 16 + x = 37 and x = 21, which is between 16 and 24 as required. 20 takes the 3rd and 7th values as Q1 and Q3 (x − 8 = 12); 18.5 takes Q3 to be x itself; 32 takes the IQR to be Q3 − median and is outside 16 < x < 24 anyway.",
+      "solutionSteps": [
+        "Q1 = (5 + 8) ÷ 2 = 6.5.",
+        "Q3 = 6.5 + 12 = 18.5.",
+        "Q3 = (16 + x) ÷ 2 = 18.5 → x = 21.",
+        "Check: 16 < 21 < 24."
+      ],
+      "formulaIds": [
+        "qp-quartile-f",
+        "qp-iqr-f"
+      ],
+      "method": "Write Q3 in terms of x, then use IQR = Q3 − Q1.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Q1 does not involve x. Find it first."
+        },
+        {
+          "level": 2,
+          "text": "Q3 is the mean of the 2nd and 3rd values of the upper half: (16 + x) ÷ 2."
+        }
+      ],
+      "commonMistakes": [
+        "Taking single positions (the 3rd and 7th values) as the quartiles.",
+        "Setting Q3 equal to x instead of to the median of the upper half. Using Q3 − median for the IQR."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-016",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-percentiles",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "1,200 candidates sat an exam and no two scored the same. Anu's percentile is 85 and Bala's is 60, where a percentile is the percentage of candidates who scored below. How many candidates scored more than Bala but less than Anu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "299"
+        },
+        {
+          "id": "b",
+          "text": "300"
+        },
+        {
+          "id": "c",
+          "text": "301"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Below Anu: 85% of 1,200 = 1,020. Below Bala: 60% of 1,200 = 720. The 1,020 below Anu are the 720 below Bala, Bala himself, and those in between, so between = 1,020 − 720 − 1 = 299. 300 forgets that Bala is among the 1,020; 301 counts both Anu and Bala; 25 is the gap in percentiles, not a number of candidates.",
+      "solutionSteps": [
+        "Below Anu = 1,020.",
+        "Below Bala = 720.",
+        "Below Anu but above Bala = 1,020 − 720 − 1 (Bala) = 299."
+      ],
+      "formulaIds": [
+        "qp-rank-f",
+        "qp-percentile-f"
+      ],
+      "method": "Turn both percentiles into counts below, then remove the lower person.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many candidates are below Anu, and how many below Bala?"
+        },
+        {
+          "level": 2,
+          "text": "Of the 1,020 below Anu, who is not strictly between them?"
+        }
+      ],
+      "commonMistakes": [
+        "300: subtracted the counts without removing Bala himself.",
+        "301: counted Anu and Bala as being between them. 25: the difference in percentiles, not candidates."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-017",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-boxplots",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Ten values are 12, 15, 18, 20, 22, 25, 27, 30, 33 and x, where x is greater than 33. What is the smallest whole number x can be for x to be an outlier by the 1.5 × IQR rule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48"
+        },
+        {
+          "id": "b",
+          "text": "49"
+        },
+        {
+          "id": "c",
+          "text": "43"
+        },
+        {
+          "id": "d",
+          "text": "67"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "x is the largest value, so the upper half is 25, 27, 30, 33, x and Q3 = 30 whatever x is. The lower half 12, 15, 18, 20, 22 gives Q1 = 18. IQR = 12 and the upper fence is 30 + 18 = 48. An outlier must be beyond the fence, so x > 48 and the least whole number is 49. 48 sits on the fence, which is not beyond it; 43 uses a fence of 1 × IQR (42); 67 uses 3 × IQR (66).",
+      "solutionSteps": [
+        "Q1 = 18 (middle of 12, 15, 18, 20, 22).",
+        "Q3 = 30 (middle of 25, 27, 30, 33, x), whatever x is.",
+        "Upper fence = 30 + 1.5 × 12 = 48.",
+        "x > 48 → least whole x = 49."
+      ],
+      "formulaIds": [
+        "qp-outlier-f",
+        "qp-quartile-f"
+      ],
+      "method": "Check that x does not move Q3, then find the fence and go just past it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does the size of x change Q3?"
+        },
+        {
+          "level": 2,
+          "text": "Q1 = 18, Q3 = 30: what is Q3 + 1.5 × IQR?"
+        }
+      ],
+      "commonMistakes": [
+        "48: a value exactly on the fence is not an outlier.",
+        "43: used 1 × IQR for the fence. 67: used 3 × IQR, the \"extreme outlier\" fence."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-018",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Three students applied with scores from different exams. Arjun scored 78 (exam mean 66, standard deviation 8), Bhavna scored 640 (mean 560, SD 50) and Chitra scored 32 (mean 25, SD 4). Ranked by how many standard deviations each is above their own exam's mean, which order runs from best to worst?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bhavna, Arjun, Chitra"
+        },
+        {
+          "id": "b",
+          "text": "Chitra, Arjun, Bhavna"
+        },
+        {
+          "id": "c",
+          "text": "Chitra, Bhavna, Arjun"
+        },
+        {
+          "id": "d",
+          "text": "Arjun, Bhavna, Chitra"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "z-scores: Arjun (78 − 66) ÷ 8 = 1.5; Bhavna (640 − 560) ÷ 50 = 1.6; Chitra (32 − 25) ÷ 4 = 1.75. Best to worst: Chitra, Bhavna, Arjun. \"Bhavna, Arjun, Chitra\" ranks by marks above the mean (80, 12, 7); \"Chitra, Arjun, Bhavna\" by score ÷ mean (1.28, 1.18, 1.14); \"Arjun, Bhavna, Chitra\" is the right order reversed.",
+      "solutionSteps": [
+        "Arjun z = 12 ÷ 8 = 1.5.",
+        "Bhavna z = 80 ÷ 50 = 1.6.",
+        "Chitra z = 7 ÷ 4 = 1.75.",
+        "Order by z: Chitra, Bhavna, Arjun."
+      ],
+      "formulaIds": [
+        "qp-z-f",
+        "qp-empirical-f"
+      ],
+      "method": "Put every score on the same scale with z = (x − mean) ÷ SD.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The exams have different scales; compare z-scores."
+        },
+        {
+          "level": 2,
+          "text": "Arjun 1.5, Bhavna 1.6. What is Chitra's?"
+        }
+      ],
+      "commonMistakes": [
+        "Ranking by raw marks above the mean, which depends on each exam's scale.",
+        "Ranking by score ÷ mean, which ignores the spread. Listing worst to best."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-019",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-normal",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The lifetimes of 2,000 bulbs are approximately normal with mean 1,200 hours and standard deviation 150 hours. About how many of the bulbs last between 900 and 1,350 hours?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,360"
+        },
+        {
+          "id": "b",
+          "text": "1,900"
+        },
+        {
+          "id": "c",
+          "text": "1,680"
+        },
+        {
+          "id": "d",
+          "text": "1,630"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "900 is z = (900 − 1,200) ÷ 150 = −2 and 1,350 is z = +1. From −2 to 0 holds 13.5% + 34% = 47.5%, and from 0 to +1 holds 34%: 81.5% in all. 81.5% of 2,000 = 1,630. 1,360 is 68% (within ±1 SD), 1,900 is 95% (within ±2 SD) and 1,680 is 84%, everything below 1,350.",
+      "solutionSteps": [
+        "z(900) = −2, z(1,350) = +1.",
+        "−2 to 0: 47.5%; 0 to +1: 34%.",
+        "81.5% × 2,000 = 1,630."
+      ],
+      "formulaIds": [
+        "qp-empirical-f",
+        "qp-z-f"
+      ],
+      "method": "z-scores of both ends, add the bands, then take that share of the total.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many SDs from 1,200 are 900 and 1,350?"
+        },
+        {
+          "level": 2,
+          "text": "Add 47.5% (from −2 to the mean) and 34% (from the mean to +1)."
+        }
+      ],
+      "commonMistakes": [
+        "1,360: used 68%, as if the range were ±1 SD.",
+        "1,900: used 95%, as if it were ±2 SD. 1,680: took everything below 1,350 (84%), forgetting the lower end."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-020",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-scatter",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A teacher draws the trend line score = 40 + 5 × hours through her class's study hours and test scores. Amit studied 6 hours and scored 62; Bina studied 8 hours and scored 84. By how many marks is Bina's residual (actual − predicted) greater than Amit's?",
+      "figure": {
+        "type": "scatter",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 2,
+          "label": "Hours studied"
+        },
+        "y": {
+          "min": 30,
+          "max": 100,
+          "step": 10,
+          "label": "Test score"
+        },
+        "points": [
+          [
+            1,
+            48
+          ],
+          [
+            2,
+            46
+          ],
+          [
+            3,
+            57
+          ],
+          [
+            4,
+            58
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            5,
+            62
+          ],
+          [
+            7,
+            70
+          ],
+          [
+            7,
+            79
+          ],
+          [
+            9,
+            84
+          ],
+          [
+            10,
+            92
+          ],
+          [
+            6,
+            62
+          ],
+          [
+            8,
+            84
+          ]
+        ],
+        "line": {
+          "intercept": 40,
+          "slope": 5,
+          "label": "score = 40 + 5 × hours"
+        },
+        "marks": [
+          {
+            "x": 6,
+            "y": 62,
+            "label": "Amit"
+          },
+          {
+            "x": 8,
+            "y": 84,
+            "label": "Bina",
+            "side": "left"
+          }
+        ],
+        "caption": "Study hours and test scores with the trend line",
+        "ariaSummary": "Twelve points around a rising dashed line, score = 40 + 5 × hours. Amit at 6 hours and 62 marks is below the line; Bina at 8 hours and 84 marks is above it."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "22"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Predicted: Amit 40 + 5 × 6 = 70, Bina 40 + 5 × 8 = 80. Residuals: Amit 62 − 70 = −8 (below the line), Bina 84 − 80 = +4 (above it). Difference 4 − (−8) = 12. 22 compares the actual scores, 10 compares the predictions, and 4 subtracts the residuals' sizes, 8 − 4, ignoring their signs.",
+      "solutionSteps": [
+        "Amit: predicted 70, residual −8.",
+        "Bina: predicted 80, residual +4.",
+        "4 − (−8) = 12."
+      ],
+      "formulaIds": [
+        "qp-scatter-f"
+      ],
+      "method": "Predict from the line, then actual − predicted for each, then compare with signs.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find each student's predicted score from the line."
+        },
+        {
+          "level": 2,
+          "text": "Amit's residual is negative, Bina's positive. Subtract with the signs."
+        }
+      ],
+      "commonMistakes": [
+        "22: compared the actual scores, not the residuals.",
+        "10: compared the predicted scores. 4: dropped the signs of the residuals (8 − 4)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quartiles-percentiles-q-021",
+      "topicId": "quartiles-percentiles",
+      "conceptId": "qp-transform",
+      "levelId": "quartiles-percentiles-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "Data set S has first quartile 12 and third quartile 30. Data set T is formed by replacing every value x in S with 50 − 2x. Which statement about Quantity A and Quantity B is true?",
+      "table": {
+        "caption": "Compare the two quantities",
+        "headers": [
+          "Quantity A",
+          "Quantity B"
+        ],
+        "rows": [
+          [
+            "The interquartile range of T",
+            "36"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantity A is greater"
+        },
+        {
+          "id": "b",
+          "text": "Quantity B is greater"
+        },
+        {
+          "id": "c",
+          "text": "The two quantities are equal"
+        },
+        {
+          "id": "d",
+          "text": "The relationship cannot be determined"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "x → 50 − 2x multiplies every value by −2 and adds 50. The order of the values reverses, so S's Q3 becomes T's Q1 and the other way round: T's quartiles are 50 − 60 = −10 and 50 − 24 = 26. The IQR of T is 26 − (−10) = 36 = |−2| × 18. The quantities are equal. Taking the IQR as −36 (keeping the sign) makes B look greater; adding 50 to the IQR makes A look greater; the change is fully known, so the relationship can be determined.",
+      "solutionSteps": [
+        "IQR of S = 30 − 12 = 18.",
+        "Multiplying by −2 scales spreads by |−2| = 2; adding 50 changes nothing.",
+        "IQR of T = 36 = Quantity B."
+      ],
+      "formulaIds": [
+        "qp-transform-f",
+        "qp-iqr-f"
+      ],
+      "method": "Spreads are multiplied by the size of the multiplier, whatever its sign; added constants drop out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does multiplying by a negative number do to the order of the values, and to a spread?"
+        },
+        {
+          "level": 2,
+          "text": "IQR of S is 18. A spread cannot be negative."
+        }
+      ],
+      "commonMistakes": [
+        "Keeping the sign: an IQR of −36, so \"B is greater\".",
+        "Letting the +50 change the spread, so \"A is greater\". Thinking the actual values of S are needed: the quartiles are enough."
+      ],
+      "tags": [
+        "quantity-comparison"
+      ],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

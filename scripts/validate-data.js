@@ -18,6 +18,7 @@ import { diceFigureProblems } from '../src/utils/reasoning/cubes.js';
 import { paperFigureProblems } from '../src/utils/reasoning/mirror.js';
 import { classesFigureProblems } from '../src/utils/reasoning/classes.js';
 import { figuresFigureProblems } from '../src/utils/reasoning/figures.js';
+import { statsFigureProblems } from '../src/utils/stats/statsFigures.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src', 'data');
@@ -403,7 +404,7 @@ function checkSupportingData(question, where) {
 }
 
 function checkFigure(figure, where) {
-  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes', 'figures'];
+  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes', 'figures', 'boxplot', 'scatter', 'normal'];
   if (!validTypes.includes(figure.type)) {
     error(where, `figure type must be one of ${validTypes.join(', ')}`);
     return;
@@ -418,6 +419,7 @@ function checkFigure(figure, where) {
   if (figure.type === 'paper') for (const problem of paperFigureProblems(figure)) error(where, problem);
   if (figure.type === 'classes') for (const problem of classesFigureProblems(figure)) error(where, problem);
   if (figure.type === 'figures') for (const problem of figuresFigureProblems(figure)) error(where, problem);
+  if (['boxplot', 'scatter', 'normal'].includes(figure.type)) for (const problem of statsFigureProblems(figure)) error(where, problem);
   if (!figure.ariaSummary || figure.ariaSummary.length < 10) {
     error(where, 'figure needs an ariaSummary of at least 10 characters, for screen readers');
   }
