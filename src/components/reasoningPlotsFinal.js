@@ -23,6 +23,9 @@
  *   figurerow     a figure series stepped through, the next figure marked
  *   figuregrid    a figure matrix with a hidden cell and its candidates, each marked
  *                 right or wrong (both reasoningPlotsFigures.js)
+ *   punchsteps    a sheet folded, punched and opened one fold at a time, new holes marked
+ *   mirrorview    a figure beside its mirror or water and the image seen
+ *                 (both reasoningPlotsImages.js)
  *
  * Every picture has a text summary for screen readers; colours come from theme tokens.
  */
@@ -37,10 +40,11 @@ import { statementPlots } from './reasoningPlotsStatements.js';
 import { selectionPlots } from './reasoningPlotsSelections.js';
 import { classesPlots } from './reasoningPlotsClasses.js';
 import { figurePlots } from './reasoningPlotsFigures.js';
+import { imagePlots } from './reasoningPlotsImages.js';
 
-const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots };
+const DRAWERS = { ...tournamentPlots, ...seriesPlots, ...operationsPlots, ...machinePlots, ...sufficiencyPlots, ...argumentPlots, ...statementPlots, ...selectionPlots, ...classesPlots, ...figurePlots, ...imagePlots };
 
-export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid'];
+export const FINAL_REASONING_PLOT_KINDS = ['points', 'strip', 'tiles', 'conveyor', 'arrangements', 'argument', 'verdicts', 'committee', 'classes', 'figurerow', 'figuregrid', 'punchsteps', 'mirrorview'];
 
 export function drawFinalReasoningPlot(plot) {
   const draw = DRAWERS[plot.kind];

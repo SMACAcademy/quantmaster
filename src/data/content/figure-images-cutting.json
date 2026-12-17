@@ -1,0 +1,4225 @@
+{
+  "topicId": "figure-images-cutting",
+  "concepts": [
+    {
+      "id": "fic-mirror",
+      "name": "Mirror images",
+      "description": "An upright mirror beside a figure, on its right or its left, swaps left and right and keeps top and bottom. Every part moves to its mirrored place and is flipped as well: a flag flies the other way, an arrow pointing right points left.",
+      "topicId": "figure-images-cutting",
+      "sortOrder": 1
+    },
+    {
+      "id": "fic-water",
+      "name": "Water images, and both together",
+      "description": "Water below a figure swaps top and bottom and keeps left and right. A mirror image that is then seen in water is flipped both ways, which is the same as turning the figure half a turn.",
+      "topicId": "figure-images-cutting",
+      "sortOrder": 2
+    },
+    {
+      "id": "fic-punch",
+      "name": "Fold, punch and open",
+      "description": "Each fold doubles the layers, so a punch through n folds makes 2ⁿ holes. Opening the paper reflects every hole in each fold line, last fold first; each copy is a mirror image, so a triangle that points away from a fold has copies that point away from it too.",
+      "topicId": "figure-images-cutting",
+      "sortOrder": 3
+    },
+    {
+      "id": "fic-cut",
+      "name": "Cuts on a fold, and working backwards",
+      "description": "A cut made on a folded edge, or at a corner where folds meet, opens into one whole shape that is symmetric about the fold. Working backwards, the punch on the folded paper is the hole of the opened sheet that lies where the folded paper lies.",
+      "topicId": "figure-images-cutting",
+      "sortOrder": 4
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-mirror-f",
+      "conceptId": "fic-mirror",
+      "title": "Mirror beside the figure",
+      "prompt": "What does an upright mirror do to a figure?",
+      "formula": "Mirror on the right or on the left: left ↔ right; top and bottom stay\nEach part moves to its mirrored place AND is flipped",
+      "explanation": "Picture the figure folded over onto the mirror line. Parts near the right edge go to the left edge at the same height, and anything that faces right faces left.",
+      "example": "A dot in the top-right corner goes to the top-left corner; a flag flying right flies left; a pole pointing up still points up.",
+      "commonMistake": "Moving each part to its mirrored place but leaving it facing the same way.",
+      "applicationPrompt": "An arrow in the bottom-left corner points up-right. Where is it, and where does it point, in a mirror on the right?",
+      "difficulty": "easy",
+      "tags": [
+        "core"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-water-f",
+      "conceptId": "fic-water",
+      "title": "Water below the figure",
+      "prompt": "What does a water image do?",
+      "formula": "Water below: top ↔ bottom; left and right stay\nArrows: up ↔ down, up-right ↔ down-right; left and right arrows unchanged",
+      "explanation": "The figure is reflected in a level line under it, so heights are reversed and nothing changes side.",
+      "example": "A black square in the bottom-left corner goes to the top-left corner; a triangle pointing up points down.",
+      "commonMistake": "Giving the mirror image (left and right swapped) for a water image.",
+      "applicationPrompt": "Which arrows look the same in water?",
+      "difficulty": "easy",
+      "tags": [
+        "core"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-both-f",
+      "conceptId": "fic-water",
+      "title": "Mirror then water is a half turn",
+      "prompt": "What is the water image of a mirror image?",
+      "formula": "Mirror (left ↔ right) then water (top ↔ bottom) = half turn (180°)",
+      "explanation": "Each flip reverses one direction; reversing both is the same as turning the page upside down. Two flips never give the figure back unchanged.",
+      "example": "An arrow pointing up-right in the top-right corner ends up pointing down-left in the bottom-left corner.",
+      "commonMistake": "Thinking the two flips cancel out and the figure is unchanged.",
+      "applicationPrompt": "Where does a dot at the top go after a mirror and then water?",
+      "difficulty": "medium",
+      "tags": [
+        "core"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-unfold-f",
+      "conceptId": "fic-punch",
+      "title": "Open the last fold first",
+      "prompt": "How do you find the holes when the paper is opened?",
+      "formula": "Undo the folds in reverse order\nEach undo: every hole gets a twin, its mirror image in that fold line",
+      "explanation": "The last fold is on top, so it opens first. Each copy is a mirror image: same distance from the fold line, on the other side, its shape flipped.",
+      "example": "Folded left onto right, then top down: punch near the bottom-right → copy in the top-right, then copies of both in the left half.",
+      "commonMistake": "Sliding the copy across instead of flipping it, so a triangle points the wrong way.",
+      "applicationPrompt": "A triangle points away from a fold. Which way does its copy point?",
+      "difficulty": "easy",
+      "tags": [
+        "core"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-count-f",
+      "conceptId": "fic-punch",
+      "title": "Counting the holes",
+      "prompt": "How many holes does a punch make?",
+      "formula": "Holes = punches × 2^(number of folds)\n(a cut on a fold edge joins its copies into fewer, bigger holes)",
+      "explanation": "Each fold doubles the layers, and a punch goes through every layer.",
+      "example": "Three folds, one punch away from every fold: 2³ = 8 holes.",
+      "commonMistake": "Counting one hole per fold instead of doubling.",
+      "applicationPrompt": "Two folds and two punches: how many holes?",
+      "difficulty": "easy",
+      "tags": [
+        "core"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-cut-f",
+      "conceptId": "fic-cut",
+      "title": "A cut on a fold opens into one shape",
+      "prompt": "What does a cut made on a folded edge become?",
+      "formula": "Cut on one fold edge → one shape, symmetric about that fold\nCut at the corner of two folds → one shape at the centre of the sheet",
+      "explanation": "The two layers of the cut are mirror images that meet along the fold, so they join. A triangular notch becomes a diamond; a half-circle becomes a circle.",
+      "example": "Folded left onto right, a triangle notch in the fold near the top opens into one diamond on the middle line near the top.",
+      "commonMistake": "Drawing two separate holes, one on each side of the fold.",
+      "applicationPrompt": "A quarter-circle is cut at the corner where two folds meet. What do you see when the sheet is opened?",
+      "difficulty": "medium",
+      "tags": [
+        "core"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-sc-one-part",
+      "conceptId": "fic-mirror",
+      "kind": "shortcut",
+      "title": "Check the part that gives itself away",
+      "prompt": "How do you choose among four close options quickly?",
+      "formula": "Pick the part that changes most clearly (a flag, an arrow, a corner shape)\nStrike out every option that gets it wrong; repeat with the next part",
+      "explanation": "Wrong options usually get one part wrong: moved but not flipped, flipped but not moved, or the wrong kind of flip. One well-chosen part often leaves one option.",
+      "example": "Mirror: the flag must fly the other way and its corner dot change sides. Two options fail the flag, one fails the dot.",
+      "commonMistake": "Comparing whole figures at a glance and missing a single flipped part.",
+      "applicationPrompt": "Which part would you check first in a figure with a flag, a dot and a circle?",
+      "difficulty": "easy",
+      "tags": [
+        "shortcut"
+      ]
+    },
+    {
+      "topicId": "figure-images-cutting",
+      "variables": [],
+      "id": "fic-sc-refold",
+      "conceptId": "fic-cut",
+      "kind": "shortcut",
+      "title": "Working backwards: where does the folded paper lie?",
+      "prompt": "Given the opened sheet, how do you find the punch?",
+      "formula": "The folded paper covers one part of the sheet\nThe punch = the hole of the opened sheet in that part, pointing the same way",
+      "explanation": "The top layer of the folded paper is never moved, so the hole punched there is the opened hole in the same place.",
+      "example": "Folded left onto right, then top down: the paper is the bottom-right quarter; the punch is the hole in that quarter.",
+      "commonMistake": "Picking a hole from another quarter, which points the mirrored way.",
+      "applicationPrompt": "After two diagonal folds, which part of the sheet is the folded paper?",
+      "difficulty": "medium",
+      "tags": [
+        "shortcut"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "figure-images-cutting-level-0",
+      "topicId": "figure-images-cutting",
+      "order": 0,
+      "title": "Flip It, Fold It",
+      "description": "Mirror and water images of figures, and paper folded, punched or cut and opened out.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "fic-mirror",
+        "fic-water",
+        "fic-punch",
+        "fic-cut"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "punch-unfold"
+          },
+          {
+            "type": "text",
+            "title": "Mirror images",
+            "body": "An upright mirror beside a figure, on its right or on its left, swaps left and right and keeps top and bottom. Every part does two things: it moves to its mirrored place (a dot in the top-right corner goes to the top-left corner) and it is flipped (a flag flying right flies left, an arrow pointing up-right points up-left). Most wrong options do only one of the two."
+          },
+          {
+            "type": "check",
+            "questionId": "figure-images-cutting-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Water images, and both together",
+            "body": "Water lying below a figure swaps top and bottom and keeps left and right: a triangle pointing up points down, and a dot at the top goes to the bottom on the same side. A mirror image that is then seen in water is flipped both ways, which is simply the figure turned half a turn."
+          },
+          {
+            "type": "formula",
+            "title": "The three images",
+            "body": "Mirror (left or right): left ↔ right\nWater (below): top ↔ bottom\nMirror, then water: half turn",
+            "caption": "Each part moves and flips; check the part that shows it most clearly."
+          },
+          {
+            "type": "text",
+            "title": "Fold, punch, open",
+            "body": "Each fold doubles the layers, so a punch through n folds makes 2ⁿ holes. To open the sheet, undo the folds in reverse order: each time, every hole gets a twin that is its mirror image in that fold line, at the same distance on the other side, with its shape flipped."
+          },
+          {
+            "type": "check",
+            "questionId": "figure-images-cutting-q-005"
+          },
+          {
+            "type": "text",
+            "title": "Cuts on a fold, and working backwards",
+            "body": "A cut made on a folded edge does not give two holes: its layers meet along the fold and open into one shape, symmetric about it. A triangular notch becomes a diamond; a cut at the corner where two folds meet opens into one shape in the middle of the sheet. To work backwards, find where the folded paper lies on the sheet: the punch is the opened hole there."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The copies are mirror images, not slid copies. A triangle that points away from a fold has twins that point away from it too; an option where every triangle points the same way has slid the copies across."
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "figure-images-cutting-level-1",
+      "topicId": "figure-images-cutting",
+      "order": 1,
+      "title": "Images and Folds Rules",
+      "description": "Mirror, water and both together; opening folds in reverse; counting holes; cuts on a fold; working backwards.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "figure-images-cutting-level-0"
+      ],
+      "conceptIds": [
+        "fic-mirror",
+        "fic-water",
+        "fic-punch",
+        "fic-cut"
+      ],
+      "formulaIds": [
+        "fic-mirror-f",
+        "fic-water-f",
+        "fic-both-f",
+        "fic-unfold-f",
+        "fic-count-f",
+        "fic-cut-f",
+        "fic-sc-one-part",
+        "fic-sc-refold"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "figure-images-cutting-level-2",
+      "topicId": "figure-images-cutting",
+      "order": 2,
+      "title": "One Flip, One Fold",
+      "description": "Mirror and water images of simple figures; one fold and one punch.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "figure-images-cutting-level-1"
+      ],
+      "conceptIds": [
+        "fic-mirror",
+        "fic-water",
+        "fic-punch",
+        "fic-cut"
+      ],
+      "questionIds": [
+        "figure-images-cutting-q-001",
+        "figure-images-cutting-q-002",
+        "figure-images-cutting-q-003",
+        "figure-images-cutting-q-004",
+        "figure-images-cutting-q-005",
+        "figure-images-cutting-q-006",
+        "figure-images-cutting-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "figure-images-cutting-level-3",
+      "topicId": "figure-images-cutting",
+      "order": 3,
+      "title": "Two Folds and Combined Images",
+      "description": "Figures with several parts, mirror then water, two folds, a cut on a fold, and finding the punch from the opened sheet.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "figure-images-cutting-level-2"
+      ],
+      "conceptIds": [
+        "fic-mirror",
+        "fic-water",
+        "fic-punch",
+        "fic-cut"
+      ],
+      "questionIds": [
+        "figure-images-cutting-q-008",
+        "figure-images-cutting-q-009",
+        "figure-images-cutting-q-010",
+        "figure-images-cutting-q-011",
+        "figure-images-cutting-q-012",
+        "figure-images-cutting-q-013",
+        "figure-images-cutting-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "figure-images-cutting-level-4",
+      "topicId": "figure-images-cutting",
+      "order": 4,
+      "title": "Three Folds and Busy Figures",
+      "description": "Four-part figures, three folds with diagonals, cuts at a folded corner, and working backwards from diagonal folds.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "figure-images-cutting-level-3"
+      ],
+      "conceptIds": [
+        "fic-mirror",
+        "fic-water",
+        "fic-punch",
+        "fic-cut"
+      ],
+      "questionIds": [
+        "figure-images-cutting-q-015",
+        "figure-images-cutting-q-016",
+        "figure-images-cutting-q-017",
+        "figure-images-cutting-q-018",
+        "figure-images-cutting-q-019",
+        "figure-images-cutting-q-020",
+        "figure-images-cutting-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "figure-images-cutting-level-5",
+      "topicId": "figure-images-cutting",
+      "order": 5,
+      "title": "Mixed Images and Paper",
+      "description": "Every kind of mirror, water, folding, punching and cutting question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "figure-images-cutting-level-4"
+      ],
+      "conceptIds": [
+        "fic-mirror",
+        "fic-water",
+        "fic-punch",
+        "fic-cut"
+      ],
+      "questionQuery": {
+        "topicId": "figure-images-cutting",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "figure-images-cutting-q-001",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-mirror",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "An upright mirror is placed to the right of the problem figure, as shown. Which answer figure is its mirror image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "mirror-right",
+        "cell": {
+          "parts": [
+            {
+              "shape": "flag",
+              "size": "l"
+            },
+            {
+              "shape": "dot",
+              "pos": "ne",
+              "size": "s"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "l",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "nw",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "l",
+                "rot": 180,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "se",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "flag",
+                "size": "l"
+              },
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "An upright mirror stands to the right of the problem figure. Problem figure: a large flag with its pole pointing up and the flag flying right in the centre; a small dot in the top-right corner. Answer figures. (a): a large flag with its pole pointing up and the flag flying right in the centre; a small dot in the top-left corner. (b): a large flag with its pole pointing up and the flag flying left in the centre; a small dot in the top-left corner. (c): a large flag with its pole pointing down and the flag flying right in the centre; a small dot in the bottom-right corner. (d): a large flag with its pole pointing up and the flag flying right in the centre; a small dot in the top-right corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "A mirror beside the figure swaps left and right and keeps top and bottom. The dot in the top-right corner goes to the top-left corner, and the flag, which flies to the right of its pole, now flies to the left; its pole still points up. That is option (b).",
+      "solutionSteps": [
+        "A mirror at the side: left ↔ right; top and bottom stay.",
+        "Dot: top-right → top-left. Flag: still upright, now flying to the left.",
+        "Option (b) shows both changes.",
+        "Why not the others: (a) moves the dot to the other corner but leaves the flag flying to the right; in the mirror the flag must fly to the left; (c) is the water image: it swaps top and bottom, but a mirror beside the figure swaps left and right; (d) is the figure copied unchanged."
+      ],
+      "formulaIds": [
+        "fic-mirror-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Swap left and right for every part: both where it is and which way it faces.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which way does the flag fly in the mirror, and which corner is the dot in?"
+        },
+        {
+          "level": 2,
+          "text": "Only left and right swap: the pole still points up and the dot stays at the top."
+        }
+      ],
+      "commonMistakes": [
+        "(a): moves the dot to the other corner but leaves the flag flying to the right; in the mirror the flag must fly to the left.",
+        "(c): is the water image: it swaps top and bottom, but a mirror beside the figure swaps left and right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-002",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-water",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The problem figure is seen in water lying below it, as shown. Which answer figure is its water image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "water",
+        "cell": {
+          "parts": [
+            {
+              "shape": "arrow",
+              "rot": 45
+            },
+            {
+              "shape": "square",
+              "pos": "sw",
+              "size": "s",
+              "fill": "full"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 315,
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 225
+              },
+              {
+                "shape": "square",
+                "pos": "ne",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 45
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full"
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "Water lies below the problem figure. Problem figure: an arrow pointing up-right in the centre; a small black square in the bottom-left corner. Answer figures. (a): an arrow pointing up-left in the centre; a small black square in the bottom-right corner. (b): an arrow pointing down-left in the centre; a small black square in the top-right corner. (c): an arrow pointing down-right in the centre; a small black square in the top-left corner. (d): an arrow pointing up-right in the centre; a small black square in the top-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Water swaps top and bottom and keeps left and right. The arrow pointing up-right now points down-right, and the black square moves from the bottom-left corner to the top-left corner. That is option (c).",
+      "solutionSteps": [
+        "Water below: top ↔ bottom; left and right stay.",
+        "Arrow: up-right → down-right. Square: bottom-left → top-left.",
+        "Option (c) shows both changes.",
+        "Why not the others: (a) is the mirror image: it swaps left and right instead of top and bottom; (b) turns the figure upside down (half a turn): the arrow points down-left, but water keeps left and right where they are; (d) moves the square to the top but leaves the arrow pointing up-right."
+      ],
+      "formulaIds": [
+        "fic-water-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Swap top and bottom for every part, its place and the way it faces.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In water, does the arrow still point to the right?"
+        },
+        {
+          "level": 2,
+          "text": "The square stays on the left side. Which corner does it move to?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): is the mirror image: it swaps left and right instead of top and bottom.",
+        "(b): turns the figure upside down (half a turn): the arrow points down-left, but water keeps left and right where they are."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-003",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "left"
+        ],
+        "punches": [
+          {
+            "shape": "circle",
+            "x": 0.75,
+            "y": 0.3
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.75,
+                "y": 0.3
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.75,
+                "y": 0.3
+              },
+              {
+                "shape": "circle",
+                "x": 0.75,
+                "y": 0.7
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.75,
+                "y": 0.7
+              },
+              {
+                "shape": "circle",
+                "x": 0.25,
+                "y": 0.7
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.75,
+                "y": 0.3
+              },
+              {
+                "shape": "circle",
+                "x": 0.25,
+                "y": 0.3
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded once (1: left half onto right). Then it is punched through every layer: 1 hole: a circle in the top-right part (75% across, 30% down). Answer figures, the opened sheet. (a): 1 hole: a circle in the top-right part (75% across, 30% down). (b): 2 holes: a circle in the top-right part (75% across, 30% down); a circle in the bottom-right part (75% across, 70% down). (c): 2 holes: a circle in the bottom-right part (75% across, 70% down); a circle in the bottom-left part (25% across, 70% down). (d): 2 holes: a circle in the top-right part (75% across, 30% down); a circle in the top-left part (25% across, 30% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The left half lies on the right half, so the punch goes through two layers and makes two holes. Opening the fold reflects the hole in the fold line (the upright middle line): the hole near the top of the right half gets a twin near the top of the left half, at the same height. That is option (d).",
+      "solutionSteps": [
+        "One fold: 2 layers, so 2 holes.",
+        "Open the fold: reflect the hole in the upright middle line; it keeps its height.",
+        "Holes near the top on both sides: option (d).",
+        "Why not the others: (a) shows only the punched hole: the punch went through both layers, so there are two holes; (b) puts the copy below the hole, as if the sheet had been folded top to bottom; (c) puts the holes in the bottom half; the punch was near the top."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "Count the layers, then reflect each hole in the fold line.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many layers does the punch go through?"
+        },
+        {
+          "level": 2,
+          "text": "When the left half swings back, where does its hole land?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): shows only the punched hole: the punch went through both layers, so there are two holes.",
+        "(b): puts the copy below the hole, as if the sheet had been folded top to bottom."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-004",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-mirror",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "An upright mirror is placed to the left of the problem figure, as shown. Which answer figure is its mirror image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "mirror-left",
+        "cell": {
+          "parts": [
+            {
+              "shape": "semicircle",
+              "rot": 90
+            },
+            {
+              "shape": "dot",
+              "pos": "se",
+              "size": "s"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 270,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 90,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "ne",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 90
+              },
+              {
+                "shape": "dot",
+                "pos": "sw",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 270
+              },
+              {
+                "shape": "dot",
+                "pos": "nw",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "An upright mirror stands to the left of the problem figure. Problem figure: a half-disc with its round side right in the centre; a small dot in the bottom-right corner. Answer figures. (a): a half-disc with its round side left in the centre; a small dot in the bottom-left corner. (b): a half-disc with its round side right in the centre; a small dot in the top-right corner. (c): a half-disc with its round side right in the centre; a small dot in the bottom-left corner. (d): a half-disc with its round side left in the centre; a small dot in the top-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "A mirror on the left gives the same image as one on the right: left and right swap, top and bottom stay. The half-disc's round side turns from the right to the left, and the dot moves from the bottom-right corner to the bottom-left. That is option (a).",
+      "solutionSteps": [
+        "A mirror on either side swaps left and right; top and bottom stay.",
+        "Half-disc: round side right → left. Dot: bottom-right → bottom-left.",
+        "Option (a).",
+        "Why not the others: (b) is the water image: the dot went to the top, but a mirror keeps top and bottom; (c) moves the dot to the left but leaves the half-disc's round side facing right; (d) turns the figure half a turn: the dot went up to the top-left corner."
+      ],
+      "formulaIds": [
+        "fic-mirror-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Swap left and right for every part; the side the mirror stands on does not change the image.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does it matter that the mirror is on the left rather than the right?"
+        },
+        {
+          "level": 2,
+          "text": "The dot stays at the bottom; only its side changes."
+        }
+      ],
+      "commonMistakes": [
+        "(b): is the water image: the dot went to the top, but a mirror keeps top and bottom.",
+        "(c): moves the dot to the left but leaves the half-disc's round side facing right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-005",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "top"
+        ],
+        "punches": [
+          {
+            "shape": "triangle",
+            "x": 0.3,
+            "y": 0.75
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.3,
+                "y": 0.75
+              },
+              {
+                "shape": "triangle",
+                "x": 0.3,
+                "y": 0.25
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.3,
+                "y": 0.75
+              },
+              {
+                "shape": "triangle",
+                "x": 0.3,
+                "y": 0.25,
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.3,
+                "y": 0.75
+              },
+              {
+                "shape": "triangle",
+                "x": 0.7,
+                "y": 0.75
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.7,
+                "y": 0.75
+              },
+              {
+                "shape": "triangle",
+                "x": 0.7,
+                "y": 0.25,
+                "rot": 180
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded once (1: top half down). Then it is punched through every layer: 1 hole: a triangle pointing up in the bottom-left part (30% across, 75% down). Answer figures, the opened sheet. (a): 2 holes: a triangle pointing up in the bottom-left part (30% across, 75% down); a triangle pointing up in the top-left part (30% across, 25% down). (b): 2 holes: a triangle pointing up in the bottom-left part (30% across, 75% down); a triangle pointing down in the top-left part (30% across, 25% down). (c): 2 holes: a triangle pointing up in the bottom-left part (30% across, 75% down); a triangle pointing up in the bottom-right part (70% across, 75% down). (d): 2 holes: a triangle pointing up in the bottom-right part (70% across, 75% down); a triangle pointing down in the top-right part (70% across, 25% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The top half lies face down on the bottom half, so the second hole is the mirror image of the first in the level middle line. The punched triangle near the bottom-left points up; its twin near the top-left, just as far from the fold, points down. That is option (b).",
+      "solutionSteps": [
+        "One fold: 2 holes.",
+        "Open the fold: reflect in the level middle line. Up becomes down.",
+        "Triangle pointing up at the bottom, pointing down at the top: option (b).",
+        "Why not the others: (a) slides the copy up without flipping it: the top layer lies face down, so its triangle points down; (c) puts the copy in the right half, as if the sheet had been folded left to right; (d) puts both holes on the right; the punch was near the left edge."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "Reflect the hole in the fold line, and flip its shape too.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In which line is the copy reflected?"
+        },
+        {
+          "level": 2,
+          "text": "A reflection in a level line turns \"pointing up\" into \"pointing down\"."
+        }
+      ],
+      "commonMistakes": [
+        "(a): slides the copy up without flipping it: the top layer lies face down, so its triangle points down.",
+        "(c): puts the copy in the right half, as if the sheet had been folded left to right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-006",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "diag"
+        ],
+        "punches": [
+          {
+            "shape": "circle",
+            "x": 0.2,
+            "y": 0.55
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.55
+              },
+              {
+                "shape": "circle",
+                "x": 0.45,
+                "y": 0.8
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.55
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.55
+              },
+              {
+                "shape": "circle",
+                "x": 0.55,
+                "y": 0.2
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.55
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.55
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded once (1: along the top-left to bottom-right diagonal). Then it is punched through every layer: 1 hole: a circle in the middle of the left side (20% across, 55% down). Answer figures, the opened sheet. (a): 2 holes: a circle in the middle of the left side (20% across, 55% down); a circle in the middle of the bottom side (45% across, 80% down). (b): 1 hole: a circle in the middle of the left side (20% across, 55% down). (c): 2 holes: a circle in the middle of the left side (20% across, 55% down); a circle in the middle of the top side (55% across, 20% down). (d): 2 holes: a circle in the middle of the left side (20% across, 55% down); a circle in the middle of the right side (80% across, 55% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The fold line is the diagonal from the top-left corner to the bottom-right corner. Reflecting in it swaps a point's distance from the left edge with its distance from the top edge: the hole 20% across and 55% down gets a twin 55% across and 20% down, in the top-right half. That is option (c).",
+      "solutionSteps": [
+        "One fold: 2 holes.",
+        "Reflect in the top-left to bottom-right diagonal: (across, down) becomes (down, across).",
+        "20% across, 55% down → 55% across, 20% down: option (c).",
+        "Why not the others: (a) reflects the hole in the other diagonal (top-right to bottom-left); (b) shows only the punched hole: the punch went through both layers; (d) puts the copy straight across, as if the sheet had been folded down the middle."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "For a diagonal fold, swap the distances from the two edges that meet at the corner the fold starts from.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which diagonal is the fold line?"
+        },
+        {
+          "level": 2,
+          "text": "Reflecting in that diagonal swaps \"how far across\" with \"how far down\"."
+        }
+      ],
+      "commonMistakes": [
+        "(a): reflects the hole in the other diagonal (top-right to bottom-left).",
+        "(b): shows only the punched hole: the punch went through both layers."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-007",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-water",
+      "levelId": "figure-images-cutting-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The problem figure is seen in water lying below it, as shown. Which answer figure is its water image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "water",
+        "cell": {
+          "parts": [
+            {
+              "shape": "circle",
+              "fill": "half"
+            },
+            {
+              "shape": "triangle",
+              "pos": "ne",
+              "size": "s",
+              "fill": "full"
+            },
+            {
+              "shape": "arrow",
+              "pos": "sw",
+              "size": "s",
+              "rot": 90
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "circle",
+                "fill": "half"
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s",
+                "fill": "full"
+              },
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "circle",
+                "fill": "half",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "arrow",
+                "pos": "se",
+                "size": "s",
+                "rot": 270,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "circle",
+                "rot": 180,
+                "fill": "half"
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s",
+                "rot": 180,
+                "fill": "full"
+              },
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 270
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "circle",
+                "rot": 180,
+                "fill": "half",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s",
+                "rot": 180,
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 90,
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "Water lies below the problem figure. Problem figure: a circle, its left half black in the centre; a small black triangle pointing up in the top-right corner; a small arrow pointing right in the bottom-left corner. Answer figures. (a): a circle, its left half black in the centre; a small black triangle pointing up in the bottom-right corner; a small arrow pointing right in the top-left corner. (b): a circle, its right half black in the centre; a small black triangle pointing up in the top-left corner; a small arrow pointing left in the bottom-right corner. (c): a circle, its right half black in the centre; a small black triangle pointing down in the bottom-left corner; a small arrow pointing left in the top-right corner. (d): a circle, its left half black in the centre; a small black triangle pointing down in the bottom-right corner; a small arrow pointing right in the top-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "In water, top and bottom swap and left and right stay. The circle keeps its black half on the left; the triangle moves to the bottom-right corner and now points down; the arrow moves to the top-left corner and still points right. That is option (d).",
+      "solutionSteps": [
+        "Water: top ↔ bottom only.",
+        "Circle: black half stays on the left. Triangle: top-right, up → bottom-right, down. Arrow: bottom-left → top-left, still pointing right.",
+        "Option (d).",
+        "Why not the others: (a) moves the triangle to the bottom corner but leaves it pointing up; in water it points down; (b) is the mirror image: the black half went to the right and the arrow points left; (c) turns the figure half a turn: the black half went to the right and the arrow points left."
+      ],
+      "formulaIds": [
+        "fic-water-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Swap top and bottom for every part; a level arrow keeps its direction.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does the black half of the circle change sides in water?"
+        },
+        {
+          "level": 2,
+          "text": "The triangle changes corner and also the way it points."
+        }
+      ],
+      "commonMistakes": [
+        "(a): moves the triangle to the bottom corner but leaves it pointing up; in water it points down.",
+        "(b): is the mirror image: the black half went to the right and the arrow points left."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-008",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "left",
+          "top"
+        ],
+        "punches": [
+          {
+            "shape": "circle",
+            "x": 0.8,
+            "y": 0.65
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.65
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.35
+              },
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.65
+              },
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.35
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.65
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.35
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.65,
+                "y": 0.8
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.8
+              },
+              {
+                "shape": "circle",
+                "x": 0.65,
+                "y": 0.2
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.2
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.65
+              },
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.65
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded 2 times (1: left half onto right; 2: top half down). Then it is punched through every layer: 1 hole: a circle in the bottom-right part (80% across, 65% down). Answer figures, the opened sheet. (a): 4 holes: a circle in the bottom-right part (80% across, 65% down); a circle in the top-right part (80% across, 35% down); a circle in the bottom-left part (20% across, 65% down); a circle in the top-left part (20% across, 35% down). (b): 2 holes: a circle in the bottom-right part (80% across, 65% down); a circle in the top-right part (80% across, 35% down). (c): 4 holes: a circle in the bottom-right part (65% across, 80% down); a circle in the bottom-left part (35% across, 80% down); a circle in the top-right part (65% across, 20% down); a circle in the top-left part (35% across, 20% down). (d): 2 holes: a circle in the bottom-right part (80% across, 65% down); a circle in the bottom-left part (20% across, 65% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Two folds make four layers, so four holes. Open the last fold first: the top half comes back, copying the hole into the top half. Then open the first fold: the left half comes back, copying both holes into the left half. The four holes are symmetric about both middle lines, each 20% from a side edge and 35% from the top or bottom edge. That is option (a).",
+      "solutionSteps": [
+        "Two folds: 4 layers, so 4 holes.",
+        "Undo fold 2 (top onto bottom): a copy in the top half.",
+        "Undo fold 1 (left onto right): copies in the left half.",
+        "Four holes, nearer the side edges than the top and bottom: option (a).",
+        "Why not the others: (b) opens only the second fold: the left half never comes back, so both holes stay on the right; (c) swaps the hole's distances: it was nearer the right edge than the bottom edge; (d) opens only the first fold: the top half never comes back, so both holes stay at the bottom."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "Open the folds in reverse order, reflecting every hole each time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which fold do you open first?"
+        },
+        {
+          "level": 2,
+          "text": "Each hole is 20% from the right edge and 35% from the bottom edge; the copies keep those distances from their own edges."
+        }
+      ],
+      "commonMistakes": [
+        "(b): opens only the second fold: the left half never comes back, so both holes stay on the right.",
+        "(c): swaps the hole's distances: it was nearer the right edge than the bottom edge."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-009",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-mirror",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "An upright mirror is placed to the right of the problem figure, as shown. Which answer figure is its mirror image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "mirror-right",
+        "cell": {
+          "parts": [
+            {
+              "shape": "flag",
+              "rot": 45
+            },
+            {
+              "shape": "triangle",
+              "pos": "nw",
+              "size": "s",
+              "rot": 90,
+              "fill": "full"
+            },
+            {
+              "shape": "dot",
+              "pos": "s",
+              "size": "s"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 315,
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s",
+                "rot": 90,
+                "fill": "full"
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s",
+                "rot": 90,
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 315,
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s",
+                "rot": 270,
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 315,
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "rot": 270,
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "An upright mirror stands to the right of the problem figure. Problem figure: a flag with its pole pointing up-right and the flag flying down-right in the centre; a small black triangle pointing right in the top-left corner; a small dot at the bottom. Answer figures. (a): a flag with its pole pointing up-left and the flag flying down-left in the centre; a small black triangle pointing right in the top-right corner; a small dot at the bottom. (b): a flag with its pole pointing down-right and the flag flying up-right in the centre; a small black triangle pointing right in the bottom-left corner; a small dot at the top. (c): a flag with its pole pointing up-left and the flag flying down-left in the centre; a small black triangle pointing left in the top-right corner; a small dot at the bottom. (d): a flag with its pole pointing up-left and the flag flying down-left in the centre; a small black triangle pointing left in the top-left corner; a small dot at the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The mirror swaps left and right for every part. The flag's pole now leans up-left and its cloth flies down to the left; the black triangle moves from the top-left corner to the top-right corner and points left; the dot at the bottom stays where it is. That is option (c).",
+      "solutionSteps": [
+        "Mirror: left ↔ right for each part.",
+        "Flag: pole up-right → up-left. Triangle: top-left, pointing right → top-right, pointing left. Dot: stays at the bottom.",
+        "Option (c).",
+        "Why not the others: (a) moves the triangle to the top-right corner but leaves it pointing right; in the mirror it points left; (b) is the water image: the triangle went to the bottom and the dot to the top; (d) flips each part where it stands: the triangle must also cross to the top-right corner."
+      ],
+      "formulaIds": [
+        "fic-mirror-f",
+        "fic-sc-one-part"
+      ],
+      "method": "For each part check two things: its new place and its new direction.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The triangle must both change corner and point the other way."
+        },
+        {
+          "level": 2,
+          "text": "Which options move the triangle but forget to flip it, or flip it but leave it in its corner?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): moves the triangle to the top-right corner but leaves it pointing right; in the mirror it points left.",
+        "(b): is the water image: the triangle went to the bottom and the dot to the top."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-010",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-cut",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then a notch is cut out of the folded edge through both layers. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "left"
+        ],
+        "punches": [
+          {
+            "shape": "square",
+            "x": 0.5,
+            "y": 0.3,
+            "size": "l",
+            "rot": 45
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.5,
+                "y": 0.3,
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.5,
+                "y": 0.7,
+                "size": "l",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.5,
+                "y": 0.3,
+                "size": "l",
+                "rot": 45
+              },
+              {
+                "shape": "square",
+                "x": 0.5,
+                "y": 0.7,
+                "size": "l",
+                "rot": 45
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.5,
+                "y": 0.3,
+                "size": "l",
+                "rot": 45
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded once (1: left half onto right). Then it is punched through every layer: 1 hole: a large diamond in the middle of the top side (50% across, 30% down). Answer figures, the opened sheet. (a): 1 hole: a large square in the middle of the top side (50% across, 30% down). (b): 1 hole: a large diamond in the middle of the bottom side (50% across, 70% down). (c): 2 holes: a large diamond in the middle of the top side (50% across, 30% down); a large diamond in the middle of the bottom side (50% across, 70% down). (d): 1 hole: a large diamond in the middle of the top side (50% across, 30% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The notch is a triangle cut into the fold. Its two layers are mirror images in the fold line and meet along it, so when the sheet is opened they make one hole: a diamond on the upright middle line, near the top. That is option (d).",
+      "solutionSteps": [
+        "The cut touches the fold, so its two copies join along the fold line.",
+        "A triangle notch and its mirror image make a diamond.",
+        "One diamond on the middle line near the top: option (d).",
+        "Why not the others: (a) is a square: the notch has slanting sides, and the two of them open into a diamond; (b) puts the hole in the bottom half; the cut was near the top; (c) adds a copy in the bottom half, as if the sheet had also been folded top to bottom."
+      ],
+      "formulaIds": [
+        "fic-cut-f",
+        "fic-unfold-f"
+      ],
+      "method": "A cut on a fold opens into one shape, symmetric about the fold line.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does the cut stay as two separate holes, or do the copies join?"
+        },
+        {
+          "level": 2,
+          "text": "Picture the triangle and its reflection in the fold line put together."
+        }
+      ],
+      "commonMistakes": [
+        "(a): is a square: the notch has slanting sides, and the two of them open into a diamond.",
+        "(b): puts the hole in the bottom half; the cut was near the top."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-011",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-cut",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown and punched once through every layer. Opened out, it looks like the figure marked \"Opened\". Which answer figure shows where the punch was made on the folded paper?",
+      "figure": {
+        "type": "punch",
+        "layout": "refold",
+        "folds": [
+          "left",
+          "top"
+        ],
+        "holes": [
+          {
+            "shape": "triangle",
+            "x": 0.8,
+            "y": 0.7,
+            "rot": 90
+          },
+          {
+            "shape": "triangle",
+            "x": 0.8,
+            "y": 0.3,
+            "rot": 90
+          },
+          {
+            "shape": "triangle",
+            "x": 0.2,
+            "y": 0.7,
+            "rot": 270
+          },
+          {
+            "shape": "triangle",
+            "x": 0.2,
+            "y": 0.3,
+            "rot": 270
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.7,
+                "rot": 270
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.7,
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.7,
+                "y": 0.8,
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.62,
+                "y": 0.7,
+                "rot": 90
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper, the opened sheet, and answer figures (a) to (d)",
+        "ariaSummary": "A square sheet is folded 2 times (1: left half onto right; 2: top half down). Opened, the sheet shows 4 holes: a triangle pointing right in the bottom-right part (80% across, 70% down); a triangle pointing right in the top-right part (80% across, 30% down); a triangle pointing left in the bottom-left part (20% across, 70% down); a triangle pointing left in the top-left part (20% across, 30% down). Answer figures, the folded paper punched. (a): 1 hole: a triangle pointing left in the bottom-right part (80% across, 70% down). (b): 1 hole: a triangle pointing right in the bottom-right part (80% across, 70% down). (c): 1 hole: a triangle pointing right in the bottom-right part (70% across, 80% down). (d): 1 hole: a triangle pointing right in the bottom-right part (62% across, 70% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The folded paper is the bottom-right quarter of the sheet, so the punch is the hole of the opened sheet that lies there: a triangle pointing right, 80% across and 70% down. Opening the folds copies it into the other quarters as mirror images, pointing left in the left half and at the same heights in the top half, which is exactly the opened sheet. That is option (b).",
+      "solutionSteps": [
+        "After both folds the paper is the bottom-right quarter.",
+        "The punch is the opened hole in that quarter: pointing right, 80% across, 70% down.",
+        "Check: its copies point left on the left side, as in the opened sheet. Option (b).",
+        "Why not the others: (a) points left: the triangles on the right of the opened sheet would point left; (c) is nearer the bottom edge than the side edge: the opened holes would sit closer to the top and bottom; (d) is too close to the fold: the left and right holes would be closer together."
+      ],
+      "formulaIds": [
+        "fic-sc-refold",
+        "fic-unfold-f"
+      ],
+      "method": "Find the part of the sheet the folded paper covers; the punch is the hole that lies there.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where does the folded paper lie on the sheet?"
+        },
+        {
+          "level": 2,
+          "text": "Which hole of the opened sheet is in that quarter, and which way does it point?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): points left: the triangles on the right of the opened sheet would point left.",
+        "(c): is nearer the bottom edge than the side edge: the opened holes would sit closer to the top and bottom."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-012",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-water",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The problem figure is seen in an upright mirror on its right, and that mirror image is then seen in water lying below it. Which answer figure shows what is finally seen?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "mirror-water",
+        "cell": {
+          "parts": [
+            {
+              "shape": "arrow",
+              "rot": 45
+            },
+            {
+              "shape": "square",
+              "pos": "ne",
+              "size": "s",
+              "fill": "full"
+            },
+            {
+              "shape": "circle",
+              "pos": "w",
+              "size": "s"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 225
+              },
+              {
+                "shape": "square",
+                "pos": "sw",
+                "size": "s",
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "e",
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 315,
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "circle",
+                "pos": "e",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s",
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "circle",
+                "pos": "w",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "arrow",
+                "rot": 45
+              },
+              {
+                "shape": "square",
+                "pos": "ne",
+                "size": "s",
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "w",
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "An upright mirror stands to the right of the problem figure, and its image is then seen in water below. Problem figure: an arrow pointing up-right in the centre; a small black square in the top-right corner; a small circle at the left. Answer figures. (a): an arrow pointing down-left in the centre; a small black square in the bottom-left corner; a small circle at the right. (b): an arrow pointing up-left in the centre; a small black square in the top-left corner; a small circle at the right. (c): an arrow pointing down-right in the centre; a small black square in the bottom-right corner; a small circle at the left. (d): an arrow pointing up-right in the centre; a small black square in the top-right corner; a small circle at the left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The mirror swaps left and right, then the water swaps top and bottom: together they turn the figure half a turn. The arrow now points down-left, the black square moves to the bottom-left corner and the circle to the right side. That is option (a).",
+      "solutionSteps": [
+        "Mirror then water: left ↔ right and top ↔ bottom, a half turn.",
+        "Arrow: up-right → down-left. Square: top-right → bottom-left. Circle: left → right.",
+        "Option (a).",
+        "Why not the others: (b) is only the mirror image: the water step is missing; (c) is only the water image: the mirror step is missing; (d) is the figure unchanged: two flips do not cancel, they make a half turn."
+      ],
+      "formulaIds": [
+        "fic-both-f",
+        "fic-mirror-f",
+        "fic-water-f"
+      ],
+      "method": "A mirror image seen in water is the figure turned half a turn.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What do two flips, one across and one up and down, add up to?"
+        },
+        {
+          "level": 2,
+          "text": "Turn the page upside down: where is the square now?"
+        }
+      ],
+      "commonMistakes": [
+        "(b): is only the mirror image: the water step is missing.",
+        "(c): is only the water image: the mirror step is missing."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-013",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then two holes are punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "bottom",
+          "right"
+        ],
+        "punches": [
+          {
+            "shape": "square",
+            "x": 0.15,
+            "y": 0.35,
+            "size": "s"
+          },
+          {
+            "shape": "circle",
+            "x": 0.35,
+            "y": 0.13,
+            "size": "s"
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.13,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.85,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.65,
+                "y": 0.13,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.13,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.85,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.65,
+                "y": 0.13,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.65,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.87,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.85,
+                "y": 0.65,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.65,
+                "y": 0.87,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.13,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.15,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.37,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.65,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.87,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.15,
+                "y": 0.85,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.35,
+                "y": 0.63,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.15,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.35,
+                "y": 0.13,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.85,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.65,
+                "y": 0.13,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.15,
+                "y": 0.65,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.35,
+                "y": 0.87,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.85,
+                "y": 0.65,
+                "size": "s"
+              },
+              {
+                "shape": "square",
+                "x": 0.65,
+                "y": 0.87,
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded 2 times (1: bottom half up; 2: right half onto left). Then it is punched through every layer: 2 holes: a small square in the top-left part (15% across, 35% down); a small circle in the top-left part (35% across, 13% down). Answer figures, the opened sheet. (a): 4 holes: a small square in the top-left part (15% across, 35% down); a small circle in the top-left part (35% across, 13% down); a small square in the top-right part (85% across, 35% down); a small circle in the top-right part (65% across, 13% down). (b): 8 holes: a small square in the top-left part (15% across, 35% down); a small circle in the top-left part (35% across, 13% down); a small square in the top-right part (85% across, 35% down); a small circle in the top-right part (65% across, 13% down); a small square in the bottom-left part (15% across, 65% down); a small circle in the bottom-left part (35% across, 87% down); a small square in the bottom-right part (85% across, 65% down); a small circle in the bottom-right part (65% across, 87% down). (c): 8 holes: a small square in the top-left part (15% across, 35% down); a small circle in the top-left part (35% across, 13% down); a small square in the top-left part (15% across, 15% down); a small circle in the top-left part (35% across, 37% down); a small square in the bottom-left part (15% across, 65% down); a small circle in the bottom-left part (35% across, 87% down); a small square in the bottom-left part (15% across, 85% down); a small circle in the bottom-left part (35% across, 63% down). (d): 8 holes: a small circle in the top-left part (15% across, 35% down); a small square in the top-left part (35% across, 13% down); a small circle in the top-right part (85% across, 35% down); a small square in the top-right part (65% across, 13% down); a small circle in the bottom-left part (15% across, 65% down); a small square in the bottom-left part (35% across, 87% down); a small circle in the bottom-right part (85% across, 65% down); a small square in the bottom-right part (65% across, 87% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Two punches through four layers make eight holes. The folded paper is the top-left quarter. Undo the second fold (right onto left): each hole gets a twin in the right half. Undo the first fold (bottom onto top): all four get twins in the bottom half. Each quarter then holds a square and a circle, the mirror image of the top-left quarter in its middle lines. That is option (b).",
+      "solutionSteps": [
+        "2 punches × 4 layers = 8 holes.",
+        "Undo fold 2: twins in the right half.",
+        "Undo fold 1: twins in the bottom half.",
+        "A square and a circle in each quarter, mirrored: option (b).",
+        "Why not the others: (a) opens only the last fold: the bottom half never comes back, so there are only four holes; (c) opens the second fold top to bottom: every hole stays in the left half, but the right half was folded over; (d) swaps the square and the circle."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "Open the last fold first; each opening doubles the holes.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many holes will there be?"
+        },
+        {
+          "level": 2,
+          "text": "In the top-left quarter the square is nearer the side edge and the circle nearer the top edge. What happens to that in the other quarters?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): opens only the last fold: the bottom half never comes back, so there are only four holes.",
+        "(c): opens the second fold top to bottom: every hole stays in the left half, but the right half was folded over."
+      ],
+      "tags": [],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-014",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-water",
+      "levelId": "figure-images-cutting-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The problem figure is seen in water lying below it, as shown. Which answer figure is its water image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "water",
+        "cell": {
+          "parts": [
+            {
+              "shape": "flag",
+              "rot": 90
+            },
+            {
+              "shape": "dot",
+              "pos": "n",
+              "size": "s",
+              "count": 2
+            },
+            {
+              "shape": "triangle",
+              "pos": "sw",
+              "size": "s"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 90
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true,
+                "count": 2
+              },
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "rot": 180,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 270,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "n",
+                "size": "s",
+                "flip": true,
+                "count": 2
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 270
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "count": 2
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 90,
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "s",
+                "size": "s",
+                "flip": true,
+                "count": 2
+              },
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "rot": 180,
+                "flip": true
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "Water lies below the problem figure. Problem figure: a flag with its pole pointing right and the flag flying down in the centre; two small dots in a row at the top; a small triangle pointing up in the bottom-left corner. Answer figures. (a): a flag with its pole pointing right and the flag flying down in the centre; two small dots in a row at the bottom; a small triangle pointing down in the top-left corner. (b): a flag with its pole pointing left and the flag flying down in the centre; two small dots in a row at the top; a small triangle pointing up in the bottom-right corner. (c): a flag with its pole pointing left and the flag flying up in the centre; two small dots in a row at the bottom; a small triangle pointing down in the top-right corner. (d): a flag with its pole pointing right and the flag flying up in the centre; two small dots in a row at the bottom; a small triangle pointing down in the top-left corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "In water, top and bottom swap. The flag's pole still lies level, pointing right, but its cloth is now above the pole; the two dots move to the bottom; the triangle moves to the top-left corner and points down. That is option (d).",
+      "solutionSteps": [
+        "Water: top ↔ bottom only.",
+        "Flag: pole still points right; cloth goes from below the pole to above it. Dots: top → bottom. Triangle: bottom-left, up → top-left, down.",
+        "Option (d).",
+        "Why not the others: (a) leaves the flag's cloth hanging below its pole; in water the cloth is above it; (b) is the mirror image: the dots stay at the top and the triangle goes to the right; (c) turns the figure half a turn: the pole now points left and the triangle is on the right."
+      ],
+      "formulaIds": [
+        "fic-water-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Swap top and bottom for every part, and check the part that is easiest to get wrong.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A level pole stays level in water. Which side of it is the cloth on?"
+        },
+        {
+          "level": 2,
+          "text": "The triangle keeps its side (left) but changes its corner and direction."
+        }
+      ],
+      "commonMistakes": [
+        "(a): leaves the flag's cloth hanging below its pole; in water the cloth is above it.",
+        "(b): is the mirror image: the dots stay at the top and the triangle goes to the right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-015",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "left",
+          "top",
+          "diag"
+        ],
+        "punches": [
+          {
+            "shape": "circle",
+            "x": 0.58,
+            "y": 0.8,
+            "size": "s"
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.42,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.42,
+                "y": 0.2,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.58,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.42,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.58,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.8,
+                "y": 0.42,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.42,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.58,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.42,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.2,
+                "y": 0.42,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.7,
+                "y": 0.92,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.58,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.7,
+                "y": 0.08,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.42,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.3,
+                "y": 0.92,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.42,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "circle",
+                "x": 0.3,
+                "y": 0.08,
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded 3 times (1: left half onto right; 2: top half down; 3: along the top-left to bottom-right diagonal). Then it is punched through every layer: 1 hole: a small circle in the bottom-right part (58% across, 80% down). Answer figures, the opened sheet. (a): 4 holes: a small circle in the bottom-right part (58% across, 80% down); a small circle in the top-right part (58% across, 20% down); a small circle in the bottom-left part (42% across, 80% down); a small circle in the top-left part (42% across, 20% down). (b): 4 holes: a small circle in the bottom-right part (58% across, 80% down); a small circle in the bottom-right part (80% across, 58% down); a small circle in the top-right part (58% across, 20% down); a small circle in the top-right part (80% across, 42% down). (c): 8 holes: a small circle in the bottom-right part (58% across, 80% down); a small circle in the bottom-right part (80% across, 58% down); a small circle in the top-right part (58% across, 20% down); a small circle in the top-right part (80% across, 42% down); a small circle in the bottom-left part (42% across, 80% down); a small circle in the bottom-left part (20% across, 58% down); a small circle in the top-left part (42% across, 20% down); a small circle in the top-left part (20% across, 42% down). (d): 8 holes: a small circle in the bottom-right part (58% across, 80% down); a small circle in the bottom-right part (70% across, 92% down); a small circle in the top-right part (58% across, 20% down); a small circle in the top-right part (70% across, 8% down); a small circle in the bottom-left part (42% across, 80% down); a small circle in the bottom-left part (30% across, 92% down); a small circle in the top-left part (42% across, 20% down); a small circle in the top-left part (30% across, 8% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Three folds make eight layers: eight holes. Undo the diagonal fold first: the hole 58% across and 80% down gets a twin 80% across and 58% down. Undo the top fold: both get twins in the top half. Undo the left fold: all four get twins in the left half. The eight holes form a ring, two in each quarter, one near each edge. That is option (c).",
+      "solutionSteps": [
+        "3 folds: 8 layers, so 8 holes.",
+        "Undo the diagonal fold: (58%, 80%) → (80%, 58%).",
+        "Undo the top fold, then the left fold: twins in the top half, then in the left half.",
+        "A ring of 8, two per quarter: option (c).",
+        "Why not the others: (a) misses the diagonal fold: four holes, but the punch went through eight layers; (b) never opens the first fold: every hole stays in the right half; (d) opens the third fold along the other diagonal."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "Open the folds last first; reflect in a diagonal by swapping the two distances.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many holes do three folds give?"
+        },
+        {
+          "level": 2,
+          "text": "Reflecting in the diagonal swaps \"how far across\" with \"how far down\"."
+        }
+      ],
+      "commonMistakes": [
+        "(a): misses the diagonal fold: four holes, but the punch went through eight layers.",
+        "(b): never opens the first fold: every hole stays in the right half."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-016",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-cut",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow). Then a round cut is made at the corner where the folds meet, and a triangle is punched, through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "left",
+          "top"
+        ],
+        "punches": [
+          {
+            "shape": "circle",
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "shape": "triangle",
+            "x": 0.8,
+            "y": 0.8,
+            "size": "s",
+            "rot": 180
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.8,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.8,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.2,
+                "size": "s"
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.8,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.2,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.8,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.2,
+                "size": "s",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "circle",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.2,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.8,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.2,
+                "size": "s",
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.8,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.8,
+                "y": 0.2,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.8,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.2,
+                "y": 0.2,
+                "size": "s"
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded 2 times (1: left half onto right; 2: top half down). Then it is punched through every layer: 2 holes: a circle in the middle (50% across, 50% down); a small triangle pointing down in the bottom-right part (80% across, 80% down). Answer figures, the opened sheet. (a): 5 holes: a circle in the middle (50% across, 50% down); a small triangle pointing down in the bottom-right part (80% across, 80% down); a small triangle pointing up in the top-right part (80% across, 20% down); a small triangle pointing down in the bottom-left part (20% across, 80% down); a small triangle pointing up in the top-left part (20% across, 20% down). (b): 5 holes: a circle in the middle (50% across, 50% down); a small triangle pointing down in the bottom-right part (80% across, 80% down); a small triangle pointing down in the top-right part (80% across, 20% down); a small triangle pointing down in the bottom-left part (20% across, 80% down); a small triangle pointing down in the top-left part (20% across, 20% down). (c): 5 holes: a circle in the middle (50% across, 50% down); a small triangle pointing up in the bottom-right part (80% across, 80% down); a small triangle pointing down in the top-right part (80% across, 20% down); a small triangle pointing up in the bottom-left part (20% across, 80% down); a small triangle pointing down in the top-left part (20% across, 20% down). (d): 4 holes: a small triangle pointing down in the bottom-right part (80% across, 80% down); a small triangle pointing up in the top-right part (80% across, 20% down); a small triangle pointing down in the bottom-left part (20% across, 80% down); a small triangle pointing up in the top-left part (20% across, 20% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The corner where both folds meet is the centre of the sheet, so the quarter-circle cut there opens into one whole circle in the middle. The triangle punched near the bottom-right corner points down, away from the middle; each copy is a mirror image, so every triangle points away from the middle: down near the bottom corners and up near the top corners. That is option (a).",
+      "solutionSteps": [
+        "The cut at the folded corner joins its four copies into one circle in the middle.",
+        "The triangle: 4 copies, one in each quarter.",
+        "Reflections keep \"pointing away from the middle\": down at the bottom, up at the top.",
+        "Option (a).",
+        "Why not the others: (b) slides the copies into the top half without flipping them: they must point up; (c) turns every triangle round: the punched one pointed down, away from the middle, so the opened ones all point away from it; (d) forgets the cut at the folded corner, which opens into one circle in the middle."
+      ],
+      "formulaIds": [
+        "fic-cut-f",
+        "fic-unfold-f"
+      ],
+      "method": "A cut at a folded corner opens into one shape at the centre; punches are copied as mirror images.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where on the open sheet is the corner where the two folds meet?"
+        },
+        {
+          "level": 2,
+          "text": "The punched triangle points away from the fold. Does its copy in the top half point away from it too?"
+        }
+      ],
+      "commonMistakes": [
+        "(b): slides the copies into the top half without flipping them: they must point up.",
+        "(c): turns every triangle round: the punched one pointed down, away from the middle, so the opened ones all point away from it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-017",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-cut",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown and punched once through every layer. Opened out, it looks like the figure marked \"Opened\". Which answer figure shows where the punch was made on the folded paper?",
+      "figure": {
+        "type": "punch",
+        "layout": "refold",
+        "folds": [
+          "diag",
+          "anti"
+        ],
+        "holes": [
+          {
+            "shape": "triangle",
+            "x": 0.5,
+            "y": 0.85,
+            "rot": 180
+          },
+          {
+            "shape": "triangle",
+            "x": 0.15,
+            "y": 0.5,
+            "rot": 270
+          },
+          {
+            "shape": "triangle",
+            "x": 0.85,
+            "y": 0.5,
+            "rot": 90
+          },
+          {
+            "shape": "triangle",
+            "x": 0.5,
+            "y": 0.15
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.5,
+                "y": 0.85
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.5,
+                "y": 0.65,
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.85,
+                "rot": 180
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "punches": [
+              {
+                "shape": "triangle",
+                "x": 0.5,
+                "y": 0.85,
+                "rot": 180
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper, the opened sheet, and answer figures (a) to (d)",
+        "ariaSummary": "A square sheet is folded 2 times (1: along the top-left to bottom-right diagonal; 2: along the top-right to bottom-left diagonal). Opened, the sheet shows 4 holes: a triangle pointing down in the middle of the bottom side (50% across, 85% down); a triangle pointing left in the middle of the left side (15% across, 50% down); a triangle pointing right in the middle of the right side (85% across, 50% down); a triangle pointing up in the middle of the top side (50% across, 15% down). Answer figures, the folded paper punched. (a): 1 hole: a triangle pointing up in the middle of the bottom side (50% across, 85% down). (b): 1 hole: a triangle pointing down in the middle of the bottom side (50% across, 65% down). (c): 1 hole: a triangle pointing down in the bottom-left part (35% across, 85% down). (d): 1 hole: a triangle pointing down in the middle of the bottom side (50% across, 85% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "After both diagonal folds the paper is the bottom quarter-triangle of the sheet, so the punch is the opened hole that lies there: the triangle in the middle of the bottom side, 85% down, pointing down (away from the centre). Opening the folds copies it to the middle of each side, each pointing away from the centre, as in the opened sheet. That is option (d).",
+      "solutionSteps": [
+        "Two diagonal folds leave the bottom quarter-triangle.",
+        "The opened hole in it: middle of the bottom side, 85% down, pointing down.",
+        "Its copies point away from the centre on every side, as shown: option (d).",
+        "Why not the others: (a) points up: the four opened triangles would all point in towards the middle; (b) is too near the middle: the four holes would be closer together; (c) is off the centre line: the opened holes would not sit on the middle lines of the sheet."
+      ],
+      "formulaIds": [
+        "fic-sc-refold",
+        "fic-unfold-f"
+      ],
+      "method": "Find where the folded paper lies on the open sheet; the punch is the hole there, pointing the same way.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which part of the sheet is left after the two diagonal folds?"
+        },
+        {
+          "level": 2,
+          "text": "Find the hole of the opened sheet in that part; which way does it point?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): points up: the four opened triangles would all point in towards the middle.",
+        "(b): is too near the middle: the four holes would be closer together."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-018",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-mirror",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "An upright mirror is placed to the right of the problem figure, as shown. Which answer figure is its mirror image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "mirror-right",
+        "cell": {
+          "parts": [
+            {
+              "shape": "circle",
+              "rot": 45,
+              "fill": "half"
+            },
+            {
+              "shape": "flag",
+              "pos": "nw",
+              "size": "s"
+            },
+            {
+              "shape": "dot",
+              "pos": "e",
+              "size": "s"
+            },
+            {
+              "shape": "triangle",
+              "pos": "s",
+              "size": "s",
+              "rot": 90
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "circle",
+                "rot": 315,
+                "fill": "half",
+                "flip": true
+              },
+              {
+                "shape": "flag",
+                "pos": "nw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "e",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s",
+                "rot": 270,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "circle",
+                "rot": 315,
+                "fill": "half",
+                "flip": true
+              },
+              {
+                "shape": "flag",
+                "pos": "ne",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "w",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s",
+                "rot": 270,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "circle",
+                "rot": 315,
+                "fill": "half",
+                "flip": true
+              },
+              {
+                "shape": "flag",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "dot",
+                "pos": "w",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s",
+                "rot": 270,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "circle",
+                "rot": 315,
+                "fill": "half",
+                "flip": true
+              },
+              {
+                "shape": "flag",
+                "pos": "ne",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "dot",
+                "pos": "w",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "s",
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "An upright mirror stands to the right of the problem figure. Problem figure: a circle, its top-left half black in the centre; a small flag with its pole pointing up and the flag flying right in the top-left corner; a small dot at the right; a small triangle pointing right at the bottom. Answer figures. (a): a circle, its top-right half black in the centre; a small flag with its pole pointing up and the flag flying left in the top-left corner; a small dot at the right; a small triangle pointing left at the bottom. (b): a circle, its top-right half black in the centre; a small flag with its pole pointing up and the flag flying left in the top-right corner; a small dot at the left; a small triangle pointing left at the bottom. (c): a circle, its top-right half black in the centre; a small flag with its pole pointing up and the flag flying right in the top-right corner; a small dot at the left; a small triangle pointing left at the bottom. (d): a circle, its top-right half black in the centre; a small flag with its pole pointing up and the flag flying left in the top-right corner; a small dot at the left; a small triangle pointing right at the bottom."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Swap left and right for every part. The circle's black half moves from the top-left to the top-right; the flag moves to the top-right corner and flies to the left; the dot moves to the left side; the triangle at the bottom now points left. That is option (b).",
+      "solutionSteps": [
+        "Mirror: left ↔ right for every part.",
+        "Circle: black half top-left → top-right. Flag: top-left corner, flying right → top-right corner, flying left.",
+        "Dot: right → left. Triangle: stays at the bottom, pointing right → left.",
+        "Option (b).",
+        "Why not the others: (a) flips each part where it stands: the flag and the dot must also change sides; (c) moves the flag to the top-right but it still flies to the right; in the mirror it flies to the left; (d) leaves the triangle pointing right; in the mirror it points left."
+      ],
+      "formulaIds": [
+        "fic-mirror-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Settle one part at a time and strike out every option that gets it wrong.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Check the flag first: which corner, and which way does it fly?"
+        },
+        {
+          "level": 2,
+          "text": "Then the triangle at the bottom: does it still point right?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): flips each part where it stands: the flag and the dot must also change sides.",
+        "(c): moves the flag to the top-right but it still flies to the right; in the mirror it flies to the left."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-019",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-water",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The problem figure is seen in water lying below it, as shown. Which answer figure is its water image?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "water",
+        "cell": {
+          "parts": [
+            {
+              "shape": "semicircle",
+              "rot": 45
+            },
+            {
+              "shape": "star",
+              "pos": "ne",
+              "size": "s"
+            },
+            {
+              "shape": "line",
+              "pos": "s",
+              "size": "s",
+              "count": 3
+            },
+            {
+              "shape": "square",
+              "pos": "sw",
+              "size": "s",
+              "fill": "hatch"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "star",
+                "pos": "se",
+                "size": "s"
+              },
+              {
+                "shape": "line",
+                "pos": "n",
+                "size": "s",
+                "flip": true,
+                "count": 3
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "hatch",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 315,
+                "flip": true
+              },
+              {
+                "shape": "star",
+                "pos": "nw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "line",
+                "pos": "s",
+                "size": "s",
+                "flip": true,
+                "count": 3
+              },
+              {
+                "shape": "square",
+                "pos": "se",
+                "size": "s",
+                "fill": "hatch",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 135,
+                "flip": true
+              },
+              {
+                "shape": "star",
+                "pos": "se",
+                "size": "s",
+                "rot": 180,
+                "flip": true
+              },
+              {
+                "shape": "line",
+                "pos": "n",
+                "size": "s",
+                "flip": true,
+                "count": 3
+              },
+              {
+                "shape": "square",
+                "pos": "nw",
+                "size": "s",
+                "fill": "hatch",
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "semicircle",
+                "rot": 225
+              },
+              {
+                "shape": "star",
+                "pos": "sw",
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "line",
+                "pos": "n",
+                "size": "s",
+                "count": 3
+              },
+              {
+                "shape": "square",
+                "pos": "ne",
+                "size": "s",
+                "fill": "hatch"
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "Water lies below the problem figure. Problem figure: a half-disc with its round side up-right in the centre; a small five-pointed star in the top-right corner; three small vertical lines side by side at the bottom; a small striped square in the bottom-left corner. Answer figures. (a): a half-disc with its round side down-right in the centre; a small five-pointed star in the bottom-right corner; three small vertical lines side by side at the top; a small striped square in the top-left corner. (b): a half-disc with its round side up-left in the centre; a small five-pointed star in the top-left corner; three small vertical lines side by side at the bottom; a small striped square in the bottom-right corner. (c): a half-disc with its round side down-right in the centre; a small five-pointed star pointing down in the bottom-right corner; three small vertical lines side by side at the top; a small striped square in the top-left corner. (d): a half-disc with its round side down-left in the centre; a small five-pointed star pointing down in the bottom-left corner; three small vertical lines side by side at the top; a small striped square in the top-right corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "In water every part swaps top and bottom. The half-disc's round side turns from up-right to down-right; the star moves to the bottom-right corner with its single point down; the three lines move to the top; the striped square moves from the bottom-left corner to the top-left corner. That is option (c).",
+      "solutionSteps": [
+        "Water: top ↔ bottom for every part.",
+        "Half-disc: round side up-right → down-right. Star: top-right → bottom-right, point down.",
+        "Lines: bottom → top. Striped square: bottom-left → top-left.",
+        "Option (c).",
+        "Why not the others: (a) moves the star to the bottom but leaves it pointing up; in water its single point is at the bottom; (b) is the mirror image: the star went to the left and the lines stay at the bottom; (d) turns the figure half a turn: the striped square went to the top-right corner."
+      ],
+      "formulaIds": [
+        "fic-water-f",
+        "fic-sc-one-part"
+      ],
+      "method": "Swap top and bottom for every part, including the way the star points.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A five-pointed star has one point on its own. Where is that point after the water flip?"
+        },
+        {
+          "level": 2,
+          "text": "Which options move the parts across instead of up and down?"
+        }
+      ],
+      "commonMistakes": [
+        "(a): moves the star to the bottom but leaves it pointing up; in water its single point is at the bottom.",
+        "(b): is the mirror image: the star went to the left and the lines stay at the bottom."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-020",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-punch",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A square sheet of paper is folded as shown (the shaded part moves along the arrow), then punched through every layer. Which answer figure shows the sheet when it is opened out?",
+      "figure": {
+        "type": "punch",
+        "layout": "unfold",
+        "folds": [
+          "diag",
+          "anti",
+          "left"
+        ],
+        "punches": [
+          {
+            "shape": "triangle",
+            "x": 0.65,
+            "y": 0.88,
+            "size": "s",
+            "rot": 90
+          }
+        ],
+        "choices": [
+          {
+            "label": "(a)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.65,
+                "y": 0.88,
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.88,
+                "size": "s",
+                "rot": 270
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.65,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.88,
+                "y": 0.65,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.88,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.12,
+                "size": "s",
+                "rot": 270
+              },
+              {
+                "shape": "triangle",
+                "x": 0.65,
+                "y": 0.12,
+                "size": "s",
+                "rot": 90
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.65,
+                "y": 0.88,
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.88,
+                "y": 0.65,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.12,
+                "size": "s",
+                "rot": 270
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.65,
+                "y": 0.88,
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.88,
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.65,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.88,
+                "y": 0.65,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.88,
+                "y": 0.35,
+                "size": "s",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.12,
+                "size": "s",
+                "rot": 270
+              },
+              {
+                "shape": "triangle",
+                "x": 0.65,
+                "y": 0.12,
+                "size": "s",
+                "rot": 270
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "holes": [
+              {
+                "shape": "triangle",
+                "x": 0.65,
+                "y": 0.88,
+                "size": "s",
+                "rot": 90
+              },
+              {
+                "shape": "triangle",
+                "x": 0.35,
+                "y": 0.88,
+                "size": "s",
+                "rot": 270
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.35,
+                "size": "s"
+              },
+              {
+                "shape": "triangle",
+                "x": 0.12,
+                "y": 0.65,
+                "size": "s",
+                "rot": 180
+              }
+            ]
+          }
+        ],
+        "caption": "The folds, the folded paper punched, and answer figures (a) to (d): the sheet opened out",
+        "ariaSummary": "A square sheet is folded 3 times (1: along the top-left to bottom-right diagonal; 2: along the top-right to bottom-left diagonal; 3: left half onto right). Then it is punched through every layer: 1 hole: a small triangle pointing right in the bottom-right part (65% across, 88% down). Answer figures, the opened sheet. (a): 8 holes: a small triangle pointing right in the bottom-right part (65% across, 88% down); a small triangle pointing left in the bottom-left part (35% across, 88% down); a small triangle pointing up in the top-left part (12% across, 35% down); a small triangle pointing down in the bottom-left part (12% across, 65% down); a small triangle pointing down in the bottom-right part (88% across, 65% down); a small triangle pointing up in the top-right part (88% across, 35% down); a small triangle pointing left in the top-left part (35% across, 12% down); a small triangle pointing right in the top-right part (65% across, 12% down). (b): 4 holes: a small triangle pointing right in the bottom-right part (65% across, 88% down); a small triangle pointing up in the top-left part (12% across, 35% down); a small triangle pointing down in the bottom-right part (88% across, 65% down); a small triangle pointing left in the top-left part (35% across, 12% down). (c): 8 holes: a small triangle pointing right in the bottom-right part (65% across, 88% down); a small triangle pointing right in the bottom-left part (35% across, 88% down); a small triangle pointing up in the top-left part (12% across, 35% down); a small triangle pointing up in the bottom-left part (12% across, 65% down); a small triangle pointing down in the bottom-right part (88% across, 65% down); a small triangle pointing down in the top-right part (88% across, 35% down); a small triangle pointing left in the top-left part (35% across, 12% down); a small triangle pointing left in the top-right part (65% across, 12% down). (d): 4 holes: a small triangle pointing right in the bottom-right part (65% across, 88% down); a small triangle pointing left in the bottom-left part (35% across, 88% down); a small triangle pointing up in the top-left part (12% across, 35% down); a small triangle pointing down in the bottom-left part (12% across, 65% down)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Three folds make eight layers, so eight holes. Undo the last fold (left onto right) first: the triangle near the bottom pointing right gets a twin pointing left. Undo the two diagonal folds: each reflection in a diagonal carries a hole near the bottom edge to a side edge, turning \"right\" into \"down\" or \"up\". In the end every triangle points away from the middle line it is nearest to. That is option (a).",
+      "solutionSteps": [
+        "3 folds: 8 holes.",
+        "Undo fold 3 (left onto right): twin pointing left.",
+        "Undo fold 2 and fold 1 (diagonals): holes move to the side and top edges, turning as they go.",
+        "Every triangle points away from its nearest middle line: option (a).",
+        "Why not the others: (b) never opens the last fold (left onto right): only four holes; (c) slides the copies from the last fold across without flipping them: they must point left; (d) never opens the first diagonal fold: only four holes, all below the diagonal."
+      ],
+      "formulaIds": [
+        "fic-unfold-f",
+        "fic-count-f"
+      ],
+      "method": "Open the folds last first, flipping the shape every time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Open the last fold first. Which way does the twin of a right-pointing triangle point?"
+        },
+        {
+          "level": 2,
+          "text": "A reflection in a diagonal turns a sideways triangle into an upright one."
+        }
+      ],
+      "commonMistakes": [
+        "(b): never opens the last fold (left onto right): only four holes.",
+        "(c): slides the copies from the last fold across without flipping them: they must point left."
+      ],
+      "tags": [],
+      "estimatedSeconds": 85,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "figure-images-cutting-q-021",
+      "topicId": "figure-images-cutting",
+      "conceptId": "fic-water",
+      "levelId": "figure-images-cutting-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The problem figure is seen in an upright mirror on its right, and that mirror image is then seen in water lying below it. Which answer figure shows what is finally seen?",
+      "figure": {
+        "type": "mirrorfig",
+        "view": "mirror-water",
+        "cell": {
+          "parts": [
+            {
+              "shape": "flag"
+            },
+            {
+              "shape": "triangle",
+              "pos": "se",
+              "size": "s",
+              "rot": 90,
+              "fill": "full"
+            },
+            {
+              "shape": "circle",
+              "pos": "ne",
+              "size": "s"
+            },
+            {
+              "shape": "arrow",
+              "pos": "sw",
+              "size": "s",
+              "rot": 45
+            }
+          ]
+        },
+        "choices": [
+          {
+            "label": "(a)",
+            "parts": [
+              {
+                "shape": "flag",
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "sw",
+                "size": "s",
+                "rot": 270,
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "circle",
+                "pos": "nw",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "arrow",
+                "pos": "se",
+                "size": "s",
+                "rot": 315,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(b)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 180,
+                "flip": true
+              },
+              {
+                "shape": "triangle",
+                "pos": "ne",
+                "size": "s",
+                "rot": 90,
+                "fill": "full",
+                "flip": true
+              },
+              {
+                "shape": "circle",
+                "pos": "se",
+                "size": "s",
+                "flip": true
+              },
+              {
+                "shape": "arrow",
+                "pos": "nw",
+                "size": "s",
+                "rot": 135,
+                "flip": true
+              }
+            ]
+          },
+          {
+            "label": "(c)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "pos": "se",
+                "size": "s",
+                "rot": 270,
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "ne",
+                "size": "s"
+              },
+              {
+                "shape": "arrow",
+                "pos": "sw",
+                "size": "s",
+                "rot": 225
+              }
+            ]
+          },
+          {
+            "label": "(d)",
+            "parts": [
+              {
+                "shape": "flag",
+                "rot": 180
+              },
+              {
+                "shape": "triangle",
+                "pos": "nw",
+                "size": "s",
+                "rot": 270,
+                "fill": "full"
+              },
+              {
+                "shape": "circle",
+                "pos": "sw",
+                "size": "s"
+              },
+              {
+                "shape": "arrow",
+                "pos": "ne",
+                "size": "s",
+                "rot": 225
+              }
+            ]
+          }
+        ],
+        "caption": "Problem figure and answer figures (a) to (d)",
+        "ariaSummary": "An upright mirror stands to the right of the problem figure, and its image is then seen in water below. Problem figure: a flag with its pole pointing up and the flag flying right in the centre; a small black triangle pointing right in the bottom-right corner; a small circle in the top-right corner; a small arrow pointing up-right in the bottom-left corner. Answer figures. (a): a flag with its pole pointing up and the flag flying left in the centre; a small black triangle pointing left in the bottom-left corner; a small circle in the top-left corner; a small arrow pointing up-left in the bottom-right corner. (b): a flag with its pole pointing down and the flag flying right in the centre; a small black triangle pointing right in the top-right corner; a small circle in the bottom-right corner; a small arrow pointing down-right in the top-left corner. (c): a flag with its pole pointing down and the flag flying left in the centre; a small black triangle pointing left in the bottom-right corner; a small circle in the top-right corner; a small arrow pointing down-left in the bottom-left corner. (d): a flag with its pole pointing down and the flag flying left in the centre; a small black triangle pointing left in the top-left corner; a small circle in the bottom-left corner; a small arrow pointing down-left in the top-right corner."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(a)"
+        },
+        {
+          "id": "b",
+          "text": "(b)"
+        },
+        {
+          "id": "c",
+          "text": "(c)"
+        },
+        {
+          "id": "d",
+          "text": "(d)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "A mirror image seen in water is the figure turned half a turn. The flag now hangs from a pole pointing down and flies to the left; the triangle moves to the top-left corner and points left; the circle moves from the top-right corner to the bottom-left; the arrow moves to the top-right corner and points down-left. That is option (d).",
+      "solutionSteps": [
+        "Mirror then water = a half turn.",
+        "Flag: pole down, flying left. Triangle: bottom-right → top-left, pointing left.",
+        "Circle: top-right → bottom-left. Arrow: bottom-left, up-right → top-right, down-left.",
+        "Option (d).",
+        "Why not the others: (a) stops after the mirror: the water step is missing; (b) is only the water image: the mirror step is missing; (c) turns each part where it stands: the parts must also move to the opposite corners and sides."
+      ],
+      "formulaIds": [
+        "fic-both-f",
+        "fic-mirror-f",
+        "fic-water-f"
+      ],
+      "method": "Turn the figure half a turn: every part goes to the opposite place and points the opposite way.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What single turn does a mirror flip followed by a water flip make?"
+        },
+        {
+          "level": 2,
+          "text": "After a half turn, each corner part goes to the opposite corner."
+        }
+      ],
+      "commonMistakes": [
+        "(a): stops after the mirror: the water step is missing.",
+        "(b): is only the water image: the mirror step is missing."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}
