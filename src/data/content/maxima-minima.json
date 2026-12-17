@@ -1,0 +1,2054 @@
+{
+  "topicId": "maxima-minima",
+  "concepts": [
+    {
+      "id": "mm-quadratic",
+      "name": "The vertex of a quadratic, and a quadratic on a range",
+      "description": "a·x² + b·x + c has its turning point (the vertex) at x = −b/2a; completing the square shows its least value (a > 0) or greatest value (a < 0). When x is held to a range, the vertex counts only if it lies inside, and the two ends of the range must be checked too.",
+      "topicId": "maxima-minima",
+      "sortOrder": 1
+    },
+    {
+      "id": "mm-sum-product",
+      "name": "Fixed sums and products, whole-number parts",
+      "description": "With a fixed sum the product is largest when the parts are equal; with a fixed product the sum is least when they are equal (AM ≥ GM, taught in the Inequalities topic). Here the parts may have to be whole numbers or stay inside a range: then take the allowed parts closest to equal.",
+      "topicId": "maxima-minima",
+      "sortOrder": 2
+    },
+    {
+      "id": "mm-piecewise",
+      "name": "Bent lines: modulus and the larger of two lines",
+      "description": "Expressions such as |x − a| + |x − b| or \"the larger of 2x + 1 and 13 − x\" are straight pieces joined at corners. Their extreme values are at a corner or at an end of the range, so only those points need checking.",
+      "topicId": "maxima-minima",
+      "sortOrder": 3
+    },
+    {
+      "id": "mm-word",
+      "name": "Word problems: fencing, price and profit",
+      "description": "Turn the story into one variable, find the vertex, then check that it is allowed: a price at which more must be sold than can be made, or a side longer than the wall, pushes the best value to the edge of what is allowed.",
+      "topicId": "maxima-minima",
+      "sortOrder": 4
+    },
+    {
+      "id": "mm-lp-region",
+      "name": "Linear programming: the feasible region and its corners",
+      "description": "Each linear inequality keeps one side of a straight line. The points that satisfy all of them form the feasible region, a polygon whose corners are found by intersecting pairs of boundary lines. A linear objective Z = p·x + q·y takes its largest and smallest values over the region at corners.",
+      "topicId": "maxima-minima",
+      "sortOrder": 5
+    },
+    {
+      "id": "mm-lp-integer",
+      "name": "Whole-number plans and ties",
+      "description": "When only whole items can be made, the best corner may be fractional; the best whole plan is found by checking whole-number points near it along the edges, not by rounding. When Z is parallel to an edge, the two corners of that edge tie and so does every point between them.",
+      "topicId": "maxima-minima",
+      "sortOrder": 6
+    }
+  ],
+  "formulas": [
+    {
+      "id": "mm-vertex-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-quadratic",
+      "title": "Vertex of a quadratic",
+      "prompt": "Where is a·x² + b·x + c largest or smallest, and what is that value?",
+      "formula": "Vertex at x = −b ÷ 2a\nValue there = c − b² ÷ 4a\na > 0: least value;  a < 0: greatest value",
+      "variables": [],
+      "explanation": "Completing the square: a·x² + b·x + c = a(x + b/2a)² + (c − b²/4a). The square is never negative, so the bracket term only adds (a > 0) or only subtracts (a < 0).",
+      "example": "x² − 10x + 31 = (x − 5)² + 6: least value 6 at x = 5.",
+      "commonMistake": "Giving the x of the vertex when the question asks for the value, or adding b²/4a instead of subtracting it.",
+      "applicationPrompt": "Find the greatest value of 12x − 3x² + 5.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mm-range-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-quadratic",
+      "title": "A quadratic on a range",
+      "prompt": "How do you find the largest and smallest values of a quadratic when x is held to lo ≤ x ≤ hi?",
+      "formula": "Candidates: x = lo, x = hi, and the vertex if lo < −b/2a < hi.\nThe largest and smallest of f at these are the answers.",
+      "variables": [],
+      "explanation": "Between the ends the curve only turns once, at the vertex. If the vertex is outside the range, the function only rises or only falls across it, so both extremes are at the ends.",
+      "example": "x² − 6x + 7 on 0 ≤ x ≤ 5: f(0) = 7, f(5) = 2, f(3) = −2 → greatest 7, least −2.",
+      "commonMistake": "Using the vertex even when it lies outside the range.",
+      "applicationPrompt": "Find the least value of x² − 2x + 4 for 3 ≤ x ≤ 6.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mm-sum-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-sum-product",
+      "title": "Fixed sum, whole-number parts",
+      "prompt": "x + y = S with x and y whole numbers. When is x·y largest?",
+      "formula": "S even: x = y = S/2, product S²/4\nS odd: x and y = (S − 1)/2 and (S + 1)/2, product (S² − 1)/4",
+      "variables": [],
+      "explanation": "The product (S/2)² − d² falls as the parts move a distance d away from the middle, so take the parts as close as the rules allow. The real-number bound S²/4 comes from AM ≥ GM (Inequalities topic).",
+      "example": "x + y = 17: 8 × 9 = 72 (not 8.5 × 8.5 = 72.25).",
+      "commonMistake": "Giving S²/4 when the parts must be whole numbers and S is odd.",
+      "applicationPrompt": "Two whole numbers add to 21. What is their largest product?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mm-product-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-sum-product",
+      "title": "Fixed product, least sum",
+      "prompt": "x·y = P with x, y > 0. When is x + y least?",
+      "formula": "x = y = √P, least sum 2√P\nLeast perimeter of a rectangle of area A: a square, 4√A",
+      "variables": [],
+      "explanation": "AM ≥ GM: (x + y)/2 ≥ √(xy). Equality needs x = y, so the square has the least perimeter for its area.",
+      "example": "Area 225 m²: side 15 m, least fencing 60 m.",
+      "commonMistake": "Giving x + y (half the perimeter) when the fencing goes round all four sides.",
+      "applicationPrompt": "A rectangle has area 144 cm². What is its least possible perimeter?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mm-piecewise-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-piecewise",
+      "title": "Bent lines: check corners and ends",
+      "prompt": "Where can |x − a| + |x − b| + …, or the larger of two lines, be largest or smallest?",
+      "formula": "Only at a corner (x = a, b, … or where the two lines cross)\nor at an end of the allowed range.\nLarger of a rising and a falling line: least where they are equal.",
+      "variables": [],
+      "explanation": "Between corners the expression is a straight line, which has no turning point; so its extreme values on any range are at corners or ends. A sum of distances is least at the middle point (the median), as in the Modulus topic.",
+      "example": "Larger of 3x − 2 and 18 − 2x: equal at x = 4, least value 10.",
+      "commonMistake": "Using the unrestricted corner when the range leaves it out.",
+      "applicationPrompt": "Find the least value of |x − 1| + |x − 7| for 9 ≤ x ≤ 12.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mm-price-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-word",
+      "title": "Price and profit with a straight demand",
+      "prompt": "Sales fall steadily as the price rises. Which price makes the most profit?",
+      "formula": "Profit = (price − cost) × units sold\nBoth brackets are straight lines, so profit is a downward parabola:\nbest price = (cost + price at which sales fall to 0) ÷ 2",
+      "variables": [],
+      "explanation": "A parabola with roots r₁ and r₂ has its vertex midway between them. Profit is zero at price = cost and at the price where sales stop.",
+      "example": "200 bags at ₹50, 5 fewer per ₹1 rise, cost ₹30: sales stop at ₹90, best price (30 + 90) ÷ 2 = ₹60.",
+      "commonMistake": "Leaving out the cost, which gives the price that maximises revenue instead.",
+      "applicationPrompt": "A shop sells 120 bags at ₹500, 4 fewer per ₹10 rise; each costs ₹300. Find the best price.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mm-corner-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "title": "The corner-point method",
+      "prompt": "How do you find the largest or smallest value of Z = p·x + q·y over a feasible region?",
+      "formula": "1. Draw each boundary line and shade the allowed side.\n2. Find the corners: intersect pairs of lines, keep points satisfying every inequality.\n3. Work out Z at each corner.\n4. Largest (or smallest) of these is the answer.",
+      "variables": [],
+      "explanation": "The lines Z = constant are parallel. Sliding one across the region, the last point it touches is a corner, so the optimum of a linear objective is always at a corner of a closed region.",
+      "example": "x + y ≤ 7, x ≤ 5, y ≤ 4: corners (0, 0), (5, 0), (5, 2), (3, 4), (0, 4); Z = 2x + 3y is 0, 10, 16, 18, 12, so the maximum is 18 at (3, 4).",
+      "commonMistake": "Combining the largest x and the largest y allowed by separate limits, as at (5, 4), which breaks x + y ≤ 7.",
+      "applicationPrompt": "Maximise Z = 2x + 5y subject to x + y ≤ 6, y ≤ 4, x, y ≥ 0.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mm-region-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "title": "Which side to shade",
+      "prompt": "How do you tell which side of a line a·x + b·y ≤ c is allowed?",
+      "formula": "Test a point not on the line, usually (0, 0):\nif a·0 + b·0 ≤ c is true, shade the side containing the origin.\nPoints on the line itself are allowed for ≤ and ≥.",
+      "variables": [],
+      "explanation": "A line splits the plane into two sides; all points on one side satisfy the inequality and none on the other.",
+      "example": "2x + y ≤ 10: 0 ≤ 10 is true, so shade towards the origin; (4, 3) gives 11 > 10, outside.",
+      "commonMistake": "Treating a point on the boundary as outside when the sign is ≤ or ≥.",
+      "applicationPrompt": "Is (5, 2) on the allowed side of 3x + 2y ≥ 18?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mm-unbounded-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "title": "Minimum over an open region",
+      "prompt": "The constraints are all \"at least\" (≥), so the region runs off to infinity. Does a least cost still exist?",
+      "formula": "With x, y ≥ 0 and positive costs p, q:\nleast cost exists and is at a corner.\nThe largest value does not exist (Z grows without limit).",
+      "variables": [],
+      "explanation": "Moving further into an open region only adds to x or y, so a cost with positive coefficients only grows; its smallest value is where the region begins, at a corner.",
+      "example": "x + y ≥ 5, x + 2y ≥ 8: corners (0, 5), (2, 3), (8, 0); Z = 20x + 30y is 150, 130, 160, least 130 at (2, 3).",
+      "commonMistake": "Checking a point that misses one of the \"at least\" conditions because it is cheaper.",
+      "applicationPrompt": "Minimise 3x + 2y subject to x + y ≥ 4, 3x + y ≥ 6, x, y ≥ 0.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mm-tie-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-integer",
+      "title": "Ties along an edge",
+      "prompt": "When does a linear programme have more than one best point?",
+      "formula": "If Z = p·x + q·y is parallel to an edge (p : q equals that line's a : b)\nand the edge's corners are best, they tie,\nand every point of the edge between them is also best.",
+      "variables": [],
+      "explanation": "Along a line a·x + b·y = c, Z = k(a·x + b·y) is the constant k·c.",
+      "example": "Z = 3x + 3y on x + y ≤ 6, x + 3y ≤ 12: (6, 0) and (3, 3) both give 18, and so does (4, 2).",
+      "commonMistake": "Saying exactly two points are best because only two corners tie.",
+      "applicationPrompt": "For what k is Z = kx + 3y best along the whole edge x + y = 8?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mm-integer-f",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-integer",
+      "title": "Whole-number plans",
+      "prompt": "The best corner is fractional but only whole items can be made. What then?",
+      "formula": "Do not just round the corner.\nList whole-number points near the corner along the binding lines,\ncheck each one satisfies every limit, and compare Z.\nThe best corner value is an upper bound.",
+      "variables": [],
+      "explanation": "Rounding can break a limit (rounding up) or miss a better point (rounding down). The best whole plan often sits on one of the boundary lines, a step or two from the corner.",
+      "example": "x + 2y ≤ 24, 2x + y ≤ 20, Z = 7x + 4y: corner (5⅓, 9⅓) gives 74⅔; (5, 9) gives 71 but (6, 8) gives 74, the best.",
+      "commonMistake": "Rounding the corner down and stopping there.",
+      "applicationPrompt": "x + 3y ≤ 14, 3x + y ≤ 18, Z = 2x + 3y: find the best whole-number plan.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "complex"
+    },
+    {
+      "id": "mm-sc-price-midpoint",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-word",
+      "title": "Best price: midway",
+      "prompt": "Units sold fall steadily with price. Shortcut for the best price?",
+      "formula": "Best price = (unit cost + price at which sales fall to zero) ÷ 2\nRevenue only (no cost): half the zero-sales price",
+      "variables": [],
+      "explanation": "Profit is zero at both of these prices, and a parabola peaks midway between its roots.",
+      "example": "Sales 800 − 20p, cost ₹10: sales stop at ₹40, best price (10 + 40) ÷ 2 = ₹25.",
+      "commonMistake": "Taking half the zero-sales price when there is a cost.",
+      "applicationPrompt": "Sales 900 − 30p, cost ₹10. Best price?",
+      "tags": [],
+      "difficulty": "medium",
+      "kind": "shortcut"
+    },
+    {
+      "id": "mm-sc-slopes",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "title": "Which corner wins: compare slopes",
+      "prompt": "Can you tell the best corner without working out Z at every one?",
+      "formula": "Z = p·x + q·y is best at the corner where the edges either side are\none steeper and one shallower than the line p·x + q·y = k.\nSteepness of a·x + b·y = c is a ÷ b.",
+      "variables": [],
+      "explanation": "The sliding objective line leaves the region at the corner where its slope fits between the slopes of the two edges meeting there.",
+      "example": "Edges 3x + y = 15 (steepness 3) and x + 2y = 10 (steepness ½) meet at (4, 3); Z = 2x + 3y has steepness 2/3, between them, so (4, 3) is best.",
+      "commonMistake": "Comparing the wrong ratio (b ÷ a for one line and a ÷ b for the other).",
+      "applicationPrompt": "Which corner of x + y ≤ 10, x + 3y ≤ 18 maximises 2x + 5y?",
+      "tags": [],
+      "difficulty": "medium",
+      "kind": "shortcut"
+    }
+  ],
+  "levels": [
+    {
+      "id": "maxima-minima-level-0",
+      "topicId": "maxima-minima",
+      "order": 0,
+      "title": "Largest and Smallest",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "description": "Vertices and ranges, fixed sums and products, bent lines, price and profit, and linear programming by the corner-point method.",
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "mm-quadratic",
+        "mm-sum-product",
+        "mm-piecewise",
+        "mm-word",
+        "mm-lp-region",
+        "mm-lp-integer"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The vertex, by completing the square",
+            "body": "a·x² + b·x + c turns at x = −b ÷ 2a. Completing the square shows the turning value: x² − 6x + 14 = (x − 3)² + 5, and a square is never negative, so the least value is 5. If a is negative the parabola opens downward and the vertex is the greatest value instead. Always say which is asked: the value, or the x where it happens."
+          },
+          {
+            "type": "check",
+            "questionId": "maxima-minima-q-001"
+          },
+          {
+            "type": "figure",
+            "title": "On a range, check the ends",
+            "body": "When x is held to a range, the vertex counts only if it lies inside. Here y = −x² + 6x + 1 peaks at x = 3, but on 4 ≤ x ≤ 7 the curve only falls: the greatest value is 9 at x = 4 and the least −6 at x = 7. Candidates are always the two ends and, if inside, the vertex.",
+            "figure": {
+              "type": "parabola",
+              "a": -1,
+              "b": 6,
+              "c": 1,
+              "x": {
+                "min": 0,
+                "max": 8,
+                "step": 1
+              },
+              "y": {
+                "min": -8,
+                "max": 12,
+                "step": 2
+              },
+              "range": [
+                4,
+                7
+              ],
+              "caption": "y = −x² + 6x + 1 with 4 ≤ x ≤ 7 drawn bold",
+              "ariaSummary": "A downward parabola with its vertex at (3, 10). The part from x = 4 to x = 7 is drawn bold; it falls from 9 at x = 4 to −6 at x = 7."
+            }
+          },
+          {
+            "type": "text",
+            "title": "Fixed sums, fixed products, whole numbers",
+            "body": "A fixed sum gives the largest product when the parts are equal; a fixed product gives the least sum when they are equal. That is AM ≥ GM, covered in the Inequalities topic. The questions here add a rule: the parts must be whole numbers (if x + y = 17, the best is 8 × 9 = 72, not 8.5 × 8.5), or must stay in a range (then take the allowed parts nearest to equal)."
+          },
+          {
+            "type": "text",
+            "title": "Bent lines: corners and ends",
+            "body": "|x − a| + |x − b| and \"the larger of two lines\" are made of straight pieces. A straight piece has no turning point, so the largest and smallest values are at a corner or at an end of the range. The larger of a rising line and a falling line is least where they cross."
+          },
+          {
+            "type": "check",
+            "questionId": "maxima-minima-q-005"
+          },
+          {
+            "type": "text",
+            "title": "Linear programming in four steps",
+            "body": "Write each limit as an inequality in x and y, with x ≥ 0 and y ≥ 0. Shade the side of each line that is allowed (test the origin). The corners of the shaded region come from intersecting pairs of lines; keep only those that satisfy every limit. Work out Z = p·x + q·y at each corner: the largest is the maximum and the smallest the minimum."
+          },
+          {
+            "type": "figure",
+            "title": "Why the answer is at a corner",
+            "body": "Every line Z = 3x + 2y = k is parallel to the dashed one. As k grows the line slides outward, and the last point of the region it touches is a corner, here (6, 4) with Z = 26. Corners: (8, 0) → 24, (6, 4) → 26, (3, 7) → 23, (0, 8) → 16.",
+            "figure": {
+              "type": "feasible",
+              "x": {
+                "max": 10,
+                "step": 2,
+                "label": "Acres of wheat (x)"
+              },
+              "y": {
+                "max": 10,
+                "step": 2,
+                "label": "Acres of mustard (y)"
+              },
+              "constraints": [
+                {
+                  "a": 2,
+                  "b": 1,
+                  "op": "<=",
+                  "c": 16
+                },
+                {
+                  "a": 1,
+                  "b": 1,
+                  "op": "<=",
+                  "c": 10
+                },
+                {
+                  "a": 1,
+                  "b": 3,
+                  "op": "<=",
+                  "c": 24
+                }
+              ],
+              "objective": {
+                "p": 3,
+                "q": 2,
+                "value": 26,
+                "label": "Z = 3x + 2y = 26"
+              },
+              "highlight": [
+                6,
+                4
+              ],
+              "caption": "The last line Z = 3x + 2y to touch the region passes through (6, 4)",
+              "ariaSummary": "A shaded five-sided region under 2x + y = 16, x + y = 10 and x + 3y = 24, with corners (0, 0), (8, 0), (6, 4), (3, 7) and (0, 8). A dashed line 3x + 2y = 26 touches the region only at (6, 4), which is ringed."
+            }
+          },
+          {
+            "type": "simulation",
+            "simulationId": "objective-line"
+          },
+          {
+            "type": "check",
+            "questionId": "maxima-minima-q-002"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Only whole items? The best corner can be fractional. Do not round it: check whole points close to it along the lines that bind, and use the corner value as a ceiling. If Z is parallel to an edge, the two corners of that edge tie and every point between them is best."
+          },
+          {
+            "type": "check",
+            "questionId": "maxima-minima-q-007"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maxima-minima-level-1",
+      "topicId": "maxima-minima",
+      "order": 1,
+      "title": "Maxima and Minima Rules",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "description": "Vertex, ranges, fixed sums and products, bent lines, best price, the corner-point method, open regions, ties and whole-number plans.",
+      "prerequisiteLevelIds": [
+        "maxima-minima-level-0"
+      ],
+      "conceptIds": [
+        "mm-quadratic",
+        "mm-sum-product",
+        "mm-piecewise",
+        "mm-word",
+        "mm-lp-region",
+        "mm-lp-integer"
+      ],
+      "formulaIds": [
+        "mm-vertex-f",
+        "mm-range-f",
+        "mm-sum-f",
+        "mm-product-f",
+        "mm-piecewise-f",
+        "mm-price-f",
+        "mm-corner-f",
+        "mm-region-f",
+        "mm-unbounded-f",
+        "mm-tie-f",
+        "mm-integer-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "maxima-minima-level-2",
+      "topicId": "maxima-minima",
+      "order": 2,
+      "title": "Vertices and Corners",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "description": "A vertex, a corner-point maximum, a point in the region, a whole-number split, a modulus on a range and the least fencing.",
+      "prerequisiteLevelIds": [
+        "maxima-minima-level-1"
+      ],
+      "conceptIds": [
+        "mm-quadratic",
+        "mm-sum-product",
+        "mm-piecewise",
+        "mm-word",
+        "mm-lp-region",
+        "mm-lp-integer"
+      ],
+      "questionIds": [
+        "maxima-minima-q-001",
+        "maxima-minima-q-002",
+        "maxima-minima-q-003",
+        "maxima-minima-q-004",
+        "maxima-minima-q-005",
+        "maxima-minima-q-006",
+        "maxima-minima-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "maxima-minima-level-3",
+      "topicId": "maxima-minima",
+      "order": 3,
+      "title": "Ranges, Prices and Plans",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 13,
+      "description": "A quadratic on a range, a production plan, a least-cost mix, the best price, the larger of two lines, machine hours and a tie.",
+      "prerequisiteLevelIds": [
+        "maxima-minima-level-2"
+      ],
+      "conceptIds": [
+        "mm-quadratic",
+        "mm-sum-product",
+        "mm-piecewise",
+        "mm-word",
+        "mm-lp-region",
+        "mm-lp-integer"
+      ],
+      "questionIds": [
+        "maxima-minima-q-008",
+        "maxima-minima-q-009",
+        "maxima-minima-q-010",
+        "maxima-minima-q-011",
+        "maxima-minima-q-012",
+        "maxima-minima-q-013",
+        "maxima-minima-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "maxima-minima-level-4",
+      "topicId": "maxima-minima",
+      "order": 4,
+      "title": "Limits That Bind",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 16,
+      "description": "Whole-number plans, a six-corner region, a tie parameter, restricted sums, a modulus on a range, an integer product and a capacity limit.",
+      "prerequisiteLevelIds": [
+        "maxima-minima-level-3"
+      ],
+      "conceptIds": [
+        "mm-quadratic",
+        "mm-sum-product",
+        "mm-piecewise",
+        "mm-word",
+        "mm-lp-region",
+        "mm-lp-integer"
+      ],
+      "questionIds": [
+        "maxima-minima-q-015",
+        "maxima-minima-q-016",
+        "maxima-minima-q-017",
+        "maxima-minima-q-018",
+        "maxima-minima-q-019",
+        "maxima-minima-q-020",
+        "maxima-minima-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "maxima-minima-level-5",
+      "topicId": "maxima-minima",
+      "order": 5,
+      "title": "Mixed Maxima and Minima",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "description": "Every kind of maximum, minimum and linear programming question, shuffled.",
+      "prerequisiteLevelIds": [
+        "maxima-minima-level-4"
+      ],
+      "conceptIds": [
+        "mm-quadratic",
+        "mm-sum-product",
+        "mm-piecewise",
+        "mm-word",
+        "mm-lp-region",
+        "mm-lp-integer"
+      ],
+      "questionQuery": {
+        "topicId": "maxima-minima",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "maxima-minima-q-001",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-quadratic",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the least value of x² − 6x + 14 for real x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "23"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Complete the square: x² − 6x + 14 = (x − 3)² + 5. A square is never negative, so the least value is 5, reached at x = 3. 3 is where the least value happens (the x of the vertex), not the value itself; 14 is the value at x = 0; 23 comes from adding the 9 instead of subtracting it (14 + 9).",
+      "solutionSteps": [
+        "Half of −6 is −3, so x² − 6x = (x − 3)² − 9.",
+        "x² − 6x + 14 = (x − 3)² + 5.",
+        "(x − 3)² ≥ 0, so the least value is 5, at x = 3."
+      ],
+      "formulaIds": [
+        "mm-vertex-f"
+      ],
+      "method": "Complete the square; the constant left over is the least value.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write x² − 6x as (x − 3)² minus something."
+        },
+        {
+          "level": 2,
+          "text": "(x − 3)² = x² − 6x + 9."
+        }
+      ],
+      "commonMistakes": [
+        "3: the x at which the least value happens, not the least value.",
+        "23: adding the 9 instead of subtracting it; 14: the value at x = 0."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-002",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The figure shows the region given by x + y ≤ 8, x ≤ 6, y ≤ 5, x ≥ 0 and y ≥ 0. What is the maximum value of Z = 3x + 2y on this region?",
+      "figure": {
+        "type": "feasible",
+        "x": {
+          "max": 10,
+          "step": 2
+        },
+        "y": {
+          "max": 8,
+          "step": 2
+        },
+        "constraints": [
+          {
+            "a": 1,
+            "b": 1,
+            "op": "<=",
+            "c": 8
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "op": "<=",
+            "c": 6
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "op": "<=",
+            "c": 5
+          }
+        ],
+        "caption": "The feasible region",
+        "ariaSummary": "A shaded five-sided region bounded by x + y = 8, x = 6 and y = 5 and the two axes, with corners (0, 0), (6, 0), (6, 2), (3, 5) and (0, 5)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "22"
+        },
+        {
+          "id": "b",
+          "text": "19"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "18"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "A linear Z is largest at a corner of the region. Corners: (0, 0) → 0, (6, 0) → 18, (6, 2) → 18 + 4 = 22, (3, 5) → 9 + 10 = 19, (0, 5) → 10. The largest is 22, at (6, 2). 19 is the value at (3, 5), the other corner on x + y = 8; 18 stops at (6, 0) on the x-axis; 28 = 3 × 6 + 2 × 5 uses x = 6 and y = 5 together, but (6, 5) breaks x + y ≤ 8.",
+      "solutionSteps": [
+        "Corners: (0, 0), (6, 0), (6, 2), (3, 5), (0, 5).",
+        "Z = 3x + 2y at each: 0, 18, 22, 19, 10.",
+        "Maximum 22, at (6, 2)."
+      ],
+      "formulaIds": [
+        "mm-corner-f"
+      ],
+      "method": "Corner-point method: evaluate Z at every corner and take the largest.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The maximum of a linear expression over a region like this is at a corner."
+        },
+        {
+          "level": 2,
+          "text": "x = 6 meets x + y = 8 at (6, 2)."
+        }
+      ],
+      "commonMistakes": [
+        "28: taking the largest x and the largest y together at (6, 5), which breaks x + y ≤ 8.",
+        "19 or 18: stopping at a corner without checking all of them."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-003",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which of these points satisfies all of 2x + y ≤ 10, x + 3y ≤ 15, x ≥ 0 and y ≥ 0?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(4, 3)"
+        },
+        {
+          "id": "b",
+          "text": "(6, 0)"
+        },
+        {
+          "id": "c",
+          "text": "(3, 4)"
+        },
+        {
+          "id": "d",
+          "text": "(0, 6)"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Put each point into both inequalities. (3, 4): 2(3) + 4 = 10 ≤ 10 and 3 + 3(4) = 15 ≤ 15, so it is allowed; it lies on both boundary lines, which is a corner of the region, and points on the lines count because the signs are ≤. (4, 3): 2(4) + 3 = 11 > 10, outside. (6, 0): 2(6) = 12 > 10, outside. (0, 6): 3(6) = 18 > 15, outside.",
+      "solutionSteps": [
+        "(4, 3): 2x + y = 11 > 10 ✗.",
+        "(6, 0): 2x + y = 12 > 10 ✗.",
+        "(3, 4): 10 ≤ 10 ✓ and 15 ≤ 15 ✓.",
+        "(0, 6): x + 3y = 18 > 15 ✗."
+      ],
+      "formulaIds": [
+        "mm-region-f"
+      ],
+      "method": "Substitute each point into every inequality.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Check each point in 2x + y ≤ 10 first; that rules out two of them."
+        },
+        {
+          "level": 2,
+          "text": "A point exactly on a line is allowed when the sign is ≤."
+        }
+      ],
+      "commonMistakes": [
+        "(4, 3): the coordinates of the right point swapped; it gives 11 in the first inequality.",
+        "Rejecting (3, 4) because it gives exactly 10 and 15, on the boundary lines."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-004",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-sum-product",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "x and y are positive whole numbers with x + y = 15. What is the largest possible value of xy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "56"
+        },
+        {
+          "id": "b",
+          "text": "56.25"
+        },
+        {
+          "id": "c",
+          "text": "54"
+        },
+        {
+          "id": "d",
+          "text": "225"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "For a fixed sum the product is largest when the parts are as close as possible. 7.5 and 7.5 are not whole numbers, so take 7 and 8: 7 × 8 = 56. 56.25 = 7.5 × 7.5 is the bound for real numbers (AM ≥ GM, see the Inequalities topic), not reachable with whole numbers; 54 = 6 × 9 is a split further from equal; 225 = 15² squares the sum instead of splitting it.",
+      "solutionSteps": [
+        "The closest whole split of 15 is 7 + 8.",
+        "7 × 8 = 56.",
+        "Further apart is smaller: 6 × 9 = 54, 5 × 10 = 50."
+      ],
+      "formulaIds": [
+        "mm-sum-f"
+      ],
+      "method": "Fixed sum: make the whole-number parts as equal as possible.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Try 7 + 8, 6 + 9 and 5 + 10. Which product is biggest?"
+        },
+        {
+          "level": 2,
+          "text": "Half of 15 is 7.5, but x and y must be whole."
+        }
+      ],
+      "commonMistakes": [
+        "56.25: using x = y = 7.5, which are not whole numbers.",
+        "225: squaring the sum; 54: a split that is not the closest to equal."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-005",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-piecewise",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the least value of |x − 3| + 5 for 5 ≤ x ≤ 9?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "11"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "|x − 3| + 5 would be least at x = 3, but 3 is outside the range. For 5 ≤ x ≤ 9, x − 3 is positive, so the expression is x + 2, which rises with x; its least value is at x = 5: |5 − 3| + 5 = 7. 5 is the least value over all x, at x = 3, which is not allowed; 11 is the value at x = 9, the greatest on the range; 6 is the value at x = 4, also outside the range.",
+      "solutionSteps": [
+        "The corner of |x − 3| is at x = 3, outside 5 ≤ x ≤ 9.",
+        "On the range, |x − 3| + 5 = x + 2, rising.",
+        "Least at x = 5: 7."
+      ],
+      "formulaIds": [
+        "mm-piecewise-f"
+      ],
+      "method": "If the corner is outside the range, the least value is at the nearer end.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is x = 3 allowed?"
+        },
+        {
+          "level": 2,
+          "text": "For x ≥ 5, |x − 3| is just x − 3."
+        }
+      ],
+      "commonMistakes": [
+        "5: the least value over all x, at x = 3, which the range leaves out.",
+        "11: the value at the far end, x = 9 (the greatest, not the least); 6: the value at x = 4, outside the range."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-006",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-word",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A rectangular plot must have an area of 400 m². What is the least length of fencing needed to enclose it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100 m"
+        },
+        {
+          "id": "b",
+          "text": "40 m"
+        },
+        {
+          "id": "c",
+          "text": "80 m"
+        },
+        {
+          "id": "d",
+          "text": "20 m"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "For a fixed area (a fixed product of length and width) the perimeter is least when the sides are equal, so the plot is a square of side √400 = 20 m and the fencing is 4 × 20 = 80 m. 40 m is length plus width, only half the perimeter; 100 m fences a 10 m × 40 m plot, the same area with sides further apart; 20 m is one side of the square.",
+      "solutionSteps": [
+        "Fixed product l × w = 400: the sum l + w is least when l = w.",
+        "l = w = √400 = 20 m.",
+        "Perimeter = 2(20 + 20) = 80 m."
+      ],
+      "formulaIds": [
+        "mm-product-f"
+      ],
+      "method": "Fixed product: the sum is least when the two parts are equal.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which rectangle of a given area has the shortest perimeter?"
+        },
+        {
+          "level": 2,
+          "text": "A square of area 400 m² has side 20 m."
+        }
+      ],
+      "commonMistakes": [
+        "40 m: l + w, forgetting the perimeter goes round both lengths and both widths.",
+        "100 m: a 10 m × 40 m plot; 20 m: one side, not the perimeter."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-007",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "levelId": "maxima-minima-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The figure shows the region x + y ≤ 8, x + 2y ≤ 10, x ≥ 0, y ≥ 0. At which point of the region is Z = x + 4y largest?",
+      "figure": {
+        "type": "feasible",
+        "x": {
+          "max": 10,
+          "step": 2
+        },
+        "y": {
+          "max": 10,
+          "step": 2
+        },
+        "constraints": [
+          {
+            "a": 1,
+            "b": 1,
+            "op": "<=",
+            "c": 8
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "op": "<=",
+            "c": 10
+          }
+        ],
+        "caption": "The feasible region",
+        "ariaSummary": "A shaded four-sided region under the lines x + y = 8 and x + 2y = 10, with corners (0, 0), (8, 0), (6, 2) and (0, 5)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(6, 2)"
+        },
+        {
+          "id": "b",
+          "text": "(8, 0)"
+        },
+        {
+          "id": "c",
+          "text": "(0, 8)"
+        },
+        {
+          "id": "d",
+          "text": "(0, 5)"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The corners are (0, 0), (8, 0), (6, 2) and (0, 5). Z = x + 4y there: 0, 8, 6 + 8 = 14 and 20, so Z is largest at (0, 5). (6, 2), where the two lines cross, is a common guess, but here y counts four times as much as x; (8, 0) has the most x but no y; (0, 8) is where x + y = 8 meets the y-axis, but it breaks x + 2y ≤ 10 (16 > 10), so it is not in the region.",
+      "solutionSteps": [
+        "Corners: (0, 0), (8, 0), (6, 2), (0, 5).",
+        "Z = x + 4y: 0, 8, 14, 20.",
+        "Largest at (0, 5)."
+      ],
+      "formulaIds": [
+        "mm-corner-f"
+      ],
+      "method": "Evaluate Z at every corner.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the four corners of the shaded region first."
+        },
+        {
+          "level": 2,
+          "text": "The y-axis corner is where x + 2y = 10 meets it, at (0, 5)."
+        }
+      ],
+      "commonMistakes": [
+        "(0, 8): the y-intercept of x + y = 8, which lies outside x + 2y ≤ 10.",
+        "(6, 2): assuming the crossing point of the two lines is always best."
+      ],
+      "tags": [],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-008",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-quadratic",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "f(x) = x² − 8x + 10. What is the largest value of f(x) for 1 ≤ x ≤ 6?",
+      "figure": {
+        "type": "parabola",
+        "a": 1,
+        "b": -8,
+        "c": 10,
+        "x": {
+          "min": 0,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -8,
+          "max": 12,
+          "step": 2
+        },
+        "range": [
+          1,
+          6
+        ],
+        "label": "y = x² − 8x + 10",
+        "caption": "y = x² − 8x + 10, with 1 ≤ x ≤ 6 drawn bold",
+        "ariaSummary": "An upward parabola with its vertex at (4, −6). The part from x = 1 to x = 6 is drawn bold, with its two end points marked."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "−6"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "−2"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The parabola opens upward (the x² term is positive), so on a range its largest value is at an end, the end farther from the vertex x = 4. f(1) = 1 − 8 + 10 = 3 and f(6) = 36 − 48 + 10 = −2, so the largest value is 3. −6 = f(4) is the vertex, the least value, not the largest; −2 is the value at the nearer end, x = 6; 10 is f(0) or f(8), both outside the range.",
+      "solutionSteps": [
+        "Vertex at x = 8 ÷ 2 = 4, inside the range; f(4) = −6 is the least value.",
+        "Largest value is at an end: f(1) = 3, f(6) = −2.",
+        "Largest: 3, at x = 1."
+      ],
+      "formulaIds": [
+        "mm-range-f",
+        "mm-vertex-f"
+      ],
+      "method": "Check both ends and the vertex; take the largest.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "An upward parabola has a least value at its vertex. Where must the largest value on a range be?"
+        },
+        {
+          "level": 2,
+          "text": "Work out f(1) and f(6)."
+        }
+      ],
+      "commonMistakes": [
+        "−6: the vertex value, which is the least value on the range.",
+        "10: the value at x = 0 or 8, outside 1 ≤ x ≤ 6; −2: the nearer end only."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-009",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A bakery makes x cakes and y pies a day. A cake needs 2 hours of oven time and 1 hour of decorating; a pie needs 1 hour of oven time and 2 hours of decorating. There are 14 oven hours and 16 decorating hours a day. Profit is ₹400 a cake and ₹300 a pie. What is the largest possible daily profit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹2,800"
+        },
+        {
+          "id": "b",
+          "text": "₹3,400"
+        },
+        {
+          "id": "c",
+          "text": "₹5,200"
+        },
+        {
+          "id": "d",
+          "text": "₹2,400"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Limits: oven 2x + y ≤ 14, decorating x + 2y ≤ 16, x, y ≥ 0. The lines cross where 2x + y = 14 and x + 2y = 16: x = 4, y = 6. Corners and profit Z = 400x + 300y: (0, 0) → 0, (7, 0) → ₹2,800, (4, 6) → 1,600 + 1,800 = ₹3,400, (0, 8) → ₹2,400. The best is ₹3,400 with 4 cakes and 6 pies. ₹2,800 is cakes only; ₹2,400 is pies only; ₹5,200 = 400 × 7 + 300 × 8 takes the most cakes and the most pies each limit allows on its own, which would need 22 oven hours.",
+      "solutionSteps": [
+        "Oven: 2x + y ≤ 14. Decorating: x + 2y ≤ 16.",
+        "Corners: (0, 0), (7, 0), (4, 6), (0, 8).",
+        "Profit: 0, 2,800, 3,400, 2,400.",
+        "Best: ₹3,400."
+      ],
+      "formulaIds": [
+        "mm-corner-f"
+      ],
+      "method": "Write the limits, find the corners, compare profit at each.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write one inequality for oven hours and one for decorating hours."
+        },
+        {
+          "level": 2,
+          "text": "Solve 2x + y = 14 and x + 2y = 16 together."
+        }
+      ],
+      "commonMistakes": [
+        "₹5,200: 7 cakes and 8 pies at once, each limit taken on its own.",
+        "₹2,800 or ₹2,400: making only one product."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-010",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A cattle feed is a mix of x kg of grain G and y kg of grain H. Each kg of G gives 1 unit of protein and 1 unit of fibre; each kg of H gives 1 unit of protein and 3 units of fibre. The mix needs at least 6 units of protein and at least 10 units of fibre. G costs ₹30 a kg and H costs ₹50 a kg. What is the least cost of a mix that meets both needs?",
+      "figure": {
+        "type": "feasible",
+        "x": {
+          "max": 12,
+          "step": 2,
+          "label": "kg of G (x)"
+        },
+        "y": {
+          "max": 8,
+          "step": 2,
+          "label": "kg of H (y)"
+        },
+        "constraints": [
+          {
+            "a": 1,
+            "b": 1,
+            "op": ">=",
+            "c": 6,
+            "label": "x + y ≥ 6 (protein)"
+          },
+          {
+            "a": 1,
+            "b": 3,
+            "op": ">=",
+            "c": 10,
+            "label": "x + 3y ≥ 10 (fibre)"
+          }
+        ],
+        "caption": "Mixes that meet both needs (the region goes on beyond the frame)",
+        "ariaSummary": "An open region above and to the right of the lines x + y = 6 and x + 3y = 10, with corners (0, 6), (4, 2) and (10, 0)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "₹300"
+        },
+        {
+          "id": "b",
+          "text": "₹180"
+        },
+        {
+          "id": "c",
+          "text": "₹200"
+        },
+        {
+          "id": "d",
+          "text": "₹220"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Needs: protein x + y ≥ 6, fibre x + 3y ≥ 10. The region is open to the upper right, but both costs are positive, so the least cost is at a corner. Corners: (0, 6) → ₹300, (4, 2) → 120 + 100 = ₹220, (10, 0) → ₹300. The least is ₹220: 4 kg of G and 2 kg of H. ₹300 is either single-grain corner; ₹180 is 6 kg of G alone, which gives only 6 units of fibre; ₹200 is 5 kg of G and 1 kg of H, which gives only 8 units of fibre.",
+      "solutionSteps": [
+        "Protein: x + y ≥ 6. Fibre: x + 3y ≥ 10.",
+        "The lines cross at y = 2, x = 4.",
+        "Corners: (0, 6), (4, 2), (10, 0).",
+        "Cost 30x + 50y: 300, 220, 300. Least ₹220."
+      ],
+      "formulaIds": [
+        "mm-unbounded-f",
+        "mm-corner-f"
+      ],
+      "method": "Minimum of a positive cost over an \"at least\" region: check the corners.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The two needs give x + y ≥ 6 and x + 3y ≥ 10."
+        },
+        {
+          "level": 2,
+          "text": "Find where the two lines cross, then compare the cost at the three corners."
+        }
+      ],
+      "commonMistakes": [
+        "₹180 or ₹200: a cheaper mix that falls short on fibre.",
+        "₹300: using only one grain, a corner on an axis."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-011",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-word",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A café sells 300 cups of coffee a day at ₹40 a cup. Each ₹2 rise in price loses 10 cups of daily sales, and each cup costs the café ₹20 to make. At what price is the daily profit largest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹60"
+        },
+        {
+          "id": "b",
+          "text": "₹50"
+        },
+        {
+          "id": "c",
+          "text": "₹40"
+        },
+        {
+          "id": "d",
+          "text": "₹70"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Raise the price k times: price 40 + 2k, cups 300 − 10k, profit per cup 20 + 2k. Profit = (20 + 2k)(300 − 10k) = 20(10 + k)(30 − k), zero at k = −10 and k = 30 and largest midway, at k = 10: price ₹60, 200 cups, profit 40 × 200 = ₹8,000. ₹50 maximises revenue (40 + 2k)(300 − 10k) and forgets the ₹20 cost (profit ₹7,500); ₹40 is today's price (₹6,000); ₹70 is halfway between today's ₹40 and ₹100, the price at which sales stop (₹7,500).",
+      "solutionSteps": [
+        "k rises: price 40 + 2k, cups 300 − 10k.",
+        "Profit = (20 + 2k)(300 − 10k) = 20(10 + k)(30 − k).",
+        "Roots k = −10 and 30; vertex k = 10.",
+        "Price 40 + 20 = ₹60."
+      ],
+      "formulaIds": [
+        "mm-price-f",
+        "mm-sc-price-midpoint"
+      ],
+      "method": "Profit = margin × units; the vertex is midway between the two zero-profit prices.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Let k be the number of ₹2 rises. Write the margin per cup and the number of cups."
+        },
+        {
+          "level": 2,
+          "text": "Profit is zero at price ₹20 (no margin) and at ₹100 (no sales)."
+        }
+      ],
+      "commonMistakes": [
+        "₹50: maximising revenue instead of profit (leaving out the ₹20 cost).",
+        "₹70: halfway from today's price to ₹100 instead of from the cost."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-012",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-piecewise",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "For each real number x, f(x) is the larger of 2x + 1 and 13 − x. What is the least value of f(x)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "13"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "2x + 1 rises and 13 − x falls, so the larger of the two is smallest where they are equal: 2x + 1 = 13 − x gives x = 4, and f(4) = 9. To the left of 4, 13 − x is the larger and is above 9; to the right, 2x + 1 is the larger and is above 9. 4 is the x at which the least value happens, not the value; 7 is the average of 1 and 13, as if the two lines had equal and opposite slopes; 13 is f(0).",
+      "solutionSteps": [
+        "f is a V shape: 13 − x on the left, 2x + 1 on the right.",
+        "They meet where 2x + 1 = 13 − x, so x = 4.",
+        "f(4) = 9."
+      ],
+      "formulaIds": [
+        "mm-piecewise-f"
+      ],
+      "method": "The larger of a rising and a falling line is least where they cross.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Sketch both lines. Which one is on top on each side?"
+        },
+        {
+          "level": 2,
+          "text": "Solve 2x + 1 = 13 − x."
+        }
+      ],
+      "commonMistakes": [
+        "4: the x where the lines cross, not the value of f there.",
+        "7: averaging the constants 1 and 13; 13: the value at x = 0."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-013",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-integer",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A factory makes x units of P and y units of Q a day. A unit of P needs 3 hours on machine A and 1 hour on machine B; a unit of Q needs 2 hours on machine A and 2 hours on machine B. Machine A can run 36 hours a day and machine B 20 hours. Profit is ₹40 on each P and ₹30 on each Q. Which daily plan gives the largest profit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 of P and 8 of Q"
+        },
+        {
+          "id": "b",
+          "text": "12 of P and none of Q"
+        },
+        {
+          "id": "c",
+          "text": "8 of P and 6 of Q"
+        },
+        {
+          "id": "d",
+          "text": "None of P and 10 of Q"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Limits: machine A 3x + 2y ≤ 36, machine B x + 2y ≤ 20. Subtracting, 2x = 16, so the lines cross at (8, 6). Corners and profit 40x + 30y: (12, 0) → ₹480, (8, 6) → 320 + 180 = ₹500, (0, 10) → ₹300. The best plan is 8 of P and 6 of Q. \"6 of P and 8 of Q\" swaps the numbers and needs 6 + 16 = 22 hours on machine B, more than 20; \"12 of P and none of Q\" earns only ₹480 and \"None of P and 10 of Q\" only ₹300.",
+      "solutionSteps": [
+        "A: 3x + 2y ≤ 36. B: x + 2y ≤ 20.",
+        "Crossing: 2x = 16, x = 8, y = 6.",
+        "Profit at (12, 0), (8, 6), (0, 10): 480, 500, 300.",
+        "Best: 8 of P, 6 of Q."
+      ],
+      "formulaIds": [
+        "mm-corner-f"
+      ],
+      "method": "Find the corners from the machine limits and compare the profit.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the hours on each machine as an inequality."
+        },
+        {
+          "level": 2,
+          "text": "Subtract the two equations to find where the lines cross."
+        }
+      ],
+      "commonMistakes": [
+        "6 of P and 8 of Q: the crossing point with x and y swapped; it breaks machine B's 20 hours.",
+        "12 of P only: making only the product with the larger profit per unit."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-014",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-integer",
+      "levelId": "maxima-minima-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Z = 2x + 4y on the region x + 2y ≤ 10, x + y ≤ 7, x ≥ 0, y ≥ 0 (shown). How many points (x, y) of the region give Z its largest value?",
+      "figure": {
+        "type": "feasible",
+        "x": {
+          "max": 10,
+          "step": 2
+        },
+        "y": {
+          "max": 8,
+          "step": 2
+        },
+        "constraints": [
+          {
+            "a": 1,
+            "b": 2,
+            "op": "<=",
+            "c": 10
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "op": "<=",
+            "c": 7
+          }
+        ],
+        "caption": "The feasible region",
+        "ariaSummary": "A shaded four-sided region under x + 2y = 10 and x + y = 7, with corners (0, 0), (7, 0), (4, 3) and (0, 5)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly one"
+        },
+        {
+          "id": "b",
+          "text": "Exactly two"
+        },
+        {
+          "id": "c",
+          "text": "Infinitely many"
+        },
+        {
+          "id": "d",
+          "text": "None: Z has no largest value"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Corners: (0, 0) → 0, (7, 0) → 14, (4, 3) → 8 + 12 = 20, (0, 5) → 20. Two corners tie at 20, and Z = 2x + 4y = 2(x + 2y) is parallel to the edge x + 2y = 10 that joins them, so every point of that edge, such as (2, 4), also gives 20: infinitely many points. \"Exactly two\" counts only the corners; \"Exactly one\" assumes the best point is always a single corner; \"None: Z has no largest value\" would need a region that runs off to infinity, but this one is closed.",
+      "solutionSteps": [
+        "Z at the corners: 0, 14, 20, 20.",
+        "(4, 3) and (0, 5) tie at 20.",
+        "Z = 2(x + 2y) = 20 all along x + 2y = 10 between them.",
+        "Infinitely many best points."
+      ],
+      "formulaIds": [
+        "mm-tie-f",
+        "mm-corner-f"
+      ],
+      "method": "If two corners tie, every point of the edge between them ties too.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out Z at all four corners."
+        },
+        {
+          "level": 2,
+          "text": "Compare Z = 2x + 4y with the line x + 2y = 10."
+        }
+      ],
+      "commonMistakes": [
+        "Exactly two: counting only the tied corners, not the edge between them.",
+        "Exactly one: assuming the optimum is always at one corner."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-015",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-integer",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A workshop makes x desks and y cupboards a week. A desk needs 1 hour of cutting and 2 hours of assembly; a cupboard needs 2 hours of cutting and 1 hour of assembly. There are 20 cutting hours and 24 assembly hours a week, and only whole items can be made. Profit is ₹500 a desk and ₹700 a cupboard. What is the largest possible weekly profit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹8,400"
+        },
+        {
+          "id": "b",
+          "text": "₹8,000"
+        },
+        {
+          "id": "c",
+          "text": "₹7,800"
+        },
+        {
+          "id": "d",
+          "text": "₹8,200"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Limits: cutting x + 2y ≤ 20, assembly 2x + y ≤ 24. The lines cross at (28/3, 16/3) ≈ (9.33, 5.33), where the profit would be ₹8,400, but that needs fractions of items. Check whole points near the corner: (9, 5) → 4,500 + 3,500 = ₹8,000; (8, 6): cutting 8 + 12 = 20, assembly 16 + 6 = 22, allowed → 4,000 + 4,200 = ₹8,200; (10, 4): 18 and 24, allowed → ₹7,800; (9, 6) needs 21 cutting hours. Nothing reaches ₹8,300: 5x + 7y = 83 or 84 has no whole solution inside both limits. So the best is ₹8,200. ₹8,400 is the fractional corner; ₹8,000 rounds the corner down; ₹7,800 is (10, 4).",
+      "solutionSteps": [
+        "Cutting: x + 2y ≤ 20. Assembly: 2x + y ≤ 24.",
+        "Corner (9⅓, 5⅓) gives ₹8,400, not whole.",
+        "Whole points near it: (9, 5) ₹8,000, (8, 6) ₹8,200, (10, 4) ₹7,800.",
+        "No whole point gives ₹8,300 or more. Best ₹8,200."
+      ],
+      "formulaIds": [
+        "mm-integer-f",
+        "mm-corner-f"
+      ],
+      "method": "Use the fractional corner as a ceiling, then check whole points along the binding lines.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The best corner is fractional. Which whole points lie just inside it?"
+        },
+        {
+          "level": 2,
+          "text": "Try (8, 6): does it fit both limits?"
+        }
+      ],
+      "commonMistakes": [
+        "₹8,400: the value at the fractional corner, which needs a third of a desk.",
+        "₹8,000: rounding the corner down to (9, 5) and stopping there."
+      ],
+      "tags": [],
+      "estimatedSeconds": 150,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-016",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-region",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The figure shows the region given by x + y ≤ 10, x + 2y ≤ 16, 2x + y ≤ 18, y ≤ 7, x ≥ 0 and y ≥ 0. What is the maximum value of Z = 5x + 6y?",
+      "figure": {
+        "type": "feasible",
+        "x": {
+          "max": 12,
+          "step": 2
+        },
+        "y": {
+          "max": 10,
+          "step": 2
+        },
+        "constraints": [
+          {
+            "a": 1,
+            "b": 1,
+            "op": "<=",
+            "c": 10
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "op": "<=",
+            "c": 16
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "op": "<=",
+            "c": 18
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "op": "<=",
+            "c": 7
+          }
+        ],
+        "caption": "The feasible region",
+        "ariaSummary": "A shaded six-sided region bounded by four lines and the axes, with corners (0, 0), (9, 0), (8, 2), (4, 6), (2, 7) and (0, 7)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "56"
+        },
+        {
+          "id": "b",
+          "text": "52"
+        },
+        {
+          "id": "c",
+          "text": "87"
+        },
+        {
+          "id": "d",
+          "text": "45"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The corners are (0, 0), (9, 0), (8, 2) [2x + y = 18 meets x + y = 10], (4, 6) [x + y = 10 meets x + 2y = 16], (2, 7) [x + 2y = 16 meets y = 7] and (0, 7). Z = 5x + 6y: 0, 45, 52, 56, 52, 42. The maximum is 56, at (4, 6). 52 is the value at (8, 2) or (2, 7), the corners on either side; 87 = 5 × 9 + 6 × 7 uses the largest x and the largest y together, at (9, 7), far outside the region; 45 is (9, 0) on the x-axis.",
+      "solutionSteps": [
+        "Find the six corners by intersecting neighbouring lines.",
+        "Z = 5x + 6y: 0, 45, 52, 56, 52, 42.",
+        "Maximum 56 at (4, 6)."
+      ],
+      "formulaIds": [
+        "mm-corner-f",
+        "mm-sc-slopes"
+      ],
+      "method": "Corner-point method with more lines: intersect neighbours only.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which lines meet at each corner of the shaded region?"
+        },
+        {
+          "level": 2,
+          "text": "x + y = 10 and x + 2y = 16 meet at (4, 6)."
+        }
+      ],
+      "commonMistakes": [
+        "87: largest x and largest y taken together at (9, 7).",
+        "52: stopping at a neighbouring corner, (8, 2) or (2, 7)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-017",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-lp-integer",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The region 2x + y ≤ 14, x + 2y ≤ 16, x ≥ 0, y ≥ 0 has corners (0, 0), (7, 0), (4, 6) and (0, 8). For what value of k does Z = kx + 2y take its maximum value at both (7, 0) and (4, 6)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The two corners must give the same Z: 7k = 4k + 12, so k = 4. Check that this tie is the maximum: Z = 4x + 2y is 28 at (7, 0) and (4, 6), 16 at (0, 8) and 0 at (0, 0), so yes; indeed Z = 2(2x + y) is parallel to the edge 2x + y = 14. 1 makes (4, 6) and (0, 8) tie instead (4 + 12 = 16 = 0 + 16), the other edge; 2 copies the x-coefficient of 2x + y without scaling it to match y's coefficient 2; 6 solves 3k = 12 as k = 12 ÷ 2.",
+      "solutionSteps": [
+        "Tie: Z(7, 0) = Z(4, 6), so 7k = 4k + 12.",
+        "k = 4.",
+        "Check: 28, 28, 16, 0, so the tie is the maximum."
+      ],
+      "formulaIds": [
+        "mm-tie-f"
+      ],
+      "method": "Set the objective equal at the two corners, then check it is the best.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write Z at (7, 0) and at (4, 6) in terms of k."
+        },
+        {
+          "level": 2,
+          "text": "For the tie, Z must be parallel to the edge 2x + y = 14."
+        }
+      ],
+      "commonMistakes": [
+        "1: the tie along the other edge, between (4, 6) and (0, 8).",
+        "2: matching the x-coefficient of 2x + y without scaling the whole line."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-018",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-sum-product",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "x + y = 10 and x ≥ 7. What is the least possible value of x² + y²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50"
+        },
+        {
+          "id": "b",
+          "text": "58"
+        },
+        {
+          "id": "c",
+          "text": "100"
+        },
+        {
+          "id": "d",
+          "text": "68"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Put y = 10 − x: x² + y² = 2x² − 20x + 100 = 2(x − 5)² + 50, least at x = 5. But x ≥ 7, and for x > 5 the expression rises, so the least allowed value is at the nearest end, x = 7, y = 3: 49 + 9 = 58. 50 needs x = y = 5, which breaks x ≥ 7; 100 is x = 10, y = 0, further from 5; 68 is x = 8, y = 2, not the end of the range nearest the vertex.",
+      "solutionSteps": [
+        "x² + y² = 2(x − 5)² + 50.",
+        "Vertex x = 5 is not allowed (x ≥ 7).",
+        "Rising for x > 5, so least at x = 7: 49 + 9 = 58."
+      ],
+      "formulaIds": [
+        "mm-range-f",
+        "mm-sum-f"
+      ],
+      "method": "One variable, then check whether the vertex is allowed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Replace y with 10 − x."
+        },
+        {
+          "level": 2,
+          "text": "The vertex is at x = 5. Is it allowed?"
+        }
+      ],
+      "commonMistakes": [
+        "50: the unrestricted least value at x = y = 5.",
+        "68: trying x = 8 instead of the end x = 7; 100: x = 10."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-019",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-piecewise",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "What is the least value of |x − 2| + |x − 6| + |x − 9| for x ≥ 7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "With no condition the sum of distances is least at the middle point, x = 6, where it is 4 + 0 + 3 = 7 (see the Modulus topic). But x ≥ 7. For 6 ≤ x ≤ 9 the sum is (x − 2) + (x − 6) + (9 − x) = x + 1, which rises, and beyond 9 it is 3x − 17, rising faster. So the least allowed value is at x = 7: 5 + 1 + 2 = 8. 7 is the unrestricted least value, at x = 6, which is not allowed; 10 is the value at x = 9; 9 is the value at x = 8.",
+      "solutionSteps": [
+        "Unrestricted least at x = 6 (the middle point), not allowed.",
+        "For 6 ≤ x ≤ 9: sum = x + 1, rising.",
+        "Least at x = 7: 5 + 1 + 2 = 8."
+      ],
+      "formulaIds": [
+        "mm-piecewise-f"
+      ],
+      "method": "Find the corners, write the expression on the allowed piece, take the nearer end.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where would the sum be least if x could be anything?"
+        },
+        {
+          "level": 2,
+          "text": "For x between 6 and 9, write the sum without bars."
+        }
+      ],
+      "commonMistakes": [
+        "7: the least value at x = 6, which x ≥ 7 leaves out.",
+        "10 or 9: the values at x = 9 and x = 8, not at the end x = 7."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-020",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-sum-product",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "x and y are non-negative integers with 3x + 5y ≤ 37. What is the largest possible value of xy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "22"
+        },
+        {
+          "id": "c",
+          "text": "24"
+        },
+        {
+          "id": "d",
+          "text": "18"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "For real numbers the product is largest when the two parts of 37 are equal, 3x = 5y = 18.5, giving x ≈ 6.17, y = 3.7 and xy ≈ 22.8. For whole numbers try each y and take the largest x it leaves: y = 1 → x = 10, 10; y = 2 → x = 9, 18; y = 3 → x = 7, 21; y = 4 → x = 5, 20; y = 5 → x = 4, 20; y = 6 → x = 2, 12; y = 7 → x = 0. The largest is 21, at (7, 3). 22 is the whole part of 22.8, which no pair reaches; 24 rounds to (6, 4), but 3(6) + 5(4) = 38 > 37; 18 rounds down to (6, 3) and stops.",
+      "solutionSteps": [
+        "Real bound: 3x = 5y = 18.5 gives about 22.8.",
+        "For each y, x = the largest whole number with 3x ≤ 37 − 5y.",
+        "Products 10, 18, 21, 20, 20, 12: largest 21 at (7, 3)."
+      ],
+      "formulaIds": [
+        "mm-sum-f",
+        "mm-integer-f"
+      ],
+      "method": "Balance the parts for a bound, then check each whole y.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Fix y = 1, 2, 3, … and find the largest x each time."
+        },
+        {
+          "level": 2,
+          "text": "y = 3 leaves 3x ≤ 22."
+        }
+      ],
+      "commonMistakes": [
+        "24: rounding to (6, 4), which uses 38 > 37.",
+        "22: taking the whole part of the real bound 22.8; 18: rounding down to (6, 3)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "maxima-minima-q-021",
+      "topicId": "maxima-minima",
+      "conceptId": "mm-word",
+      "levelId": "maxima-minima-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A firm can sell q = 600 − 10p units a month at a price of ₹p each. Each unit costs ₹20 to make, and the plant can make at most 150 units a month. What is the largest possible monthly profit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹4,000"
+        },
+        {
+          "id": "b",
+          "text": "₹3,750"
+        },
+        {
+          "id": "c",
+          "text": "₹3,000"
+        },
+        {
+          "id": "d",
+          "text": "₹6,750"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Without the limit, profit (p − 20)(600 − 10p) peaks midway between its zeros p = 20 and p = 60, at p = 40, selling 200 units for ₹4,000. But only 150 can be made. Below ₹45 demand exceeds 150, so the firm sells 150 and profit (p − 20) × 150 rises with p; from ₹45 up it sells 600 − 10p and, being past the vertex, profit falls. So the best price is ₹45: (45 − 20) × 150 = ₹3,750. ₹4,000 needs 200 units; ₹3,000 keeps the price at ₹40 and sells only 150 (20 × 150); ₹6,750 is the revenue 45 × 150, leaving out the cost.",
+      "solutionSteps": [
+        "Unlimited best: p = 40, q = 200, but q ≤ 150.",
+        "600 − 10p ≤ 150 gives p ≥ 45.",
+        "Past the vertex, profit falls as p rises, so take p = 45.",
+        "Profit = 25 × 150 = ₹3,750."
+      ],
+      "formulaIds": [
+        "mm-price-f",
+        "mm-range-f"
+      ],
+      "method": "Find the vertex; if it breaks a limit, the best is at the edge of what is allowed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where would profit be largest with no limit on units? Is that allowed?"
+        },
+        {
+          "level": 2,
+          "text": "At what price does demand fall to 150?"
+        }
+      ],
+      "commonMistakes": [
+        "₹4,000: the unlimited best, which needs 200 units.",
+        "₹3,000: keeping the price at ₹40 with only 150 units; ₹6,750: revenue, not profit."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

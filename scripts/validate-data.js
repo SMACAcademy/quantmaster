@@ -22,6 +22,7 @@ import { numberFigureProblems } from '../src/utils/reasoning/numberFigures.js';
 import { mirrorFigureProblems, punchFigureProblems } from '../src/utils/reasoning/figureImages.js';
 import { lineFigureProblems } from '../src/utils/reasoning/lineFigures.js';
 import { statsFigureProblems } from '../src/utils/stats/statsFigures.js';
+import { optimisationFigureProblems } from '../src/utils/optimisation/optimisationFigures.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src', 'data');
@@ -407,7 +408,7 @@ function checkSupportingData(question, where) {
 }
 
 function checkFigure(figure, where) {
-  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes', 'figures', 'numberfigure', 'mirrorfig', 'punch', 'linefigure', 'boxplot', 'scatter', 'normal'];
+  const validTypes = ['coordinate-plane', 'diagram', 'venn', 'solid', 'clock', 'numberline', 'dice', 'paper', 'classes', 'figures', 'numberfigure', 'mirrorfig', 'punch', 'linefigure', 'boxplot', 'scatter', 'normal', 'feasible', 'parabola'];
   if (!validTypes.includes(figure.type)) {
     error(where, `figure type must be one of ${validTypes.join(', ')}`);
     return;
@@ -427,6 +428,7 @@ function checkFigure(figure, where) {
   if (figure.type === 'punch') for (const problem of punchFigureProblems(figure)) error(where, problem);
   if (figure.type === 'linefigure') for (const problem of lineFigureProblems(figure)) error(where, problem);
   if (['boxplot', 'scatter', 'normal'].includes(figure.type)) for (const problem of statsFigureProblems(figure)) error(where, problem);
+  if (['feasible', 'parabola'].includes(figure.type)) for (const problem of optimisationFigureProblems(figure)) error(where, problem);
   if (!figure.ariaSummary || figure.ariaSummary.length < 10) {
     error(where, 'figure needs an ariaSummary of at least 10 characters, for screen readers');
   }

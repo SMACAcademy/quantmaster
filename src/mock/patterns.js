@@ -41,7 +41,7 @@ const ARITHMETIC = [
 const ARITHMETIC_WITH_TAXES = [...ARITHMETIC, 'taxes-commission'];
 const REASONING_PUZZLES = ['seating-arrangement', 'puzzles'];
 // GRE quantitative: arithmetic, algebra, geometry and data analysis, with Quantity A/B comparisons (under approximation).
-const GRE_QUANT = ['percentages', 'ratio-proportion', 'number-system', 'remainders', 'approximation', 'linear-equations', 'quadratic-equations', 'inequalities', 'functions-graphs', 'triangles', 'circles', 'coordinate-geometry', 'mean-median-mode', 'dispersion', 'probability', 'permutations', 'quartiles-percentiles'];
+const GRE_QUANT = ['percentages', 'ratio-proportion', 'number-system', 'remainders', 'approximation', 'linear-equations', 'quadratic-equations', 'inequalities', 'functions-graphs', 'triangles', 'circles', 'coordinate-geometry', 'mean-median-mode', 'dispersion', 'probability', 'permutations', 'quartiles-percentiles', 'maxima-minima'];
 const DI = ['di-tables', 'di-bar-graphs', 'di-line-graphs', 'di-pie-charts', 'di-caselet', 'di-mixed-radar'];
 
 export const MOCK_PATTERNS = [
@@ -94,7 +94,7 @@ export const MOCK_PATTERNS = [
     // About a third of the paper is the hard tier (two or more ideas, 2 to 3 minutes each), so the 40 minutes are a race.
     blueprint: [
       { label: 'Arithmetic', topics: [...ARITHMETIC, 'quartiles-percentiles'], count: 8, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 3 } },
-      { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
+      { label: 'Algebra', topics: ['quadratic-equations', 'inequalities', 'modulus', 'polynomials', 'logarithms', 'functions-graphs', 'arithmetic-progression', 'geometric-progression', 'maxima-minima'], count: 6, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 2 } },
       { label: 'Geometry and mensuration', topics: ['triangles', 'circles', 'coordinate-geometry', 'mensuration-2d', 'mensuration-3d'], count: 4, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
       { label: 'Number system', topics: ['number-system', 'factors-multiples', 'hcf-lcm', 'remainders', 'factorials', 'integer-solutions'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } },
       { label: 'Modern maths', topics: ['permutations', 'combinations', 'probability', 'set-theory'], count: 2, difficulties: ['medium', 'complex', 'hard'], atLeast: { hard: 1 } }
@@ -110,7 +110,7 @@ export const MOCK_PATTERNS = [
     minutes: 25,
     marks: { correct: 1, wrong: 0 },
     blueprint: [
-      { label: 'Arithmetic', topics: ARITHMETIC, count: 10, difficulties: ['easy', 'medium'] },
+      { label: 'Arithmetic', topics: [...ARITHMETIC, 'maxima-minima'], count: 10, difficulties: ['easy', 'medium'] },
       { label: 'Numbers', topics: ['number-system', 'hcf-lcm', 'divisibility', 'remainders', 'cryptarithmetic'], count: 3, difficulties: ['easy', 'medium'] },
       { label: 'Counting and probability', topics: ['permutations', 'combinations', 'probability'], count: 3, difficulties: ['easy', 'medium'] },
       { label: 'Series and data', topics: ['sequences', 'di-tables', 'di-bar-graphs'], count: 4, difficulties: ['easy', 'medium'] }
@@ -221,7 +221,7 @@ export const MOCK_PATTERNS = [
     minutes: 80,
     marks: { correct: 1, wrong: -0.5, freeWrongShare: 0.25 },
     blueprint: [
-      { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression'], count: 20, difficulties: ['medium', 'complex'] },
+      { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression', 'maxima-minima'], count: 20, difficulties: ['medium', 'complex'] },
       { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables', 'truth-and-connectives'], count: 20, difficulties: ['medium', 'complex'] }
     ]
   },
@@ -404,7 +404,7 @@ export const MOCK_PATTERNS = [
     lockedSections: true,
     marks: { correct: 4, wrong: -1, typedNoNegative: true },
     blueprint: [
-      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
+      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'maxima-minima'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
       { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
     ]
   },

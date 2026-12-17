@@ -21,6 +21,9 @@
  * patterns with their answer figures (components/figuresFigure.js); `type:
  * 'boxplot'`, `'scatter'` and `'normal'` draw box plots, scatter plots and a
  * shaded bell curve (components/statsFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * `type: 'feasible'` draws a linear programme's feasible region with its corner
+ * points, and `type: 'parabola'` a quadratic on a range with its vertex
+ * (components/optimisationFigure.js).
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -48,6 +51,7 @@ import { renderNumberFigure } from './numberFigure.js';
 import { renderMirrorFig, renderPunch } from './imagesFigure.js';
 import { renderLineFigure } from './lineFigure.js';
 import { renderBoxplot, renderScatter, renderNormal } from './statsFigure.js';
+import { renderFeasible, renderParabola } from './optimisationFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -356,6 +360,8 @@ export function figureWidget(figure) {
     figure.type === 'boxplot' ? renderBoxplot(figure) :
     figure.type === 'scatter' ? renderScatter(figure) :
     figure.type === 'normal' ? renderNormal(figure) :
+    figure.type === 'feasible' ? renderFeasible(figure) :
+    figure.type === 'parabola' ? renderParabola(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [
