@@ -794,6 +794,14 @@ export const SIMULATION_META = [
     title: 'Fill a number matrix, then crack it',
     summary: 'Choose a rule and watch a matrix (or three triangles) fill row by row with the working shown. Then hide the last number and try rules against the complete rows: the app marks each row fits or fails, and counts how many rules in its catalogue fit the puzzle.',
     taskIds: ['fill-triangles', 'accident', 'crack']
+  },
+  // alphaDigits.js
+  {
+    id: 'arrangement-lab',
+    topicId: 'word-alphabet-digits',
+    title: 'Rearrange digits, measure letters',
+    summary: 'Apply a bank operation to five 3-digit numbers and watch the highest and lowest change (or stay), then switch to an alphabet ruler that marks a word\'s letters on A–Z and draws every pair with as many letters between them in the word as in the alphabet, forward and backward.',
+    taskIds: ['asc-largest', 'new-lowest', 'backward']
   }
 ];
 

@@ -40,6 +40,7 @@ import { classVennSims } from './classVenn.js';
 import { figureSeriesSims } from './figureSeries.js';
 import { figureMatrixSims } from './figureMatrix.js';
 import { numberFigureSims } from './numberFigures.js';
+import { alphaDigitSims } from './alphaDigits.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -130,7 +131,9 @@ export const SIMULATIONS = [
   // Figure matrices and pattern completion (figureMatrix.js).
   ...figureMatrixSims,
   // Number matrices and missing numbers in figures (numberFigures.js).
-  ...numberFigureSims
+  ...numberFigureSims,
+  // Word formation, alphabet test and digit arrangement (alphaDigits.js).
+  ...alphaDigitSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

@@ -85,6 +85,7 @@ import { classVennTemplates } from './templates/classVenn.js';
 import { figureSeriesTemplates } from './templates/figureSeries.js';
 import { figureMatrixTemplates } from './templates/figureMatrix.js';
 import { numberFigureTemplates } from './templates/numberFigures.js';
+import { ALPHA_DIGIT_SETS, alphaDigitTemplates } from './templates/alphaDigits.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -173,6 +174,8 @@ const TEMPLATES = [
   ...figureMatrixTemplates,
   // Number matrices and missing numbers in figures.
   ...numberFigureTemplates,
+  // Word formation, alphabet test and digit arrangement (a five-number set included).
+  ...alphaDigitTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
@@ -182,7 +185,7 @@ const TEMPLATES = [
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };

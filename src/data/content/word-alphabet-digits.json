@@ -1,0 +1,1760 @@
+{
+  "topicId": "word-alphabet-digits",
+  "concepts": [
+    {
+      "id": "wad-alphabet",
+      "name": "Letter positions",
+      "description": "A = 1 ... Z = 26. EJOTY (5, 10, 15, 20, 25) finds any position fast. The k-th letter from the right is the (27 − k)-th from the left; \"to the right\" means towards Z, so add; \"to the left\" means towards A, so subtract.",
+      "topicId": "word-alphabet-digits",
+      "sortOrder": 1
+    },
+    {
+      "id": "wad-dictionary",
+      "name": "Dictionary order",
+      "description": "Compare words at the first letter where they differ; the letters before it do not matter. A word that is the start of another (CAR, CARE) comes before it.",
+      "topicId": "word-alphabet-digits",
+      "sortOrder": 2
+    },
+    {
+      "id": "wad-pairs",
+      "name": "Letter pairs: as many letters between",
+      "description": "A pair of letters counts when there are as many letters between them in the word as in the alphabet. The bank convention, used throughout this topic: count both directions (forward B_D and backward D_B), count neighbours with nothing between (ST, TS), and count each pair of places once.",
+      "topicId": "word-alphabet-digits",
+      "sortOrder": 3
+    },
+    {
+      "id": "wad-rearrange",
+      "name": "Letters rearranged in a word",
+      "description": "Rewrite the word with its letters in alphabetical order (or apply the stated change to every word of a set), write the new form under the old one, and only then count places, compare or order.",
+      "topicId": "word-alphabet-digits",
+      "sortOrder": 4
+    },
+    {
+      "id": "wad-formation",
+      "name": "Word formation",
+      "description": "A word can be formed from a given word only if every letter it needs is there, as many times as it needs it. Count the letters of the given word first; repeats are where most mistakes hide.",
+      "topicId": "word-alphabet-digits",
+      "sortOrder": 5
+    },
+    {
+      "id": "wad-digits",
+      "name": "Digit arrangement",
+      "description": "Five 3-digit numbers, an operation applied to each (digits sorted, interchanged, 1 added to some digits), then a comparison. Make a two-column table, old and new, before comparing; answer with the original number when the question asks which of the given numbers.",
+      "topicId": "word-alphabet-digits",
+      "sortOrder": 6
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-positions",
+      "conceptId": "wad-alphabet",
+      "title": "Letter positions and EJOTY",
+      "difficulty": "easy",
+      "prompt": "How do you find the position of any letter, and its position from the Z end?",
+      "formula": "A = 1, B = 2, ..., Z = 26\nEJOTY: E = 5, J = 10, O = 15, T = 20, Y = 25\nPosition from the Z end = 27 − position from the A end",
+      "explanation": "Every alphabet question becomes arithmetic once letters are numbers. EJOTY gives a landmark every five letters; the two positions of a letter always add to 27.",
+      "example": "R: T is 20, so R is 18. From the Z end R is 27 − 18 = 9th.",
+      "commonMistake": "Using 26 − k instead of 27 − k for the position from the other end.",
+      "applicationPrompt": "What is the position of W from the left, and from the right?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-relative",
+      "conceptId": "wad-alphabet",
+      "title": "Moving left or right",
+      "difficulty": "easy",
+      "prompt": "Which letter is m-th to the right (or left) of the k-th letter from the left?",
+      "formula": "m-th to the right of position p  =  p + m\nm-th to the left of position p  =  p − m\nk-th from the right is position 27 − k",
+      "explanation": "Right is towards Z (add), left is towards A (subtract). The starting letter is not counted as one of the m places.",
+      "example": "8th to the right of the 11th letter (K): 11 + 8 = 19 = S.",
+      "commonMistake": "Counting the starting letter as the first step, landing one letter short.",
+      "applicationPrompt": "Which letter is 6th to the left of the 9th letter from the right?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-dictionary",
+      "conceptId": "wad-dictionary",
+      "title": "Dictionary order",
+      "difficulty": "easy",
+      "prompt": "How do you put words in dictionary order?",
+      "formula": "Skip the letters the words share.\nCompare the first letter that differs: earlier in the alphabet comes first.\nA word that is the start of another comes first (CAR before CARE).",
+      "explanation": "Dictionaries compare letter by letter, so only the first difference decides; length matters only when one word runs out.",
+      "example": "GARAGE, GARBAGE, GARDEN: the 4th letters A, B, D decide.",
+      "commonMistake": "Ordering by length, or by the last letters.",
+      "applicationPrompt": "Order PLANT, PLANE, PLANET, PLAIN."
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-pairs",
+      "conceptId": "wad-pairs",
+      "title": "As many letters between them",
+      "difficulty": "medium",
+      "prompt": "When does a pair of letters in a word count?",
+      "formula": "Places i < j in the word count when |position(j-th letter) − position(i-th letter)| = j − i\nBoth directions count: forward (B _ D) and backward (D _ B)\nNeighbours count too: ST or TS (nothing between, nothing between)",
+      "explanation": "The letters between the pair in the word must be as many as between them in the alphabet. Bank papers count both directions unless the question says \"forward\" or \"in the same order\"; this topic always says which.",
+      "example": "STUDENT: ST, SU, SN, TU, DE → 5 (S _ N is backward: T, U, D, E between in the word = 4; between N and S in the alphabet, O, P, Q, R = 4).",
+      "commonMistake": "Counting only forward pairs, or forgetting neighbouring pairs.",
+      "applicationPrompt": "How many such pairs are there in HISTORY?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-sorted",
+      "conceptId": "wad-rearrange",
+      "title": "Letters rearranged in a word",
+      "difficulty": "easy",
+      "prompt": "A word's letters are arranged alphabetically. How do you find the k-th letter from the right?",
+      "formula": "Write the letters in alphabetical order.\nk-th from the right of an n-letter arrangement = (n + 1 − k)-th from the left",
+      "explanation": "Always rewrite first, then count. For \"how many stay in place\", compare the old and new words column by column.",
+      "example": "PLANET → AELNPT; 3rd from the right = N.",
+      "commonMistake": "Counting in the original word instead of the rearranged one.",
+      "applicationPrompt": "MOTHER is rearranged alphabetically. Which letter is 2nd from the left?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-formation",
+      "conceptId": "wad-formation",
+      "title": "Can the word be formed?",
+      "difficulty": "easy",
+      "prompt": "How do you check whether a word can be formed from the letters of a given word?",
+      "formula": "Count each letter of the given word (E D U C A T I O N: each once).\nAn option fails if it needs a letter that is missing,\nor needs a letter more times than it appears.",
+      "explanation": "Most wrong options look fine letter by letter and fail on a repeat: NATION needs two Ns, EDUCATION has one.",
+      "example": "EDUCATION → AUCTION yes, NATION no (two Ns).",
+      "commonMistake": "Checking only that each letter appears, not how many times.",
+      "applicationPrompt": "Can COTTON be formed from CONSTRUCTION?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-digits",
+      "conceptId": "wad-digits",
+      "title": "The two-column table",
+      "difficulty": "medium",
+      "prompt": "How do you answer a set of questions on five 3-digit numbers?",
+      "formula": "Old number → new number, for all five.\nCompare the NEW column.\nAnswer with the OLD number when asked \"which of the given numbers\".\nEach question starts again from the given numbers.",
+      "explanation": "Writing the table once avoids comparing half-changed numbers in your head, and keeps \"which number becomes\" (old) apart from \"what is the new number\" (new).",
+      "example": "648 with its digits in ascending order → 468; it beats 236, 259, 139 and 367.",
+      "commonMistake": "Comparing the numbers before the change.",
+      "applicationPrompt": "Digits of 236, 648, 592 arranged in descending order: which becomes the largest?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "wad-f-digit-ops",
+      "conceptId": "wad-digits",
+      "title": "What each operation does to the order",
+      "difficulty": "medium",
+      "prompt": "Which digit operations can change which number is highest?",
+      "formula": "+1 to the first digit of every number: the order does not change\nInterchanging digits, sorting digits, +1 to odd digits: the order can change\nOdd or even: look only at the new last digit",
+      "explanation": "Adding the same amount to every number keeps the order, so only digit sums or the digits themselves change. Moving digits between places reorders the numbers, so the table is needed.",
+      "example": "236, 592, 748 with 1 added to the first digit: 336, 692, 848, still in the same order. With the first two digits interchanged: 326, 952, 478, and 592 jumps to the top.",
+      "commonMistake": "Recomputing the whole order after an operation that cannot change it.",
+      "applicationPrompt": "After the first and third digits of 632 are interchanged, is it odd or even?"
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "wad-sc-ejoty",
+      "conceptId": "wad-alphabet",
+      "kind": "shortcut",
+      "title": "Opposite letters add to 27",
+      "difficulty": "easy",
+      "prompt": "How do you find a letter's position from Z without counting?",
+      "formula": "Opposite pairs: A–Z, B–Y, C–X, ..., M–N\nPosition from Z = 27 − position from A",
+      "explanation": "A letter and its opposite are the same distance from either end, so their positions add to 27.",
+      "example": "9th from the right: 27 − 9 = 18 = R.",
+      "commonMistake": "Using 26 − k."
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "wad-sc-pairs",
+      "conceptId": "wad-pairs",
+      "kind": "shortcut",
+      "title": "Scan each letter forward",
+      "difficulty": "medium",
+      "prompt": "How do you count letter pairs without missing any?",
+      "formula": "Take each letter in turn and walk right through the word:\nat step d, check the letters d places ahead and d places back in the alphabet.\nStop when the remaining word is shorter than the distance to Z or A.",
+      "explanation": "A fixed scan finds every pair once, forward and backward, without listing all pairs of letters.",
+      "example": "From S in STUDENT: T (1 ahead, S+1), U (2 ahead, S+2), N (5 ahead, S−5) → three pairs.",
+      "commonMistake": "Checking only neighbours."
+    }
+  ],
+  "levels": [
+    {
+      "id": "word-alphabet-digits-level-0",
+      "topicId": "word-alphabet-digits",
+      "order": 0,
+      "title": "Letters, Words and Digits",
+      "description": "Letter positions, dictionary order, letter pairs, word formation and digit arrangement.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "arrangement-lab"
+          },
+          {
+            "type": "text",
+            "title": "Letters are numbers",
+            "body": "Every alphabet question becomes arithmetic once each letter is a number: A = 1, B = 2, ..., Z = 26. Remember EJOTY (E 5, J 10, O 15, T 20, Y 25) and count from the nearest landmark. Counting from the Z end, a letter's place is 27 minus its place from the A end. \"To the right\" means towards Z (add); \"to the left\" means towards A (subtract); the starting letter is never one of the places you move."
+          },
+          {
+            "type": "formula",
+            "title": "Positions",
+            "body": "k-th from the right = 27 − k;  right: + m;  left: − m",
+            "caption": "Convert to positions from the left first; move; convert back."
+          },
+          {
+            "type": "check",
+            "questionId": "word-alphabet-digits-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Dictionary order",
+            "body": "Compare two words at the first letter where they differ. GARAGE, GARBAGE and GARDEN share G, A, R; the fourth letters A, B, D decide. When one word is the start of another (CAR, CARE), the shorter word comes first."
+          },
+          {
+            "type": "text",
+            "title": "Letter pairs: the convention",
+            "body": "A pair of letters in a word counts when there are as many letters between them in the word as there are between them in the alphabet. In this topic, as in most bank papers, both directions count: forward pairs, where the left letter comes first in the alphabet (S _ U), and backward pairs, where it comes later (T _ R). Neighbouring letters count when they are neighbours in the alphabet too (ST or TS), and each pair of places in the word is counted once. If a question wants one direction only, it says so."
+          },
+          {
+            "type": "example",
+            "title": "HISTORY",
+            "body": "Positions H 8, I 9, S 19, T 20, O 15, R 18, Y 25. H–I and S–T are neighbours in both (forward). T and R have one letter between them in the word (O) and one in the alphabet (S): a backward pair. Total 3; forward only would be 2."
+          },
+          {
+            "type": "check",
+            "questionId": "word-alphabet-digits-q-004"
+          },
+          {
+            "type": "text",
+            "title": "Rearranging and forming words",
+            "body": "When a word's letters are rearranged alphabetically, write the new arrangement under the word before counting from either end. To decide whether a word can be formed from a given word, count the given word's letters first: an option fails when it needs a letter that is missing or needs a letter more times than it appears. Questions about \"meaningful words\" in this topic always give the candidate words as options, so the answer never depends on which dictionary you trust."
+          },
+          {
+            "type": "text",
+            "title": "Five numbers, one change",
+            "body": "Bank papers give five 3-digit numbers and change each one: arrange its digits in ascending or descending order, interchange two digits, add 1 to the first digit or to every odd digit. Write a two-column table, old number and new number, for all five. Compare the new column; when the question asks \"which of the given numbers\", answer with the old number. Each question starts again from the given numbers."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Adding 1 to the first digit of every number cannot change which number is highest; moving digits between places can. Odd or even depends only on the new last digit."
+          }
+        ]
+      },
+      "conceptIds": [
+        "wad-alphabet",
+        "wad-dictionary",
+        "wad-pairs",
+        "wad-rearrange",
+        "wad-formation",
+        "wad-digits"
+      ]
+    },
+    {
+      "id": "word-alphabet-digits-level-1",
+      "topicId": "word-alphabet-digits",
+      "order": 1,
+      "title": "Alphabet and Arrangement Rules",
+      "description": "Positions, EJOTY, dictionary order, the letter-pair convention, word formation and the digit table.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "word-alphabet-digits-level-0"
+      ],
+      "formulaIds": [
+        "wad-f-positions",
+        "wad-f-relative",
+        "wad-f-dictionary",
+        "wad-f-pairs",
+        "wad-f-sorted",
+        "wad-f-formation",
+        "wad-f-digits",
+        "wad-f-digit-ops",
+        "wad-sc-ejoty",
+        "wad-sc-pairs"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25,
+      "conceptIds": [
+        "wad-alphabet",
+        "wad-dictionary",
+        "wad-pairs",
+        "wad-rearrange",
+        "wad-formation",
+        "wad-digits"
+      ]
+    },
+    {
+      "id": "word-alphabet-digits-level-2",
+      "topicId": "word-alphabet-digits",
+      "order": 2,
+      "title": "One Step at a Time",
+      "description": "Positions, dictionary order, a short pair count, a rearranged word, word formation and five numbers.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "word-alphabet-digits-level-1"
+      ],
+      "questionIds": [
+        "word-alphabet-digits-q-001",
+        "word-alphabet-digits-q-002",
+        "word-alphabet-digits-q-003",
+        "word-alphabet-digits-q-004",
+        "word-alphabet-digits-q-005",
+        "word-alphabet-digits-q-006",
+        "word-alphabet-digits-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35,
+      "conceptIds": [
+        "wad-alphabet",
+        "wad-dictionary",
+        "wad-pairs",
+        "wad-rearrange",
+        "wad-formation",
+        "wad-digits"
+      ]
+    },
+    {
+      "id": "word-alphabet-digits-level-3",
+      "topicId": "word-alphabet-digits",
+      "order": 3,
+      "title": "A Bank Digit Set",
+      "description": "Five 3-digit numbers with five questions, an exact rearrangement and a longer pair count.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "word-alphabet-digits-level-2"
+      ],
+      "questionIds": [
+        "word-alphabet-digits-q-008",
+        "word-alphabet-digits-q-009",
+        "word-alphabet-digits-q-010",
+        "word-alphabet-digits-q-011",
+        "word-alphabet-digits-q-012",
+        "word-alphabet-digits-q-013",
+        "word-alphabet-digits-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40,
+      "conceptIds": [
+        "wad-alphabet",
+        "wad-dictionary",
+        "wad-pairs",
+        "wad-rearrange",
+        "wad-formation",
+        "wad-digits"
+      ]
+    },
+    {
+      "id": "word-alphabet-digits-level-4",
+      "topicId": "word-alphabet-digits",
+      "order": 4,
+      "title": "Words Changed and Reordered",
+      "description": "A five-word set with two-step changes, a pair count with repeated letters, picked letters and a half-reversed alphabet.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 16,
+      "prerequisiteLevelIds": [
+        "word-alphabet-digits-level-3"
+      ],
+      "questionIds": [
+        "word-alphabet-digits-q-015",
+        "word-alphabet-digits-q-016",
+        "word-alphabet-digits-q-017",
+        "word-alphabet-digits-q-018",
+        "word-alphabet-digits-q-019",
+        "word-alphabet-digits-q-020",
+        "word-alphabet-digits-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45,
+      "conceptIds": [
+        "wad-alphabet",
+        "wad-dictionary",
+        "wad-pairs",
+        "wad-rearrange",
+        "wad-formation",
+        "wad-digits"
+      ]
+    },
+    {
+      "id": "word-alphabet-digits-level-5",
+      "topicId": "word-alphabet-digits",
+      "order": 5,
+      "title": "Mixed Alphabet and Arrangement",
+      "description": "All the question types, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "questionQuery": {
+        "topicId": "word-alphabet-digits",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "prerequisiteLevelIds": [
+        "word-alphabet-digits-level-4"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50,
+      "conceptIds": [
+        "wad-alphabet",
+        "wad-dictionary",
+        "wad-pairs",
+        "wad-rearrange",
+        "wad-formation",
+        "wad-digits"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-001",
+      "conceptId": "wad-alphabet",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Which letter is 8th to the right of the 11th letter from the left end of the English alphabet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S"
+        },
+        {
+          "id": "b",
+          "text": "R"
+        },
+        {
+          "id": "c",
+          "text": "T"
+        },
+        {
+          "id": "d",
+          "text": "C"
+        }
+      ],
+      "explanation": "The 11th letter is K. Eight places to the right (towards Z): 11 + 8 = 19, which is S. R comes from counting K itself as the first of the eight places; T from moving nine places; C from moving left instead of right (11 − 8 = 3).",
+      "solutionSteps": [
+        "11th from the left: K (J = 10, so K = 11).",
+        "To the right means add: 11 + 8 = 19.",
+        "Position 19 is S (T = 20, one before it)."
+      ],
+      "formulaIds": [
+        "wad-f-positions",
+        "wad-f-relative"
+      ],
+      "method": "Turn the letter into a number, add for \"right\", subtract for \"left\", and turn it back.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which letter is 11th? J is 10th (EJOTY)."
+        },
+        {
+          "level": 2,
+          "text": "Moving right adds to the position: 11 + 8."
+        }
+      ],
+      "commonMistakes": [
+        "R: counting K as the first of the eight steps.",
+        "C: moving to the left (towards A) instead of the right. T: one place too far."
+      ],
+      "estimatedSeconds": 30,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-002",
+      "conceptId": "wad-alphabet",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Which letter is 6th to the left of the 9th letter from the right end of the English alphabet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "X"
+        },
+        {
+          "id": "b",
+          "text": "M"
+        },
+        {
+          "id": "c",
+          "text": "L"
+        },
+        {
+          "id": "d",
+          "text": "C"
+        }
+      ],
+      "explanation": "The 9th letter from the right is at position 27 − 9 = 18, which is R. Six places to the left (towards A): 18 − 6 = 12, which is L. X comes from moving right (18 + 6 = 24); M from moving only five places (counting R itself as one of the six); C from taking the 9th letter from the left (I) and moving six to the left.",
+      "solutionSteps": [
+        "9th from the right = (27 − 9)th = 18th from the left = R.",
+        "To the left means subtract: 18 − 6 = 12.",
+        "Position 12 is L."
+      ],
+      "formulaIds": [
+        "wad-f-relative",
+        "wad-sc-ejoty"
+      ],
+      "method": "Change \"from the right\" into a position from the left with 27 − k, then move.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The k-th letter from the right is the (27 − k)-th from the left."
+        },
+        {
+          "level": 2,
+          "text": "Left is towards A: subtract 6."
+        }
+      ],
+      "commonMistakes": [
+        "C: counting 9 from the left end instead of the right.",
+        "X: moving towards Z instead of towards A. M: counting R itself as one of the six places."
+      ],
+      "estimatedSeconds": 35,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-003",
+      "conceptId": "wad-dictionary",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "The words GARDEN, GARMENT, GARLIC, GARBAGE and GARAGE are arranged in the order in which they appear in an English dictionary, from left to right. Which word will be second from the left?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GARLIC"
+        },
+        {
+          "id": "b",
+          "text": "GARBAGE"
+        },
+        {
+          "id": "c",
+          "text": "GARAGE"
+        },
+        {
+          "id": "d",
+          "text": "GARDEN"
+        }
+      ],
+      "explanation": "All five words begin GAR, so the 4th letter decides: A (GARAGE), B (GARBAGE), D (GARDEN), L (GARLIC), M (GARMENT). The order is GARAGE, GARBAGE, GARDEN, GARLIC, GARMENT, and second from the left is GARBAGE. GARLIC is second from the right, GARAGE first and GARDEN third.",
+      "solutionSteps": [
+        "Shared start: G A R. Compare the 4th letters: D, M, L, B, A.",
+        "In alphabetical order: A, B, D, L, M.",
+        "Order: GARAGE, GARBAGE, GARDEN, GARLIC, GARMENT; second from the left: GARBAGE."
+      ],
+      "formulaIds": [
+        "wad-f-dictionary"
+      ],
+      "method": "Skip the shared letters and order by the first letter that differs.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "All five begin with GAR. Look at the 4th letter."
+        },
+        {
+          "level": 2,
+          "text": "Order the 4th letters A, B, D, L, M."
+        }
+      ],
+      "commonMistakes": [
+        "GARLIC: counting from the right end.",
+        "GARAGE: taking the first word instead of the second."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-004",
+      "conceptId": "wad-pairs",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "How many pairs of letters are there in the word HISTORY which have as many letters between them in the word as in the English alphabet? (Count both directions, forward and backward.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "explanation": "HI are neighbours in the word and in the alphabet (forward). ST are neighbours too (forward). T and R have one letter between them in the word (O) and one in the alphabet (S), but R comes before T, so it is a backward pair. That is 3 pairs. Counting only forward pairs gives 2; only the pair with a letter between gives 1; 5 is the number of letters in the pairs, not the number of pairs.",
+      "solutionSteps": [
+        "Positions: H 8, I 9, S 19, T 20, O 15, R 18, Y 25.",
+        "Neighbours: H–I (8, 9) and S–T (19, 20) count.",
+        "One between: T (20) and R (18) differ by 2 = gap in the word (T, O, R). Backward, still counted.",
+        "Total: 3."
+      ],
+      "formulaIds": [
+        "wad-f-pairs"
+      ],
+      "method": "Write the positions under the letters, then check each letter against the letters to its right.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the alphabet position of every letter."
+        },
+        {
+          "level": 2,
+          "text": "T…R: one letter between in the word; how many between R and T in the alphabet?"
+        }
+      ],
+      "commonMistakes": [
+        "2: leaving out the backward pair TR.",
+        "5: counting letters that are in some pair instead of pairs."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-005",
+      "conceptId": "wad-rearrange",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "If the letters of the word PLANET are arranged in alphabetical order from left to right, which letter will be third from the right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L"
+        },
+        {
+          "id": "b",
+          "text": "N"
+        },
+        {
+          "id": "c",
+          "text": "P"
+        },
+        {
+          "id": "d",
+          "text": "A"
+        }
+      ],
+      "explanation": "PLANET in alphabetical order is A E L N P T. Counting from the right: T, P, N, so the third from the right is N. L is third from the left, P is second from the right, and A is the third letter of PLANET before rearranging.",
+      "solutionSteps": [
+        "Letters: P, L, A, N, E, T.",
+        "Alphabetical: A E L N P T.",
+        "From the right: T (1st), P (2nd), N (3rd)."
+      ],
+      "formulaIds": [
+        "wad-f-sorted"
+      ],
+      "method": "Rewrite first, then count from the end asked.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write P, L, A, N, E, T in alphabetical order."
+        },
+        {
+          "level": 2,
+          "text": "Count three from the right end of the new arrangement."
+        }
+      ],
+      "commonMistakes": [
+        "L: counting from the left.",
+        "A: counting in PLANET itself instead of the rearranged letters."
+      ],
+      "estimatedSeconds": 35,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-006",
+      "conceptId": "wad-formation",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Which of the following words cannot be formed using the letters of the word EDUCATION? (Each letter may be used only as many times as it appears in EDUCATION.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "NATION"
+        },
+        {
+          "id": "b",
+          "text": "AUCTION"
+        },
+        {
+          "id": "c",
+          "text": "COUNTED"
+        },
+        {
+          "id": "d",
+          "text": "DONATE"
+        }
+      ],
+      "explanation": "EDUCATION has the nine letters E, D, U, C, A, T, I, O, N, each once. NATION needs two Ns, so it cannot be formed. AUCTION (A, U, C, T, I, O, N), COUNTED (C, O, U, N, T, E, D) and DONATE (D, O, N, A, T, E) each use letters EDUCATION has, none of them twice.",
+      "solutionSteps": [
+        "EDUCATION: E D U C A T I O N, every letter once.",
+        "NATION: N, A, T, I, O, N, two Ns. EDUCATION has one N.",
+        "The other three use each letter at most once."
+      ],
+      "formulaIds": [
+        "wad-f-formation"
+      ],
+      "method": "Count the letters of the given word, then look for a letter an option needs twice.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Every letter of EDUCATION appears exactly once."
+        },
+        {
+          "level": 2,
+          "text": "Which option uses some letter twice?"
+        }
+      ],
+      "commonMistakes": [
+        "Checking only whether each letter appears, and missing the second N in NATION."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-007",
+      "conceptId": "wad-digits",
+      "levelId": "word-alphabet-digits-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Five numbers are given: 326, 817, 675, 416 and 168. If the digits of each number are arranged in descending order within the number, which of the given numbers will become the smallest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "168"
+        },
+        {
+          "id": "b",
+          "text": "416"
+        },
+        {
+          "id": "c",
+          "text": "817"
+        },
+        {
+          "id": "d",
+          "text": "326"
+        }
+      ],
+      "explanation": "In descending order the numbers become 326 → 632, 817 → 871, 675 → 765, 416 → 641, 168 → 861. The smallest new number is 632, which came from 326. 168 is the smallest before the change, 416 would be the smallest with the digits in ascending order (146), and 817 becomes the largest (871).",
+      "solutionSteps": [
+        "326 → 632, 817 → 871, 675 → 765, 416 → 641, 168 → 861.",
+        "Smallest new number: 632.",
+        "It came from 326."
+      ],
+      "formulaIds": [
+        "wad-f-digits"
+      ],
+      "method": "Change every number first, then compare the new numbers.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Descending: the largest digit first. 326 becomes 632."
+        },
+        {
+          "level": 2,
+          "text": "Compare the five new numbers; which is the smallest?"
+        }
+      ],
+      "commonMistakes": [
+        "168: comparing the numbers before the change.",
+        "416: arranging the digits in ascending order instead. 817: picking the largest instead of the smallest."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-008",
+      "conceptId": "wad-digits",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "context": "Read the five three-digit numbers below and answer the questions that follow. Each question is separate: start from the given numbers every time.\n236   648   592   913   736",
+      "question": "If the digits in each number are arranged in ascending order within the number, which of the given numbers will become the largest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "913"
+        },
+        {
+          "id": "b",
+          "text": "592"
+        },
+        {
+          "id": "c",
+          "text": "648"
+        },
+        {
+          "id": "d",
+          "text": "736"
+        }
+      ],
+      "explanation": "Ascending order within each number: 236 → 236, 648 → 468, 592 → 259, 913 → 139, 736 → 367. The largest new number is 468, from 648. 913 is the largest before the change (it becomes the smallest, 139); 592 would be the largest with the digits in descending order (952); 736 becomes the second largest (367).",
+      "solutionSteps": [
+        "236 → 236, 648 → 468, 592 → 259, 913 → 139, 736 → 367.",
+        "Largest new number: 468.",
+        "It came from 648."
+      ],
+      "formulaIds": [
+        "wad-f-digits",
+        "wad-f-digit-ops"
+      ],
+      "method": "Old → new for all five, compare the new column, answer with the old number.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Ascending: smallest digit first. 913 becomes 139."
+        },
+        {
+          "level": 2,
+          "text": "Which new number has the largest first digit?"
+        }
+      ],
+      "commonMistakes": [
+        "913: comparing the numbers before the change.",
+        "592: arranging the digits in descending order."
+      ],
+      "estimatedSeconds": 50,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-009",
+      "conceptId": "wad-digits",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "context": "Read the five three-digit numbers below and answer the questions that follow. Each question is separate: start from the given numbers every time.\n236   648   592   913   736",
+      "question": "What is the difference between the second digit of the highest number and the second digit of the lowest number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "explanation": "The highest number is 913 and the lowest is 236. Their second digits are 1 and 3, and 3 − 1 = 2. 7 is the difference of the first digits (9 − 2), 3 the difference of the third digits (6 − 3), and 4 the sum of the second digits.",
+      "solutionSteps": [
+        "Highest: 913. Lowest: 236.",
+        "Second digits: 1 and 3.",
+        "Difference: 3 − 1 = 2."
+      ],
+      "formulaIds": [
+        "wad-f-digits"
+      ],
+      "method": "Find the highest and lowest first, then read the digit asked for.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which number is highest, and which lowest?"
+        },
+        {
+          "level": 2,
+          "text": "The second digit is the middle one."
+        }
+      ],
+      "commonMistakes": [
+        "7: using the first digits.",
+        "3: using the last digits. 4: adding instead of subtracting."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-010",
+      "conceptId": "wad-digits",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "context": "Read the five three-digit numbers below and answer the questions that follow. Each question is separate: start from the given numbers every time.\n236   648   592   913   736",
+      "question": "If 1 is subtracted from each even digit of every number, which of the given numbers will become the third highest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "648"
+        },
+        {
+          "id": "b",
+          "text": "592"
+        },
+        {
+          "id": "c",
+          "text": "736"
+        },
+        {
+          "id": "d",
+          "text": "913"
+        }
+      ],
+      "explanation": "Taking 1 from every even digit (2, 4, 6, 8) and leaving odd digits alone: 236 → 135, 648 → 537, 592 → 591, 913 → 913, 736 → 735. From highest: 913, 735, 591, 537, 135. The third highest is 591, from 592. Before the change the third highest was 648; 736 becomes the second highest and 913 stays the highest.",
+      "solutionSteps": [
+        "236 → 135, 648 → 537, 592 → 591, 913 → 913, 736 → 735.",
+        "Highest to lowest: 913 > 735 > 591 > 537 > 135.",
+        "Third highest: 591, which was 592."
+      ],
+      "formulaIds": [
+        "wad-f-digits",
+        "wad-f-digit-ops"
+      ],
+      "method": "Change each digit by the rule, rank the new numbers, then name the original.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Only 2, 4, 6 and 8 change; 648 has three even digits."
+        },
+        {
+          "level": 2,
+          "text": "Rank the new numbers before you count three from the top."
+        }
+      ],
+      "commonMistakes": [
+        "648: ranking the numbers before the change.",
+        "Changing the odd digits instead of the even ones."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-011",
+      "conceptId": "wad-digits",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "context": "Read the five three-digit numbers below and answer the questions that follow. Each question is separate: start from the given numbers every time.\n236   648   592   913   736",
+      "question": "If the first and the third digits of each number are interchanged, how many of the new numbers will be odd?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "explanation": "Interchanging the first and third digits: 236 → 632, 648 → 846, 592 → 295, 913 → 319, 736 → 637. A number is odd when its last digit is odd: 295, 319 and 637, so 3. Before the change only 913 is odd (1); 2 counts the even new numbers; 4 counts the new numbers that have any odd digit.",
+      "solutionSteps": [
+        "236 → 632, 648 → 846, 592 → 295, 913 → 319, 736 → 637.",
+        "Last digits: 2, 6, 5, 9, 7.",
+        "Odd: 295, 319, 637 → 3."
+      ],
+      "formulaIds": [
+        "wad-f-digits",
+        "wad-f-digit-ops"
+      ],
+      "method": "After interchanging, only the new last digit (the old first digit) decides odd or even.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The new last digit is the old first digit."
+        },
+        {
+          "level": 2,
+          "text": "First digits 2, 6, 5, 9, 7: how many are odd?"
+        }
+      ],
+      "commonMistakes": [
+        "1: counting the numbers before the change.",
+        "2: counting the even numbers."
+      ],
+      "estimatedSeconds": 50,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-012",
+      "conceptId": "wad-digits",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "context": "Read the five three-digit numbers below and answer the questions that follow. Each question is separate: start from the given numbers every time.\n236   648   592   913   736",
+      "question": "If the digits in each number are arranged in descending order within the number, and the new numbers are then arranged in ascending order from left to right, which of the given numbers will be second from the right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "736"
+        },
+        {
+          "id": "b",
+          "text": "592"
+        },
+        {
+          "id": "c",
+          "text": "913"
+        },
+        {
+          "id": "d",
+          "text": "648"
+        }
+      ],
+      "explanation": "Descending order within each number: 236 → 632, 648 → 864, 592 → 952, 913 → 931, 736 → 763. In ascending order from left to right: 632, 763, 864, 931, 952. Second from the right is 931, which came from 913. 736 is second from the left, 592 is at the right end and 648 is in the middle.",
+      "solutionSteps": [
+        "236 → 632, 648 → 864, 592 → 952, 913 → 931, 736 → 763.",
+        "Ascending, left to right: 632, 763, 864, 931, 952.",
+        "Second from the right: 931, from 913."
+      ],
+      "formulaIds": [
+        "wad-f-digits"
+      ],
+      "method": "Two changes, one at a time: first inside each number, then the order of the numbers.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Rearrange the digits inside each number first: 913 becomes 931."
+        },
+        {
+          "level": 2,
+          "text": "In ascending order the largest is at the right end."
+        }
+      ],
+      "commonMistakes": [
+        "736: counting from the left.",
+        "592: taking the right end itself."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-013",
+      "conceptId": "wad-formation",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "question": "Which of the following meaningful words uses every letter of the word LISTEN exactly once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SILENT"
+        },
+        {
+          "id": "b",
+          "text": "LISTED"
+        },
+        {
+          "id": "c",
+          "text": "STOLEN"
+        },
+        {
+          "id": "d",
+          "text": "TINGLE"
+        }
+      ],
+      "explanation": "LISTEN has L, I, S, T, E, N. SILENT has exactly these six letters, so it is formed by rearranging LISTEN. LISTED needs D (LISTEN has N instead), STOLEN needs O (instead of I), and TINGLE needs G (instead of S).",
+      "solutionSteps": [
+        "Letters of LISTEN: E, I, L, N, S, T.",
+        "SILENT: E, I, L, N, S, T. Same letters.",
+        "LISTED has D, STOLEN has O, TINGLE has G: none of these is in LISTEN."
+      ],
+      "formulaIds": [
+        "wad-f-formation"
+      ],
+      "method": "An exact rearrangement has the same letters with the same counts: sort both and compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the letters of LISTEN in alphabetical order: E I L N S T."
+        },
+        {
+          "level": 2,
+          "text": "Do the same for each option."
+        }
+      ],
+      "commonMistakes": [
+        "Choosing a word that shares five of the six letters."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-014",
+      "conceptId": "wad-pairs",
+      "levelId": "word-alphabet-digits-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "question": "How many pairs of letters are there in the word STUDENT which have as many letters between them in the word as in the English alphabet? (Count both directions, forward and backward.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "explanation": "Positions: S 19, T 20, U 21, D 4, E 5, N 14, T 20. The pairs are ST, TU and DE (neighbours, forward), SU (one letter between, forward) and SN (four letters between: T, U, D, E in the word and O, P, Q, R in the alphabet; backward). That makes 5. Forward pairs alone give 4; neighbouring pairs alone give 3; 6 is the number of letters in the pairs.",
+      "solutionSteps": [
+        "Positions: S 19, T 20, U 21, D 4, E 5, N 14, T 20.",
+        "Neighbours: S–T, T–U, D–E.",
+        "One between: S–U (19, 21).",
+        "Four between: S–N (19, 14), backward.",
+        "Total: 5."
+      ],
+      "formulaIds": [
+        "wad-f-pairs",
+        "wad-sc-pairs"
+      ],
+      "method": "From each letter, walk right: at d places away, check the letters d ahead and d back in the alphabet.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Neighbours count: are S and T next to each other in the alphabet?"
+        },
+        {
+          "level": 2,
+          "text": "From S, check 5 places ahead in the word: N. How far is N from S in the alphabet?"
+        }
+      ],
+      "commonMistakes": [
+        "4: leaving out the backward pair S–N.",
+        "3: counting only the neighbouring pairs. 6: counting the letters in pairs, not the pairs."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-015",
+      "conceptId": "wad-rearrange",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "context": "Read the five words below and answer the questions that follow. Each question is separate: start from the given words every time.\nMILK   BEST   PONY   CALM   DIRT",
+      "question": "If the letters in each word are arranged in alphabetical order within the word, how many words will remain unchanged?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "explanation": "MILK → IKLM, BEST → BEST, PONY → NOPY, CALM → ACLM, DIRT → DIRT. BEST (B, E, S, T) and DIRT (D, I, R, T) are already in alphabetical order, so 2 words stay the same. 3 would count CALM, whose last three letters are in order but whose first two are not; 1 misses one of the two; 4 counts the words that change.",
+      "solutionSteps": [
+        "MILK → IKLM, BEST → BEST, PONY → NOPY, CALM → ACLM, DIRT → DIRT.",
+        "Unchanged: BEST and DIRT.",
+        "Answer: 2."
+      ],
+      "formulaIds": [
+        "wad-f-sorted"
+      ],
+      "method": "Sort each word's letters and compare with the word.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A word is unchanged when its letters are already in alphabetical order."
+        },
+        {
+          "level": 2,
+          "text": "Check each pair of neighbouring letters: B < E < S < T?"
+        }
+      ],
+      "commonMistakes": [
+        "3: counting CALM, where C comes after A.",
+        "4: counting the words that change."
+      ],
+      "estimatedSeconds": 50,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-016",
+      "conceptId": "wad-rearrange",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "context": "Read the five words below and answer the questions that follow. Each question is separate: start from the given words every time.\nMILK   BEST   PONY   CALM   DIRT",
+      "question": "If the letters in each word are arranged in alphabetical order within the word, and the new words are then arranged in dictionary order from left to right, which of the given words will be at the left end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "BEST"
+        },
+        {
+          "id": "b",
+          "text": "MILK"
+        },
+        {
+          "id": "c",
+          "text": "PONY"
+        },
+        {
+          "id": "d",
+          "text": "CALM"
+        }
+      ],
+      "explanation": "The new words are IKLM (from MILK), BEST, NOPY (from PONY), ACLM (from CALM) and DIRT. In dictionary order: ACLM, BEST, DIRT, IKLM, NOPY. The left end is ACLM, from CALM. BEST is first before the letters are rearranged; MILK and PONY give the last two new words.",
+      "solutionSteps": [
+        "MILK → IKLM, BEST → BEST, PONY → NOPY, CALM → ACLM, DIRT → DIRT.",
+        "Dictionary order: ACLM, BEST, DIRT, IKLM, NOPY.",
+        "Left end: ACLM, from CALM."
+      ],
+      "formulaIds": [
+        "wad-f-sorted",
+        "wad-f-dictionary"
+      ],
+      "method": "Rearrange inside each word first, order the new words, then go back to the given word.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Rearranging CALM brings A to the front."
+        },
+        {
+          "level": 2,
+          "text": "Which new word begins with the earliest letter?"
+        }
+      ],
+      "commonMistakes": [
+        "BEST: ordering the words before rearranging their letters.",
+        "Answering with the new word ACLM, which is not one of the given words."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-017",
+      "conceptId": "wad-rearrange",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "context": "Read the five words below and answer the questions that follow. Each question is separate: start from the given words every time.\nMILK   BEST   PONY   CALM   DIRT",
+      "question": "If each letter in every word is replaced by the next letter of the English alphabet, how many of the new words will contain at least one vowel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "explanation": "Next letters: MILK → NJML, BEST → CFTU, PONY → QPOZ, CALM → DBMN, DIRT → EJSU. CFTU (U), QPOZ (O) and EJSU (E and U) contain a vowel: 3. All five given words have a vowel (5), but a vowel moves to the next letter, which is not a vowel (I → J, E → F, O → P, A → B). 2 counts the new words without a vowel, and 4 wrongly counts NJML or DBMN.",
+      "solutionSteps": [
+        "MILK → NJML, BEST → CFTU, PONY → QPOZ, CALM → DBMN, DIRT → EJSU.",
+        "Vowels in the new words: CFTU has U, QPOZ has O, EJSU has E and U.",
+        "Answer: 3."
+      ],
+      "formulaIds": [
+        "wad-f-relative",
+        "wad-f-sorted"
+      ],
+      "method": "New vowels come from the letters just before a vowel: D → E, N → O, T → U, H → I.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which letters become vowels? The ones just before A, E, I, O, U: Z, D, H, N, T."
+        },
+        {
+          "level": 2,
+          "text": "Look for D, H, N or T in each word."
+        }
+      ],
+      "commonMistakes": [
+        "5: counting the vowels of the given words.",
+        "2: counting the new words without a vowel."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-018",
+      "conceptId": "wad-rearrange",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "context": "Read the five words below and answer the questions that follow. Each question is separate: start from the given words every time.\nMILK   BEST   PONY   CALM   DIRT",
+      "question": "If the first and the last letters of each word are interchanged, and the new words are then arranged in dictionary order from left to right, which of the given words will be fourth from the left?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MILK"
+        },
+        {
+          "id": "b",
+          "text": "DIRT"
+        },
+        {
+          "id": "c",
+          "text": "BEST"
+        },
+        {
+          "id": "d",
+          "text": "PONY"
+        }
+      ],
+      "explanation": "Interchanging first and last letters: MILK → KILM, BEST → TESB, PONY → YONP, CALM → MALC, DIRT → TIRD. Dictionary order: KILM, MALC, TESB, TIRD, YONP (TESB before TIRD because E comes before I). Fourth from the left is TIRD, from DIRT. MILK is fourth when the given words themselves are put in dictionary order; BEST gives the third new word and PONY the last.",
+      "solutionSteps": [
+        "MILK → KILM, BEST → TESB, PONY → YONP, CALM → MALC, DIRT → TIRD.",
+        "Order: KILM, MALC, TESB, TIRD, YONP (TESB and TIRD differ at the 2nd letter: E before I).",
+        "Fourth from the left: TIRD, from DIRT."
+      ],
+      "formulaIds": [
+        "wad-f-dictionary"
+      ],
+      "method": "Change each word, order the new words, then go back to the given word.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two new words begin with T. Compare their second letters."
+        },
+        {
+          "level": 2,
+          "text": "Count four from the left of the new order."
+        }
+      ],
+      "commonMistakes": [
+        "MILK: ordering the given words without changing them.",
+        "BEST: putting TIRD before TESB."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-019",
+      "conceptId": "wad-pairs",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "question": "How many pairs of letters are there in the word THINKING which have as many letters between them in the word as in the English alphabet? (Count both directions, forward and backward.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "explanation": "Positions: T 20, H 8, I 9, N 14, K 11, I 9, N 14, G 7. The pairs are HI (neighbours, forward), HK (two between: I, N in the word; I, J in the alphabet; forward), IK (one between, forward), IG (the second I and G, one between: N in the word and H in the alphabet; backward) and TN (five between: H, I, N, K, I in the word; O, P, Q, R, S in the alphabet; backward). That makes 5. Forward pairs alone give 3; leaving out the neighbouring pair HI gives 4; 7 is the number of letters in the pairs.",
+      "solutionSteps": [
+        "Positions: T 20, H 8, I 9, N 14, K 11, I 9, N 14, G 7.",
+        "Forward: H–I (neighbours), H–K (2 between), I–K (1 between).",
+        "Backward: I–G at places 6 and 8 (1 between), T–N at places 1 and 7 (5 between).",
+        "Total: 5."
+      ],
+      "formulaIds": [
+        "wad-f-pairs",
+        "wad-sc-pairs"
+      ],
+      "method": "Scan from each letter in turn; a repeated letter is a new starting point with its own pairs.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write each position under its letter; the two Is and two Ns are different places."
+        },
+        {
+          "level": 2,
+          "text": "From T, step 6 places to the right: N. How far is N from T in the alphabet?"
+        }
+      ],
+      "commonMistakes": [
+        "3: counting only forward pairs.",
+        "4: forgetting the neighbouring pair H–I. 7: counting letters, not pairs."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-020",
+      "conceptId": "wad-formation",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "question": "The 3rd, 5th, 7th and 9th letters of the word IMPORTANT are taken. Which of the following meaningful words uses each of these four letters exactly once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TRIP"
+        },
+        {
+          "id": "b",
+          "text": "PORT"
+        },
+        {
+          "id": "c",
+          "text": "RANT"
+        },
+        {
+          "id": "d",
+          "text": "TRAP"
+        }
+      ],
+      "explanation": "IMPORTANT: I(1) M(2) P(3) O(4) R(5) T(6) A(7) N(8) T(9). The 3rd, 5th, 7th and 9th letters are P, R, A, T, and TRAP uses exactly these. TRIP has I (the 1st letter) in place of A, PORT has O (the 4th) in place of A, and RANT has N (the 8th) in place of P.",
+      "solutionSteps": [
+        "Number the letters: I 1, M 2, P 3, O 4, R 5, T 6, A 7, N 8, T 9.",
+        "Letters taken: P, R, A, T.",
+        "TRAP = T, R, A, P: the same four letters."
+      ],
+      "formulaIds": [
+        "wad-f-formation",
+        "wad-f-sorted"
+      ],
+      "method": "Number every letter of the word, pick out the places asked, then compare letter sets.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the place number under each letter of IMPORTANT."
+        },
+        {
+          "level": 2,
+          "text": "The four letters are P, R, A and T: which option uses exactly these?"
+        }
+      ],
+      "commonMistakes": [
+        "TRIP, PORT, RANT: each takes one letter from a neighbouring place."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "word-alphabet-digits",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "word-alphabet-digits-q-021",
+      "conceptId": "wad-alphabet",
+      "levelId": "word-alphabet-digits-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "question": "If the first thirteen letters of the English alphabet are written in reverse order and the other thirteen are left as they are, which letter will be 4th to the left of the 16th letter from the left?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B"
+        },
+        {
+          "id": "b",
+          "text": "L"
+        },
+        {
+          "id": "c",
+          "text": "C"
+        },
+        {
+          "id": "d",
+          "text": "A"
+        }
+      ],
+      "explanation": "The new order is M L K J I H G F E D C B A N O P Q R S T U V W X Y Z. The 16th letter is P (the second half is unchanged: N 14, O 15, P 16). Four places to the left is place 12, which now holds B (place k in the reversed half holds the letter at 14 − k: 14 − 12 = 2, B). L is the 12th letter of the normal alphabet; C is at place 11 (five places to the left); A is at place 13 (three places).",
+      "solutionSteps": [
+        "New order: M L K J I H G F E D C B A | N O P ... Z.",
+        "16th from the left: P (unchanged half).",
+        "4th to the left of place 16: place 12.",
+        "Place 12 holds the letter 14 − 12 = 2: B."
+      ],
+      "formulaIds": [
+        "wad-f-relative",
+        "wad-f-positions"
+      ],
+      "method": "Work with places in the new order, not with the letters' usual positions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write out the first half reversed: M L K J I H G F E D C B A."
+        },
+        {
+          "level": 2,
+          "text": "Place 12 in the new order: count from M."
+        }
+      ],
+      "commonMistakes": [
+        "L: using the normal alphabet for the 12th place.",
+        "C or A: moving five or three places instead of four."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "a"
+      ]
+    }
+  ]
+}
