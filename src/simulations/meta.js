@@ -889,6 +889,14 @@ export const SIMULATION_META = [
     title: 'Tick the conditions, see the decision',
     summary: 'A Probationary Officer notice with five conditions and two exceptions. Mark each condition met, not met or not given for a candidate, and each exception too, and see which of the five courses of action follows, and why.',
     taskIds: ['refer-gm', 'two-failures', 'missing-decided']
+  },
+  // timeSequence.js
+  {
+    id: 'time-sequence-explorer',
+    topicId: 'time-sequence',
+    title: 'Time line explorer',
+    summary: 'Put the clues on a line. Slide how long ago the last bus left and watch the enquiry clerk move between departures; turn "the day before yesterday was …" into a strip of days; and narrow two people\'s memories to the one date both allow.',
+    taskIds: ['clerk-1006', 'tomorrow-sunday', 'only-16th']
   }
 ];
 

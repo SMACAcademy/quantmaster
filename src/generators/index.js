@@ -93,6 +93,7 @@ import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.
 import { binomialTheoremTemplates } from './templates/binomialTheorem.js';
 import { expectationBayesTemplates } from './templates/expectationBayes.js';
 import { matricesTemplates } from './templates/matrices.js';
+import { timeSequenceTemplates } from './templates/timeSequence.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -198,6 +199,8 @@ const TEMPLATES = [
   ...quartilesPercentilesTemplates,
   // The binomial theorem: terms, coefficients, sums, counts and remainders.
   ...binomialTheoremTemplates,
+  // Time sequence and scheduling: late arrivals, buses every k minutes, day offsets, memories, watches.
+  ...timeSequenceTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.

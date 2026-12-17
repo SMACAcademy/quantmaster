@@ -1,0 +1,1880 @@
+{
+  "topicId": "time-sequence",
+  "concepts": [
+    {
+      "id": "ts-late-early",
+      "name": "Late, early and how long",
+      "description": "Fix the scheduled time first: minutes late are taken off the arrival, minutes early are added. Measure every other person from that fixed time, and count durations across the hour and midnight in pieces.",
+      "topicId": "time-sequence",
+      "sortOrder": 1
+    },
+    {
+      "id": "ts-intervals",
+      "name": "Buses and trains every k minutes",
+      "description": "Departures are k minutes apart. Step back one interval from the next departure to find the last one, then forward by the minutes since it left.",
+      "topicId": "time-sequence",
+      "sortOrder": 2
+    },
+    {
+      "id": "ts-days",
+      "name": "Day-of-week offsets",
+      "description": "Number the days from today: the day before yesterday is −2, yesterday −1, tomorrow +1, the day after tomorrow +2. Subtract the two numbers and count that many days from the known one.",
+      "topicId": "time-sequence",
+      "sortOrder": 3
+    },
+    {
+      "id": "ts-memory",
+      "name": "Overlapping memories of a date or day",
+      "description": "Each person's memory is a range of dates. \"After the 13th\" leaves the 13th out, \"not before the 13th\" keeps it. The answer is the one date every range allows.",
+      "topicId": "time-sequence",
+      "sortOrder": 4
+    },
+    {
+      "id": "ts-watches",
+      "name": "Fast and slow watches, and what people believe",
+      "description": "A watch that is k minutes fast shows the true time plus k. When someone believes something else about their watch, first find what it shows when they think it is time, then turn that reading into the true time.",
+      "topicId": "time-sequence",
+      "sortOrder": 5
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-late-f",
+      "conceptId": "ts-late-early",
+      "title": "Late and early",
+      "difficulty": "easy",
+      "prompt": "Someone reached at time A, k minutes late. When was the event due?",
+      "formula": "Due time = arrival − minutes late\nDue time = arrival + minutes early\nThen measure everyone else from the due time.",
+      "explanation": "Late means the arrival came after the due time, so the due time is earlier: take the minutes off. Early is the other way round.",
+      "example": "Reached at 11:20 a.m., 15 minutes late: the meeting was at 11:05 a.m. Someone 10 minutes early reached at 10:55 a.m.",
+      "commonMistake": "Adding the minutes late to the arrival time.",
+      "applicationPrompt": "Priya reached at 11:05 a.m., 15 minutes early. When was she due?"
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-gap-f",
+      "conceptId": "ts-late-early",
+      "title": "Time between two clock times",
+      "difficulty": "easy",
+      "prompt": "How do you find the time from 11:40 p.m. to 6:15 a.m.?",
+      "formula": "Count to the next full hour, then whole hours, then the minutes left:\n11:40 p.m. → midnight = 20 min\nmidnight → 6:00 a.m. = 6 h\n6:00 → 6:15 = 15 min\nTotal 6 h 35 min",
+      "explanation": "Clock times are not decimals: an hour has 60 minutes, so 23.40 subtracted from 30.15 gives nonsense. Breaking the gap at full hours (and at midnight) keeps the count honest.",
+      "example": "From 4:45 p.m. to 7:10 p.m.: 15 min to 5:00, 2 h to 7:00, 10 min more = 2 h 25 min.",
+      "commonMistake": "Subtracting clock times as decimals (7.10 − 4.45 = 2.65)."
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-bus-f",
+      "conceptId": "ts-intervals",
+      "title": "Every k minutes",
+      "difficulty": "medium",
+      "prompt": "Buses every k minutes. \"The last one left m minutes ago; the next leaves at T.\" When was this said?",
+      "formula": "Last departure = T − k\nTime said = T − k + m\nWait for the next = k − m",
+      "explanation": "Two departures in a row are k minutes apart, so the last one left at T − k, and the speaker is m minutes after that.",
+      "example": "Every 15 minutes, last left 6 minutes ago, next at 4:10 p.m.: last at 3:55 p.m., said at 4:01 p.m.",
+      "commonMistake": "Taking the m minutes from T instead of from the last departure.",
+      "applicationPrompt": "Trains every 12 minutes; the last left 4 minutes ago and the next is at 6:10 p.m. What time is it?"
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-offset-f",
+      "conceptId": "ts-days",
+      "title": "Days as numbers from today",
+      "difficulty": "easy",
+      "prompt": "If yesterday was Tuesday, what is the day after tomorrow?",
+      "formula": "day before yesterday −2, yesterday −1, today 0\ntomorrow +1, day after tomorrow +2\nAsked day = known day + (asked − known) days",
+      "explanation": "Turning each phrase into a number makes every such question one subtraction. Count the shift on from the known day, wrapping round the week.",
+      "example": "Known −1 is Tuesday, asked +2: shift 3, Tuesday + 3 = Friday.",
+      "commonMistake": "Counting both end days, one day too many.",
+      "applicationPrompt": "If tomorrow is Sunday, what was the day before yesterday?"
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-month-f",
+      "conceptId": "ts-days",
+      "title": "The same weekday every 7 days",
+      "difficulty": "medium",
+      "prompt": "The 2nd of a month is a Tuesday. Which dates are Saturdays?",
+      "formula": "Saturday is 4 days after Tuesday: the 6th\nThen every 7 days: 6, 13, 20, 27\nA date d and d + 7, d + 14 … share a weekday",
+      "explanation": "Within one month no odd-day counting is needed: find the first date with the weekday and keep adding 7.",
+      "example": "1st a Wednesday: Sundays are the 5th, 12th, 19th and 26th.",
+      "commonMistake": "Counting the shift between two weekdays one day short or long."
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-memory-f",
+      "conceptId": "ts-memory",
+      "title": "Ranges from memories",
+      "difficulty": "easy",
+      "prompt": "\"After the 21st but before the 25th\": which dates is that?",
+      "formula": "after the 21st → 22 onwards (21 left out)\nbefore the 25th → up to 24 (25 left out)\nnot before / not after → the date itself is kept\nAnswer = the dates in every range",
+      "explanation": "Write each memory as a list, then keep what all lists share. A well-set question leaves exactly one date.",
+      "example": "After the 5th but before the 9th: 6, 7, 8. Not before the 8th and not after the 11th: 8, 9, 10, 11. Common: 8.",
+      "commonMistake": "Counting the named date as part of an \"after\" or \"before\" range.",
+      "applicationPrompt": "Asha: after the 2nd but before the 6th. Ben: not before the 5th and not after the 9th. Which date?"
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "ts-watch-f",
+      "conceptId": "ts-watches",
+      "title": "Fast, slow and believed",
+      "difficulty": "complex",
+      "prompt": "A watch is f minutes fast, but its owner believes it is b minutes fast. Going by it, how late is the owner?",
+      "formula": "True time = watch reading − f (fast) or + f (slow)\nOwner arrives when reading − b = target\nArrival error = b − f (positive = late)",
+      "explanation": "The owner corrects the watch by what they believe, so they leave or arrive when the watch shows target + b. Correct that reading with the real error to get the true time.",
+      "example": "5 minutes slow (f = −5), believed 3 fast (b = 3): error 3 − (−5) = 8 minutes late.",
+      "commonMistake": "Using only one of the two errors.",
+      "applicationPrompt": "A watch is 5 minutes slow; its owner thinks it is correct. How late are they?"
+    },
+    {
+      "topicId": "time-sequence",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "ts-sc-line",
+      "conceptId": "ts-late-early",
+      "kind": "shortcut",
+      "title": "Draw the line",
+      "difficulty": "easy",
+      "prompt": "What is the fastest safe way through a chain of \"before\" and \"after\" times?",
+      "formula": "Draw a time line.\nPut the one time you know on it.\nPlace each person or event from a fixed point, arrows for before and after.\nRead the answer off the line.",
+      "explanation": "Chains go wrong when a gap is measured from the wrong event. A line with every time written on it shows at a glance what each gap is measured from.",
+      "example": "Om 7:30; Pia 15 min after Om (7:45); Raj 20 min before Pia (7:25); Sam 10 min after Raj (7:35): Pia is last.",
+      "commonMistake": "Measuring a gap from the person just mentioned instead of the one the sentence names."
+    }
+  ],
+  "levels": [
+    {
+      "id": "time-sequence-level-0",
+      "topicId": "time-sequence",
+      "order": 0,
+      "title": "Putting Times in Order",
+      "description": "Late and early arrivals, buses every k minutes, days as numbers from today, overlapping memories and watches that are fast or slow.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "time-sequence-explorer"
+          },
+          {
+            "type": "text",
+            "title": "What this topic is, and what it is not",
+            "body": "Bank, SSC and railway papers set short questions where the hard part is the order of events, not the arithmetic: who reached when, what time a clerk spoke, which day it will be, which date two people both remember. Odd days and the day of the week for a far-off date belong to the Calendars topic, and hand angles and gaining clocks to the Clocks topic. Here every question is solved by putting the facts on a line, a time line or a strip of days, and reading the answer off it."
+          },
+          {
+            "type": "text",
+            "title": "Late, early and the fixed point",
+            "body": "\"Reached at 11:20 a.m., 15 minutes late\" fixes the meeting at 11:05 a.m.: late means after, so the scheduled time is earlier. Find that fixed time first and measure everybody else from it. Count durations in pieces, up to the next full hour, then whole hours, then the rest: clock times are not decimals."
+          },
+          {
+            "type": "formula",
+            "title": "The two rules for times",
+            "body": "Due time = arrival − minutes late = arrival + minutes early\nGap from 11:40 p.m. to 6:15 a.m.: 20 min + 6 h + 15 min = 6 h 35 min",
+            "caption": "Never subtract 23.40 from 30.15: an hour has 60 minutes."
+          },
+          {
+            "type": "check",
+            "questionId": "time-sequence-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Buses every k minutes",
+            "body": "If buses leave every 15 minutes and the next leaves at 4:10 p.m., the last one left at 3:55 p.m. \"The last bus left 6 minutes ago\" puts the speaker at 3:55 + 6 = 4:01 p.m. Both clues meet on the same line: one interval back from the next departure, then forward by the minutes since."
+          },
+          {
+            "type": "figure",
+            "title": "One interval, two clues",
+            "figure": {
+              "type": "timeline",
+              "scale": "time",
+              "from": "15:50",
+              "to": "16:15",
+              "step": 5,
+              "marks": [
+                {
+                  "at": "15:55",
+                  "label": "Last bus"
+                },
+                {
+                  "at": "16:01",
+                  "label": "Clerk speaks"
+                },
+                {
+                  "at": "16:10",
+                  "label": "Next bus"
+                }
+              ],
+              "spans": [
+                {
+                  "from": "15:55",
+                  "to": "16:01",
+                  "label": "6 min"
+                },
+                {
+                  "from": "15:55",
+                  "to": "16:10",
+                  "label": "15 min apart"
+                }
+              ],
+              "caption": "Buses every 15 minutes, the next at 4:10 p.m.",
+              "ariaSummary": "A time line from 3:50 to 4:15 p.m. The last bus left at 3:55 p.m., the clerk speaks at 4:01 p.m., 6 minutes later, and the next bus leaves at 4:10 p.m., 15 minutes after the last."
+            },
+            "body": "The 6 minutes are counted from the last bus, not back from the next one. The wait for the next bus is 15 − 6 = 9 minutes."
+          },
+          {
+            "type": "check",
+            "questionId": "time-sequence-q-004"
+          },
+          {
+            "type": "text",
+            "title": "Days as numbers",
+            "body": "Call today 0. Yesterday is −1, the day before yesterday −2, tomorrow +1, the day after tomorrow +2, and \"three days after tomorrow\" is +4. Every question then becomes one subtraction: the day asked for is the known day plus (asked − known) days, wrapping round the week."
+          },
+          {
+            "type": "figure",
+            "title": "If yesterday was Tuesday",
+            "figure": {
+              "type": "timeline",
+              "scale": "day",
+              "cells": [
+                {
+                  "caption": "day before yesterday",
+                  "day": "Monday"
+                },
+                {
+                  "caption": "yesterday",
+                  "day": "Tuesday"
+                },
+                {
+                  "caption": "today",
+                  "day": "Wednesday"
+                },
+                {
+                  "caption": "tomorrow",
+                  "day": "Thursday"
+                },
+                {
+                  "caption": "day after tomorrow",
+                  "day": "Friday"
+                }
+              ],
+              "caption": "Call today 0: yesterday is −1, the day after tomorrow +2.",
+              "ariaSummary": "Five days in a row: the day before yesterday is Monday, yesterday Tuesday, today Wednesday, tomorrow Thursday and the day after tomorrow Friday."
+            },
+            "body": "From −1 to +2 is 3 days: Tuesday + 3 = Friday. Within a month the same weekday comes back every 7 days, so if the 2nd is a Tuesday, the Saturdays are the 6th, 13th, 20th and 27th."
+          },
+          {
+            "type": "check",
+            "questionId": "time-sequence-q-002"
+          },
+          {
+            "type": "text",
+            "title": "Overlapping memories",
+            "body": "\"Mother remembers it is after the 21st but before the 25th\" means the 22nd, 23rd or 24th: \"after\" and \"before\" leave the named date out, \"not before\" and \"not after\" keep it. Write each person's dates as a list and take the one date every list shares."
+          },
+          {
+            "type": "figure",
+            "title": "Two memories, one date",
+            "figure": {
+              "type": "timeline",
+              "scale": "date",
+              "from": 4,
+              "to": 12,
+              "heading": "March",
+              "rows": [
+                {
+                  "label": "Asha",
+                  "dates": [
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "label": "Ben",
+                  "dates": [
+                    8,
+                    9,
+                    10,
+                    11
+                  ]
+                }
+              ],
+              "caption": "Each row ticks the dates one memory allows.",
+              "ariaSummary": "Dates 4 to 12 of March. Asha's memory allows the 6th, 7th and 8th; Ben's allows the 8th to the 11th. Only the 8th is ticked in both rows."
+            },
+            "body": "Asha: after the 5th but before the 9th. Ben: not before the 8th and not after the 11th, so the 8th itself counts. Only the 8th is ticked in both rows."
+          },
+          {
+            "type": "check",
+            "questionId": "time-sequence-q-003"
+          },
+          {
+            "type": "text",
+            "title": "Fast, slow and what people believe",
+            "body": "A watch 10 minutes fast shows 10 minutes more than the true time. When its owner believes something else about it, take two steps: first, what does the watch show when the owner thinks it is time? Second, what is the true time at that reading? \"5 minutes slow, believed 3 fast\" for an 11:00 a.m. meeting: the owner goes when the watch shows 11:03, and the true time is then 11:08 a.m."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A fast watch is ahead, so the true time is the reading minus the gain. Turning that round is the commonest slip in watch questions, and every exam puts the turned-round answer among the options."
+          },
+          {
+            "type": "check",
+            "questionId": "time-sequence-q-012"
+          }
+        ]
+      },
+      "xpReward": 20,
+      "conceptIds": [
+        "ts-late-early",
+        "ts-intervals",
+        "ts-days",
+        "ts-memory",
+        "ts-watches"
+      ]
+    },
+    {
+      "id": "time-sequence-level-1",
+      "topicId": "time-sequence",
+      "order": 1,
+      "title": "Time and Day Rules",
+      "description": "Late and early, gaps across midnight, every k minutes, days as numbers, the same weekday every 7 days, memory ranges and watches.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "time-sequence-level-0"
+      ],
+      "formulaIds": [
+        "ts-late-f",
+        "ts-gap-f",
+        "ts-bus-f",
+        "ts-offset-f",
+        "ts-month-f",
+        "ts-memory-f",
+        "ts-watch-f",
+        "ts-sc-line"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25,
+      "conceptIds": [
+        "ts-late-early",
+        "ts-intervals",
+        "ts-days",
+        "ts-memory",
+        "ts-watches"
+      ]
+    },
+    {
+      "id": "time-sequence-level-2",
+      "topicId": "time-sequence",
+      "order": 2,
+      "title": "First Time Lines",
+      "description": "A late arrival, the day after tomorrow, two memories, the enquiry clerk, a night train, four arrivals and a fast watch.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "time-sequence-level-1"
+      ],
+      "questionIds": [
+        "time-sequence-q-001",
+        "time-sequence-q-002",
+        "time-sequence-q-003",
+        "time-sequence-q-004",
+        "time-sequence-q-005",
+        "time-sequence-q-006",
+        "time-sequence-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35,
+      "conceptIds": [
+        "ts-late-early",
+        "ts-intervals",
+        "ts-days",
+        "ts-memory",
+        "ts-watches"
+      ]
+    },
+    {
+      "id": "time-sequence-level-3",
+      "topicId": "time-sequence",
+      "order": 3,
+      "title": "Chains, Delays and Weekdays",
+      "description": "Memories of a weekday, a delayed train, offsets of four and three days, a film show, a believed watch, Mondays in a month and four arrivals.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "time-sequence-level-2"
+      ],
+      "questionIds": [
+        "time-sequence-q-008",
+        "time-sequence-q-009",
+        "time-sequence-q-010",
+        "time-sequence-q-011",
+        "time-sequence-q-012",
+        "time-sequence-q-013",
+        "time-sequence-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40,
+      "conceptIds": [
+        "ts-late-early",
+        "ts-intervals",
+        "ts-days",
+        "ts-memory",
+        "ts-watches"
+      ]
+    },
+    {
+      "id": "time-sequence-level-4",
+      "topicId": "time-sequence",
+      "order": 4,
+      "title": "Three Clues and Two Watches",
+      "description": "Three siblings' memories, a late seminar, buses from 6:10 a.m., a gaining station clock, nested day phrases, a Thursday in a range and two believed watches.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 18,
+      "prerequisiteLevelIds": [
+        "time-sequence-level-3"
+      ],
+      "questionIds": [
+        "time-sequence-q-015",
+        "time-sequence-q-016",
+        "time-sequence-q-017",
+        "time-sequence-q-018",
+        "time-sequence-q-019",
+        "time-sequence-q-020",
+        "time-sequence-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45,
+      "conceptIds": [
+        "ts-late-early",
+        "ts-intervals",
+        "ts-days",
+        "ts-memory",
+        "ts-watches"
+      ]
+    },
+    {
+      "id": "time-sequence-level-5",
+      "topicId": "time-sequence",
+      "order": 5,
+      "title": "Mixed Time Sequence",
+      "description": "Arrivals, intervals, days, memories and watches, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "questionQuery": {
+        "topicId": "time-sequence",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "prerequisiteLevelIds": [
+        "time-sequence-level-4"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50,
+      "conceptIds": [
+        "ts-late-early",
+        "ts-intervals",
+        "ts-days",
+        "ts-memory",
+        "ts-watches"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-001",
+      "conceptId": "ts-late-early",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Kavya reached the office at 9:50 a.m., 25 minutes late for a meeting. Ravi reached 10 minutes before the meeting began. At what time did Ravi reach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9:40 a.m."
+        },
+        {
+          "id": "b",
+          "text": "10:05 a.m."
+        },
+        {
+          "id": "c",
+          "text": "9:15 a.m."
+        },
+        {
+          "id": "d",
+          "text": "9:25 a.m."
+        }
+      ],
+      "explanation": "Kavya was 25 minutes late, so the meeting began 25 minutes before 9:50 a.m., at 9:25 a.m. Ravi reached 10 minutes before that, at 9:15 a.m. 9:40 a.m. is 10 minutes before Kavya, but Ravi is measured from the start of the meeting. 10:05 a.m. comes from adding the 25 minutes (a 10:15 a.m. start): a late arrival comes after the start, not before it. 9:25 a.m. is the start of the meeting, one step short.",
+      "solutionSteps": [
+        "Meeting = 9:50 − 25 min = 9:25 a.m.",
+        "Ravi = 9:25 − 10 min = 9:15 a.m."
+      ],
+      "formulaIds": [
+        "ts-late-f",
+        "ts-sc-line"
+      ],
+      "method": "Fix the meeting time first, then measure Ravi from it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Kavya was late, so did the meeting start before or after 9:50?"
+        },
+        {
+          "level": 2,
+          "text": "Ravi's 10 minutes are counted from the start of the meeting, not from Kavya."
+        }
+      ],
+      "commonMistakes": [
+        "Measuring Ravi from Kavya's arrival.",
+        "Adding the minutes late to the arrival."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-002",
+      "conceptId": "ts-days",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "If the day before yesterday was Thursday, what day will it be the day after tomorrow?",
+      "figure": {
+        "type": "timeline",
+        "scale": "day",
+        "cells": [
+          {
+            "caption": "day before yesterday",
+            "day": "Thursday"
+          },
+          {
+            "caption": "yesterday"
+          },
+          {
+            "caption": "today"
+          },
+          {
+            "caption": "tomorrow"
+          },
+          {
+            "caption": "day after tomorrow",
+            "ask": true
+          }
+        ],
+        "caption": "Days in order, from the day before yesterday to the day after tomorrow.",
+        "ariaSummary": "Five days in a row: the day before yesterday, marked Thursday; yesterday; today; tomorrow; and the day after tomorrow, marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday"
+        },
+        {
+          "id": "b",
+          "text": "Sunday"
+        },
+        {
+          "id": "c",
+          "text": "Tuesday"
+        },
+        {
+          "id": "d",
+          "text": "Saturday"
+        }
+      ],
+      "explanation": "Number the days from today: the day before yesterday is −2 and the day after tomorrow is +2, so the day asked for is 4 days after Thursday: Friday, Saturday, Sunday, Monday. Monday. Sunday is only 3 days on: it is tomorrow. Tuesday is 5 days on, counting both end days. Saturday is today (2 days after Thursday), not the day after tomorrow.",
+      "solutionSteps": [
+        "Day before yesterday = −2, day after tomorrow = +2: a shift of 4 days.",
+        "Thursday + 4 days = Monday."
+      ],
+      "formulaIds": [
+        "ts-offset-f"
+      ],
+      "method": "Turn both phrases into numbers from today and count the difference.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which day is today, if the day before yesterday was Thursday?"
+        },
+        {
+          "level": 2,
+          "text": "How many days apart are −2 and +2?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting the end days twice and landing on Tuesday.",
+        "Stopping at today (Saturday)."
+      ],
+      "estimatedSeconds": 30,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-003",
+      "conceptId": "ts-memory",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Ramesh remembers that his sister's birthday is after the 13th but before the 17th of August. His mother remembers that it is after the 15th but before the 19th of August. Both are right. On which date of August is the birthday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15th"
+        },
+        {
+          "id": "b",
+          "text": "17th"
+        },
+        {
+          "id": "c",
+          "text": "14th"
+        },
+        {
+          "id": "d",
+          "text": "16th"
+        }
+      ],
+      "explanation": "Ramesh allows the 14th, 15th and 16th: \"after the 13th\" leaves out the 13th and \"before the 17th\" leaves out the 17th. His mother allows the 16th, 17th and 18th. Only the 16th is in both. The 15th fits Ramesh but not his mother: \"after the 15th\" leaves the 15th out. The 17th fits the mother but not Ramesh: \"before the 17th\" leaves the 17th out. The 14th is Ramesh's first date, which his mother rules out.",
+      "solutionSteps": [
+        "Ramesh: 14, 15, 16.",
+        "Mother: 16, 17, 18.",
+        "Common: the 16th."
+      ],
+      "formulaIds": [
+        "ts-memory-f"
+      ],
+      "method": "List each person's dates, ends left out, and take the common one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does \"after the 13th\" include the 13th?"
+        },
+        {
+          "level": 2,
+          "text": "Write both lists of dates and compare."
+        }
+      ],
+      "commonMistakes": [
+        "Counting \"after the 15th\" as including the 15th.",
+        "Counting \"before the 17th\" as including the 17th."
+      ],
+      "estimatedSeconds": 35,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-004",
+      "conceptId": "ts-intervals",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Buses for the airport leave every 20 minutes. An enquiry clerk told a passenger, \"The last bus left 8 minutes ago, and the next one leaves at 10:15 a.m.\" At what time did the clerk say this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10:07 a.m."
+        },
+        {
+          "id": "b",
+          "text": "10:03 a.m."
+        },
+        {
+          "id": "c",
+          "text": "9:55 a.m."
+        },
+        {
+          "id": "d",
+          "text": "10:23 a.m."
+        }
+      ],
+      "explanation": "The next bus is at 10:15 a.m. and buses are 20 minutes apart, so the last one left at 9:55 a.m. The clerk spoke 8 minutes after that, at 10:03 a.m. 10:07 a.m. takes the 8 minutes from the next bus, but they are counted from the last one. 9:55 a.m. is when the last bus left. 10:23 a.m. is after the next bus has gone, though the clerk speaks of it as still to come.",
+      "solutionSteps": [
+        "Last bus = 10:15 − 20 min = 9:55 a.m.",
+        "Clerk = 9:55 + 8 min = 10:03 a.m."
+      ],
+      "formulaIds": [
+        "ts-bus-f"
+      ],
+      "method": "Step back one interval to the last bus, then forward by the minutes since it left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "When did the last bus leave, if the next is at 10:15 a.m.?"
+        },
+        {
+          "level": 2,
+          "text": "The 8 minutes are counted from the last bus."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the 8 minutes from 10:15.",
+        "Answering with the time the last bus left."
+      ],
+      "estimatedSeconds": 35,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-005",
+      "conceptId": "ts-late-early",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "A train left Chennai at 10:50 p.m. and reached Madurai at 5:25 a.m. the next day. How long was the journey?",
+      "figure": {
+        "type": "timeline",
+        "scale": "time",
+        "from": "22:00",
+        "to": "30:00",
+        "step": 60,
+        "marks": [
+          {
+            "at": "22:50",
+            "label": "Leaves Chennai"
+          },
+          {
+            "at": "29:25",
+            "label": "Reaches Madurai"
+          }
+        ],
+        "spans": [
+          {
+            "from": "22:50",
+            "to": "29:25",
+            "label": "journey: ?"
+          }
+        ],
+        "caption": "The night journey on a time line; ticks every hour.",
+        "ariaSummary": "A time line from 10 p.m. to 6 a.m. the next morning. The train leaves Chennai at 10:50 p.m. and reaches Madurai at 5:25 a.m.; the length of the journey between them is marked with a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "17 h 25 min"
+        },
+        {
+          "id": "b",
+          "text": "7 h 15 min"
+        },
+        {
+          "id": "c",
+          "text": "6 h 35 min"
+        },
+        {
+          "id": "d",
+          "text": "5 h 35 min"
+        }
+      ],
+      "explanation": "From 10:50 p.m. to 11:00 p.m. is 10 minutes, from 11:00 p.m. to 5:00 a.m. is 6 hours, and from 5:00 a.m. to 5:25 a.m. is 25 minutes: 6 h 35 min. 17 h 25 min is the time from 5:25 a.m. to 10:50 p.m., the wrong way round. 7 h 15 min treats the times as decimals (17.25 − 10.50 = 6.75, read as 6 h 75 min). 5 h 35 min counts 11:00 p.m. to 5:25 a.m. as 5 h 25 min, missing the hour from 11 p.m. to midnight.",
+      "solutionSteps": [
+        "10:50 → 11:00 p.m. = 10 min.",
+        "11:00 p.m. → 5:00 a.m. = 6 h.",
+        "5:00 → 5:25 a.m. = 25 min. Total 6 h 35 min."
+      ],
+      "formulaIds": [
+        "ts-gap-f"
+      ],
+      "method": "Break the gap at full hours and at midnight.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How long from 10:50 p.m. to 11:00 p.m.?"
+        },
+        {
+          "level": 2,
+          "text": "Count the whole hours from 11:00 p.m. to 5:00 a.m."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting clock times as decimals.",
+        "Missing the hour before midnight."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-006",
+      "conceptId": "ts-late-early",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Asha reached the station at 8:45 a.m. Bala reached 20 minutes after Asha. Chitra reached 10 minutes before Bala, and Deepak reached 15 minutes after Chitra. Who reached last?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bala"
+        },
+        {
+          "id": "b",
+          "text": "Chitra"
+        },
+        {
+          "id": "c",
+          "text": "Asha"
+        },
+        {
+          "id": "d",
+          "text": "Deepak"
+        }
+      ],
+      "explanation": "Asha 8:45 a.m.; Bala 20 minutes later, 9:05 a.m.; Chitra 10 minutes before Bala, 8:55 a.m.; Deepak 15 minutes after Chitra, 9:10 a.m. Deepak is last. Bala, at 9:05 a.m., is 5 minutes before Deepak. Chitra, at 8:55 a.m., is second. Asha, at 8:45 a.m., is first.",
+      "solutionSteps": [
+        "Asha 8:45, Bala 9:05.",
+        "Chitra 8:55, Deepak 9:10.",
+        "Latest: Deepak."
+      ],
+      "formulaIds": [
+        "ts-sc-line"
+      ],
+      "method": "Write every person's time on one line, each measured from the person the sentence names.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find Bala's time first: everyone else hangs on it."
+        },
+        {
+          "level": 2,
+          "text": "Deepak is measured from Chitra, not from Bala."
+        }
+      ],
+      "commonMistakes": [
+        "Measuring Deepak's 15 minutes from Bala.",
+        "Stopping at Bala, the last person given directly from Asha."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-007",
+      "conceptId": "ts-watches",
+      "levelId": "time-sequence-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Hari's watch is 10 minutes fast. When he leaves home, his watch shows 7:55 a.m. The school bus leaves his stop at 7:50 a.m. by the correct time, and the walk to the stop takes 12 minutes. When does Hari reach the stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 minutes after the bus has left"
+        },
+        {
+          "id": "b",
+          "text": "17 minutes after the bus has left"
+        },
+        {
+          "id": "c",
+          "text": "27 minutes after the bus has left"
+        },
+        {
+          "id": "d",
+          "text": "5 minutes before the bus leaves"
+        }
+      ],
+      "explanation": "A watch 10 minutes fast is 10 minutes ahead, so when it shows 7:55 a.m. the true time is 7:45 a.m. Hari reaches the stop 12 minutes later, at 7:57 a.m.: 7 minutes after the 7:50 a.m. bus. 17 minutes after takes the watch's 7:55 a.m. as the true time. 27 minutes after treats the watch as slow (true time 8:05 a.m.). 5 minutes before the bus leaves forgets the 12-minute walk.",
+      "solutionSteps": [
+        "True time on leaving = 7:55 − 10 min = 7:45 a.m.",
+        "At the stop: 7:45 + 12 min = 7:57 a.m.",
+        "The bus left at 7:50 a.m.: 7 minutes earlier."
+      ],
+      "formulaIds": [
+        "ts-watch-f"
+      ],
+      "method": "Turn the watch reading into the true time first.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A fast watch shows a time ahead of the true time. What is the true time when it shows 7:55?"
+        },
+        {
+          "level": 2,
+          "text": "Add the walk, then compare with 7:50."
+        }
+      ],
+      "commonMistakes": [
+        "Believing the watch.",
+        "Adding the 10 minutes for a fast watch."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-008",
+      "conceptId": "ts-memory",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "In one week (Monday to Sunday), Naveen remembers that the test is after Tuesday but before Saturday. Priya remembers that it is after Monday but before Friday, and not on Wednesday. Both are right. On which day is the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wednesday"
+        },
+        {
+          "id": "b",
+          "text": "Thursday"
+        },
+        {
+          "id": "c",
+          "text": "Friday"
+        },
+        {
+          "id": "d",
+          "text": "Tuesday"
+        }
+      ],
+      "explanation": "Naveen allows Wednesday, Thursday and Friday. Priya allows Tuesday, Wednesday and Thursday, less Wednesday: Tuesday and Thursday. Only Thursday is in both. Wednesday fits Naveen, but Priya rules it out. Friday is not before Friday, so Priya rules it out; it fits only if \"before Friday\" is read as including Friday. Tuesday fits Priya, but Naveen needs a day after Tuesday.",
+      "solutionSteps": [
+        "Naveen: Wednesday, Thursday, Friday.",
+        "Priya: Tuesday, Thursday (not Wednesday).",
+        "Common: Thursday."
+      ],
+      "formulaIds": [
+        "ts-memory-f"
+      ],
+      "method": "List the days each person allows, ends left out, and take the common one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write Naveen's days and Priya's days as two lists."
+        },
+        {
+          "level": 2,
+          "text": "Remember Priya's \"not on Wednesday\"."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the \"not on Wednesday\".",
+        "Reading \"before Friday\" as including Friday."
+      ],
+      "estimatedSeconds": 50,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-009",
+      "conceptId": "ts-intervals",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Trains leave platform 3 every 35 minutes. Meena reached the platform 12 minutes after a train had left, and the announcer said the next train would leave at 4:05 p.m. That train left 9 minutes late. How long did Meena wait on the platform?",
+      "options": [
+        {
+          "id": "a",
+          "text": "23 minutes"
+        },
+        {
+          "id": "b",
+          "text": "14 minutes"
+        },
+        {
+          "id": "c",
+          "text": "44 minutes"
+        },
+        {
+          "id": "d",
+          "text": "32 minutes"
+        }
+      ],
+      "explanation": "The last train left 35 minutes before 4:05 p.m., at 3:30 p.m., so Meena reached at 3:42 p.m. The next train left 9 minutes late, at 4:14 p.m. She waited from 3:42 to 4:14 p.m.: 32 minutes. 23 minutes is the wait to 4:05 p.m., forgetting the delay. 14 minutes takes the delay off instead of adding it. 44 minutes is 35 + 9, forgetting that she came 12 minutes after the last train.",
+      "solutionSteps": [
+        "Last train = 4:05 − 35 min = 3:30 p.m.; Meena reached 3:42 p.m.",
+        "Next train left 4:05 + 9 min = 4:14 p.m.",
+        "Wait = 3:42 to 4:14 = 32 minutes."
+      ],
+      "formulaIds": [
+        "ts-bus-f",
+        "ts-late-f"
+      ],
+      "method": "Fix when she arrived, then when the train really left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "When did the last train leave?"
+        },
+        {
+          "level": 2,
+          "text": "The 9 minutes late push the departure later."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the delay.",
+        "Counting a full interval of waiting."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-010",
+      "conceptId": "ts-days",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "If three days after tomorrow will be Sunday, what day was it two days before yesterday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sunday"
+        },
+        {
+          "id": "b",
+          "text": "Monday"
+        },
+        {
+          "id": "c",
+          "text": "Saturday"
+        },
+        {
+          "id": "d",
+          "text": "Wednesday"
+        }
+      ],
+      "explanation": "Tomorrow is +1, so three days after tomorrow is +4; yesterday is −1, so two days before yesterday is −3. Today is 4 days before Sunday: Wednesday. Three days before Wednesday is Sunday. Monday comes from reading \"three days after tomorrow\" as +3 (today Thursday) or \"two days before yesterday\" as −2. Saturday comes from reading \"three days after tomorrow\" as +5 (today Tuesday). Wednesday is today.",
+      "solutionSteps": [
+        "Three days after tomorrow = +4; two days before yesterday = −3.",
+        "Shift = −3 − 4 = −7: the same weekday.",
+        "So it was Sunday (today is Wednesday)."
+      ],
+      "formulaIds": [
+        "ts-offset-f"
+      ],
+      "method": "Turn each phrase into a number from today; a shift of 7 lands on the same weekday.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What number is \"three days after tomorrow\"? Start from tomorrow = +1."
+        },
+        {
+          "level": 2,
+          "text": "How far apart are +4 and −3?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading \"three days after tomorrow\" as three days after today.",
+        "Answering with today."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-011",
+      "conceptId": "ts-late-early",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "A film show began at 6:35 p.m. and ran for 2 hours 50 minutes, including a 15-minute interval. Kiran came in 20 minutes after it began and left when 35 minutes of the show were still to run. How long was Kiran in the hall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 h 10 min"
+        },
+        {
+          "id": "b",
+          "text": "1 h 40 min"
+        },
+        {
+          "id": "c",
+          "text": "1 h 55 min"
+        },
+        {
+          "id": "d",
+          "text": "2 h 30 min"
+        }
+      ],
+      "explanation": "The show ended at 6:35 p.m. + 2 h 50 min = 9:25 p.m. Kiran came in at 6:55 p.m. and left at 9:25 − 35 min = 8:50 p.m.: 1 h 55 min. The interval is already inside the 2 hours 50 minutes, so it changes nothing. 2 h 10 min adds the interval again. 1 h 40 min takes the interval off, though Kiran was in the hall during it. 2 h 30 min forgets that he left 35 minutes early.",
+      "solutionSteps": [
+        "Show ends 6:35 + 2 h 50 min = 9:25 p.m.",
+        "Kiran: 6:55 p.m. to 8:50 p.m.",
+        "In the hall 1 h 55 min."
+      ],
+      "formulaIds": [
+        "ts-gap-f",
+        "ts-sc-line"
+      ],
+      "method": "Put the start, the end and Kiran's two times on one line.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "When did the show end?"
+        },
+        {
+          "level": 2,
+          "text": "Is the interval extra time or part of the 2 h 50 min?"
+        }
+      ],
+      "commonMistakes": [
+        "Adding or taking away the interval, which is already included.",
+        "Forgetting that he left early."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-012",
+      "conceptId": "ts-watches",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Sunil's watch is 6 minutes slow, but he believes it is 4 minutes fast. He goes by his watch to reach a 9:30 a.m. interview exactly on time, by what he believes is the correct time. At what time does he actually reach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9:20 a.m."
+        },
+        {
+          "id": "b",
+          "text": "9:40 a.m."
+        },
+        {
+          "id": "c",
+          "text": "9:32 a.m."
+        },
+        {
+          "id": "d",
+          "text": "9:34 a.m."
+        }
+      ],
+      "explanation": "Sunil thinks his watch is 4 minutes ahead, so he believes it is 9:30 a.m. when the watch shows 9:34 a.m. The watch is really 6 minutes behind, so the true time then is 9:34 + 6 min = 9:40 a.m.: he is 10 minutes late. 9:20 a.m. turns both errors round (as if the watch were 6 fast and believed 4 slow). 9:32 a.m. just takes the difference of the two errors, 6 − 4 = 2 minutes. 9:34 a.m. is the watch's reading, not the true time.",
+      "solutionSteps": [
+        "He arrives when the watch shows 9:30 + 4 min = 9:34 a.m.",
+        "True time = 9:34 + 6 min = 9:40 a.m."
+      ],
+      "formulaIds": [
+        "ts-watch-f"
+      ],
+      "method": "Find what the watch shows when he thinks it is 9:30, then correct that reading by the real error.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If he believes the watch is 4 minutes fast, what must it show for him to think it is 9:30?"
+        },
+        {
+          "level": 2,
+          "text": "A slow watch is behind: add its error to get the true time."
+        }
+      ],
+      "commonMistakes": [
+        "Using only one of the two errors.",
+        "Subtracting the errors."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-013",
+      "conceptId": "ts-days",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "The 3rd of a month is a Friday, and the month has 30 days. On which date does the last Monday of the month fall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "27th"
+        },
+        {
+          "id": "b",
+          "text": "28th"
+        },
+        {
+          "id": "c",
+          "text": "26th"
+        },
+        {
+          "id": "d",
+          "text": "20th"
+        }
+      ],
+      "explanation": "Monday is 3 days after Friday, so the first Monday is the 6th, and the Mondays are the 6th, 13th, 20th and 27th. The next one, the 34th, is past the 30 days, so the last Monday is the 27th. The 28th counts Monday as 4 days after Friday. The 26th counts it as 2 days after. The 20th is the second-last Monday: the 27th is still inside the month.",
+      "solutionSteps": [
+        "Friday 3rd → Monday 6th.",
+        "Mondays: 6, 13, 20, 27.",
+        "27 + 7 = 34 > 30, so the 27th is the last."
+      ],
+      "formulaIds": [
+        "ts-month-f"
+      ],
+      "method": "Find the first Monday, then add 7 until the month runs out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many days after Friday is Monday?"
+        },
+        {
+          "level": 2,
+          "text": "Keep adding 7: which is the last date not over 30?"
+        }
+      ],
+      "commonMistakes": [
+        "Miscounting Friday to Monday.",
+        "Stopping one week early."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-014",
+      "conceptId": "ts-late-early",
+      "levelId": "time-sequence-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Gita, Hari, Imran and Jaya each arrived at a restaurant between 7:00 p.m. and 8:00 p.m. Hari arrived 25 minutes after Gita. Imran arrived 10 minutes before Hari but 5 minutes after Jaya. Jaya arrived at 7:20 p.m. Who arrived first, and at what time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jaya, at 7:20 p.m."
+        },
+        {
+          "id": "b",
+          "text": "Gita, at 6:50 p.m."
+        },
+        {
+          "id": "c",
+          "text": "Gita, at 7:00 p.m."
+        },
+        {
+          "id": "d",
+          "text": "Gita, at 7:10 p.m."
+        }
+      ],
+      "explanation": "Jaya 7:20 p.m.; Imran 5 minutes after Jaya, 7:25 p.m.; Hari 10 minutes after Imran, 7:35 p.m.; Gita 25 minutes before Hari, 7:10 p.m. So the answer is \"Gita, at 7:10 p.m.\" \"Jaya, at 7:20 p.m.\" misses Gita, who came 10 minutes earlier. \"Gita, at 6:50 p.m.\" reads \"Imran 10 minutes before Hari\" the wrong way (Hari 7:15 p.m.), which also breaks the 7:00 to 8:00 window. \"Gita, at 7:00 p.m.\" reads \"5 minutes after Jaya\" as 5 minutes before (Imran 7:15 p.m., Hari 7:25 p.m.).",
+      "solutionSteps": [
+        "Jaya 7:20, Imran 7:25.",
+        "Hari 7:35, Gita 7:10.",
+        "First: Gita, at 7:10 p.m."
+      ],
+      "formulaIds": [
+        "ts-sc-line",
+        "ts-late-f"
+      ],
+      "method": "Start from the one fixed time, Jaya's, and place each person from the one the sentence names.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with Jaya: who is measured from her?"
+        },
+        {
+          "level": 2,
+          "text": "Imran is before Hari, so Hari is after Imran."
+        }
+      ],
+      "commonMistakes": [
+        "Turning \"before\" and \"after\" round when chaining.",
+        "Answering with the only time given."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-015",
+      "conceptId": "ts-memory",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Three siblings each remember something about the date of their father's retirement party in June. Arun: \"It is after the 10th but before the 16th.\" Bina: \"It is not before the 13th and not after the 20th.\" Charan: \"It is on an odd date, but not the 13th.\" All three are right. On which date is the party?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13th"
+        },
+        {
+          "id": "b",
+          "text": "14th"
+        },
+        {
+          "id": "c",
+          "text": "15th"
+        },
+        {
+          "id": "d",
+          "text": "11th"
+        }
+      ],
+      "explanation": "Arun allows the 11th to the 15th. Bina allows the 13th to the 20th, both ends kept. Together: the 13th, 14th and 15th. Charan needs an odd date other than the 13th, which leaves the 15th. The 13th fits Arun and Bina, but Charan rules it out. The 14th fits Arun and Bina but is even. The 11th fits Arun and Charan, but Bina says not before the 13th.",
+      "solutionSteps": [
+        "Arun: 11 to 15.",
+        "Bina: 13 to 20, so with Arun: 13, 14, 15.",
+        "Charan: odd, not 13, so the 15th."
+      ],
+      "formulaIds": [
+        "ts-memory-f"
+      ],
+      "method": "Overlap the two ranges first, then apply the third person's conditions.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does \"not before the 13th\" include the 13th?"
+        },
+        {
+          "level": 2,
+          "text": "Which of the dates common to Arun and Bina are odd?"
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting Charan's \"not the 13th\".",
+        "Treating \"not before\" like \"after\" and losing the 13th too early."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-016",
+      "conceptId": "ts-late-early",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "A seminar was scheduled for 2:30 p.m. Tanvi reached the venue 20 minutes early. The seminar started 25 minutes late and ran for 1 hour 40 minutes. Tanvi left 30 minutes after it ended. How long was Tanvi at the venue?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 h 30 min"
+        },
+        {
+          "id": "b",
+          "text": "2 h 55 min"
+        },
+        {
+          "id": "c",
+          "text": "2 h 35 min"
+        },
+        {
+          "id": "d",
+          "text": "2 h 15 min"
+        }
+      ],
+      "explanation": "Tanvi reached at 2:30 − 20 min = 2:10 p.m. The seminar started at 2:55 p.m. and ended 1 h 40 min later, at 4:35 p.m. She left at 5:05 p.m. From 2:10 to 5:05 p.m. is 2 h 55 min. 2 h 30 min forgets the late start (ending 4:10 p.m., leaving 4:40 p.m.). 2 h 35 min counts from the scheduled 2:30 p.m., forgetting that she came early. 2 h 15 min treats her as 20 minutes late (arriving 2:50 p.m.).",
+      "solutionSteps": [
+        "Tanvi arrives 2:10 p.m.",
+        "Seminar 2:55 p.m. to 4:35 p.m.; Tanvi leaves 5:05 p.m.",
+        "2:10 to 5:05 p.m. = 2 h 55 min."
+      ],
+      "formulaIds": [
+        "ts-late-f",
+        "ts-gap-f"
+      ],
+      "method": "Fix the scheduled time, then place every event on one line before measuring.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "When did Tanvi arrive, and when did the seminar really start?"
+        },
+        {
+          "level": 2,
+          "text": "When did it end, and when did she leave?"
+        }
+      ],
+      "commonMistakes": [
+        "Starting the seminar on time.",
+        "Measuring from the scheduled time instead of her arrival."
+      ],
+      "estimatedSeconds": 80,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-017",
+      "conceptId": "ts-intervals",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Buses leave a depot every 25 minutes, the first at 6:10 a.m. Leela reaches the depot at 9:12 a.m. How long must she wait for the next bus?",
+      "figure": {
+        "type": "timeline",
+        "scale": "time",
+        "from": "06:00",
+        "to": "09:30",
+        "step": 30,
+        "marks": [
+          {
+            "at": "06:10",
+            "label": "First bus"
+          },
+          {
+            "at": "09:12",
+            "label": "Leela arrives"
+          }
+        ],
+        "caption": "Ticks every half hour.",
+        "ariaSummary": "A time line from 6:00 a.m. to 9:30 a.m. The first bus leaves at 6:10 a.m. and Leela arrives at 9:12 a.m."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "18 minutes"
+        },
+        {
+          "id": "b",
+          "text": "7 minutes"
+        },
+        {
+          "id": "c",
+          "text": "8 minutes"
+        },
+        {
+          "id": "d",
+          "text": "13 minutes"
+        }
+      ],
+      "explanation": "From 6:10 a.m. to 9:12 a.m. is 182 minutes, and 182 = 7 × 25 + 7, so 7 buses have left after the first and the last one left at 6:10 + 175 min = 9:05 a.m., 7 minutes before she came. The next leaves at 9:30 a.m.: she waits 18 minutes. 7 minutes is how long ago the last bus left. 8 minutes counts the buses from 6:00 a.m. instead of 6:10 a.m. (next at 9:20 a.m.). 13 minutes is 25 − 12, as if buses left on the hour.",
+      "solutionSteps": [
+        "6:10 a.m. to 9:12 a.m. = 182 min = 7 × 25 + 7.",
+        "Last bus 9:05 a.m., next 9:30 a.m.",
+        "Wait = 18 minutes."
+      ],
+      "formulaIds": [
+        "ts-bus-f",
+        "ts-gap-f"
+      ],
+      "method": "Count the minutes from the first bus, divide by the interval, and look at the remainder.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many minutes after the first bus does she arrive?"
+        },
+        {
+          "level": 2,
+          "text": "The remainder is the time since the last bus; the wait is the interval minus it."
+        }
+      ],
+      "commonMistakes": [
+        "Answering with the time since the last bus.",
+        "Counting from the hour instead of from the first bus."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-018",
+      "conceptId": "ts-watches",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "A station clock is set right at 8:00 a.m. and gains 4 minutes every hour. When the clock shows 4:48 p.m. the same day, a train leaves. The train was due to leave at 4:30 p.m. by the correct time. How early or late did it leave?",
+      "options": [
+        {
+          "id": "a",
+          "text": "18 minutes late"
+        },
+        {
+          "id": "b",
+          "text": "14 minutes early"
+        },
+        {
+          "id": "c",
+          "text": "51 minutes late"
+        },
+        {
+          "id": "d",
+          "text": "15 minutes early"
+        }
+      ],
+      "explanation": "In each true hour the clock runs 64 minutes. It has run from 8:00 a.m. to 4:48 p.m., 8 h 48 min = 528 minutes, so the true time gone is 528 × 60 ÷ 64 = 495 minutes, 8 h 15 min. The true time is 4:15 p.m., 15 minutes before 4:30 p.m.: 15 minutes early. 18 minutes late believes the clock. 14 minutes early charges only 8 hours of gain (32 minutes); the clock gained 4 minutes in each of 8 h 15 min, 33 minutes. 51 minutes late adds the 33 minutes gained instead of taking them off.",
+      "solutionSteps": [
+        "Clock minutes per true hour = 64.",
+        "Clock ran 528 min, so true time ran 528 × 60/64 = 495 min = 8 h 15 min.",
+        "True time 4:15 p.m.: 15 minutes before 4:30 p.m."
+      ],
+      "formulaIds": [
+        "ts-watch-f",
+        "ts-gap-f"
+      ],
+      "method": "A gaining clock runs 60 + g minutes in each true hour: scale the clock's minutes back to true minutes.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many minutes does the clock show for each true hour?"
+        },
+        {
+          "level": 2,
+          "text": "The clock shows 528 minutes gone. How many true minutes is that?"
+        }
+      ],
+      "commonMistakes": [
+        "Charging the gain on the clock's hours instead of the true hours.",
+        "Adding the gain."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-019",
+      "conceptId": "ts-days",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "If the day after tomorrow is three days before Saturday, what day was it four days after the day before yesterday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thursday"
+        },
+        {
+          "id": "b",
+          "text": "Wednesday"
+        },
+        {
+          "id": "c",
+          "text": "Tuesday"
+        },
+        {
+          "id": "d",
+          "text": "Monday"
+        }
+      ],
+      "explanation": "Three days before Saturday is Wednesday, so the day after tomorrow (+2) is Wednesday and today is Monday. Four days after the day before yesterday is −2 + 4 = +2: Wednesday again. Thursday reads \"the day before yesterday\" as −1 (+3 from today). Tuesday counts three days before Saturday as Tuesday (today Sunday). Monday is today.",
+      "solutionSteps": [
+        "Three days before Saturday = Wednesday = +2, so today is Monday.",
+        "Four days after the day before yesterday = −2 + 4 = +2.",
+        "+2 = Wednesday."
+      ],
+      "formulaIds": [
+        "ts-offset-f"
+      ],
+      "method": "Find today from the first clue, turn the second phrase into a number and count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is three days before Saturday? Which number from today is it?"
+        },
+        {
+          "level": 2,
+          "text": "−2 + 4 = ?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading \"the day before yesterday\" as yesterday.",
+        "Counting four days back from Saturday."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-020",
+      "conceptId": "ts-memory",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Dev remembers paying his college fee after the 9th but before the 14th of a month. His friend remembers that it was paid on a Thursday. The 1st of that month was a Saturday. On which date did Dev pay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12th"
+        },
+        {
+          "id": "b",
+          "text": "6th"
+        },
+        {
+          "id": "c",
+          "text": "13th"
+        },
+        {
+          "id": "d",
+          "text": "20th"
+        }
+      ],
+      "explanation": "Thursday is 5 days after Saturday, so the Thursdays are the 6th, 13th, 20th and 27th. Dev's range is the 10th to the 13th, and the only Thursday in it is the 13th. The 12th counts Thursday as 4 days after Saturday, so it is a Wednesday. The 6th is a Thursday but before Dev's range. The 20th is a Thursday but after it.",
+      "solutionSteps": [
+        "Saturday 1st → Thursday 6th; Thursdays 6, 13, 20, 27.",
+        "Dev: 10th to 13th.",
+        "Common: the 13th."
+      ],
+      "formulaIds": [
+        "ts-memory-f",
+        "ts-month-f"
+      ],
+      "method": "List the Thursdays, then keep the one inside Dev's range.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many days after Saturday is Thursday?"
+        },
+        {
+          "level": 2,
+          "text": "Which Thursday lies after the 9th and before the 14th?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting Saturday to Thursday as 4 days.",
+        "Ignoring Dev's range."
+      ],
+      "estimatedSeconds": 70,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "time-sequence",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "time-sequence-q-021",
+      "conceptId": "ts-watches",
+      "levelId": "time-sequence-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Mohan's watch is 8 minutes fast, but he thinks it is 4 minutes slow. Leela's watch is 5 minutes slow, and she thinks it is correct. They agree to meet at 6:00 p.m., and each arrives exactly at 6:00 p.m. by what they believe is the correct time. Who arrives first, and how long does that person wait?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leela arrives first and waits 17 minutes"
+        },
+        {
+          "id": "b",
+          "text": "Mohan arrives first and waits 9 minutes"
+        },
+        {
+          "id": "c",
+          "text": "Mohan arrives first and waits 13 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Mohan arrives first and waits 17 minutes"
+        }
+      ],
+      "explanation": "Mohan thinks his watch is 4 minutes behind, so he believes it is 6:00 p.m. when it shows 5:56 p.m.; the watch is really 8 minutes ahead, so the true time is 5:48 p.m. Leela trusts her watch, which shows 6:00 p.m. when the true time is 6:05 p.m. Mohan arrives first and waits from 5:48 to 6:05 p.m.: 17 minutes. Leela first is the right wait with the wrong person. 9 minutes turns Mohan's errors round (true 5:56 p.m.). 13 minutes forgets what Mohan believes (true 5:52 p.m.).",
+      "solutionSteps": [
+        "Mohan: watch shows 6:00 − 4 = 5:56 p.m.; true time 5:56 − 8 = 5:48 p.m.",
+        "Leela: watch shows 6:00 p.m.; true time 6:00 + 5 = 6:05 p.m.",
+        "Mohan is first and waits 17 minutes."
+      ],
+      "formulaIds": [
+        "ts-watch-f",
+        "ts-late-f"
+      ],
+      "method": "Work out each person's true arrival time separately, then compare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does Mohan's watch show when he thinks it is 6:00?"
+        },
+        {
+          "level": 2,
+          "text": "What is the true time when Leela's watch shows 6:00?"
+        }
+      ],
+      "commonMistakes": [
+        "Using only one of Mohan's two errors.",
+        "Treating a slow watch as fast."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "d"
+      ]
+    }
+  ]
+}

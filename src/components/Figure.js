@@ -30,6 +30,9 @@
  * shaded bell curve (components/statsFigure.js); `type: 'countgrid'` draws a
  * board of squares or a street grid with rectangles, a route and marked points
  * (components/countGridFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * shaded bell curve (components/statsFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * `type: 'timeline'` draws a time axis with events, a strip of days or a strip
+ * of dates with each person's allowed dates (components/timelineFigure.js).
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -62,6 +65,7 @@ import { renderNetwork } from './networkFigure.js';
 import { renderProbTree } from './probTreeFigure.js';
 import { renderMatrix } from './matrixFigure.js';
 import { renderCountGrid } from './countGridFigure.js';
+import { renderTimeline } from './timelineFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -375,6 +379,7 @@ export function figureWidget(figure) {
     figure.type === 'probtree' ? renderProbTree(figure) :
     figure.type === 'matrix' ? renderMatrix(figure) :
     figure.type === 'countgrid' ? renderCountGrid(figure) :
+    figure.type === 'timeline' ? renderTimeline(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [
