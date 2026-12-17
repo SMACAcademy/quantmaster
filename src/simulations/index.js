@@ -48,6 +48,7 @@ import { quartilesPercentilesSims } from './quartilesPercentiles.js';
 import { binomialTheoremSims } from './binomialTheorem.js';
 import { networkFlowSims } from './networksFlows.js';
 import { expectationBayesSims } from './expectationBayes.js';
+import { matricesSims } from './matrices.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -154,7 +155,9 @@ export const SIMULATIONS = [
   // Networks and flow puzzles (networksFlows.js).
   ...networkFlowSims,
   // A probability tree grown stage by stage, then reversed by Bayes (expectationBayes.js).
-  ...expectationBayesSims
+  ...expectationBayesSims,
+  // What a 2 × 2 matrix does to the unit square (matrices.js).
+  ...matricesSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

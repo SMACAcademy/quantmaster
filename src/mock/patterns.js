@@ -404,8 +404,8 @@ export const MOCK_PATTERNS = [
     lockedSections: true,
     marks: { correct: 4, wrong: -1, typedNoNegative: true },
     blueprint: [
-      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'binomial-theorem', 'expectation-bayes'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
-      { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d', 'binomial-theorem'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
+      { label: 'QA multiple choice', topics: ['quadratic-equations', 'logarithms', 'arithmetic-progression', 'geometric-progression', 'permutations', 'combinations', 'probability', 'functions-graphs', 'inequalities', 'number-system', 'percentages', 'ratio-proportion', 'time-speed-distance', 'coordinate-geometry', 'quartiles-percentiles', 'binomial-theorem', 'expectation-bayes', 'matrices-determinants'], count: 30, minutes: 40, types: ['single_choice'], difficulties: ['medium', 'complex'] },
+      { label: 'QA short answer', topics: ['number-system', 'remainders', 'arithmetic-progression', 'permutations', 'combinations', 'logarithms', 'percentages', 'time-and-work', 'mensuration-2d', 'binomial-theorem', 'matrices-determinants'], count: 15, minutes: 40, types: ['numerical_input'], difficulties: ['medium', 'complex'] }
     ]
   },
   {

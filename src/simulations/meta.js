@@ -858,6 +858,14 @@ export const SIMULATION_META = [
     title: 'Grow a probability tree, then reverse it',
     summary: 'Pick a story (a screening test, two machines or a witness), set the chances, and grow the tree a stage at a time: branches, path products, then the reversed tree that is Bayes\' theorem.',
     taskIds: ['rare-positive', 'even-split', 'half-sure']
+  },
+  // matrices.js
+  {
+    id: 'matrix-transform',
+    topicId: 'matrices-determinants',
+    title: 'What a matrix does to a square',
+    summary: 'Set the four entries of a 2 × 2 matrix and watch the unit square become a parallelogram whose area is the determinant. Make it flip, flatten it to a line (a singular matrix), and find a matrix that is its own inverse.',
+    taskIds: ['singular', 'flip-six', 'own-inverse']
   }
 ];
 
