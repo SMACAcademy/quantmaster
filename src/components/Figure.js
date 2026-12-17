@@ -12,6 +12,7 @@
  * `type: 'numberfigure'` draws number matrices and missing numbers in circles,
  * triangles and squares (components/numberFigure.js). This
  * mirrors how Chart.js dispatches on bar/line/pie.
+ * `type: 'matrix'` draws matrices and determinants (components/matrixFigure.js).
  * `type: 'mirrorfig'` draws a figure with its mirror or water and its answer
  * figures, and `type: 'punch'` paper folded, punched or cut, and opened
  * (components/imagesFigure.js). This mirrors how Chart.js dispatches on
@@ -48,6 +49,7 @@ import { renderNumberFigure } from './numberFigure.js';
 import { renderMirrorFig, renderPunch } from './imagesFigure.js';
 import { renderLineFigure } from './lineFigure.js';
 import { renderBoxplot, renderScatter, renderNormal } from './statsFigure.js';
+import { renderMatrix } from './matrixFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -356,6 +358,7 @@ export function figureWidget(figure) {
     figure.type === 'boxplot' ? renderBoxplot(figure) :
     figure.type === 'scatter' ? renderScatter(figure) :
     figure.type === 'normal' ? renderNormal(figure) :
+    figure.type === 'matrix' ? renderMatrix(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [

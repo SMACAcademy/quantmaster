@@ -90,6 +90,7 @@ import { figureImagesTemplates } from './templates/figureImages.js';
 import { countingFiguresTemplates } from './templates/countingFigures.js';
 import { truthConnectiveTemplates } from './templates/truthConnectives.js';
 import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.js';
+import { matricesTemplates } from './templates/matrices.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
@@ -199,7 +200,9 @@ const TEMPLATES = [
   // Bank mains: three-statement data sufficiency (reasoning and quant).
   ...threeStatementTemplates,
   // New-pattern coding: sentence codes and conditional letter tables (a set included).
-  ...newPatternCodingTemplates
+  ...newPatternCodingTemplates,
+  // Matrices and determinants: products, determinants, inverses, Cramer's rule and powers.
+  ...matricesTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
