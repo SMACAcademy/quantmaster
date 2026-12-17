@@ -50,6 +50,7 @@ import { networkFlowSims } from './networksFlows.js';
 import { expectationBayesSims } from './expectationBayes.js';
 import { matricesSims } from './matrices.js';
 import { distributionsSims } from './distributions.js';
+import { eligibilitySims } from './eligibility.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -160,7 +161,9 @@ export const SIMULATIONS = [
   // What a 2 × 2 matrix does to the unit square (matrices.js).
   ...matricesSims,
   // Distributions, derangements and grid counting (distributions.js).
-  ...distributionsSims
+  ...distributionsSims,
+  // Eligibility tests: conditions, exceptions and the course of action (eligibility.js).
+  ...eligibilitySims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

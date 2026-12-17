@@ -881,6 +881,14 @@ export const SIMULATION_META = [
     title: 'Shortest routes on a street grid',
     summary: 'Change the size of a street grid and count the shortest routes from corner to corner. Then close a crossing, or make one compulsory, move it around, and watch the count split into routes through it and routes around it.',
     taskIds: ['one-two-six', 'thirty-four', 'eighteen']
+  },
+  // eligibility.js
+  {
+    id: 'eligibility-checker',
+    topicId: 'eligibility-tests',
+    title: 'Tick the conditions, see the decision',
+    summary: 'A Probationary Officer notice with five conditions and two exceptions. Mark each condition met, not met or not given for a candidate, and each exception too, and see which of the five courses of action follows, and why.',
+    taskIds: ['refer-gm', 'two-failures', 'missing-decided']
   }
 ];
 

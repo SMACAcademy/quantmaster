@@ -132,7 +132,7 @@ export const MOCK_PATTERNS = [
       { label: 'Inequalities', topics: ['reasoning-inequalities'], count: 5, difficulties: ['easy', 'medium'] },
       { label: 'Blood relations and directions', topics: ['blood-relations', 'direction-sense'], count: 4, difficulties: ['easy', 'medium'] },
       { label: 'Coding, ranking and series', topics: ['coding-decoding', 'order-ranking', 'reasoning-series', 'word-alphabet-digits'], count: 4, difficulties: ['easy', 'medium'] },
-      { label: 'Input-output and data sufficiency', topics: ['input-output', 'reasoning-data-sufficiency'], count: 2, difficulties: ['easy', 'medium'] }
+      { label: 'Input-output and data sufficiency', topics: ['input-output', 'reasoning-data-sufficiency', 'eligibility-tests'], count: 2, difficulties: ['easy', 'medium'] }
     ]
   },
   {

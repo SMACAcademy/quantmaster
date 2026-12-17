@@ -100,6 +100,7 @@ import { threeStatementTemplates } from './templates/threeStatementDS.js';
 import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
 import { NETWORK_SETS, networkFlowTemplates } from './templates/networksFlows.js';
 import { distributionsDerangementsTemplates } from './templates/distributionsDerangements.js';
+import { ELIGIBILITY_SETS, eligibilityTemplates } from './templates/eligibility.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -219,6 +220,12 @@ const TEMPLATES = [
 
 /** Every question set (one stimulus, several questions). */
 export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS];
+  // Eligibility tests (decision making): one candidate, or five on one block (a set).
+  ...eligibilityTemplates
+];
+
+/** Every question set (one stimulus, several questions). */
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...ELIGIBILITY_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
