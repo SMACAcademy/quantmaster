@@ -842,6 +842,14 @@ export const SIMULATION_META = [
     title: 'Build (ax + b)ⁿ on Pascal’s triangle',
     summary: 'Set a, b and n, then slide r to pick the general term Tᵣ₊₁. Its coefficient ⁿCᵣ lights up in Pascal’s triangle, with the two entries above that add to it, and the readouts work out the term, the middle term and the sum of the coefficients.',
     taskIds: ['middle-eight', 'x-squared', 'sum-243']
+  },
+  // networksFlows.js
+  {
+    id: 'network-flow-lab',
+    topicId: 'networks-flows',
+    title: 'Pipes and roads: bottlenecks and detours',
+    summary: 'Widen or shut pipes and watch the maximum flow and its bottleneck cut move; close a road and watch the quickest route find a detour.',
+    taskIds: ['thirty', 'spare', 'detour']
   }
 ];
 

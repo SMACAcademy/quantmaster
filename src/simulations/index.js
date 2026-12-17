@@ -46,6 +46,7 @@ import { countingFiguresSims } from './countingFigures.js';
 import { truthSims } from './truthConnectives.js';
 import { quartilesPercentilesSims } from './quartilesPercentiles.js';
 import { binomialTheoremSims } from './binomialTheorem.js';
+import { networkFlowSims } from './networksFlows.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -148,7 +149,9 @@ export const SIMULATIONS = [
   // Quartiles, percentiles, box plots and the normal curve (quartilesPercentiles.js).
   ...quartilesPercentilesSims,
   // The binomial theorem on Pascal's triangle (binomialTheorem.js).
-  ...binomialTheoremSims
+  ...binomialTheoremSims,
+  // Networks and flow puzzles (networksFlows.js).
+  ...networkFlowSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

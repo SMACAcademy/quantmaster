@@ -222,7 +222,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 1, wrong: -0.5, freeWrongShare: 0.25 },
     blueprint: [
       { label: 'Quantitative Ability', topics: [...ARITHMETIC, 'number-system', 'remainders', 'permutations', 'combinations', 'probability', 'geometric-progression'], count: 20, difficulties: ['medium', 'complex'] },
-      { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables', 'truth-and-connectives'], count: 20, difficulties: ['medium', 'complex'] }
+      { label: 'Problem Solving', topics: [...REASONING_PUZZLES, 'cryptarithmetic', 'coding-decoding', 'reasoning-data-sufficiency', 'di-tables', 'truth-and-connectives', 'networks-flows'], count: 20, difficulties: ['medium', 'complex'] }
     ]
   },
   {
@@ -420,7 +420,7 @@ export const MOCK_PATTERNS = [
     marks: { correct: 3, wrong: -1, typedNoNegative: true },
     blueprint: [
       { label: 'Data interpretation sets', topics: DI, count: 10, sets: 2, difficulties: ['easy', 'medium', 'complex'] },
-      { label: 'Logical reasoning sets', topics: [...REASONING_PUZZLES, 'selections-groupings', 'truth-and-connectives'], count: 12, sets: 3, difficulties: ['easy', 'medium', 'complex'] }
+      { label: 'Logical reasoning sets', topics: [...REASONING_PUZZLES, 'selections-groupings', 'truth-and-connectives', 'networks-flows'], count: 12, sets: 3, difficulties: ['easy', 'medium', 'complex'] }
     ]
   },
   {

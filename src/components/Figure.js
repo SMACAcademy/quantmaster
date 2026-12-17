@@ -22,6 +22,8 @@
  * 'boxplot'`, `'scatter'` and `'normal'` draw box plots, scatter plots and a
  * shaded bell curve (components/statsFigure.js); `type: 'pascal'` draws Pascal's
  * triangle with entries highlighted or hidden (components/pascalFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
+ * shaded bell curve (components/statsFigure.js); `type: 'network'` draws nodes
+ * joined by one-way links with their capacities or costs (components/networkFigure.js). This mirrors how Chart.js dispatches on bar/line/pie.
  */
 
 import { el, svgEl } from '../utils/dom.js';
@@ -50,6 +52,7 @@ import { renderMirrorFig, renderPunch } from './imagesFigure.js';
 import { renderLineFigure } from './lineFigure.js';
 import { renderBoxplot, renderScatter, renderNormal } from './statsFigure.js';
 import { renderPascal } from './pascalFigure.js';
+import { renderNetwork } from './networkFigure.js';
 
 const WIDTH = 340;
 const HEIGHT = 340;
@@ -359,6 +362,7 @@ export function figureWidget(figure) {
     figure.type === 'scatter' ? renderScatter(figure) :
     figure.type === 'normal' ? renderNormal(figure) :
     figure.type === 'pascal' ? renderPascal(figure) :
+    figure.type === 'network' ? renderNetwork(figure) :
     null;
   if (!body) return null;
   return el('div.chart-wrap', {}, [
