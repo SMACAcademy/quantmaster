@@ -12,6 +12,7 @@
  *   formatValue?     (value, params) => string, used for options
  *   optionOrder?     string[] — show options in this fixed order instead of shuffling
  *   optionCount?     4 (default) or 5 — how many options to show (bank papers use 5)
+ *   lastOptions?     string[] — option texts printed last when present ("Cannot be determined")
  *   params(rng)      => params object, or null to reject this seed
  *   answer(p)        => the correct value (number, or string for text answers)
  *   distractors(p)   => [{ value, why }]  — wrong answers modelled on real errors
@@ -200,11 +201,13 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
     const chosen = [answerText, ...wrong.slice(0, optionCount - 1)];
     // A fixed answer format (e.g. the four quantitative-comparison choices) keeps its order;
     // `optionsAscending` lists numbers from smallest to largest, as bank papers print them.
-    const optionTexts = template.optionOrder
+    let optionTexts = template.optionOrder
       ? chosen.sort((x, y) => template.optionOrder.indexOf(x) - template.optionOrder.indexOf(y))
       : template.optionsAscending
         ? chosen.sort((x, y) => parseFloat(x.replace(/[^\d.-]/g, '')) - parseFloat(y.replace(/[^\d.-]/g, '')))
         : rng.shuffle(chosen);
+    // `lastOptions` ("Cannot be determined", "None of these") are printed last, as in exam papers.
+    if (template.lastOptions) optionTexts = [...optionTexts.filter((t) => !template.lastOptions.includes(t)), ...optionTexts.filter((t) => template.lastOptions.includes(t))];
     const ids = ['a', 'b', 'c', 'd', 'e'];
     question.options = optionTexts.map((text, index) => ({ id: ids[index], text }));
     question.correctAnswer = [ids[optionTexts.indexOf(answerText)]];

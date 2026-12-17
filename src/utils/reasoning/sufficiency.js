@@ -164,7 +164,7 @@ export function arrangementsLeft(problem, { one = false, two = false } = {}) {
   return allArrangements(puzzle).filter((a) => clues.every((c) => clueHolds(puzzle, a, c)));
 }
 
-export { askDirect as arrangementAnswer };
+export { askDirect as arrangementAnswer, askGeometric as arrangementAnswerGeometric };
 
 /* ------------------------------ ranking ------------------------------ */
 
