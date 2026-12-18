@@ -141,8 +141,12 @@ export function topicSummary(topicId, limits = SUMMARY_LIMITS[0]) {
 /**
  * Every topic in a few lines, grouped by subject: the two most important formulas
  * and the commonest trap. `perTopic` lowers the formula count if it must fit fewer pages.
+ * A topic whose lines would run past `maxChars` keeps only its most important formula,
+ * so the sheet still fits on four sides as topics are added.
  */
-export function masterSheet({ perTopic = 2 } = {}) {
+const masterLength = (cards, trap) => cards.reduce((sum, card) => sum + `${card.title}: ${card.formula}`.length, 0) + (trap ? trap.length : 0);
+
+export function masterSheet({ perTopic = 2, maxChars = 320 } = {}) {
   return topicRepository
     .getCategories()
     .map((category) => ({
@@ -151,9 +155,11 @@ export function masterSheet({ perTopic = 2 } = {}) {
         .getByCategory(category.id)
         .map((topic) => {
           const cards = byImportance(formulaRepository.getByTopic(topic.id));
-          const formulas = byImportance(formulaRepository.getByTopic(topic.id, 'formula')).slice(0, perTopic);
-          const trap = cards.find((card) => card.commonMistake) || null;
-          return { topic, formulas: formulas.length ? formulas : cards.slice(0, 1), trap: trap ? trap.commonMistake : null };
+          let formulas = byImportance(formulaRepository.getByTopic(topic.id, 'formula')).slice(0, perTopic);
+          const trapCard = cards.find((card) => card.commonMistake) || null;
+          const trap = trapCard ? trapCard.commonMistake : null;
+          if (formulas.length > 1 && masterLength(formulas, trap) > maxChars) formulas = formulas.slice(0, 1);
+          return { topic, formulas: formulas.length ? formulas : cards.slice(0, 1), trap };
         })
         .filter((entry) => entry.formulas.length)
     }))
