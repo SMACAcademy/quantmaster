@@ -834,6 +834,85 @@ export const SIMULATION_META = [
     title: 'Build a box plot, then shade the bell curve',
     summary: 'Drag the smallest and largest values, or add a point, and watch Q1, the median, Q3, the fences and the outlier flags move. Then switch to the normal curve and shade the 68–95–99.7 areas with a z slider.',
     taskIds: ['outlier', 'same-median', 'top-tail']
+  },
+  // binomialTheorem.js
+  {
+    id: 'binomial-builder',
+    topicId: 'binomial-theorem',
+    title: 'Build (ax + b)ⁿ on Pascal’s triangle',
+    summary: 'Set a, b and n, then slide r to pick the general term Tᵣ₊₁. Its coefficient ⁿCᵣ lights up in Pascal’s triangle, with the two entries above that add to it, and the readouts work out the term, the middle term and the sum of the coefficients.',
+    taskIds: ['middle-eight', 'x-squared', 'sum-243']
+  },
+  // networksFlows.js
+  {
+    id: 'network-flow-lab',
+    topicId: 'networks-flows',
+    title: 'Pipes and roads: bottlenecks and detours',
+    summary: 'Widen or shut pipes and watch the maximum flow and its bottleneck cut move; close a road and watch the quickest route find a detour.',
+    taskIds: ['thirty', 'spare', 'detour']
+  },
+  // expectationBayes.js
+  {
+    id: 'bayes-tree',
+    topicId: 'expectation-bayes',
+    title: 'Grow a probability tree, then reverse it',
+    summary: 'Pick a story (a screening test, two machines or a witness), set the chances, and grow the tree a stage at a time: branches, path products, then the reversed tree that is Bayes\' theorem.',
+    taskIds: ['rare-positive', 'even-split', 'half-sure']
+  },
+  // matrices.js
+  {
+    id: 'matrix-transform',
+    topicId: 'matrices-determinants',
+    title: 'What a matrix does to a square',
+    summary: 'Set the four entries of a 2 × 2 matrix and watch the unit square become a parallelogram whose area is the determinant. Make it flip, flatten it to a line (a singular matrix), and find a matrix that is its own inverse.',
+    taskIds: ['singular', 'flip-six', 'own-inverse']
+  },
+  // distributions.js
+  {
+    id: 'distribution-explorer',
+    topicId: 'distributions-derangements',
+    title: 'Objects into boxes, letters into envelopes',
+    summary: 'Put objects into boxes and switch the objects and the boxes between different and identical to see all four counts side by side. Then put letters into envelopes with exactly some of them right.',
+    taskIds: ['twenty-five', 'five-forty', 'forty-four']
+  },
+  {
+    id: 'grid-routes',
+    topicId: 'distributions-derangements',
+    title: 'Shortest routes on a street grid',
+    summary: 'Change the size of a street grid and count the shortest routes from corner to corner. Then close a crossing, or make one compulsory, move it around, and watch the count split into routes through it and routes around it.',
+    taskIds: ['one-two-six', 'thirty-four', 'eighteen']
+  },
+  // eligibility.js
+  {
+    id: 'eligibility-checker',
+    topicId: 'eligibility-tests',
+    title: 'Tick the conditions, see the decision',
+    summary: 'A Probationary Officer notice with five conditions and two exceptions. Mark each condition met, not met or not given for a candidate, and each exception too, and see which of the five courses of action follows, and why.',
+    taskIds: ['refer-gm', 'two-failures', 'missing-decided']
+  },
+  // timeSequence.js
+  {
+    id: 'time-sequence-explorer',
+    topicId: 'time-sequence',
+    title: 'Time line explorer',
+    summary: 'Put the clues on a line. Slide how long ago the last bus left and watch the enquiry clerk move between departures; turn "the day before yesterday was …" into a strip of days; and narrow two people\'s memories to the one date both allow.',
+    taskIds: ['clerk-1006', 'tomorrow-sunday', 'only-16th']
+  },
+  // sineCosineRules.js
+  {
+    id: 'sine-cosine-explorer',
+    topicId: 'sine-cosine-rules',
+    title: 'Move a corner: the sine and cosine rules hold',
+    summary: 'Drag corner C and watch a/sin A, b/sin B and c/sin C stay equal to the circle’s diameter while the cosine rule and three area formulas agree. Then swing side a in the ambiguous case and see no, one or two triangles.',
+    taskIds: ['right-at-c', 'diameter-ten', 'two-triangles']
+  },
+  // maximaMinima.js
+  {
+    id: 'objective-line',
+    topicId: 'maxima-minima',
+    title: 'Slide the profit line across the region',
+    summary: 'Set the profit on each product, then slide the line Z = px + qy across the feasible region. The last corner it touches is the best plan; change the profits and watch the best corner move.',
+    taskIds: ['last-touch', 'move-best', 'tie']
   }
 ];
 

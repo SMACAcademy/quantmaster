@@ -77,7 +77,7 @@ Effort: S = days, M = a week or two, L = several weeks.
 | --- | --- | --- |
 | **P1** | Figure series, analogy, classification, matrix and pattern completion; class Venn diagrams ("doctors, women, mothers"); selections and groupings; statement and assumption, conclusion, course of action, cause and effect, argument strength; critical reasoning (strengthen, weaken, paradox) | Bank Quantity I vs II |
 | **P2** *(done)* | Counting figures; embedded figures; mirror and water images of figures; paper cutting; number matrix and missing number in a figure; truth-tellers and liars; logical connectives (if-then, unless); 3-statement data sufficiency; word formation and alphabet test; digit arrangement; new-pattern coding | Quartiles, percentiles, box plots, normal distribution, scatter plots (GRE, GMAT, CLAT) |
-| **P3** | Network and flow puzzles, eligibility tests, time sequence | Expected value and Bayes; derangements; identical objects into identical boxes; rectangles on grids; maxima, minima and linear programming; matrices, determinants and binomial theorem (IPMAT); sine and cosine rules, locus, triangle area from coordinates |
+| **P3** *(done)* | Network and flow puzzles, eligibility tests, time sequence | Expected value and Bayes; derangements; identical objects into identical boxes; rectangles on grids; maxima, minima and linear programming; matrices, determinants and binomial theorem (IPMAT); sine and cosine rules, locus, triangle area from coordinates |
 
 *Wave 4a (done):* five P1 topics, each with a lesson, rule cards, the six-level ladder, at least 21 hand-written questions, a simulation and generators: **statement reasoning** (assumption, conclusion, course of action, cause and effect, argument strength), **critical reasoning** (assumption, strengthen, weaken, paradox, inference, flaw), **Venn diagrams of classes** (with a new `classes` figure), **selections and groupings** (every answer re-solved by enumeration) and **Quantity I vs Quantity II** (every relation recomputed exactly). Each joins the mock sections where its exam sets it. The verbal topics' generators draw on a fixed bank of original statements whose roles are set by construction, so they are only as good as that bank. Still to do in Wave 4: the figure-based P1 topics (figure series, analogy, classification, matrix and pattern completion), then P2 and P3.
 
@@ -94,6 +94,20 @@ Effort: S = days, M = a week or two, L = several weeks.
 The bank **three-statement data sufficiency** form joins both data sufficiency topics, and **new-pattern coding** (sentence codes, conditional symbol codes, word rules) joins coding-decoding, as new questions, cards and generators. Learners' saved progress is untouched: no level or question ids changed.
 
 There is no GMAT, CLAT or bank mains reasoning paper yet, so those topics join the GRE, CAT, IPMAT, SSC, RRB, AFCAT, CSAT, campus and bank prelims sections instead. Still to do in Wave 4: P3.
+
+*Wave 4d (done):* all of P3. Nine new topics, each with a lesson, rule cards, the six-level ladder, 21 hand-written questions, a simulation and generators:
+- **networks and flow puzzles**: junction balances, maximum flow and its bottleneck cut, quickest and cheapest routes and route counts, in CAT-style sets of four; every answer is found one way (Edmonds–Karp, Dijkstra) and checked another (every cut, every route);
+- **eligibility tests**: the bank decision-making format with its five printed outcomes, decided by a rule engine and checked again by filling every missing fact both ways;
+- **time sequence and scheduling**: late arrivals, buses every k minutes, day offsets, overlapping memories and fast or slow watches, each checked minute by minute or date by date;
+- **conditional probability, Bayes and expected value**, with a probability-tree figure, every answer an exact fraction checked by listing the sample space;
+- **distributions, derangements and grid counting**: objects into boxes in all four cases, Stirling numbers and partitions, derangements, rectangles on a grid and routes past a closed or required crossing, all checked by brute force;
+- **maxima, minima and linear programming**: quadratics on a range, fixed sums and products, profit with price, and feasible regions solved by their corners and checked on a grid, including plans where rounding the corner down is wrong;
+- **matrices and determinants** and **the binomial theorem**, at IPMAT level;
+- **sine and cosine rules**, including the ambiguous case, every triangle checked by placing it in coordinates.
+
+**Locus** (perpendicular bisector, circle of a fixed distance ratio, parabola, fixed-area lines) and more **triangle area from coordinates** join coordinate geometry as 11 new questions, without changing any existing ids.
+
+The topics join the mock sections that set them: CAT QA and DILR, IPMAT, GRE, CDS, GATE, eLitmus, campus, SSC, RRB, AFCAT, CSAT and bank prelims. Wave 4 is complete.
 
 Already covered, so not gaps: typed answers (TITA), Quantity A/B, quadratic comparison, wrong and missing-term series, DI with missing values, caselets, tournaments, routes and schedules, dictionary order, letter and alphanumeric series, mirror images of letters and clocks, paper folding and punching, cubes and dice, SSC-style geometry figures.
 

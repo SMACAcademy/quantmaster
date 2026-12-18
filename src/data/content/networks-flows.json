@@ -1,0 +1,3487 @@
+{
+  "topicId": "networks-flows",
+  "concepts": [
+    {
+      "id": "nf-conservation",
+      "name": "Conservation at junctions",
+      "description": "Nothing is stored or lost at a junction, so what flows in equals what flows out. The same holds for the whole network: everything that enters must leave. Each junction gives one equation, so missing flows can be found one junction at a time.",
+      "topicId": "networks-flows",
+      "sortOrder": 1
+    },
+    {
+      "id": "nf-maxflow",
+      "name": "Maximum flow and the bottleneck cut",
+      "description": "A route carries no more than its narrowest link, and separate routes add. The most that can get through a network equals the smallest total capacity of links you would have to cut to separate the source from the sink.",
+      "topicId": "networks-flows",
+      "sortOrder": 2
+    },
+    {
+      "id": "nf-routes",
+      "name": "Cheapest and shortest routes",
+      "description": "Write beside each node the least cost of reaching it, working outwards from the start. Never trust the cheapest first link: a detour through a cheap link often wins.",
+      "topicId": "networks-flows",
+      "sortOrder": 3
+    },
+    {
+      "id": "nf-counting",
+      "name": "Counting routes",
+      "description": "The number of routes into a node is the sum of the routes into the nodes that feed it. Routes through a node X are the routes to X times the routes from X.",
+      "topicId": "networks-flows",
+      "sortOrder": 4
+    },
+    {
+      "id": "nf-whatif",
+      "name": "What changes when a link fails or is widened",
+      "description": "Closing a link matters only if every best route or every full flow used it. Widening a link raises the maximum flow only if that link lies in every bottleneck cut. CAT sets ask several such what-if questions on one network.",
+      "topicId": "networks-flows",
+      "sortOrder": 5
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-balance-f",
+      "conceptId": "nf-conservation",
+      "title": "Inflow = outflow at a junction",
+      "difficulty": "easy",
+      "prompt": "Water, cars or goods pass through a junction and none is stored there. How do you find a missing flow?",
+      "formula": "At every junction: total flowing in = total flowing out.\nMissing flow = (everything in) − (everything else out).\nStart at a junction with only one unknown.",
+      "explanation": "Each junction gives one equation. With several unknowns, solve the junction that has just one unknown first, then use that value at the next junction.",
+      "example": "Pipes bring 25 and 18 litres a minute into J; 30 leave towards C. The pipe J→D carries 25 + 18 − 30 = 13.",
+      "commonMistake": "Adding every number on the figure, or subtracting an inflow from an outflow while forgetting the second inflow.",
+      "applicationPrompt": "Two roads bring 40 and 35 cars a minute into a junction and one road takes 50 away. What does the other road out carry?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-total-f",
+      "conceptId": "nf-conservation",
+      "title": "Whole network: in = out",
+      "difficulty": "easy",
+      "prompt": "Flow enters a network at some nodes and leaves at others. How is the total leaving related to the total entering?",
+      "formula": "Total entering the network = total leaving it.\nThe links inside cancel: each is an outflow at one end and an inflow at the other.",
+      "explanation": "Add the junction equations: every inside link appears once as + and once as −, so only the outside arrows are left.",
+      "example": "40 and 25 enter; 10 leaves at C. The rest, 65 − 10 = 55, must leave at D, whatever happens inside.",
+      "commonMistake": "Working through the inside links one by one and dropping one of them on the way.",
+      "applicationPrompt": "120 enters at A and 80 at B; 70 leaves at C. How much leaves at D, the only other exit?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-bottleneck-f",
+      "conceptId": "nf-maxflow",
+      "title": "In a line, the narrowest pipe; side by side, add",
+      "difficulty": "easy",
+      "prompt": "How much can a single route of pipes carry, and how much can two separate routes carry together?",
+      "formula": "A route carries at most its narrowest link.\nSeparate routes (sharing no link) add.\nS→A 12, A→T 7 carries 7; add a separate route S→B 9, B→T 15: 7 + 9 = 16.",
+      "explanation": "Water cannot pass through a pipe faster than its capacity, so the smallest pipe on a route limits it. Two routes that share no pipe do not compete.",
+      "example": "Two routes: min(12, 7) = 7 and min(9, 15) = 9. Together 16.",
+      "commonMistake": "Adding the capacities leaving the source (21) or entering the sink (22).",
+      "applicationPrompt": "Pipes S→A 10, A→T 6 and S→B 5, B→T 9. What is the most that reaches T?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-cut-f",
+      "conceptId": "nf-maxflow",
+      "title": "Maximum flow = minimum cut",
+      "difficulty": "medium",
+      "prompt": "Routes share links, so you cannot simply add them. How do you find the maximum flow, and prove it?",
+      "formula": "A cut: links whose removal separates the source from the sink.\nIts capacity: the total of the cut links that point from the source side to the sink side.\nMaximum flow = the smallest cut capacity.",
+      "explanation": "Every unit of flow must cross every cut, so no flow beats the smallest cut. Find a flow that fills that cut and you have both the answer and the proof. Links pointing back from the sink side to the source side do not count in a cut.",
+      "example": "Every route from S to T uses A→C (6) or D→T (8), so at most 14 gets through; sending 6 along S→A→C→T and 8 along S→B→D→T reaches 14.",
+      "commonMistake": "Taking the capacity leaving the source or entering the sink without checking a narrower cut in the middle.",
+      "applicationPrompt": "Why can the maximum flow never be more than the total capacity of the links entering the sink?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-cheapest-f",
+      "conceptId": "nf-routes",
+      "title": "Label each node with its least cost",
+      "difficulty": "easy",
+      "prompt": "How do you find the cheapest (or quickest) route from start to finish without listing every route?",
+      "formula": "Start: label 0.\nA node's label = the least of (label of a node feeding it + cost of that link).\nWork outwards; the finish's label is the answer.",
+      "explanation": "This is Dijkstra's method done by hand. A node's label is final once every link into it has been considered. It catches cheap detours, such as S→B→A→T beating S→A→T.",
+      "example": "S→B 2 and B→A 1 make A cost 3, cheaper than the direct S→A 4. Then T costs 3 + 5 = 8.",
+      "commonMistake": "Taking the cheapest first link and then going straight on, or the route with the fewest links.",
+      "applicationPrompt": "Roads S→A 5, S→B 2, B→A 2, A→T 4, B→T 9. Which label does A get, and what is the cheapest route?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-count-f",
+      "conceptId": "nf-counting",
+      "title": "Routes into a node: add",
+      "difficulty": "easy",
+      "prompt": "Links are one-way and there are no loops. How do you count the routes from S to T quickly?",
+      "formula": "Routes into S = 1.\nRoutes into a node = sum of the routes into each node that has a link to it.\nOn a grid of right and down roads: the Pascal triangle.",
+      "explanation": "Every route into X arrives through exactly one link, so the routes split by their last link. Work in the direction of the arrows, writing the count beside each node.",
+      "example": "A 3 × 3 grid of right and down streets: the corner opposite the start gets 1, 2, 3 … built to 6.",
+      "commonMistake": "Counting links or nodes instead of routes, or multiplying choices that are not independent.",
+      "applicationPrompt": "Write the route counts on a 3 × 3 grid of one-way streets going right and down."
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-through-f",
+      "conceptId": "nf-counting",
+      "title": "Routes through a node: multiply",
+      "difficulty": "medium",
+      "prompt": "How many routes from S to T pass through a particular node X?",
+      "formula": "Routes through X = (routes from S to X) × (routes from X to T).\nRoutes avoiding X = all routes − routes through X.",
+      "explanation": "Any way of reaching X can be joined to any way of going on from X, so the counts multiply (they do not add).",
+      "example": "5 routes reach E and 3 leave it for T: 5 × 3 = 15 routes pass through E.",
+      "commonMistake": "Adding the two counts (5 + 3) instead of multiplying them.",
+      "applicationPrompt": "If 4 routes reach X and 2 go on from X to T, how many routes pass through X?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "nf-whatif-f",
+      "conceptId": "nf-whatif",
+      "title": "A link fails or is widened",
+      "difficulty": "medium",
+      "prompt": "One link closes, or one pipe is widened. How do you tell quickly whether the answer changes?",
+      "formula": "Closed link: the best route changes only if it used that link; the maximum flow falls only if the flow cannot be rerouted.\nWidened link: the maximum flow rises only if the link lies in every minimum cut.\nThen re-solve the changed network.",
+      "explanation": "A widened pipe outside some bottleneck cut leaves that cut, and so the maximum flow, unchanged. When there are two minimum cuts, only a pipe common to both helps.",
+      "example": "Pipes into T carry 6 + 10 + 3 = 19, and S→A, B→C, B→T also total 19. Only B→T is in both cuts, so only widening B→T helps.",
+      "commonMistake": "Assuming a closed link's flow simply reroutes, or that widening any full pipe helps.",
+      "applicationPrompt": "Two cuts of the same smallest capacity share one pipe. Which pipe should be widened?"
+    },
+    {
+      "topicId": "networks-flows",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "nf-sc-range",
+      "conceptId": "nf-conservation",
+      "kind": "shortcut",
+      "title": "Too many unknowns: write them in one",
+      "difficulty": "complex",
+      "prompt": "A traffic network has more unknown roads than junction equations. How do you find the greatest or least possible flow on one road?",
+      "formula": "Pick one unknown as the free one (say p).\nWrite every other unknown in terms of p, junction by junction.\nApply every limit (each road at least 5, say) to get the range of p, then read off the road asked.",
+      "explanation": "CAT sets often leave one degree of freedom. The limits on all the roads together decide the range, so check every road, not just the one asked about.",
+      "example": "p + q = 50, r = 20 + p, s = q − 25 and each road at least 5: q ≥ 30, so p ≤ 20 and r is at most 40.",
+      "commonMistake": "Checking the limit only on the road asked about."
+    }
+  ],
+  "levels": [
+    {
+      "id": "networks-flows-level-0",
+      "topicId": "networks-flows",
+      "order": 0,
+      "title": "Reading a Network",
+      "description": "Junction balances, bottleneck cuts, cheapest routes, counting routes, and what changes when a link fails or is widened.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "network-flow-lab"
+          },
+          {
+            "type": "text",
+            "title": "Nodes, links and arrows",
+            "body": "A network puzzle draws towns, junctions or tanks as nodes and joins them by one-way links. Each link carries a number: a capacity (the most it can carry), a cost or time, or an amount actually flowing. CAT DILR prints one network and asks four or five questions on it, so read the figure once, carefully: which way each arrow points, and what the numbers mean."
+          },
+          {
+            "type": "formula",
+            "title": "Conservation",
+            "body": "At every junction: total in = total out.\nFor the whole network: total entering = total leaving.\nSolve the junction with one unknown first.",
+            "caption": "Nothing is stored or lost at a junction."
+          },
+          {
+            "type": "check",
+            "questionId": "networks-flows-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Maximum flow and the bottleneck",
+            "body": "A single route carries no more than its narrowest link. Separate routes add, but routes that share a link compete for it. To be sure of the maximum, find a cut: a set of links that every route must use. The flow can never beat the total of the cut, and when you find a flow that fills the cut, you have the answer and its proof."
+          },
+          {
+            "type": "example",
+            "title": "A bottleneck in the middle",
+            "body": "Pipes S→A 10, S→B 8, A→B 4, A→C 6, B→D 9, C→D 3, C→T 7, D→T 8. Out of S could go 18 and into T could go 15, but every route uses A→C or D→T, which carry 6 + 8 = 14. Sending 6 through C and 8 through D reaches 14, so the maximum is 14."
+          },
+          {
+            "type": "check",
+            "questionId": "networks-flows-q-004"
+          },
+          {
+            "type": "text",
+            "title": "Cheapest routes and counting routes",
+            "body": "For the cheapest route, write beside each node the least cost of reaching it, working along the arrows: a node takes the smallest of (cost of a node feeding it + that link). For the number of routes, write beside each node how many routes reach it: the sum of the counts of the nodes feeding it. Routes through a node X are the routes to X times the routes from X."
+          },
+          {
+            "type": "formula",
+            "title": "Labels along the arrows",
+            "body": "Least cost into X = min(label of a feeder + link cost)\nRoutes into X = sum of the routes into its feeders\nRoutes through X = (S to X) × (X to T)",
+            "caption": "Both start with 0 (cost) or 1 (routes) at the start node."
+          },
+          {
+            "type": "check",
+            "questionId": "networks-flows-q-003"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "What-if questions: a closed road matters only if every best route used it, and a widened pipe raises the maximum flow only if it lies in every bottleneck cut. Never add the widening straight to the old answer: look for the next bottleneck."
+          }
+        ]
+      },
+      "xpReward": 20,
+      "conceptIds": [
+        "nf-conservation",
+        "nf-maxflow",
+        "nf-routes",
+        "nf-counting",
+        "nf-whatif"
+      ]
+    },
+    {
+      "id": "networks-flows-level-1",
+      "topicId": "networks-flows",
+      "order": 1,
+      "title": "Network Rules",
+      "description": "Junction balance, in equals out, bottlenecks, max flow equals min cut, cheapest-route labels, counting routes and what-if changes.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "networks-flows-level-0"
+      ],
+      "formulaIds": [
+        "nf-balance-f",
+        "nf-total-f",
+        "nf-bottleneck-f",
+        "nf-cut-f",
+        "nf-cheapest-f",
+        "nf-count-f",
+        "nf-through-f",
+        "nf-whatif-f",
+        "nf-sc-range"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25,
+      "conceptIds": [
+        "nf-conservation",
+        "nf-maxflow",
+        "nf-routes",
+        "nf-counting",
+        "nf-whatif"
+      ]
+    },
+    {
+      "id": "networks-flows-level-2",
+      "topicId": "networks-flows",
+      "order": 2,
+      "title": "First Networks",
+      "description": "A missing flow, counting routes, a cheapest route, two parallel pipelines, in equals out, a street grid and a closed road.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "networks-flows-level-1"
+      ],
+      "questionIds": [
+        "networks-flows-q-001",
+        "networks-flows-q-002",
+        "networks-flows-q-003",
+        "networks-flows-q-004",
+        "networks-flows-q-005",
+        "networks-flows-q-006",
+        "networks-flows-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35,
+      "conceptIds": [
+        "nf-conservation",
+        "nf-maxflow",
+        "nf-routes",
+        "nf-counting",
+        "nf-whatif"
+      ]
+    },
+    {
+      "id": "networks-flows-level-3",
+      "topicId": "networks-flows",
+      "order": 3,
+      "title": "Cuts, Chains and a Road Set",
+      "description": "A bottleneck cut, a chain of junctions, which pipe to widen, and a four-question set on one road network.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "networks-flows-level-2"
+      ],
+      "questionIds": [
+        "networks-flows-q-008",
+        "networks-flows-q-009",
+        "networks-flows-q-010",
+        "networks-flows-q-011",
+        "networks-flows-q-012",
+        "networks-flows-q-013",
+        "networks-flows-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40,
+      "conceptIds": [
+        "nf-conservation",
+        "nf-maxflow",
+        "nf-routes",
+        "nf-counting",
+        "nf-whatif"
+      ]
+    },
+    {
+      "id": "networks-flows-level-4",
+      "topicId": "networks-flows",
+      "order": 4,
+      "title": "A CAT Pipeline Set",
+      "description": "A five-question pipeline set (bursts, widenings, spare pipes, a new pipe), a traffic network with a free unknown, and routes through a junction.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 18,
+      "prerequisiteLevelIds": [
+        "networks-flows-level-3"
+      ],
+      "questionIds": [
+        "networks-flows-q-015",
+        "networks-flows-q-016",
+        "networks-flows-q-017",
+        "networks-flows-q-018",
+        "networks-flows-q-019",
+        "networks-flows-q-020",
+        "networks-flows-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45,
+      "conceptIds": [
+        "nf-conservation",
+        "nf-maxflow",
+        "nf-routes",
+        "nf-counting",
+        "nf-whatif"
+      ]
+    },
+    {
+      "id": "networks-flows-level-5",
+      "topicId": "networks-flows",
+      "order": 5,
+      "title": "Mixed Networks",
+      "description": "Flows, routes and what-ifs, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "questionQuery": {
+        "topicId": "networks-flows",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "prerequisiteLevelIds": [
+        "networks-flows-level-4"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50,
+      "conceptIds": [
+        "nf-conservation",
+        "nf-maxflow",
+        "nf-routes",
+        "nf-counting",
+        "nf-whatif"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-001",
+      "conceptId": "nf-conservation",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Water flows through the pipes in the directions of the arrows; the numbers are litres per minute. No water is stored or lost at the junction J. What is the flow x, in litres per minute, from J to D?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 0,
+            "y": 2
+          },
+          {
+            "id": "J",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "C",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": "D",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "J",
+            "label": "25"
+          },
+          {
+            "from": "B",
+            "to": "J",
+            "label": "18"
+          },
+          {
+            "from": "J",
+            "to": "C",
+            "label": "30"
+          },
+          {
+            "from": "J",
+            "to": "D",
+            "label": "x"
+          }
+        ],
+        "caption": "Flows in litres per minute",
+        "ariaSummary": "Pipes A to J 25 and B to J 18 flow into junction J; J to C 30 and J to D x flow out."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "43"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "73"
+        }
+      ],
+      "explanation": "Into J: 25 + 18 = 43 litres per minute. Out of J: 30 to C and x to D. Inflow equals outflow, so 30 + x = 43 and x = 13. 43 is the total inflow, which forgets the 30 that leaves towards C. 5 is 30 − 25, which leaves out the 18 arriving from B. 73 adds every number on the figure, as if outflows were inflows.",
+      "solutionSteps": [
+        "Inflow at J: 25 + 18 = 43.",
+        "Outflow at J: 30 + x.",
+        "Balance: 30 + x = 43, so x = 13."
+      ],
+      "formulaIds": [
+        "nf-balance-f"
+      ],
+      "method": "At a junction, total in = total out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which pipes bring water into J, and which take it away?"
+        },
+        {
+          "level": 2,
+          "text": "Total in is 43; one pipe out already carries 30."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the total inflow, 43, as the flow in one outgoing pipe.",
+        "Leaving out one of the two inflows."
+      ],
+      "estimatedSeconds": 35,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-002",
+      "conceptId": "nf-counting",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "The figure shows one-way roads; each can be used only in the direction of its arrow. How many different routes are there from S to T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "id": "C",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A"
+          },
+          {
+            "from": "S",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "C",
+            "to": "T"
+          },
+          {
+            "from": "D",
+            "to": "T"
+          }
+        ],
+        "caption": "One-way roads",
+        "ariaSummary": "One-way roads: S to A, S to B, A to B, A to C, B to D, C to D, C to T and D to T."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "explanation": "Count the routes into each town in the direction of the arrows. S: 1. A: 1 (from S). B: from S and from A, 1 + 1 = 2. C: from A, 1. D: from B and from C, 2 + 1 = 3. T: from C and from D, 1 + 3 = 4. The four routes are S-A-C-T, S-A-C-D-T, S-A-B-D-T and S-B-D-T. 2 counts only the routes along the top and the bottom, missing the two that use a road going down (A→B or C→D). 3 misses one of those two. 8 is the number of roads, not routes.",
+      "solutionSteps": [
+        "Write 1 at S, then add along the arrows: A 1, B 1 + 1 = 2, C 1.",
+        "D gets the counts of B and C: 2 + 1 = 3.",
+        "T gets the counts of C and D: 1 + 3 = 4.",
+        "Check by listing: S-A-C-T, S-A-C-D-T, S-A-B-D-T, S-B-D-T."
+      ],
+      "formulaIds": [
+        "nf-count-f"
+      ],
+      "method": "Routes into a node = the sum of the routes into the nodes that feed it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many ways are there to reach B? It can be reached from S or from A."
+        },
+        {
+          "level": 2,
+          "text": "Write the number of ways beside each town, then add at D and at T."
+        }
+      ],
+      "commonMistakes": [
+        "Missing the routes that use the roads going down, A→B and C→D.",
+        "Counting roads instead of routes."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-003",
+      "conceptId": "nf-routes",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "The numbers on the one-way roads are travel times in minutes. What is the least time, in minutes, to travel from S to T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "id": "A",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "4"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "2"
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "label": "1"
+          },
+          {
+            "from": "A",
+            "to": "T",
+            "label": "5"
+          },
+          {
+            "from": "B",
+            "to": "T",
+            "label": "8"
+          }
+        ],
+        "caption": "Travel times in minutes",
+        "ariaSummary": "Travel times in minutes: S to A 4, S to B 2, B to A 1, A to T 5, B to T 8."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "20"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "explanation": "The routes are S→A→T (4 + 5 = 9), S→B→T (2 + 8 = 10) and S→B→A→T (2 + 1 + 5 = 8). The detour through B reaches A in 3 minutes, faster than the direct road to A, so the least time is 8 minutes. 9 takes the direct road to A and misses the cheaper way into A through B. 10 takes the quicker first road, S→B, and then goes straight on to T. 20 adds the times of every road.",
+      "solutionSteps": [
+        "Least time to B: 2. Least time to A: the smaller of 4 (direct) and 2 + 1 = 3, so 3.",
+        "Least time to T: the smaller of 3 + 5 = 8 and 2 + 8 = 10.",
+        "So 8 minutes, by S→B→A→T."
+      ],
+      "formulaIds": [
+        "nf-cheapest-f"
+      ],
+      "method": "Label each town with the least time to reach it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "There are three routes. List them with their times."
+        },
+        {
+          "level": 2,
+          "text": "Can you reach A faster than by the road S→A?"
+        }
+      ],
+      "commonMistakes": [
+        "Ignoring the short road B→A.",
+        "Choosing the quickest first road and going straight on."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-004",
+      "conceptId": "nf-maxflow",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "The numbers are the capacities of one-way pipes in litres per minute. What is the greatest flow, in litres per minute, that can be sent from S to T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "id": "A",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "12"
+          },
+          {
+            "from": "A",
+            "to": "T",
+            "label": "7"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "9"
+          },
+          {
+            "from": "B",
+            "to": "T",
+            "label": "15"
+          }
+        ],
+        "caption": "Capacities in litres per minute",
+        "ariaSummary": "Pipe capacities: S to A 12, A to T 7, S to B 9, B to T 15."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "22"
+        }
+      ],
+      "explanation": "There are two separate routes. S→A→T is limited by its narrower pipe, A→T, to 7. S→B→T is limited by S→B to 9. They share no pipe, so together they carry 7 + 9 = 16. 7 is only the narrowest pipe of all, not the whole network. 21 is everything that can leave S (12 + 9), but A cannot pass on more than 7. 22 is everything that can enter T (7 + 15), but B receives only 9.",
+      "solutionSteps": [
+        "Route through A: min(12, 7) = 7.",
+        "Route through B: min(9, 15) = 9.",
+        "The routes share no pipe: 7 + 9 = 16."
+      ],
+      "formulaIds": [
+        "nf-bottleneck-f"
+      ],
+      "method": "A route carries its narrowest pipe; separate routes add.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much can the route through A carry, given its two pipes?"
+        },
+        {
+          "level": 2,
+          "text": "Do the same for the route through B, then combine."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the capacities leaving S, or those entering T.",
+        "Taking the single narrowest pipe as the answer for the whole network."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-005",
+      "conceptId": "nf-conservation",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "Goods enter a network at A and B and leave it at C and D, as the outside arrows show; all numbers are tonnes per hour. Nothing is stored at any junction. How many tonnes per hour leave the network at D?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0,
+            "ext": {
+              "dir": "in",
+              "label": "40",
+              "side": "left"
+            }
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 2,
+            "ext": {
+              "dir": "in",
+              "label": "25",
+              "side": "left"
+            }
+          },
+          {
+            "id": "C",
+            "x": 3,
+            "y": 0,
+            "ext": {
+              "dir": "out",
+              "label": "10",
+              "side": "right"
+            }
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 2,
+            "ext": {
+              "dir": "out",
+              "label": "?",
+              "side": "right"
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "15"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "25"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "40"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "y"
+          }
+        ],
+        "caption": "Flows in tonnes per hour",
+        "ariaSummary": "40 enters at A and 25 at B; 10 leaves at C and an unknown amount at D. Inside: A to B 15, A to C 25, B to D 40, C to D y."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "40"
+        },
+        {
+          "id": "b",
+          "text": "65"
+        },
+        {
+          "id": "c",
+          "text": "55"
+        },
+        {
+          "id": "d",
+          "text": "75"
+        }
+      ],
+      "explanation": "Everything that enters must leave: 40 + 25 = 65 tonnes enter, and 10 leave at C, so 65 − 10 = 55 leave at D. The inside roads need not be worked out, but they agree: C receives 25 and sends 10 out, so y = 15, and D receives 40 + 15 = 55. 40 counts only the road from B and forgets y. 65 is the total entering, forgetting the 10 that leave at C. 75 adds the 10 instead of taking it away.",
+      "solutionSteps": [
+        "Total entering: 40 + 25 = 65.",
+        "Total leaving: 10 at C plus the unknown at D.",
+        "So D = 65 − 10 = 55.",
+        "Check at C: y = 25 − 10 = 15, and D gets 40 + 15 = 55."
+      ],
+      "formulaIds": [
+        "nf-total-f",
+        "nf-balance-f"
+      ],
+      "method": "For the whole network, total in = total out.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "You do not need the inside roads. What enters the whole network?"
+        },
+        {
+          "level": 2,
+          "text": "All of it must leave at C or D."
+        }
+      ],
+      "commonMistakes": [
+        "Reading only the road B→D into D and forgetting the road from C.",
+        "Forgetting the amount that leaves at C."
+      ],
+      "estimatedSeconds": 40,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-006",
+      "conceptId": "nf-counting",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "The streets of a town form the grid shown. Each street is one-way, to the right or downwards, as the arrows show. How many different routes are there from A to I?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": "C",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": "D",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "E",
+            "x": 2,
+            "y": 1.5
+          },
+          {
+            "id": "F",
+            "x": 4,
+            "y": 1.5
+          },
+          {
+            "id": "G",
+            "x": 0,
+            "y": 3
+          },
+          {
+            "id": "H",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "I",
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "D",
+            "to": "E"
+          },
+          {
+            "from": "E",
+            "to": "F"
+          },
+          {
+            "from": "G",
+            "to": "H"
+          },
+          {
+            "from": "H",
+            "to": "I"
+          },
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "G"
+          },
+          {
+            "from": "B",
+            "to": "E"
+          },
+          {
+            "from": "E",
+            "to": "H"
+          },
+          {
+            "from": "C",
+            "to": "F"
+          },
+          {
+            "from": "F",
+            "to": "I"
+          }
+        ],
+        "caption": "One-way streets",
+        "ariaSummary": "A three by three grid of junctions A to I. Every street runs one way, either to the right or downwards."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "explanation": "Write the number of routes beside each junction. Every junction on the top row or the left column can be reached in only 1 way. E = B + D = 2. F = C + E = 1 + 2 = 3. H = E + G = 2 + 1 = 3. I = F + H = 3 + 3 = 6. 2 counts only the two routes around the edges. 12 is the number of streets. 4 multiplies two choices at A by two choices at E, but the choices are not independent: from the edge junctions there is no choice at all.",
+      "solutionSteps": [
+        "Top row and left column: 1 each.",
+        "E = 1 + 1 = 2.",
+        "F = 1 + 2 = 3 and H = 2 + 1 = 3.",
+        "I = 3 + 3 = 6."
+      ],
+      "formulaIds": [
+        "nf-count-f"
+      ],
+      "method": "Routes into a junction = the sum of the routes into the junctions feeding it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In how many ways can you reach B? D? E?"
+        },
+        {
+          "level": 2,
+          "text": "Each junction adds the numbers at the junction above it and the one to its left."
+        }
+      ],
+      "commonMistakes": [
+        "Counting only the routes around the edge.",
+        "Counting the streets instead of the routes."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-007",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "question": "The numbers are travel times in minutes on one-way roads. Normally the quickest route from S to T takes 7 minutes. The road from A to B (dashed) is now closed. What is the least time, in minutes, from S to T now?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "id": "A",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "3"
+          },
+          {
+            "from": "A",
+            "to": "T",
+            "label": "6"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "B",
+            "to": "T",
+            "label": "3"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1",
+            "state": "off"
+          }
+        ],
+        "caption": "Travel times in minutes; the dashed road is closed",
+        "ariaSummary": "Travel times in minutes: S to A 3, A to T 6, S to B 5, B to T 3, and A to B 1, shown dashed because it is closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "explanation": "The 7-minute route was S→A→B→T (3 + 1 + 3), which uses the closed road. Two routes are left: S→A→T takes 3 + 6 = 9 and S→B→T takes 5 + 3 = 8. The least time is now 8 minutes. 7 keeps the old route, which needs the closed road. 9 is the other remaining route, not the quicker one. 6 subtracts the closed road's 1 minute from 7, as if closing a road could make a journey faster.",
+      "solutionSteps": [
+        "The 7-minute route S→A→B→T uses A→B, so it is gone.",
+        "Remaining: S→A→T = 3 + 6 = 9 and S→B→T = 5 + 3 = 8.",
+        "The least is 8 minutes."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cheapest-f"
+      ],
+      "method": "If the best route used the closed road, compare the routes that remain.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which route gave 7 minutes? Does it use A→B?"
+        },
+        {
+          "level": 2,
+          "text": "List the routes that avoid A→B and their times."
+        }
+      ],
+      "commonMistakes": [
+        "Keeping the old best time although its route used the closed road.",
+        "Picking the first remaining route instead of the quicker one."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-008",
+      "conceptId": "nf-maxflow",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "The numbers are the capacities of one-way pipes in litres per second. What is the maximum flow, in litres per second, from S to T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "C",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "10"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "8"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "4"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "6"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "3"
+          },
+          {
+            "from": "C",
+            "to": "T",
+            "label": "7"
+          },
+          {
+            "from": "D",
+            "to": "T",
+            "label": "8"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities: S to A 10, S to B 8, A to B 4, A to C 6, B to D 9, C to D 3, C to T 7, D to T 8."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "18"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "14"
+        }
+      ],
+      "explanation": "Every route from S to T uses either A→C or D→T: S-A-C-T and S-A-C-D-T use A→C, while S-A-B-D-T and S-B-D-T use D→T. So these two pipes form a cut of capacity 6 + 8 = 14, and no more than 14 can get through. 14 is reached: send 6 along S→A→C→T and 8 along S→B→D→T. 15 is the capacity entering T (7 + 8), but C receives at most 6, so C→T is never full. 18 is the capacity leaving S (10 + 8). 8 is the widest single route (S→B→D→T) on its own; other routes add to it.",
+      "solutionSteps": [
+        "Every route uses A→C (6) or D→T (8): a cut of 14.",
+        "So the flow is at most 14.",
+        "Send 6 by S→A→C→T and 8 by S→B→D→T: 14 is reached.",
+        "Maximum flow = 14."
+      ],
+      "formulaIds": [
+        "nf-cut-f",
+        "nf-bottleneck-f"
+      ],
+      "method": "Find a cut whose capacity a real flow can match.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "C can receive water only through A→C. How much can reach C?"
+        },
+        {
+          "level": 2,
+          "text": "Look for two pipes that every route must use one of."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the capacity into T (15) or out of S (18).",
+        "Stopping at the single widest route."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-009",
+      "conceptId": "nf-conservation",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "Cars move along the one-way roads shown; the numbers are cars per minute. 60 cars a minute enter at J and 25 at K, and 85 leave at M. No cars stop at any junction. How many cars per minute use the road L→M (z)?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "J",
+            "x": 0,
+            "y": 1.5,
+            "ext": {
+              "dir": "in",
+              "label": "60",
+              "side": "top"
+            }
+          },
+          {
+            "id": "K",
+            "x": 2,
+            "y": 0,
+            "ext": {
+              "dir": "in",
+              "label": "25",
+              "side": "top"
+            }
+          },
+          {
+            "id": "L",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "M",
+            "x": 4,
+            "y": 1.5,
+            "ext": {
+              "dir": "out",
+              "label": "85",
+              "side": "bottom"
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "J",
+            "to": "K",
+            "label": "35"
+          },
+          {
+            "from": "J",
+            "to": "L",
+            "label": "x"
+          },
+          {
+            "from": "K",
+            "to": "L",
+            "label": "20"
+          },
+          {
+            "from": "K",
+            "to": "M",
+            "label": "y"
+          },
+          {
+            "from": "L",
+            "to": "M",
+            "label": "z"
+          }
+        ],
+        "caption": "Cars per minute",
+        "ariaSummary": "60 cars a minute enter at J and 25 at K; 85 leave at M. Roads: J to K 35, J to L x, K to L 20, K to M y, L to M z."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "45"
+        },
+        {
+          "id": "b",
+          "text": "25"
+        },
+        {
+          "id": "c",
+          "text": "50"
+        },
+        {
+          "id": "d",
+          "text": "40"
+        }
+      ],
+      "explanation": "At J: 60 = 35 + x, so x = 25. At K: 25 + 35 = 20 + y, so y = 40. At L: z = x + 20 = 45. Check at M: y + z = 40 + 45 = 85, the number that leaves. 25 is x, which forgets the 20 cars arriving at L from K. 50 is 85 − 35, which treats J→K as a road into M. 40 is y, the other road into M, not the one asked about.",
+      "solutionSteps": [
+        "J: 60 in = 35 + x out, so x = 25.",
+        "K: 25 + 35 in = 20 + y out, so y = 40.",
+        "L: x + 20 in = z out, so z = 45.",
+        "Check M: 40 + 45 = 85."
+      ],
+      "formulaIds": [
+        "nf-balance-f",
+        "nf-total-f"
+      ],
+      "method": "Solve the junction with only one unknown first, then move on.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which junction has only one unknown road?"
+        },
+        {
+          "level": 2,
+          "text": "J gives x. Which roads bring cars into L?"
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting that L also receives the 20 cars from K.",
+        "Answering y, the other road into M."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-010",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "question": "The numbers are the capacities of one-way pipes in litres per second. Only one pipe can be widened, by 5 litres per second. Which pipe, if widened, would increase the maximum flow from S to T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1.5,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "id": "C",
+            "x": 2.5,
+            "y": 1.5
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "9"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "11"
+          },
+          {
+            "from": "A",
+            "to": "T",
+            "label": "6"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "5"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "7"
+          },
+          {
+            "from": "C",
+            "to": "T",
+            "label": "10"
+          },
+          {
+            "from": "B",
+            "to": "T",
+            "label": "3"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities: S to A 9, S to B 11, A to T 6, A to C 5, B to C 7, C to T 10, B to T 3."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A→T"
+        },
+        {
+          "id": "b",
+          "text": "C→T"
+        },
+        {
+          "id": "c",
+          "text": "B→T"
+        },
+        {
+          "id": "d",
+          "text": "S→B"
+        }
+      ],
+      "explanation": "The maximum flow is 19: the three pipes into T (6 + 10 + 3) are full. But a second cut also has capacity 19: S→A, B→C and B→T (9 + 7 + 3), because A receives only 9 and C only what A and B send. Widening a pipe helps only if it lies in both of these cuts, and only B→T does: widened, the flow rises to 20. Widening A→T leaves the second cut at 19: A still receives only 9. Widening C→T also leaves the second cut at 19: C cannot receive more. Widening S→B leaves the first cut (the pipes into T) at 19.",
+      "solutionSteps": [
+        "Maximum flow 19: pipes into T carry 6 + 10 + 3.",
+        "Another cut of 19: S→A 9, B→C 7, B→T 3.",
+        "Only B→T is in both cuts.",
+        "Widening B→T raises the flow to 20; widening any other pipe leaves one cut at 19."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cut-f"
+      ],
+      "method": "Widening helps only a pipe that lies in every bottleneck cut.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the maximum flow and one cut that has exactly that capacity. Is there another?"
+        },
+        {
+          "level": 2,
+          "text": "A widened pipe that is not in a bottleneck cut leaves that cut unchanged."
+        }
+      ],
+      "commonMistakes": [
+        "Widening the largest pipe into T, C→T, although C cannot receive more water.",
+        "Widening a pipe from S, although the pipes into T are already full."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-011",
+      "conceptId": "nf-routes",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "The figure shows one-way roads between seven towns, P, A, B, C, D, E and Q, with the travel time on each road in minutes. A road can be used only in the direction of its arrow. Each question is separate: start from the network as shown every time.",
+      "question": "What is the least time, in minutes, to travel from P to Q?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "P",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "C",
+            "x": 2,
+            "y": 1.5
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Q",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "P",
+            "to": "A",
+            "label": "7"
+          },
+          {
+            "from": "P",
+            "to": "B",
+            "label": "4"
+          },
+          {
+            "from": "P",
+            "to": "C",
+            "label": "12"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "3"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "4"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "5"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "10"
+          },
+          {
+            "from": "D",
+            "to": "Q",
+            "label": "6"
+          },
+          {
+            "from": "E",
+            "to": "Q",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "Q",
+            "label": "11"
+          }
+        ],
+        "caption": "Travel times in minutes",
+        "ariaSummary": "One-way roads with times in minutes: P to A 7, P to B 4, P to C 12, A to C 3, B to C 4, A to D 9, C to D 5, C to E 4, B to E 10, D to Q 6, E to Q 9, C to Q 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "19"
+        },
+        {
+          "id": "c",
+          "text": "23"
+        },
+        {
+          "id": "d",
+          "text": "22"
+        }
+      ],
+      "explanation": "Label each town with its least time from P. A: 7. B: 4. C: the least of 12 (direct), 7 + 3 = 10 and 4 + 4 = 8, so 8. D: the least of 7 + 9 = 16 and 8 + 5 = 13, so 13. E: the least of 4 + 10 = 14 and 8 + 4 = 12, so 12. Q: the least of 13 + 6 = 19, 12 + 9 = 21 and 8 + 11 = 19, so 19 (by P-B-C-D-Q or P-B-C-Q). 21 follows the quickest road out of each town in turn (P→B, B→C, C→E, E→Q). 23 is P→C→Q, the route with the fewest roads. 22 is P→A→D→Q along the top.",
+      "solutionSteps": [
+        "A 7, B 4.",
+        "C = min(12, 7 + 3, 4 + 4) = 8.",
+        "D = min(7 + 9, 8 + 5) = 13; E = min(4 + 10, 8 + 4) = 12.",
+        "Q = min(13 + 6, 12 + 9, 8 + 11) = 19."
+      ],
+      "formulaIds": [
+        "nf-cheapest-f"
+      ],
+      "method": "Label each town with the least time to reach it, in the direction of the arrows.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is the quickest way to reach C? It is not the direct road."
+        },
+        {
+          "level": 2,
+          "text": "From C there are three ways on to Q. Compare them."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the quickest road out of each town in turn.",
+        "Choosing the route with the fewest roads."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-012",
+      "conceptId": "nf-counting",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "The figure shows one-way roads between seven towns, P, A, B, C, D, E and Q, with the travel time on each road in minutes. A road can be used only in the direction of its arrow. Each question is separate: start from the network as shown every time.",
+      "question": "How many different routes are there from P to Q?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "P",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "C",
+            "x": 2,
+            "y": 1.5
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Q",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "P",
+            "to": "A",
+            "label": "7"
+          },
+          {
+            "from": "P",
+            "to": "B",
+            "label": "4"
+          },
+          {
+            "from": "P",
+            "to": "C",
+            "label": "12"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "3"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "4"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "5"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "10"
+          },
+          {
+            "from": "D",
+            "to": "Q",
+            "label": "6"
+          },
+          {
+            "from": "E",
+            "to": "Q",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "Q",
+            "label": "11"
+          }
+        ],
+        "caption": "Travel times in minutes",
+        "ariaSummary": "One-way roads with times in minutes: P to A 7, P to B 4, P to C 12, A to C 3, B to C 4, A to D 9, C to D 5, C to E 4, B to E 10, D to Q 6, E to Q 9, C to Q 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "11"
+        }
+      ],
+      "explanation": "Routes into each town: P 1, A 1, B 1, C = P + A + B = 3, D = A + C = 4, E = B + C = 4, Q = D + E + C = 4 + 4 + 3 = 11. Check: 3 routes reach C and 3 go on from C (via D, via E, or direct), giving 9 routes through C, plus 2 that avoid C (P-A-D-Q and P-B-E-Q). 9 counts only the routes through C. 8 forgets the routes that start with the direct road P→C. 12 is the number of roads, not routes.",
+      "solutionSteps": [
+        "P 1, A 1, B 1.",
+        "C = 1 + 1 + 1 = 3.",
+        "D = A + C = 4, E = B + C = 4.",
+        "Q = D + E + C = 4 + 4 + 3 = 11."
+      ],
+      "formulaIds": [
+        "nf-count-f",
+        "nf-through-f"
+      ],
+      "method": "Add the route counts along the arrows; check with \"through C times out of C\" plus the routes avoiding C.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In how many ways can you reach C?"
+        },
+        {
+          "level": 2,
+          "text": "Q is reached from D, E and C: add their counts."
+        }
+      ],
+      "commonMistakes": [
+        "Counting only the routes through C (3 × 3 = 9).",
+        "Forgetting the direct road P→C."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-013",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "The figure shows one-way roads between seven towns, P, A, B, C, D, E and Q, with the travel time on each road in minutes. A road can be used only in the direction of its arrow. Each question is separate: start from the network as shown every time.",
+      "question": "The road B→C is closed for repairs. What is now the least time, in minutes, from P to Q?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "P",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "C",
+            "x": 2,
+            "y": 1.5
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Q",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "P",
+            "to": "A",
+            "label": "7"
+          },
+          {
+            "from": "P",
+            "to": "B",
+            "label": "4"
+          },
+          {
+            "from": "P",
+            "to": "C",
+            "label": "12"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "3"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "4"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "5"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "10"
+          },
+          {
+            "from": "D",
+            "to": "Q",
+            "label": "6"
+          },
+          {
+            "from": "E",
+            "to": "Q",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "Q",
+            "label": "11"
+          }
+        ],
+        "caption": "Travel times in minutes",
+        "ariaSummary": "One-way roads with times in minutes: P to A 7, P to B 4, P to C 12, A to C 3, B to C 4, A to D 9, C to D 5, C to E 4, B to E 10, D to Q 6, E to Q 9, C to Q 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "19"
+        },
+        {
+          "id": "c",
+          "text": "22"
+        },
+        {
+          "id": "d",
+          "text": "23"
+        }
+      ],
+      "explanation": "Both 19-minute routes (P-B-C-D-Q and P-B-C-Q) use B→C, so the answer must change. Now C is reached quickest through A: 7 + 3 = 10. Then D: min(7 + 9, 10 + 5) = 15, E: min(4 + 10, 10 + 4) = 14, and Q: min(15 + 6, 14 + 9, 10 + 11) = 21 (by P-A-C-D-Q or P-A-C-Q). 19 keeps the old answer, whose routes both need B→C. 22 is P→A→D→Q, the best route avoiding C, but going through C via A is quicker. 23 stays on B's other road, P→B→E→Q.",
+      "solutionSteps": [
+        "The 19-minute routes both use B→C: recompute.",
+        "C = min(12, 7 + 3) = 10.",
+        "D = 15, E = 14.",
+        "Q = min(21, 23, 21) = 21."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cheapest-f"
+      ],
+      "method": "Check whether the best routes used the closed road; if so, relabel the towns without it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Did the quickest routes use B→C?"
+        },
+        {
+          "level": 2,
+          "text": "What is now the quickest way to reach C?"
+        }
+      ],
+      "commonMistakes": [
+        "Keeping the old least time although its routes used the closed road.",
+        "Avoiding C altogether instead of reaching it another way."
+      ],
+      "estimatedSeconds": 75,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-014",
+      "conceptId": "nf-routes",
+      "levelId": "networks-flows-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "The figure shows one-way roads between seven towns, P, A, B, C, D, E and Q, with the travel time on each road in minutes. A road can be used only in the direction of its arrow. Each question is separate: start from the network as shown every time.",
+      "question": "How many routes from P to Q take at most 21 minutes?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "P",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "C",
+            "x": 2,
+            "y": 1.5
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Q",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "P",
+            "to": "A",
+            "label": "7"
+          },
+          {
+            "from": "P",
+            "to": "B",
+            "label": "4"
+          },
+          {
+            "from": "P",
+            "to": "C",
+            "label": "12"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "3"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "4"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "5"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "10"
+          },
+          {
+            "from": "D",
+            "to": "Q",
+            "label": "6"
+          },
+          {
+            "from": "E",
+            "to": "Q",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "Q",
+            "label": "11"
+          }
+        ],
+        "caption": "Travel times in minutes",
+        "ariaSummary": "One-way roads with times in minutes: P to A 7, P to B 4, P to C 12, A to C 3, B to C 4, A to D 9, C to D 5, C to E 4, B to E 10, D to Q 6, E to Q 9, C to Q 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "explanation": "List the 11 routes with their times: P-B-C-D-Q 19, P-B-C-Q 19, P-A-C-D-Q 21, P-A-C-Q 21, P-B-C-E-Q 21, P-A-D-Q 22, P-A-C-E-Q 23, P-B-E-Q 23, P-C-D-Q 23, P-C-Q 23, P-C-E-Q 25. Five take at most 21 minutes. 2 counts only the routes under 21, but \"at most 21\" includes 21. 3 counts only routes that start with the quick road P→B. 6 also counts P-A-D-Q, which takes 22.",
+      "solutionSteps": [
+        "Through C, a route's time is (time to C) + (time from C to Q).",
+        "To C: 8 via B, 10 via A, 12 direct. From C: 11 via D, 13 via E, 11 direct.",
+        "Pairs within 21: via B with any of the three (19, 21, 19); via A with D or direct (21, 21).",
+        "Routes avoiding C take 22 and 23. So 5 routes."
+      ],
+      "formulaIds": [
+        "nf-cheapest-f",
+        "nf-count-f"
+      ],
+      "method": "Split the routes at C: add a time to C to a time from C.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How long does it take to reach C by each of its three roads in?"
+        },
+        {
+          "level": 2,
+          "text": "And how long from C to Q by each of its three ways out?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading \"at most 21\" as \"less than 21\".",
+        "Forgetting the routes that reach C through A."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-015",
+      "conceptId": "nf-maxflow",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Water is pumped from the source S to the tank T through the one-way pipes shown. The number on each pipe is its capacity in litres per second. No water is stored or lost at any junction, and as much water as needed is available at S. Each question is separate: start from the network as shown every time.",
+      "question": "What is the maximum flow, in litres per second, that can reach T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1.5,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1.5,
+            "y": 1.5
+          },
+          {
+            "id": "C",
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0.5
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 2.5
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "14"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "12"
+          },
+          {
+            "from": "S",
+            "to": "C",
+            "label": "6"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "8"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "7"
+          },
+          {
+            "from": "D",
+            "to": "T",
+            "label": "15"
+          },
+          {
+            "from": "E",
+            "to": "T",
+            "label": "13"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities in litres per second: S to A 14, S to B 12, S to C 6, A to B 5, A to D 8, B to D 4, B to E 9, C to E 7, D to T 15, E to T 13."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "32"
+        },
+        {
+          "id": "b",
+          "text": "25"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "21"
+        }
+      ],
+      "explanation": "D can receive at most 8 + 4 = 12 (from A and B), so D→T carries at most 12. E can pass on at most 13 (its pipe to T). So at most 12 + 13 = 25 reaches T: the cut A→D, B→D, E→T has capacity 8 + 4 + 13 = 25. 25 is reached: S→A 8 to A→D 8; S→B 11, of which 4 go to D and 7 to E; S→C 6 to E; E passes 13 to T and D passes 12. 32 is all that can leave S. 28 is all that can enter T, but D never receives 15. 21 forgets the pipe B→D (8 + 13).",
+      "solutionSteps": [
+        "D receives at most A→D 8 + B→D 4 = 12.",
+        "E passes on at most E→T 13.",
+        "Cut A→D, B→D, E→T: 8 + 4 + 13 = 25.",
+        "A flow of 25: D 8 + 4, E 7 + 6, all reaching T."
+      ],
+      "formulaIds": [
+        "nf-cut-f",
+        "nf-bottleneck-f"
+      ],
+      "method": "Find a bottleneck cut, then a flow that fills it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much can reach D at most?"
+        },
+        {
+          "level": 2,
+          "text": "How much can E pass on at most?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking the capacity entering T (15 + 13 = 28) without checking how much can reach D.",
+        "Leaving out one of the pipes into D."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-016",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Water is pumped from the source S to the tank T through the one-way pipes shown. The number on each pipe is its capacity in litres per second. No water is stored or lost at any junction, and as much water as needed is available at S. Each question is separate: start from the network as shown every time.",
+      "question": "The pipe A→D bursts and is shut off. What is now the maximum flow, in litres per second, into T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1.5,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1.5,
+            "y": 1.5
+          },
+          {
+            "id": "C",
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0.5
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 2.5
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "14"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "12"
+          },
+          {
+            "from": "S",
+            "to": "C",
+            "label": "6"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "8"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "7"
+          },
+          {
+            "from": "D",
+            "to": "T",
+            "label": "15"
+          },
+          {
+            "from": "E",
+            "to": "T",
+            "label": "13"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities in litres per second: S to A 14, S to B 12, S to C 6, A to B 5, A to D 8, B to D 4, B to E 9, C to E 7, D to T 15, E to T 13."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "25"
+        },
+        {
+          "id": "b",
+          "text": "22"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "17"
+        }
+      ],
+      "explanation": "Without A→D, D can receive only B→D's 4, and E can still pass on at most 13. So the cut B→D, E→T has capacity 4 + 13 = 17, and 17 is reached (B sends 4 to D and 7 to E, C sends 6 to E). 25 assumes A's water can be rerouted, but its only other pipe goes to B, and B's ways on (to D and to E) are already full or lead to the full pipe E→T. 22 reroutes 5 litres through A→B and on, which E→T cannot take. 13 assumes D is cut off completely, but B still feeds it.",
+      "solutionSteps": [
+        "D now receives only from B: at most 4.",
+        "E passes on at most 13.",
+        "Cut B→D, E→T: 4 + 13 = 17.",
+        "Flow 17 is reached, so the maximum is 17."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cut-f"
+      ],
+      "method": "Re-find the bottleneck without the burst pipe.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which pipes still bring water into D?"
+        },
+        {
+          "level": 2,
+          "text": "Can extra water reach T through E?"
+        }
+      ],
+      "commonMistakes": [
+        "Assuming the burst pipe's 8 is simply rerouted.",
+        "Forgetting that B still feeds D."
+      ],
+      "estimatedSeconds": 100,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-017",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Water is pumped from the source S to the tank T through the one-way pipes shown. The number on each pipe is its capacity in litres per second. No water is stored or lost at any junction, and as much water as needed is available at S. Each question is separate: start from the network as shown every time.",
+      "question": "The pipe E→T is replaced by a wider one of capacity 18. What is now the maximum flow, in litres per second, into T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1.5,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1.5,
+            "y": 1.5
+          },
+          {
+            "id": "C",
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0.5
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 2.5
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "14"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "12"
+          },
+          {
+            "from": "S",
+            "to": "C",
+            "label": "6"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "8"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "7"
+          },
+          {
+            "from": "D",
+            "to": "T",
+            "label": "15"
+          },
+          {
+            "from": "E",
+            "to": "T",
+            "label": "13"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities in litres per second: S to A 14, S to B 12, S to C 6, A to B 5, A to D 8, B to D 4, B to E 9, C to E 7, D to T 15, E to T 13."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "27"
+        },
+        {
+          "id": "b",
+          "text": "30"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "explanation": "D still receives at most 12. E can now pass on 18, but how much can reach E? C gets only 6 from S, so C→E carries at most 6; B→E carries at most 9. So E receives at most 15, and the flow is at most 12 + 15 = 27 (cut A→D, B→D, B→E, S→C: 8 + 4 + 9 + 6 = 27). 27 is reached: B gets 12 from S and 1 from A, sending 4 to D and 9 to E. 30 adds the whole widening, 25 + 5. 28 lets C→E carry its full 7, but S→C brings only 6. 25 assumes nothing changes, as if E→T were not part of the bottleneck.",
+      "solutionSteps": [
+        "D receives at most 12, as before.",
+        "E receives at most B→E 9 + C→E 6 (S→C limits it) = 15.",
+        "Cut A→D, B→D, B→E, S→C: 27.",
+        "Flow 27: B gets 12 from S and 1 from A."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cut-f"
+      ],
+      "method": "After widening, look for the next bottleneck.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "With E→T wide, what limits E now?"
+        },
+        {
+          "level": 2,
+          "text": "How much can C really send?"
+        }
+      ],
+      "commonMistakes": [
+        "Adding the whole widening to the old answer.",
+        "Using C→E's 7 although only 6 reaches C."
+      ],
+      "estimatedSeconds": 110,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-018",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Water is pumped from the source S to the tank T through the one-way pipes shown. The number on each pipe is its capacity in litres per second. No water is stored or lost at any junction, and as much water as needed is available at S. Each question is separate: start from the network as shown every time.",
+      "question": "Which one of these pipes could be shut without reducing the maximum flow into T?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1.5,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1.5,
+            "y": 1.5
+          },
+          {
+            "id": "C",
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0.5
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 2.5
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "14"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "12"
+          },
+          {
+            "from": "S",
+            "to": "C",
+            "label": "6"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "8"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "7"
+          },
+          {
+            "from": "D",
+            "to": "T",
+            "label": "15"
+          },
+          {
+            "from": "E",
+            "to": "T",
+            "label": "13"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities in litres per second: S to A 14, S to B 12, S to C 6, A to B 5, A to D 8, B to D 4, B to E 9, C to E 7, D to T 15, E to T 13."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "C→E"
+        },
+        {
+          "id": "b",
+          "text": "S→B"
+        },
+        {
+          "id": "c",
+          "text": "A→B"
+        },
+        {
+          "id": "d",
+          "text": "D→T"
+        }
+      ],
+      "explanation": "The maximum flow is 25. Without A→B it is still 25: A sends its 8 straight to D, B gets 12 from S and sends 4 to D and 8 to E, and C sends 5 to E, so D passes 12 and E passes 13. Shutting C→E leaves E only B→E's 9: the flow falls to 21. Shutting S→B leaves B only A→B's 5: the flow falls to 19. Shutting D→T leaves only E→T: 13.",
+      "solutionSteps": [
+        "Maximum flow 25 (D 12, E 13).",
+        "Without A→B: A→D 8, B→D 4, B→E 8, C→E 5 still give 25.",
+        "Without C→E: 21. Without S→B: 19. Without D→T: 13."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cut-f"
+      ],
+      "method": "A pipe is spare if a maximum flow can avoid it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does B need water from A to keep D and E full?"
+        },
+        {
+          "level": 2,
+          "text": "B already gets 12 from S. What must it send on?"
+        }
+      ],
+      "commonMistakes": [
+        "Thinking every pipe carrying flow in one solution is needed.",
+        "Shutting the pipe with the smallest capacity without checking."
+      ],
+      "estimatedSeconds": 110,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-019",
+      "conceptId": "nf-whatif",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "Water is pumped from the source S to the tank T through the one-way pipes shown. The number on each pipe is its capacity in litres per second. No water is stored or lost at any junction, and as much water as needed is available at S. Each question is separate: start from the network as shown every time.",
+      "question": "One new one-way pipe of capacity 6 litres per second is to be laid. Which of these would raise the maximum flow into T the most?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1.5,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1.5,
+            "y": 1.5
+          },
+          {
+            "id": "C",
+            "x": 1.5,
+            "y": 3
+          },
+          {
+            "id": "D",
+            "x": 3,
+            "y": 0.5
+          },
+          {
+            "id": "E",
+            "x": 3,
+            "y": 2.5
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A",
+            "label": "14"
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "label": "12"
+          },
+          {
+            "from": "S",
+            "to": "C",
+            "label": "6"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "8"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "E",
+            "label": "9"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "7"
+          },
+          {
+            "from": "D",
+            "to": "T",
+            "label": "15"
+          },
+          {
+            "from": "E",
+            "to": "T",
+            "label": "13"
+          }
+        ],
+        "caption": "Capacities in litres per second",
+        "ariaSummary": "Pipe capacities in litres per second: S to A 14, S to B 12, S to C 6, A to B 5, A to D 8, B to D 4, B to E 9, C to E 7, D to T 15, E to T 13."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "C→D"
+        },
+        {
+          "id": "b",
+          "text": "B→T"
+        },
+        {
+          "id": "c",
+          "text": "A→E"
+        },
+        {
+          "id": "d",
+          "text": "D→E"
+        }
+      ],
+      "explanation": "The bottleneck is A→D, B→D and E→T (25). B→T crosses it from the source side straight to T, and B has water to spare (S→B 12 and A→B 5), so the flow rises by the full 6 to 31. C→D adds a way into D, but C gets only 6 from S and E then gets less: the flow rises only to 27. A→E and D→E both lead into E, whose pipe to T is already full: no gain (25).",
+      "solutionSteps": [
+        "Bottleneck cut: A→D, B→D, E→T = 25.",
+        "B→T crosses the cut directly: 31.",
+        "C→D: 27, since C has only 6 to share between D and E.",
+        "A→E, D→E: 25, since E→T is full."
+      ],
+      "formulaIds": [
+        "nf-whatif-f",
+        "nf-cut-f"
+      ],
+      "method": "A new pipe helps only if it crosses the bottleneck cut from a node with water to spare.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which pipes form the bottleneck?"
+        },
+        {
+          "level": 2,
+          "text": "Does the new pipe bypass that bottleneck, and is there spare water at its start?"
+        }
+      ],
+      "commonMistakes": [
+        "Adding a pipe into E, whose only outlet is already full.",
+        "Assuming any new pipe adds its whole capacity."
+      ],
+      "estimatedSeconds": 120,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-020",
+      "conceptId": "nf-conservation",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "Vehicles move along the one-way roads shown; numbers are vehicles per minute. 50 enter at A and 30 at B; 35 leave at D and 45 at C. Nothing stops at a junction, and every road carries at least 5 vehicles per minute. What is the greatest possible value of r, the flow on road B→C?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0,
+            "ext": {
+              "dir": "in",
+              "label": "50",
+              "side": "left"
+            }
+          },
+          {
+            "id": "B",
+            "x": 3,
+            "y": 0,
+            "ext": {
+              "dir": "in",
+              "label": "30",
+              "side": "right"
+            }
+          },
+          {
+            "id": "D",
+            "x": 1,
+            "y": 2.5,
+            "ext": {
+              "dir": "out",
+              "label": "35",
+              "side": "left"
+            }
+          },
+          {
+            "id": "C",
+            "x": 3,
+            "y": 2.5,
+            "ext": {
+              "dir": "out",
+              "label": "45",
+              "side": "right"
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "p"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "q"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "r"
+          },
+          {
+            "from": "D",
+            "to": "C",
+            "label": "s"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "10"
+          }
+        ],
+        "caption": "Vehicles per minute",
+        "ariaSummary": "50 vehicles a minute enter at A and 30 at B; 35 leave at D and 45 at C. Roads: A to B p, A to D q, B to C r, D to C s, and B to D 10."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "45"
+        },
+        {
+          "id": "b",
+          "text": "25"
+        },
+        {
+          "id": "c",
+          "text": "50"
+        },
+        {
+          "id": "d",
+          "text": "40"
+        }
+      ],
+      "explanation": "At A: p + q = 50. At B: 30 + p = r + 10, so r = p + 20. At D: q + 10 = 35 + s, so s = q − 25. (C then balances automatically.) Every road carries at least 5: s ≥ 5 means q ≥ 30, so p ≤ 20; also p ≥ 5. So r = p + 20 runs from 25 to 40, and the greatest is 40 (p = 20, q = 30, s = 5). 45 ignores the limit on D→C and lets s fall to 0. 25 is the least possible r, not the greatest. 50 forgets the 10 vehicles that leave B towards D.",
+      "solutionSteps": [
+        "A: p + q = 50. B: r = p + 20. D: s = q − 25.",
+        "Each road at least 5: s ≥ 5 gives q ≥ 30, so p ≤ 20.",
+        "r = p + 20 ≤ 40.",
+        "Check p = 20: q = 30, r = 40, s = 5, and C gets 40 + 5 = 45."
+      ],
+      "formulaIds": [
+        "nf-sc-range",
+        "nf-balance-f"
+      ],
+      "method": "Write every unknown in terms of one, then apply every road's limit.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write r and s in terms of p."
+        },
+        {
+          "level": 2,
+          "text": "Which road's \"at least 5\" stops p from growing?"
+        }
+      ],
+      "commonMistakes": [
+        "Applying the at-least-5 rule only to r.",
+        "Forgetting the road B→D when balancing B."
+      ],
+      "estimatedSeconds": 150,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "networks-flows",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [],
+      "type": "single_choice",
+      "id": "networks-flows-q-021",
+      "conceptId": "nf-counting",
+      "levelId": "networks-flows-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "question": "The figure shows one-way roads. How many different routes from S to T pass through E?",
+      "figure": {
+        "type": "network",
+        "nodes": [
+          {
+            "id": "S",
+            "x": 0,
+            "y": 1.5
+          },
+          {
+            "id": "A",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "y": 1.5
+          },
+          {
+            "id": "C",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "D",
+            "x": 2.5,
+            "y": 0
+          },
+          {
+            "id": "E",
+            "x": 2.5,
+            "y": 1.5
+          },
+          {
+            "id": "F",
+            "x": 2.5,
+            "y": 3
+          },
+          {
+            "id": "T",
+            "x": 4,
+            "y": 1.5
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "A"
+          },
+          {
+            "from": "S",
+            "to": "B"
+          },
+          {
+            "from": "S",
+            "to": "C"
+          },
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "E"
+          },
+          {
+            "from": "C",
+            "to": "E"
+          },
+          {
+            "from": "C",
+            "to": "F"
+          },
+          {
+            "from": "E",
+            "to": "D"
+          },
+          {
+            "from": "E",
+            "to": "F"
+          },
+          {
+            "from": "D",
+            "to": "T"
+          },
+          {
+            "from": "E",
+            "to": "T"
+          },
+          {
+            "from": "F",
+            "to": "T"
+          }
+        ],
+        "caption": "One-way roads",
+        "ariaSummary": "One-way roads: S to A, B and C; A to B and D; B to C, D and E; C to E and F; E to D and F; and D, E and F to T."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "explanation": "Routes into each junction: S 1, A 1, B = S + A = 2, C = S + B = 3, E = B + C = 5. Routes from E to T: E→T, E→D→T and E→F→T, so 3. Every way of reaching E joins every way of leaving it: 5 × 3 = 15. 8 adds 5 and 3 instead of multiplying. 21 is all the routes from S to T, including the 6 that avoid E (S-A-D-T, S-A-B-D-T, S-B-D-T, S-C-F-T, S-A-B-C-F-T and S-B-C-F-T). 6 is exactly those routes that avoid E.",
+      "solutionSteps": [
+        "Routes into B: 2; into C: 3; into E: 2 + 3 = 5.",
+        "Routes from E to T: direct, via D, via F = 3.",
+        "Through E: 5 × 3 = 15.",
+        "Check: all routes 21, of which 6 avoid E."
+      ],
+      "formulaIds": [
+        "nf-through-f",
+        "nf-count-f"
+      ],
+      "method": "Routes through a node = routes to it × routes from it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the ways of reaching E."
+        },
+        {
+          "level": 2,
+          "text": "Count the ways from E to T, then combine."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the two counts instead of multiplying.",
+        "Counting every route from S to T."
+      ],
+      "estimatedSeconds": 120,
+      "correctAnswer": [
+        "a"
+      ]
+    }
+  ]
+}

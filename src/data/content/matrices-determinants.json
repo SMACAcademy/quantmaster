@@ -1,0 +1,2215 @@
+{
+  "topicId": "matrices-determinants",
+  "concepts": [
+    {
+      "id": "mx-basics",
+      "name": "Order, transpose and special matrices",
+      "description": "A matrix with m rows and n columns has order m × n. The transpose Aᵀ turns rows into columns. A square matrix is symmetric when Aᵀ = A and skew-symmetric when Aᵀ = −A (its diagonal is then all zeros). The identity I has 1s on the diagonal and 0s elsewhere; the trace is the sum of the diagonal entries.",
+      "topicId": "matrices-determinants",
+      "sortOrder": 1
+    },
+    {
+      "id": "mx-operations",
+      "name": "Adding and multiplying matrices",
+      "description": "Matrices of the same order add entry by entry, and a scalar multiplies every entry. The product AB needs as many columns in A as rows in B; its entry in row i, column j is row i of A times column j of B, entry by entry, added up. AB and BA are usually different.",
+      "topicId": "matrices-determinants",
+      "sortOrder": 2
+    },
+    {
+      "id": "mx-determinants",
+      "name": "Determinants and their properties",
+      "description": "A 2 × 2 determinant is ad − bc; a 3 × 3 determinant is expanded along a row with the signs + − +. Swapping two rows changes the sign, multiplying one row by k multiplies the determinant by k, so det(kA) = kⁿ det A, and det(AB) = det A × det B, det(Aᵀ) = det A.",
+      "topicId": "matrices-determinants",
+      "sortOrder": 3
+    },
+    {
+      "id": "mx-inverse",
+      "name": "The adjoint and the inverse",
+      "description": "The adjoint (adjugate) of A is the transpose of its matrix of cofactors, and A × adj A = (det A) I. When det A ≠ 0, A⁻¹ = adj A ÷ det A; for a 2 × 2 matrix, swap the diagonal, negate the other two entries and divide by ad − bc.",
+      "topicId": "matrices-determinants",
+      "sortOrder": 4
+    },
+    {
+      "id": "mx-equations",
+      "name": "Cramer's rule and singular matrices",
+      "description": "A matrix is singular when its determinant is 0; it then has no inverse. For a system of equations, D is the determinant of the coefficients and Dx, Dy, Dz replace one column with the constants: x = Dx ÷ D and so on when D ≠ 0. When D = 0 there is no unique solution: none, or infinitely many.",
+      "topicId": "matrices-determinants",
+      "sortOrder": 5
+    },
+    {
+      "id": "mx-powers",
+      "name": "Powers of a matrix by pattern",
+      "description": "High powers are found from a pattern, not by multiplying a hundred times: [1, a; 0, 1]ⁿ = [1, na; 0, 1]; if A² = A then every power of A is A; if A² = I the powers alternate between A and I.",
+      "topicId": "matrices-determinants",
+      "sortOrder": 6
+    }
+  ],
+  "formulas": [
+    {
+      "id": "mx-order-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "title": "Order and when a product is defined",
+      "prompt": "When is the product AB defined, and what is its order?",
+      "formula": "A is m × n, B is n × p (columns of A = rows of B)\n→ AB is m × p\nA + B needs A and B of the same order",
+      "variables": [],
+      "explanation": "The inner numbers must match and then drop out; the outer numbers give the order of the product.",
+      "example": "A 3 × 2, B 2 × 4: AB is 3 × 4; BA is not defined (4 ≠ 3).",
+      "commonMistake": "Thinking AB needs A and B of the same order, or that BA is defined whenever AB is.",
+      "applicationPrompt": "A is 2 × 3 and B is 3 × 5. What is the order of AB, and is BA defined?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-product-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-operations",
+      "title": "Multiplying matrices",
+      "prompt": "How is the entry in row i, column j of AB found?",
+      "formula": "(AB)ᵢⱼ = row i of A · column j of B\n= aᵢ₁b₁ⱼ + aᵢ₂b₂ⱼ + … + aᵢₙbₙⱼ\nIn general AB ≠ BA",
+      "variables": [],
+      "explanation": "Run along a row of A and down a column of B, multiplying pairs and adding.",
+      "example": "[2, 1; 0, 3] × [1, −1; 4, 2]: row 1 · column 1 = 2 × 1 + 1 × 4 = 6.",
+      "commonMistake": "Multiplying entry by entry, or row by row.",
+      "applicationPrompt": "Find the entry in row 2, column 1 of [1, 2; 3, 4] × [0, 1; 1, 0].",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-transpose-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "title": "Transpose, symmetric and skew-symmetric",
+      "prompt": "What are the transpose rules, and what makes a matrix symmetric or skew-symmetric?",
+      "formula": "(Aᵀ)ᵢⱼ = aⱼᵢ   (AB)ᵀ = BᵀAᵀ   (Aᵀ)ᵀ = A\nSymmetric: Aᵀ = A   Skew-symmetric: Aᵀ = −A (diagonal all 0)\nA = ½(A + Aᵀ) + ½(A − Aᵀ)",
+      "variables": [],
+      "explanation": "Every square matrix is a symmetric part plus a skew-symmetric part.",
+      "example": "A = [4, 6; −2, 3]: ½(A + Aᵀ) = [4, 2; 2, 3], ½(A − Aᵀ) = [0, 4; −4, 0].",
+      "commonMistake": "Writing (AB)ᵀ = AᵀBᵀ, which keeps the order; the transpose reverses it.",
+      "applicationPrompt": "For what x is [1, x; 5, 2] symmetric?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-trace-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "title": "Trace",
+      "prompt": "What is the trace of a square matrix, and how does it behave?",
+      "formula": "tr A = a₁₁ + a₂₂ + … + aₙₙ (the main diagonal)\ntr(A + B) = tr A + tr B   tr(kA) = k tr A   tr(AB) = tr(BA)",
+      "variables": [],
+      "explanation": "Only the main diagonal counts, from top left to bottom right.",
+      "example": "tr [3, 7, −1; 2, −5, 4; 0, 6, 8] = 3 − 5 + 8 = 6.",
+      "commonMistake": "Adding every entry, or the other diagonal.",
+      "applicationPrompt": "Find tr(2A) for A = [1, 4; 9, −3].",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-det2-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "title": "2 × 2 determinant",
+      "prompt": "What is the determinant of [a, b; c, d]?",
+      "formula": "|a  b; c  d| = ad − bc",
+      "variables": [],
+      "explanation": "Main diagonal product minus the other diagonal product.",
+      "example": "|5, 3; 4, −2| = −10 − 12 = −22.",
+      "commonMistake": "Writing bc − ad, or adding the two products.",
+      "applicationPrompt": "Evaluate |7, 2; 3, 1|.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-det3-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "title": "3 × 3 determinant by expansion",
+      "prompt": "How is a 3 × 3 determinant expanded along the first row?",
+      "formula": "|a b c; d e f; g h i| = a(ei − fh) − b(di − fg) + c(dh − eg)\nSigns: + − + along a row",
+      "variables": [],
+      "explanation": "Strike out each entry's row and column, take the 2 × 2 determinant left over (the minor), and attach the sign from the chequerboard + − +.",
+      "example": "|2, 1, 3; 0, −1, 4; 5, 2, 1| = 2(−9) − 1(−20) + 3(5) = 17.",
+      "commonMistake": "Using + + + instead of + − +, or expanding along a row but using the signs of another.",
+      "applicationPrompt": "Evaluate |1, 0, 2; 3, 1, 0; 0, 2, 1|.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mx-props-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "title": "Properties of determinants",
+      "prompt": "What happens to a determinant under row operations, scaling, products and transposes?",
+      "formula": "Swap two rows: sign changes   One row × k: det × k\nAdd a multiple of one row to another: no change\ndet(kA) = kⁿ det A (A is n × n)\ndet(AB) = det A × det B   det(Aᵀ) = det A   det(A⁻¹) = 1 ÷ det A\nTwo equal (or proportional) rows: det = 0",
+      "variables": [],
+      "explanation": "kA multiplies every one of the n rows by k, so the factor k comes out n times.",
+      "example": "3 × 3 A with det A = −2: det(3Aᵀ) = 27 × (−2) = −54.",
+      "commonMistake": "Writing det(kA) = k det A.",
+      "applicationPrompt": "A is 2 × 2 with det A = 5. Find det(−2A).",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mx-inverse2-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-inverse",
+      "title": "Inverse of a 2 × 2 matrix",
+      "prompt": "What is the inverse of [a, b; c, d]?",
+      "formula": "[a, b; c, d]⁻¹ = (1 ÷ (ad − bc)) × [d, −b; −c, a]\nexists only when ad − bc ≠ 0\nAA⁻¹ = A⁻¹A = I   (AB)⁻¹ = B⁻¹A⁻¹",
+      "variables": [],
+      "explanation": "Swap the two diagonal entries, change the signs of the other two, and divide by the determinant.",
+      "example": "[4, 3; 1, 1]⁻¹ = (1 ÷ 1) × [1, −3; −1, 4].",
+      "commonMistake": "Negating the diagonal instead of swapping it, or forgetting to divide by the determinant.",
+      "applicationPrompt": "Find the inverse of [3, 5; 1, 2].",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-adj-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-inverse",
+      "title": "Adjoint (adjugate)",
+      "prompt": "What is the adjoint of a square matrix, and what are its key facts?",
+      "formula": "adj A = (matrix of cofactors)ᵀ   cofactor Cᵢⱼ = (−1)^(i+j) × minor\nA × adj A = adj A × A = (det A) I\ndet(adj A) = (det A)ⁿ⁻¹   A⁻¹ = adj A ÷ det A",
+      "variables": [],
+      "explanation": "The transpose matters: the cofactor of the entry in row j, column i goes in row i, column j of adj A.",
+      "example": "3 × 3 A with det A = 5: det(adj A) = 5² = 25.",
+      "commonMistake": "Forgetting to transpose the cofactors, or the sign (−1)^(i+j).",
+      "applicationPrompt": "A is 3 × 3 with det A = −4. Find det(adj A).",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mx-cramer-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-equations",
+      "title": "Cramer's rule",
+      "prompt": "How does Cramer's rule solve a system of linear equations?",
+      "formula": "D = det of the coefficients\nDx, Dy, Dz: replace that variable's column with the constants\nx = Dx ÷ D, y = Dy ÷ D, z = Dz ÷ D (D ≠ 0)\nD = 0: no unique solution (none, or infinitely many)",
+      "variables": [],
+      "explanation": "Each variable gets its own determinant, with its own column swapped for the right-hand sides.",
+      "example": "2x + 3y = 7, 5x − y = 9: D = −17, Dx = −34, Dy = −17, so x = 2, y = 1.",
+      "commonMistake": "Replacing the wrong column, or dividing D by Dx.",
+      "applicationPrompt": "Solve x + 2y = 4, 3x − y = 5 by Cramer's rule.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mx-singular-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-equations",
+      "title": "Singular matrices",
+      "prompt": "When is a matrix singular, and how do you find the k that makes it so?",
+      "formula": "A singular ⇔ det A = 0 ⇔ A has no inverse\nTo find k: write det A in terms of k, set it to 0, solve",
+      "variables": [],
+      "explanation": "The rows (and the columns) of a singular matrix are dependent: one is a combination of the others.",
+      "example": "[k, 4; 3, k − 4]: k² − 4k − 12 = 0, so k = 6 or k = −2.",
+      "commonMistake": "Setting a single entry to zero instead of the determinant.",
+      "applicationPrompt": "For what k is [2, k; 6, 9] singular?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "mx-power-f",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-powers",
+      "title": "Powers by pattern",
+      "prompt": "How do you find a high power of a matrix without multiplying it out?",
+      "formula": "[1, a; 0, 1]ⁿ = [1, na; 0, 1]\n[p, 0; 0, q]ⁿ = [pⁿ, 0; 0, qⁿ]\nA² = A (idempotent): Aⁿ = A,  (I + A)ⁿ = I + (2ⁿ − 1)A\nA² = I (involution): Aⁿ = A for odd n, I for even n",
+      "variables": [],
+      "explanation": "Work out A² (and maybe A³), spot the pattern, then jump to the power asked.",
+      "example": "[1, 3; 0, 1]¹⁰ = [1, 30; 0, 1].",
+      "commonMistake": "Raising every entry to the power, which only works for diagonal matrices.",
+      "applicationPrompt": "Find [1, −2; 0, 1]⁵.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "mx-sc-zero-det",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "title": "Determinants you can read as 0",
+      "prompt": "When can you see that a determinant is 0 without expanding it?",
+      "formula": "A row (or column) of zeros → 0\nTwo equal or proportional rows (or columns) → 0\nA skew-symmetric matrix of odd order → 0",
+      "variables": [],
+      "explanation": "Proportional rows mean one row is a multiple of another; subtracting that multiple makes a row of zeros without changing the determinant.",
+      "example": "|2, 4, 6; 1, 2, 3; 5, 0, 7| = 0, because row 1 = 2 × row 2.",
+      "commonMistake": "Expanding a 3 × 3 determinant in full when two rows are visibly in proportion.",
+      "applicationPrompt": "Without expanding, find |3, −1, 2; 6, −2, 4; 1, 5, 9|.",
+      "tags": [],
+      "difficulty": "easy",
+      "kind": "shortcut"
+    },
+    {
+      "id": "mx-sc-check-one-entry",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-inverse",
+      "title": "Check an option with one entry",
+      "prompt": "How do you pick the right inverse or product from four options quickly?",
+      "formula": "Work out just one entry (row 1 × column 1) and strike the options that disagree.\nFor an inverse X, row 1 of A × column 1 of X must be 1, and row 1 of A × column 2 of X must be 0.",
+      "variables": [],
+      "explanation": "One entry is a few multiplications; wrong options usually fail on the first entry or two.",
+      "example": "A = [4, 3; 1, 1], option [1, −3; −1, 4]: 4 × 1 + 3 × (−1) = 1 and 4 × (−3) + 3 × 4 = 0, so it passes.",
+      "commonMistake": "Multiplying out every option in full.",
+      "applicationPrompt": "Is [2, −1; −5, 3] the inverse of [3, 1; 5, 2]? Check one row.",
+      "tags": [],
+      "difficulty": "easy",
+      "kind": "shortcut"
+    }
+  ],
+  "levels": [
+    {
+      "id": "matrices-determinants-level-0",
+      "topicId": "matrices-determinants",
+      "order": 0,
+      "title": "Arrays of Numbers",
+      "description": "Order, sums and products, transposes, determinants, the inverse, Cramer's rule and powers.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "mx-basics",
+        "mx-operations",
+        "mx-determinants",
+        "mx-inverse",
+        "mx-equations",
+        "mx-powers"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Order and the product rule",
+            "body": "A matrix with m rows and n columns has order m × n (rows first). Two matrices add only when they have the same order, entry by entry, and a scalar multiplies every entry. The product AB is defined when A has as many columns as B has rows: a 2 × 3 matrix times a 3 × 2 matrix gives a 2 × 2 matrix. Each entry of AB is a row of A times a column of B: multiply pairs and add."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "How matrices are written in options and solutions: row by row inside square brackets, commas between entries and a semicolon between rows. [2, −1; 0, 3] is the matrix with first row 2, −1 and second row 0, 3. Matrices in a question are drawn with brackets, and a determinant between vertical bars."
+          },
+          {
+            "type": "figure",
+            "title": "A product, entry by entry",
+            "body": "A is 2 × 2 and B is 2 × 2, so AB is 2 × 2. Its top-left entry is row 1 of A times column 1 of B: 2 × 1 + 1 × 4 = 6; top-right is 2 × (−1) + 1 × 2 = 0; the bottom row is 0 × 1 + 3 × 4 = 12 and 0 × (−1) + 3 × 2 = 6. So AB = [6, 0; 12, 6]. In the other order BA = [2, −2; 8, 10]: matrix products depend on the order.",
+            "figure": {
+              "type": "matrix",
+              "items": [
+                {
+                  "label": "A",
+                  "rows": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                },
+                {
+                  "label": "B",
+                  "rows": [
+                    [
+                      1,
+                      -1
+                    ],
+                    [
+                      4,
+                      2
+                    ]
+                  ]
+                },
+                {
+                  "label": "AB",
+                  "rows": [
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      12,
+                      6
+                    ]
+                  ]
+                }
+              ],
+              "caption": "Two matrices and their product",
+              "ariaSummary": "A equals 2, 1 in row 1 and 0, 3 in row 2. B equals 1, minus 1 in row 1 and 4, 2 in row 2. AB equals 6, 0 in row 1 and 12, 6 in row 2."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "matrices-determinants-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Transpose, symmetric and skew-symmetric, trace",
+            "body": "The transpose Aᵀ writes the rows of A as columns, so the entry in row i, column j moves to row j, column i, and (AB)ᵀ = BᵀAᵀ. A square matrix is symmetric when Aᵀ = A (mirror-image entries across the main diagonal are equal) and skew-symmetric when Aᵀ = −A (mirror-image entries are negatives, and the diagonal is all zeros). The identity I has 1s down the main diagonal and 0s elsewhere, and AI = IA = A. The trace is the sum of the main diagonal."
+          },
+          {
+            "type": "check",
+            "questionId": "matrices-determinants-q-004"
+          },
+          {
+            "type": "text",
+            "title": "Determinants",
+            "body": "A square matrix has a determinant, a single number. For 2 × 2, |a b; c d| = ad − bc. For 3 × 3, expand along the first row: each entry times the 2 × 2 determinant left when its row and column are struck out, with the signs + − +. Any row or column can be used, with the chequerboard of signs; a row with zeros saves work."
+          },
+          {
+            "type": "figure",
+            "title": "A 3 × 3 determinant, expanded",
+            "body": "Along the first row: 2 × |−1, 4; 2, 1| − 1 × |0, 4; 5, 1| + 3 × |0, −1; 5, 2| = 2 × (−9) − 1 × (−20) + 3 × 5 = −18 + 20 + 15 = 17. The middle term carries a minus sign; leaving it out gives −23.",
+            "figure": {
+              "type": "matrix",
+              "items": [
+                {
+                  "rows": [
+                    [
+                      2,
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      -1,
+                      4
+                    ],
+                    [
+                      5,
+                      2,
+                      1
+                    ]
+                  ],
+                  "det": true
+                }
+              ],
+              "caption": "A 3 × 3 determinant",
+              "ariaSummary": "A determinant with rows 2, 1, 3; 0, minus 1, 4; and 5, 2, 1."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "matrices-determinants-q-003"
+          },
+          {
+            "type": "simulation",
+            "simulationId": "matrix-transform"
+          },
+          {
+            "type": "text",
+            "title": "Properties that save the arithmetic",
+            "body": "Swapping two rows changes the sign of the determinant. Multiplying one row by k multiplies it by k, so for an n × n matrix det(kA) = kⁿ det A. Adding a multiple of one row to another changes nothing, and two equal rows give 0. det(AB) = det A × det B, det(Aᵀ) = det A and det(A⁻¹) = 1 ÷ det A. A matrix with determinant 0 is singular: it has no inverse."
+          },
+          {
+            "type": "text",
+            "title": "The inverse and Cramer's rule",
+            "body": "The adjoint adj A is the transpose of the matrix of cofactors, and A × adj A = (det A) I, so A⁻¹ = adj A ÷ det A when det A ≠ 0. For 2 × 2: swap the diagonal, negate the other two entries and divide by ad − bc. To solve equations by Cramer's rule, let D be the determinant of the coefficients and Dx the same determinant with the x-column replaced by the constants; then x = Dx ÷ D, and likewise for y and z. If D = 0 there is no unique solution."
+          },
+          {
+            "type": "check",
+            "questionId": "matrices-determinants-q-007"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Powers by pattern: square the matrix once or twice and look. [1, a; 0, 1]ⁿ = [1, na; 0, 1]; if A² = A every power is A; if A² = I the powers alternate between A and I."
+          }
+        ]
+      }
+    },
+    {
+      "id": "matrices-determinants-level-1",
+      "topicId": "matrices-determinants",
+      "order": 1,
+      "title": "Matrix and Determinant Rules",
+      "description": "The product rule, transposes, the trace, 2 × 2 and 3 × 3 determinants and their properties, the inverse, the adjoint, Cramer's rule and powers.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "matrices-determinants-level-0"
+      ],
+      "conceptIds": [
+        "mx-basics",
+        "mx-operations",
+        "mx-determinants",
+        "mx-inverse",
+        "mx-equations",
+        "mx-powers"
+      ],
+      "formulaIds": [
+        "mx-order-f",
+        "mx-product-f",
+        "mx-transpose-f",
+        "mx-trace-f",
+        "mx-det2-f",
+        "mx-det3-f",
+        "mx-props-f",
+        "mx-inverse2-f",
+        "mx-adj-f",
+        "mx-cramer-f",
+        "mx-singular-f",
+        "mx-power-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "matrices-determinants-level-2",
+      "topicId": "matrices-determinants",
+      "order": 2,
+      "title": "Working with Matrices",
+      "description": "Orders, sums and products, a 2 × 2 determinant, symmetry, the trace and a 2 × 2 inverse.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "matrices-determinants-level-1"
+      ],
+      "conceptIds": [
+        "mx-basics",
+        "mx-operations",
+        "mx-determinants",
+        "mx-inverse",
+        "mx-equations",
+        "mx-powers"
+      ],
+      "questionIds": [
+        "matrices-determinants-q-001",
+        "matrices-determinants-q-002",
+        "matrices-determinants-q-003",
+        "matrices-determinants-q-004",
+        "matrices-determinants-q-005",
+        "matrices-determinants-q-006",
+        "matrices-determinants-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "matrices-determinants-level-3",
+      "topicId": "matrices-determinants",
+      "order": 3,
+      "title": "Determinants at Work",
+      "description": "3 × 3 determinants, det(kA), singular matrices, Cramer's rule, powers, the adjoint and skew-symmetric matrices.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "matrices-determinants-level-2"
+      ],
+      "conceptIds": [
+        "mx-basics",
+        "mx-operations",
+        "mx-determinants",
+        "mx-inverse",
+        "mx-equations",
+        "mx-powers"
+      ],
+      "questionIds": [
+        "matrices-determinants-q-008",
+        "matrices-determinants-q-009",
+        "matrices-determinants-q-010",
+        "matrices-determinants-q-011",
+        "matrices-determinants-q-012",
+        "matrices-determinants-q-013",
+        "matrices-determinants-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "matrices-determinants-level-4",
+      "topicId": "matrices-determinants",
+      "order": 4,
+      "title": "Properties and Systems",
+      "description": "Determinants of products and inverses, three equations, infinitely many solutions, idempotent powers, a 3 × 3 inverse, row operations and the symmetric part.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "matrices-determinants-level-3"
+      ],
+      "conceptIds": [
+        "mx-basics",
+        "mx-operations",
+        "mx-determinants",
+        "mx-inverse",
+        "mx-equations",
+        "mx-powers"
+      ],
+      "questionIds": [
+        "matrices-determinants-q-015",
+        "matrices-determinants-q-016",
+        "matrices-determinants-q-017",
+        "matrices-determinants-q-018",
+        "matrices-determinants-q-019",
+        "matrices-determinants-q-020",
+        "matrices-determinants-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "matrices-determinants-level-5",
+      "topicId": "matrices-determinants",
+      "order": 5,
+      "title": "Mixed Matrices",
+      "description": "Every kind of matrix and determinant question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "matrices-determinants-level-4"
+      ],
+      "conceptIds": [
+        "mx-basics",
+        "mx-operations",
+        "mx-determinants",
+        "mx-inverse",
+        "mx-equations",
+        "mx-powers"
+      ],
+      "questionQuery": {
+        "topicId": "matrices-determinants",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "matrices-determinants-q-001",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A is a 3 × 2 matrix and B is a 2 × 4 matrix. What is the order of the product AB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 × 4"
+        },
+        {
+          "id": "b",
+          "text": "2 × 2"
+        },
+        {
+          "id": "c",
+          "text": "4 × 3"
+        },
+        {
+          "id": "d",
+          "text": "AB is not defined"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "AB is defined because A has 2 columns and B has 2 rows: the inner numbers of 3 × 2 and 2 × 4 match. The product takes its rows from A and its columns from B, so AB is 3 × 4. 2 × 2 keeps the inner numbers, which only have to match and then drop out. 4 × 3 is the order of (AB)ᵀ = BᵀAᵀ, rows and columns swapped. \"Not defined\" is true of BA, where B's 4 columns meet A's 3 rows, but not of AB.",
+      "solutionSteps": [
+        "A is 3 × 2, B is 2 × 4: the inner numbers 2 and 2 match, so AB is defined.",
+        "The outer numbers give the order: AB is 3 × 4."
+      ],
+      "formulaIds": [
+        "mx-order-f",
+        "mx-product-f"
+      ],
+      "method": "Write the orders side by side; the inner numbers must match, the outer ones are the answer.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the orders side by side: (3 × 2)(2 × 4)."
+        },
+        {
+          "level": 2,
+          "text": "The two inner numbers must be equal; the two outer numbers give the order of the product."
+        }
+      ],
+      "commonMistakes": [
+        "2 × 2: keeping the inner numbers, which must match and then drop out.",
+        "4 × 3 or \"not defined\": reading the orders the wrong way round, as for (AB)ᵀ or BA."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-002",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-operations",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "For the matrices A and B shown, what is 2A − B?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                2,
+                -1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "B",
+            "rows": [
+              [
+                1,
+                5
+              ],
+              [
+                -2,
+                0
+              ]
+            ]
+          }
+        ],
+        "caption": "Two 2 × 2 matrices",
+        "ariaSummary": "A has rows 2, minus 1 and 3, 4. B has rows 1, 5 and minus 2, 0."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "[2, −12; 10, 8]"
+        },
+        {
+          "id": "b",
+          "text": "[3, −7; 8, 8]"
+        },
+        {
+          "id": "c",
+          "text": "[5, 3; 4, 8]"
+        },
+        {
+          "id": "d",
+          "text": "[3, −6; 5, 8]"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "A scalar multiplies every entry: 2A = [4, −2; 6, 8]. Subtracting B entry by entry gives [4 − 1, −2 − 5; 6 − (−2), 8 − 0] = [3, −7; 8, 8]. [2, −12; 10, 8] is 2(A − B), which doubles B as well. [5, 3; 4, 8] is 2A + B, adding B instead of subtracting it. [3, −6; 5, 8] doubles only the diagonal of A before subtracting.",
+      "solutionSteps": [
+        "2A = [4, −2; 6, 8].",
+        "2A − B = [4 − 1, −2 − 5; 6 + 2, 8 − 0].",
+        "= [3, −7; 8, 8]."
+      ],
+      "formulaIds": [
+        "mx-product-f"
+      ],
+      "method": "Scale every entry of A, then subtract entry by entry.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Multiply every entry of A by 2 first."
+        },
+        {
+          "level": 2,
+          "text": "Then subtract the matching entries of B; watch 6 − (−2)."
+        }
+      ],
+      "commonMistakes": [
+        "Doubling B too, as if the question were 2(A − B).",
+        "Adding B, or doubling only the diagonal entries of A."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-003",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the value of the determinant shown?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "rows": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                -2
+              ]
+            ],
+            "det": true
+          }
+        ],
+        "caption": "A 2 × 2 determinant",
+        "ariaSummary": "A determinant with rows 5, 3 and 4, minus 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "22"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "−22"
+        },
+        {
+          "id": "d",
+          "text": "26"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "For a 2 × 2 determinant, multiply down the main diagonal and subtract the product of the other diagonal: 5 × (−2) − 3 × 4 = −10 − 12 = −22. 22 is bc − ad, the subtraction the wrong way round. 2 adds the two products, −10 + 12, instead of subtracting. 26 multiplies down the columns, 5 × 4 − 3 × (−2), instead of along the diagonals.",
+      "solutionSteps": [
+        "ad = 5 × (−2) = −10.",
+        "bc = 3 × 4 = 12.",
+        "ad − bc = −10 − 12 = −22."
+      ],
+      "formulaIds": [
+        "mx-det2-f"
+      ],
+      "method": "Main diagonal product minus the other diagonal product.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "|a b; c d| = ad − bc."
+        },
+        {
+          "level": 2,
+          "text": "ad = 5 × (−2); bc = 3 × 4."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting the wrong way round (bc − ad), or adding the two products.",
+        "Multiplying down the columns instead of along the diagonals."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-004",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "For what value of x is the matrix shown symmetric?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "rows": [
+              [
+                4,
+                "x + 2"
+              ],
+              [
+                "2x − 3",
+                7
+              ]
+            ]
+          }
+        ],
+        "caption": "A 2 × 2 matrix with an unknown",
+        "ariaSummary": "A matrix with rows 4, x plus 2 and 2x minus 3, 7."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "3/2"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "A symmetric matrix equals its transpose, so the two entries mirrored across the main diagonal are equal: x + 2 = 2x − 3, which gives x = 5 (both entries are then 7). 1/3 solves x + 2 = −(2x − 3), the skew-symmetric condition, which would also need zeros on the diagonal. 3/2 makes 2x − 3 zero, but symmetry needs the two entries equal, not zero. 1 comes from a sign slip when collecting terms: x − 2x = −3 + 2.",
+      "solutionSteps": [
+        "Symmetric: the entry in row 1, column 2 equals the entry in row 2, column 1.",
+        "x + 2 = 2x − 3.",
+        "x = 5."
+      ],
+      "formulaIds": [
+        "mx-transpose-f"
+      ],
+      "method": "Set the mirror-image entries equal and solve.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Aᵀ = A means the entry in row 1, column 2 equals the entry in row 2, column 1."
+        },
+        {
+          "level": 2,
+          "text": "Solve x + 2 = 2x − 3."
+        }
+      ],
+      "commonMistakes": [
+        "Using the skew-symmetric condition x + 2 = −(2x − 3), which gives 1/3.",
+        "Setting one entry to zero (3/2), or a sign slip when collecting terms (1)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-005",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-operations",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "For the matrices A and B shown, what is the product AB?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "B",
+            "rows": [
+              [
+                1,
+                -1
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          }
+        ],
+        "caption": "Two 2 × 2 matrices",
+        "ariaSummary": "A has rows 2, 1 and 0, 3. B has rows 1, minus 1 and 4, 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "[2, −1; 0, 6]"
+        },
+        {
+          "id": "b",
+          "text": "[6, 0; 12, 6]"
+        },
+        {
+          "id": "c",
+          "text": "[2, −2; 8, 10]"
+        },
+        {
+          "id": "d",
+          "text": "[1, 10; −3, 6]"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Each entry of AB is a row of A times a column of B: row 1 · column 1 = 2 × 1 + 1 × 4 = 6, row 1 · column 2 = 2 × (−1) + 1 × 2 = 0, row 2 · column 1 = 0 × 1 + 3 × 4 = 12 and row 2 · column 2 = 0 × (−1) + 3 × 2 = 6, so AB = [6, 0; 12, 6]. [2, −1; 0, 6] multiplies matching entries, which is not matrix multiplication. [2, −2; 8, 10] is BA, the product in the other order. [1, 10; −3, 6] multiplies rows of A by rows of B.",
+      "solutionSteps": [
+        "Row 1 of A · column 1 of B = 2 + 4 = 6; · column 2 = −2 + 2 = 0.",
+        "Row 2 of A · column 1 of B = 0 + 12 = 12; · column 2 = 0 + 6 = 6.",
+        "AB = [6, 0; 12, 6]."
+      ],
+      "formulaIds": [
+        "mx-product-f"
+      ],
+      "method": "Row of the first times column of the second, entry by entry, added.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The entry in row i, column j of AB uses row i of A and column j of B."
+        },
+        {
+          "level": 2,
+          "text": "Top-left: 2 × 1 + 1 × 4."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying matching entries, or rows by rows.",
+        "Working out BA instead of AB: the order matters."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-006",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the trace of the matrix A shown?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                3,
+                7,
+                -1
+              ],
+              [
+                2,
+                -5,
+                4
+              ],
+              [
+                0,
+                6,
+                8
+              ]
+            ]
+          }
+        ],
+        "caption": "A 3 × 3 matrix",
+        "ariaSummary": "A has rows 3, 7, minus 1; 2, minus 5, 4; and 0, 6, 8."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "24"
+        },
+        {
+          "id": "b",
+          "text": "−6"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "−120"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The trace is the sum of the main diagonal, from top left to bottom right: 3 + (−5) + 8 = 6. 24 adds all nine entries. −6 adds the other diagonal, −1 + (−5) + 0. −120 multiplies the diagonal entries instead of adding them; that product would be the determinant only for a triangular matrix.",
+      "solutionSteps": [
+        "Main diagonal: 3, −5, 8.",
+        "Trace = 3 − 5 + 8 = 6."
+      ],
+      "formulaIds": [
+        "mx-trace-f"
+      ],
+      "method": "Add the main diagonal.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The trace uses only the entries in row 1 column 1, row 2 column 2 and row 3 column 3."
+        },
+        {
+          "level": 2,
+          "text": "Add 3, −5 and 8."
+        }
+      ],
+      "commonMistakes": [
+        "Adding every entry (24), or the other diagonal (−6).",
+        "Multiplying the diagonal entries (−120)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 25,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-007",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-inverse",
+      "levelId": "matrices-determinants-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the inverse of the matrix A shown?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                4,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "caption": "A 2 × 2 matrix",
+        "ariaSummary": "A has rows 4, 3 and 1, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "[4, −3; −1, 1]"
+        },
+        {
+          "id": "b",
+          "text": "[1, 3; 1, 4]"
+        },
+        {
+          "id": "c",
+          "text": "[4, 1; 3, 1]"
+        },
+        {
+          "id": "d",
+          "text": "[1, −3; −1, 4]"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "det A = 4 × 1 − 3 × 1 = 1. For a 2 × 2 matrix, swap the diagonal entries, change the signs of the other two and divide by the determinant: A⁻¹ = [1, −3; −1, 4]. Check: A × A⁻¹ = [4 − 3, −12 + 12; 1 − 1, −3 + 4] = I. [4, −3; −1, 1] negates the off-diagonal entries but forgets to swap the diagonal. [1, 3; 1, 4] swaps the diagonal but forgets the signs. [4, 1; 3, 1] is the transpose, which is the inverse only for special (orthogonal) matrices.",
+      "solutionSteps": [
+        "det A = 4 − 3 = 1.",
+        "Swap 4 and 1; negate 3 and 1: [1, −3; −1, 4].",
+        "Divide by det A = 1: A⁻¹ = [1, −3; −1, 4]."
+      ],
+      "formulaIds": [
+        "mx-inverse2-f",
+        "mx-det2-f"
+      ],
+      "method": "Swap the diagonal, negate the other two, divide by ad − bc.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find det A = ad − bc first; it is 1 here."
+        },
+        {
+          "level": 2,
+          "text": "For [a, b; c, d] the inverse is [d, −b; −c, a] ÷ (ad − bc)."
+        }
+      ],
+      "commonMistakes": [
+        "Negating the off-diagonal entries without swapping the diagonal, or swapping without negating.",
+        "Taking the transpose as the inverse."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-008",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the value of the determinant shown?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "rows": [
+              [
+                2,
+                1,
+                3
+              ],
+              [
+                0,
+                -1,
+                4
+              ],
+              [
+                5,
+                2,
+                1
+              ]
+            ],
+            "det": true
+          }
+        ],
+        "caption": "A 3 × 3 determinant",
+        "ariaSummary": "A determinant with rows 2, 1, 3; 0, minus 1, 4; and 5, 2, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "17"
+        },
+        {
+          "id": "b",
+          "text": "−23"
+        },
+        {
+          "id": "c",
+          "text": "−13"
+        },
+        {
+          "id": "d",
+          "text": "−2"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Expand along the first row with the signs + − +: 2 × [(−1)(1) − 4 × 2] − 1 × [0 × 1 − 4 × 5] + 3 × [0 × 2 − (−1) × 5] = 2 × (−9) − 1 × (−20) + 3 × 5 = −18 + 20 + 15 = 17. −23 uses + + +, so the middle term is added: −18 − 20 + 15. −13 uses + − −, flipping the sign of the last term: −18 + 20 − 15. −2 multiplies only the main diagonal, 2 × (−1) × 1, which works only for a triangular matrix.",
+      "solutionSteps": [
+        "Minor of 2: (−1)(1) − (4)(2) = −9.",
+        "Minor of 1: (0)(1) − (4)(5) = −20.",
+        "Minor of 3: (0)(2) − (−1)(5) = 5.",
+        "2(−9) − 1(−20) + 3(5) = 17."
+      ],
+      "formulaIds": [
+        "mx-det3-f"
+      ],
+      "method": "Expand along the first row with + − +.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Expand along the first row: each entry times the 2 × 2 determinant left when its row and column are struck out."
+        },
+        {
+          "level": 2,
+          "text": "The signs go + − +; the middle minor is −20, so its term is −1 × (−20) = +20."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the minus sign on the middle term (−23), or putting it on the last term (−13).",
+        "Multiplying the main diagonal as if the matrix were triangular (−2)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-009",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A is a 3 × 3 matrix with det A = −2. What is det(3Aᵀ)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−6"
+        },
+        {
+          "id": "b",
+          "text": "54"
+        },
+        {
+          "id": "c",
+          "text": "−54"
+        },
+        {
+          "id": "d",
+          "text": "−18"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Transposing does not change a determinant, so det(Aᵀ) = −2. Multiplying a 3 × 3 matrix by 3 multiplies each of its 3 rows by 3, so the determinant is multiplied by 3³ = 27: det(3Aᵀ) = 27 × (−2) = −54. −6 multiplies by 3 only once, as if det(kA) were k det A. 54 assumes the transpose changes the sign. −18 uses 3² = 9, the factor for a 2 × 2 matrix.",
+      "solutionSteps": [
+        "det(Aᵀ) = det A = −2.",
+        "det(3M) = 3³ det M for a 3 × 3 matrix M.",
+        "det(3Aᵀ) = 27 × (−2) = −54."
+      ],
+      "formulaIds": [
+        "mx-props-f"
+      ],
+      "method": "det(kA) = kⁿ det A, and det(Aᵀ) = det A.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does a transpose do to a determinant?"
+        },
+        {
+          "level": 2,
+          "text": "3A multiplies every row by 3, and there are three rows."
+        }
+      ],
+      "commonMistakes": [
+        "Writing det(3A) = 3 det A (−6), or using 3² for a 3 × 3 matrix (−18).",
+        "Thinking the transpose changes the sign of the determinant (54)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-010",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-equations",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "For which values of k is the matrix shown singular?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "rows": [
+              [
+                "k",
+                4
+              ],
+              [
+                3,
+                "k − 4"
+              ]
+            ]
+          }
+        ],
+        "caption": "A 2 × 2 matrix in k",
+        "ariaSummary": "A matrix with rows k, 4 and 3, k minus 4."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "k = −6 or k = 2"
+        },
+        {
+          "id": "b",
+          "text": "k = 0 or k = 4"
+        },
+        {
+          "id": "c",
+          "text": "No real value of k"
+        },
+        {
+          "id": "d",
+          "text": "k = 6 or k = −2"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "A matrix is singular when its determinant is 0: k(k − 4) − 4 × 3 = k² − 4k − 12 = (k − 6)(k + 2) = 0, so k = 6 or k = −2. Check k = 6: [6, 4; 3, 2] has rows in the ratio 2 : 1. k = −6 or 2 comes from a sign slip when factorising. k = 0 or 4 makes a diagonal entry zero, which does not make the determinant zero. \"No real value\" comes from adding the products: k² − 4k + 12 = 0 has no real roots, but the determinant subtracts bc.",
+      "solutionSteps": [
+        "det = k(k − 4) − 12 = k² − 4k − 12.",
+        "k² − 4k − 12 = (k − 6)(k + 2).",
+        "det = 0 when k = 6 or k = −2."
+      ],
+      "formulaIds": [
+        "mx-singular-f",
+        "mx-det2-f"
+      ],
+      "method": "Write the determinant in k, set it to 0 and solve the quadratic.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Singular means the determinant is 0."
+        },
+        {
+          "level": 2,
+          "text": "k(k − 4) − 12 = 0 is a quadratic; factorise it."
+        }
+      ],
+      "commonMistakes": [
+        "A sign slip in the factors (−6 and 2), or setting diagonal entries to zero (0 and 4).",
+        "Using ad + bc, which has no real roots here."
+      ],
+      "tags": [],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-011",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-equations",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The equations 2x + 3y = 7 and 5x − y = 9 are solved by Cramer's rule. D is the determinant of the coefficients, and Dx and Dy are the determinants with the x-column or the y-column replaced by the constants. What are D, Dx and Dy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "D = −17, Dx = −34, Dy = −17"
+        },
+        {
+          "id": "b",
+          "text": "D = −17, Dx = −17, Dy = −34"
+        },
+        {
+          "id": "c",
+          "text": "D = 13, Dx = 20, Dy = 53"
+        },
+        {
+          "id": "d",
+          "text": "D = 17, Dx = 34, Dy = 17"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "D = |2, 3; 5, −1| = 2 × (−1) − 3 × 5 = −17. Dx replaces the x-column (2, 5) with the constants (7, 9): |7, 3; 9, −1| = −7 − 27 = −34. Dy replaces the y-column: |2, 7; 5, 9| = 18 − 35 = −17. So x = −34 ÷ −17 = 2 and y = 1, which fit both equations. Dx = −17, Dy = −34 replaces the wrong columns. D = 13, Dx = 20, Dy = 53 adds the cross products (ad + bc). D = 17, Dx = 34, Dy = 17 computes bc − ad every time; the solution still comes out right because every sign flips, but the determinants are wrong.",
+      "solutionSteps": [
+        "D = 2(−1) − 3(5) = −17.",
+        "Dx = 7(−1) − 3(9) = −34.",
+        "Dy = 2(9) − 7(5) = −17.",
+        "x = Dx ÷ D = 2, y = Dy ÷ D = 1."
+      ],
+      "formulaIds": [
+        "mx-cramer-f",
+        "mx-det2-f"
+      ],
+      "method": "Replace one column at a time with the constants and take each determinant.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Dx keeps the y-coefficients 3 and −1 and puts 7 and 9 where the x-coefficients were."
+        },
+        {
+          "level": 2,
+          "text": "Check with x = Dx ÷ D and y = Dy ÷ D in the equations."
+        }
+      ],
+      "commonMistakes": [
+        "Replacing the y-column when finding Dx (and the other way round).",
+        "Taking ad + bc, or bc − ad, as a 2 × 2 determinant."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-012",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-powers",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "For the matrix A shown, what is A¹⁰?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "caption": "A 2 × 2 matrix",
+        "ariaSummary": "A has rows 1, 3 and 0, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "[1, 59049; 0, 1]"
+        },
+        {
+          "id": "b",
+          "text": "[1, 30; 0, 1]"
+        },
+        {
+          "id": "c",
+          "text": "[10, 30; 0, 10]"
+        },
+        {
+          "id": "d",
+          "text": "[1, 27; 0, 1]"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "A² = [1, 3; 0, 1][1, 3; 0, 1] = [1, 6; 0, 1] and A³ = [1, 9; 0, 1]: each multiplication adds 3 to the top-right entry, so Aⁿ = [1, 3n; 0, 1] and A¹⁰ = [1, 30; 0, 1]. [1, 59049; 0, 1] raises the entry 3 to the 10th power, which works only for diagonal matrices. [10, 30; 0, 10] is 10A, multiplying instead of powering. [1, 27; 0, 1] adds 3 only nine times, an off-by-one count.",
+      "solutionSteps": [
+        "A² = [1, 6; 0, 1], A³ = [1, 9; 0, 1].",
+        "Pattern: Aⁿ = [1, 3n; 0, 1].",
+        "A¹⁰ = [1, 30; 0, 1]."
+      ],
+      "formulaIds": [
+        "mx-power-f",
+        "mx-product-f"
+      ],
+      "method": "Square once or twice, spot the pattern, jump to the power.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out A² and A³."
+        },
+        {
+          "level": 2,
+          "text": "Each extra factor of A adds 3 to the top-right entry."
+        }
+      ],
+      "commonMistakes": [
+        "Raising each entry to the power (3¹⁰ = 59049).",
+        "Writing 10A, or counting only nine additions (27)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-013",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-inverse",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A is a 3 × 3 matrix with det A = 5. What is det(adj A)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "125"
+        },
+        {
+          "id": "c",
+          "text": "1/5"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "A × adj A = (det A) I. Taking determinants of this 3 × 3 equation: det A × det(adj A) = (det A)³ × det I = 125, so det(adj A) = 125 ÷ 5 = 25 = (det A)². 5 assumes the adjoint has the same determinant as A. 125 is det(5I) = (det A)³, forgetting to divide by det A. 1/5 is det(A⁻¹), mixing up the adjoint and the inverse.",
+      "solutionSteps": [
+        "A × adj A = 5I.",
+        "det A × det(adj A) = det(5I) = 5³ = 125.",
+        "det(adj A) = 125 ÷ 5 = 25."
+      ],
+      "formulaIds": [
+        "mx-adj-f",
+        "mx-props-f"
+      ],
+      "method": "det(adj A) = (det A)ⁿ⁻¹.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start from A × adj A = (det A) I and take determinants of both sides."
+        },
+        {
+          "level": 2,
+          "text": "det(5I) for a 3 × 3 identity is 5³."
+        }
+      ],
+      "commonMistakes": [
+        "Thinking det(adj A) = det A (5), or using (det A)ⁿ (125).",
+        "Mixing up adj A with A⁻¹ (1/5)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-014",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "levelId": "matrices-determinants-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The 3 × 3 matrix shown is skew-symmetric. What is p + q + r + s + t?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "rows": [
+              [
+                "q",
+                4,
+                -2
+              ],
+              [
+                "p",
+                "r",
+                7
+              ],
+              [
+                "s",
+                "t",
+                0
+              ]
+            ]
+          }
+        ],
+        "caption": "A skew-symmetric matrix with unknown entries",
+        "ariaSummary": "A matrix with rows q, 4, minus 2; p, r, 7; and s, t, 0."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "−9"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "−13"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Skew-symmetric means Aᵀ = −A: each entry below the diagonal is the negative of its mirror image above it, and every diagonal entry is its own negative, so 0. So q = r = 0, p = −4, s = −(−2) = 2 and t = −7, and p + q + r + s + t = −4 + 0 + 0 + 2 − 7 = −9. 9 copies the entries as for a symmetric matrix. 0 is the sum of all nine entries of a skew-symmetric matrix, not of these five. −13 negates the sizes but forgets that −(−2) = +2.",
+      "solutionSteps": [
+        "Diagonal entries are 0: q = r = 0.",
+        "p = −4, s = −(−2) = 2, t = −7.",
+        "Sum = −4 + 2 − 7 = −9."
+      ],
+      "formulaIds": [
+        "mx-transpose-f"
+      ],
+      "method": "Mirror each entry across the diagonal with its sign changed; the diagonal is 0.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "In a skew-symmetric matrix, the entry in row i, column j is minus the entry in row j, column i."
+        },
+        {
+          "level": 2,
+          "text": "What must a diagonal entry be if it equals its own negative?"
+        }
+      ],
+      "commonMistakes": [
+        "Copying the entries as if the matrix were symmetric (9).",
+        "Forgetting that −(−2) = 2 (−13), or using the fact that all nine entries add to 0."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-015",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A and B are 3 × 3 matrices with det A = 2 and det B = −3. What is det(2AᵀB⁻¹)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−4/3"
+        },
+        {
+          "id": "b",
+          "text": "−16/3"
+        },
+        {
+          "id": "c",
+          "text": "16/3"
+        },
+        {
+          "id": "d",
+          "text": "−48"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Take the determinant factor by factor: the scalar 2 on a 3 × 3 matrix gives 2³ = 8, det(Aᵀ) = det A = 2 and det(B⁻¹) = 1 ÷ det B = −1/3. So det(2AᵀB⁻¹) = 8 × 2 × (−1/3) = −16/3. −4/3 uses the factor 2 only once instead of 2³. 16/3 loses the sign of det B. −48 uses det B = −3 instead of det(B⁻¹) = −1/3.",
+      "solutionSteps": [
+        "det(2M) = 2³ det M = 8 det M for a 3 × 3 matrix M.",
+        "det(Aᵀ) = 2; det(B⁻¹) = 1 ÷ (−3).",
+        "det(2AᵀB⁻¹) = 8 × 2 × (−1/3) = −16/3."
+      ],
+      "formulaIds": [
+        "mx-props-f",
+        "mx-adj-f"
+      ],
+      "method": "Split the determinant over the product: scalar, transpose and inverse each have a rule.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "det(XY) = det X × det Y, so take each factor's determinant separately."
+        },
+        {
+          "level": 2,
+          "text": "The 2 multiplies all three rows; det(B⁻¹) = 1 ÷ det B."
+        }
+      ],
+      "commonMistakes": [
+        "Using det(2M) = 2 det M (−4/3).",
+        "Using det B instead of 1 ÷ det B for B⁻¹ (−48), or dropping the sign (16/3)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-016",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-equations",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The system x + y + z = 6, x − y + 2z = 5 and 2x + y − z = 1 is solved by Cramer's rule, z = Dz ÷ D, where Dz is the determinant of the coefficients with the z-column replaced by the constants. What is Dz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Dz = |1, 1, 6; 1, −1, 5; 2, 1, 1| = 1 × (−1 − 5) − 1 × (1 − 10) + 6 × (1 + 2) = −6 + 9 + 18 = 21. The coefficient determinant is D = |1, 1, 1; 1, −1, 2; 2, 1, −1| = −1 + 5 + 3 = 7, so z = 21 ÷ 7 = 3, and x = 1, y = 2 complete a solution that fits all three equations. 7 is D, or Dx (the constants put in the x-column), which also happens to be 7. 14 is Dy, the constants in the y-column. 3 is z itself, not Dz.",
+      "solutionSteps": [
+        "Replace the z-column (1, 2, −1) with (6, 5, 1).",
+        "Dz = 1(−1 − 5) − 1(1 − 10) + 6(1 + 2) = 21.",
+        "D = 7, so z = 21 ÷ 7 = 3 (and x = 1, y = 2 check in every equation)."
+      ],
+      "formulaIds": [
+        "mx-cramer-f",
+        "mx-det3-f"
+      ],
+      "method": "Put the constants in the z-column and expand along the first row.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Dz has columns: x-coefficients, y-coefficients, then the constants 6, 5, 1."
+        },
+        {
+          "level": 2,
+          "text": "Expand along the first row: 1, 1, 6 with signs + − +."
+        }
+      ],
+      "commonMistakes": [
+        "Putting the constants in the wrong column (7 for Dx, 14 for Dy).",
+        "Giving z = Dz ÷ D = 3 instead of Dz."
+      ],
+      "tags": [],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-017",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-equations",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "For which value or values of k do the equations kx + 2y = 5 and 3x + (k − 1)y = 5 have infinitely many solutions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "k = −2 only"
+        },
+        {
+          "id": "b",
+          "text": "k = 3 or k = −2"
+        },
+        {
+          "id": "c",
+          "text": "k = 3 only"
+        },
+        {
+          "id": "d",
+          "text": "k = −3 or k = 2"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "There is no unique solution only when D = |k, 2; 3, k − 1| = k² − k − 6 = (k − 3)(k + 2) = 0, so k = 3 or k = −2. Check each. k = 3 gives 3x + 2y = 5 twice: the same line, infinitely many solutions. k = −2 gives −2x + 2y = 5 and 3x − 3y = 5, that is x − y = −5/2 and x − y = 5/3: parallel lines, no solution. So only k = 3. \"k = −2 only\" picks the inconsistent case. \"k = 3 or k = −2\" stops at D = 0, which allows no solution as well as infinitely many. \"k = −3 or k = 2\" factorises k² − k − 6 with the wrong signs.",
+      "solutionSteps": [
+        "D = k(k − 1) − 6 = (k − 3)(k + 2); D = 0 at k = 3 or −2.",
+        "k = 3: both equations are 3x + 2y = 5, so infinitely many solutions.",
+        "k = −2: x − y = −5/2 and x − y = 5/3, so no solution.",
+        "Answer: k = 3 only."
+      ],
+      "formulaIds": [
+        "mx-cramer-f",
+        "mx-singular-f"
+      ],
+      "method": "Find where D = 0, then test each value: same line (infinite) or parallel lines (none).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "No unique solution needs D = 0; solve for k."
+        },
+        {
+          "level": 2,
+          "text": "For each k, compare the two equations: the same line, or parallel lines?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking D = 0 as enough for infinitely many solutions (both values).",
+        "Keeping the value that makes the lines parallel (−2), or a sign slip in the factors."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-018",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-powers",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "For the matrix A shown, A² = A. If I is the 2 × 2 identity, what is (I + A)³?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                2,
+                -2
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          }
+        ],
+        "caption": "An idempotent matrix",
+        "ariaSummary": "A has rows 2, minus 2 and 1, minus 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "[7, −6; 3, −2]"
+        },
+        {
+          "id": "b",
+          "text": "[17, −16; 8, −7]"
+        },
+        {
+          "id": "c",
+          "text": "[3, −2; 1, 0]"
+        },
+        {
+          "id": "d",
+          "text": "[15, −14; 7, −6]"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "I and A commute, so (I + A)³ = I + 3A + 3A² + A³, and A² = A³ = A make it I + 7A = [1 + 14, −14; 7, 1 − 7] = [15, −14; 7, −6]. Multiplying out agrees: I + A = [3, −2; 1, 0], (I + A)² = [7, −6; 3, −2] and (I + A)³ = [15, −14; 7, −6]. [7, −6; 3, −2] is I + 3A, keeping only the first two terms of the expansion (it is (I + A)², not the cube). [17, −16; 8, −7] is I + 8A, using 2³ where the count is 2³ − 1 = 7. [3, −2; 1, 0] is I + A, from (I + A)³ = I + A³, which drops the middle terms.",
+      "solutionSteps": [
+        "(I + A)³ = I + 3A + 3A² + A³.",
+        "A² = A and A³ = A, so this is I + 7A.",
+        "I + 7A = [15, −14; 7, −6]."
+      ],
+      "formulaIds": [
+        "mx-power-f",
+        "mx-product-f"
+      ],
+      "method": "Expand by the binomial theorem (I and A commute), then use A² = A.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "I commutes with A, so the binomial expansion works."
+        },
+        {
+          "level": 2,
+          "text": "With A² = A, every power of A is A: add up the coefficients 3 + 3 + 1."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at I + 3A, or writing (I + A)³ = I + A³.",
+        "Using I + 2³A instead of I + (2³ − 1)A."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-019",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-inverse",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "What is the entry in row 1, column 3 of A⁻¹, for the matrix A shown?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "caption": "An upper triangular 3 × 3 matrix",
+        "ariaSummary": "A has rows 1, 2, 1; 0, 1, 3; and 0, 0, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "−1"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "−5"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "det A = 1 × 1 × 1 = 1 (A is triangular), so A⁻¹ = adj A. The entry in row 1, column 3 of adj A is the cofactor of the entry in row 3, column 1 (the adjoint is transposed): C₃₁ = (+1) × |2, 1; 1, 3| = 6 − 1 = 5. Check: A⁻¹ = [1, −2, 5; 0, 1, −3; 0, 0, 1], and row 1 of A times column 3 of A⁻¹ is 5 − 6 + 1 = 0, as it should be. −1 just negates the entry 1 of A, which works for 2 × 2 off-diagonal entries but not here. 0 is the cofactor C₁₃, forgetting to transpose. −5 gets the sign (−1)³⁺¹ = +1 wrong.",
+      "solutionSteps": [
+        "det A = 1, so A⁻¹ = adj A.",
+        "(adj A) in row 1, column 3 = cofactor C₃₁.",
+        "C₃₁ = (+1)(2 × 3 − 1 × 1) = 5."
+      ],
+      "formulaIds": [
+        "mx-adj-f",
+        "mx-inverse2-f"
+      ],
+      "method": "A⁻¹ = adj A ÷ det A, with the cofactors transposed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A is triangular, so det A is the product of the diagonal."
+        },
+        {
+          "level": 2,
+          "text": "The (1, 3) entry of adj A is the cofactor of the (3, 1) entry of A."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to transpose the cofactors (0), or the sign of the cofactor (−5).",
+        "Negating the entry, as for a 2 × 2 inverse (−1)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-020",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-determinants",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "A 3 × 3 matrix A has rows R₁, R₂ and R₃, and det A = 6. Matrix B has rows R₂, 3R₁ and R₃ − 2R₁, in that order. What is det B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "18"
+        },
+        {
+          "id": "b",
+          "text": "−18"
+        },
+        {
+          "id": "c",
+          "text": "−36"
+        },
+        {
+          "id": "d",
+          "text": "−6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Undo the changes one at a time. The third row R₃ − 2R₁ is R₃ minus 2/3 of the second row 3R₁, so replacing it with R₃ leaves the determinant unchanged. Taking the 3 out of the row 3R₁ divides it by 3. Swapping the first two rows to get R₁, R₂, R₃ changes the sign. So det B = 3 × (−1) × 6 = −18. 18 forgets that the swap changes the sign. −36 treats R₃ − 2R₁ as multiplying a row by 2. −6 forgets the factor 3.",
+      "solutionSteps": [
+        "R₃ − 2R₁ → R₃: adding a multiple of another row, no change.",
+        "The row 3R₁ gives a factor 3.",
+        "Rows R₂, R₁, R₃ are one swap from A: factor −1.",
+        "det B = 3 × (−1) × 6 = −18."
+      ],
+      "formulaIds": [
+        "mx-props-f"
+      ],
+      "method": "Each row operation has its own effect: swap ×(−1), scale ×k, add a multiple ×1.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which of the three changes leaves a determinant unchanged?"
+        },
+        {
+          "level": 2,
+          "text": "Scaling one row by 3 multiplies by 3; one swap changes the sign."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the sign change from the swap (18), or the factor 3 (−6).",
+        "Treating \"subtract 2R₁\" as multiplying a row by 2 (−36)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "matrices-determinants-q-021",
+      "topicId": "matrices-determinants",
+      "conceptId": "mx-basics",
+      "levelId": "matrices-determinants-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "The matrix A shown is written as A = P + Q, where P is symmetric and Q is skew-symmetric. What is P?",
+      "figure": {
+        "type": "matrix",
+        "items": [
+          {
+            "label": "A",
+            "rows": [
+              [
+                4,
+                6
+              ],
+              [
+                -2,
+                3
+              ]
+            ]
+          }
+        ],
+        "caption": "A 2 × 2 matrix",
+        "ariaSummary": "A has rows 4, 6 and minus 2, 3."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "[8, 4; 4, 6]"
+        },
+        {
+          "id": "b",
+          "text": "[0, 4; −4, 0]"
+        },
+        {
+          "id": "c",
+          "text": "[4, 2; 2, 3]"
+        },
+        {
+          "id": "d",
+          "text": "[4, 6; 6, 3]"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "P = ½(A + Aᵀ) and Q = ½(A − Aᵀ). Aᵀ = [4, −2; 6, 3], so A + Aᵀ = [8, 4; 4, 6] and P = [4, 2; 2, 3]; Q = ½[0, 8; −8, 0] = [0, 4; −4, 0]. Check: P + Q = [4, 6; −2, 3] = A, P is symmetric and Q is skew-symmetric. [8, 4; 4, 6] is A + Aᵀ without the half. [0, 4; −4, 0] is Q, the skew-symmetric part. [4, 6; 6, 3] copies the upper entry into the lower corner; it is symmetric, but A − [4, 6; 6, 3] = [0, 0; −8, 0] is not skew-symmetric.",
+      "solutionSteps": [
+        "Aᵀ = [4, −2; 6, 3].",
+        "A + Aᵀ = [8, 4; 4, 6].",
+        "P = ½(A + Aᵀ) = [4, 2; 2, 3]."
+      ],
+      "formulaIds": [
+        "mx-transpose-f"
+      ],
+      "method": "Symmetric part ½(A + Aᵀ), skew-symmetric part ½(A − Aᵀ).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "P = ½(A + Aᵀ)."
+        },
+        {
+          "level": 2,
+          "text": "The off-diagonal entries of P are the average of 6 and −2."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the half (A + Aᵀ), or giving the skew-symmetric part Q.",
+        "Copying one off-diagonal entry into the other place, which leaves a remainder that is not skew-symmetric."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

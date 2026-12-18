@@ -1,0 +1,1830 @@
+{
+  "topicId": "binomial-theorem",
+  "concepts": [
+    {
+      "id": "bt-expansion",
+      "topicId": "binomial-theorem",
+      "name": "Expansion and Pascal’s triangle",
+      "description": "(a + b)ⁿ expands into n + 1 terms ⁿCᵣ aⁿ⁻ʳ bʳ for r = 0 to n. The coefficients ⁿC₀, ⁿC₁, …, ⁿCₙ are row n of Pascal’s triangle, where each entry is the sum of the two above it and every row reads the same both ways.",
+      "sortOrder": 1
+    },
+    {
+      "id": "bt-general-term",
+      "topicId": "binomial-theorem",
+      "name": "The general term, coefficients and the constant term",
+      "description": "Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ is the term numbered r + 1. Write the power of x in it, solve for r, and you have the coefficient of any power of x, including x⁰, the term independent of x.",
+      "sortOrder": 2
+    },
+    {
+      "id": "bt-middle",
+      "topicId": "binomial-theorem",
+      "name": "Middle terms and the greatest binomial coefficient",
+      "description": "With n even there is one middle term, T(n/2 + 1); with n odd there are two, T((n + 1)/2) and T((n + 3)/2). The binomial coefficients rise to the middle and fall, so the middle one (or two) is the greatest.",
+      "sortOrder": 3
+    },
+    {
+      "id": "bt-sums",
+      "topicId": "binomial-theorem",
+      "name": "Sums of coefficients",
+      "description": "Putting x = 1 adds every coefficient; x = −1 adds the even-power coefficients and subtracts the odd ones. For (1 + x)ⁿ the binomial coefficients add to 2ⁿ, and the alternate ones to 2ⁿ⁻¹ each.",
+      "sortOrder": 4
+    },
+    {
+      "id": "bt-terms",
+      "topicId": "binomial-theorem",
+      "name": "Number of terms",
+      "description": "(a + b)ⁿ has n + 1 terms and (a + b + c)ⁿ has ⁿ⁺²C₂, one for each way of sharing the power n among the letters. When the terms are powers of one x, like terms must be collected first.",
+      "sortOrder": 5
+    },
+    {
+      "id": "bt-remainders",
+      "topicId": "binomial-theorem",
+      "name": "Remainders by binomial expansion",
+      "description": "Write the base, or a small power of it, as a multiple of the divisor plus or minus 1. Every term of the expansion except the last is a multiple of the divisor, so the remainder comes from (±1) to a power.",
+      "sortOrder": 6
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bt-expansion-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-expansion",
+      "title": "The binomial expansion",
+      "prompt": "How does (a + b)ⁿ expand, and how many terms does it have?",
+      "formula": "(a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + … + ⁿCₙbⁿ\nn + 1 terms; the powers of a fall as those of b rise, always adding to n",
+      "variables": [
+        {
+          "symbol": "ⁿCᵣ",
+          "meaning": "n! ÷ [r! (n − r)!], the binomial coefficient"
+        }
+      ],
+      "explanation": "Each term picks b from r of the n brackets and a from the rest, in ⁿCᵣ ways.",
+      "example": "(x + 2)³ = x³ + 3·x²·2 + 3·x·4 + 8 = x³ + 6x² + 12x + 8.",
+      "commonMistake": "Counting n terms instead of n + 1.",
+      "applicationPrompt": "How many terms does (2x − 3y)¹² have?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "bt-pascal-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-expansion",
+      "title": "Pascal’s rule",
+      "prompt": "How is each entry of Pascal’s triangle made from the row above?",
+      "formula": "ⁿCᵣ₋₁ + ⁿCᵣ = ⁿ⁺¹Cᵣ\nand ⁿCᵣ = ⁿCₙ₋ᵣ (each row is symmetric)",
+      "variables": [],
+      "explanation": "Row n of the triangle is the list of coefficients of (a + b)ⁿ, counted from r = 0.",
+      "example": "Row 6 is 1, 6, 15, 20, 15, 6, 1, so ⁷C₃ = 15 + 20 = 35.",
+      "commonMistake": "Counting the rows or the entries from 1 instead of 0.",
+      "applicationPrompt": "Row 5 is 1, 5, 10, 10, 5, 1. What is ⁶C₂?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "bt-general-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "title": "The general term",
+      "prompt": "What is the (r + 1)th term of (a + b)ⁿ?",
+      "formula": "Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ   (r = 0, 1, …, n)",
+      "variables": [],
+      "explanation": "The term number is one more than r. The sign and the numbers in a and b are raised to their powers with the x.",
+      "example": "The 4th term of (x + 2)⁶: r = 3, ⁶C₃ x³ 2³ = 160x³.",
+      "commonMistake": "Using r = 4 for the 4th term, or forgetting to raise the numbers in a and b to their powers.",
+      "applicationPrompt": "Write the 3rd term of (2x − 1)⁵.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "bt-power-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "title": "Coefficient of x^k",
+      "prompt": "How do you find the coefficient of a given power of x in (axᵖ + b/x^q)ⁿ?",
+      "formula": "Power of x in Tᵣ₊₁ = p(n − r) − qr\nSet it equal to k, solve for r (a whole number from 0 to n), then work out Tᵣ₊₁\nk = 0 gives the term independent of x",
+      "variables": [],
+      "explanation": "If r is not a whole number from 0 to n, there is no such term and the coefficient is 0.",
+      "example": "(x² + 2/x)⁶: power 2(6 − r) − r = 12 − 3r = 0 → r = 4; ⁶C₄ × 2⁴ = 240.",
+      "commonMistake": "Forgetting that the x in the denominator lowers the power.",
+      "applicationPrompt": "Which r gives the x⁴ term of (2x² − 1/x)⁸?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "bt-middle-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-middle",
+      "title": "Middle terms",
+      "prompt": "Which term or terms are in the middle of the expansion of (a + b)ⁿ?",
+      "formula": "n even: one middle term, T(n/2 + 1)\nn odd: two middle terms, T((n + 1)/2) and T((n + 3)/2)",
+      "variables": [],
+      "explanation": "There are n + 1 terms: an odd number when n is even, an even number when n is odd.",
+      "example": "(a + b)¹⁰: 11 terms, middle T₆; (a + b)⁹: 10 terms, middle T₅ and T₆.",
+      "commonMistake": "Using n/2 as the term number instead of n/2 + 1.",
+      "applicationPrompt": "Which are the middle terms of (2x + 3)⁹?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "bt-greatest-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-middle",
+      "title": "Greatest binomial coefficient",
+      "prompt": "Which binomial coefficient of (1 + x)ⁿ is the greatest?",
+      "formula": "n even: ⁿC₍ₙ/₂₎\nn odd: ⁿC₍ₙ₋₁₎/₂ = ⁿC₍ₙ₊₁₎/₂ (the two middle ones, equal)",
+      "variables": [],
+      "explanation": "The coefficients rise to the middle of the row and fall again, symmetrically.",
+      "example": "(1 + x)¹¹: ¹¹C₅ = ¹¹C₆ = 462.",
+      "commonMistake": "Taking the middle of row n + 1 or row n − 1.",
+      "applicationPrompt": "What is the greatest binomial coefficient in (1 + x)¹⁰?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "bt-sum-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-sums",
+      "title": "Sum of the coefficients",
+      "prompt": "How do you add up all the coefficients of an expansion?",
+      "formula": "Sum of coefficients of f(x) = f(1)\nFor (1 + x)ⁿ: ⁿC₀ + ⁿC₁ + … + ⁿCₙ = 2ⁿ",
+      "variables": [],
+      "explanation": "At x = 1 every power of x is 1, so each term is just its coefficient.",
+      "example": "(3x − 1)⁵: (3 − 1)⁵ = 32.",
+      "commonMistake": "Using 2ⁿ when the brackets have numbers other than 1, or dropping a minus sign.",
+      "applicationPrompt": "What is the sum of the coefficients of (2x + 1)⁴?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "bt-alternate-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-sums",
+      "title": "Alternate coefficients",
+      "prompt": "How do you add only the even-power (or only the odd-power) coefficients?",
+      "formula": "Even powers: [f(1) + f(−1)] ÷ 2\nOdd powers: [f(1) − f(−1)] ÷ 2\nFor (1 + x)ⁿ: ⁿC₀ + ⁿC₂ + … = ⁿC₁ + ⁿC₃ + … = 2ⁿ⁻¹",
+      "variables": [],
+      "explanation": "f(−1) counts the even-power coefficients with + and the odd ones with −, so adding or subtracting f(1) cancels one set.",
+      "example": "(2x − 1)⁷: f(1) = 1, f(−1) = −2,187; even powers (1 − 2,187) ÷ 2 = −1,093.",
+      "commonMistake": "Using 2ⁿ⁻¹, which holds only for the plain binomial coefficients.",
+      "applicationPrompt": "In (1 + x)ⁿ the odd-power coefficients add to 512. What is n?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "bt-terms-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-terms",
+      "title": "Number of terms",
+      "prompt": "How many terms do (a + b)ⁿ and (a + b + c)ⁿ have?",
+      "formula": "(a + b)ⁿ: n + 1\n(a + b + c)ⁿ: ⁿ⁺²C₂ = (n + 1)(n + 2) ÷ 2\n(a + b + c + d)ⁿ: ⁿ⁺³C₃",
+      "variables": [],
+      "explanation": "A term is fixed by the powers of the letters, which add up to n: the number of ways to share n among k letters is ⁿ⁺ᵏ⁻¹Cₖ₋₁.",
+      "example": "(a + b + c)¹⁰: ¹²C₂ = 66 terms.",
+      "commonMistake": "Using n + 1 for three letters, or collecting like terms that cannot be collected.",
+      "applicationPrompt": "How many terms does (a + b + c)⁶ have?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "bt-remainder-f",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-remainders",
+      "title": "Remainders by expansion",
+      "prompt": "How does the binomial expansion give the remainder of a large power?",
+      "formula": "(mk + 1)ⁿ leaves 1 on division by m\n(mk − 1)ⁿ leaves 1 if n is even, m − 1 if n is odd",
+      "variables": [],
+      "explanation": "Every term but the last has a factor mk. If the base itself is not m·k ± 1, use a small power of it that is, and keep the leftover factor.",
+      "example": "5⁹⁹ ÷ 13: 5⁹⁹ = 5 × (26 − 1)⁴⁹ → 5 × (−1) = −5 → 8.",
+      "commonMistake": "Taking (−1) to an odd power as +1, or leaving a negative remainder.",
+      "applicationPrompt": "What is the remainder when 9¹⁰⁰ is divided by 8?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "bt-constant-s",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "title": "The constant term at a glance",
+      "prompt": "In (axᵖ + b/x^q)ⁿ, which r gives the term independent of x?",
+      "formula": "r = pn ÷ (p + q)\n(it must be a whole number, or there is no constant term)",
+      "variables": [],
+      "explanation": "Setting p(n − r) − qr = 0 gives this at once.",
+      "example": "(x³ − 2/x²)¹⁰: r = 30 ÷ 5 = 6, so T₇ = ¹⁰C₆ × (−2)⁶ = 13,440.",
+      "commonMistake": "Giving r = 6 as the term number: the constant is the 7th term.",
+      "applicationPrompt": "Which r gives the constant term of (x² + 2/x)⁶?",
+      "tags": [],
+      "difficulty": "medium",
+      "kind": "shortcut"
+    },
+    {
+      "id": "bt-ratio-s",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "title": "Ratio of neighbouring coefficients",
+      "prompt": "How do the coefficients of neighbouring terms of (1 + x)ⁿ compare?",
+      "formula": "ⁿCᵣ₊₁ ÷ ⁿCᵣ = (n − r) ÷ (r + 1)\n(Tᵣ₊₂ against Tᵣ₊₁)",
+      "variables": [],
+      "explanation": "Use it to find n when two neighbouring coefficients are in a given ratio.",
+      "example": "The 6th coefficient is twice the 5th: ⁿC₅ ÷ ⁿC₄ = (n − 4) ÷ 5 = 2, so n = 14.",
+      "commonMistake": "Using the term numbers as r, or dividing by r instead of r + 1.",
+      "applicationPrompt": "If ⁿC₃ ÷ ⁿC₂ = 3, what is n?",
+      "tags": [],
+      "difficulty": "complex",
+      "kind": "shortcut"
+    }
+  ],
+  "levels": [
+    {
+      "id": "binomial-theorem-level-0",
+      "topicId": "binomial-theorem",
+      "order": 0,
+      "title": "Opening Up (a + b)ⁿ",
+      "description": "Pascal’s triangle, the general term, middle terms, sums of coefficients, counting terms and remainders.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "bt-expansion",
+        "bt-general-term",
+        "bt-middle",
+        "bt-sums",
+        "bt-terms",
+        "bt-remainders"
+      ],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The expansion",
+            "body": "(a + b)ⁿ is n brackets multiplied together. A term takes b from r of the brackets and a from the other n − r, and there are ⁿCᵣ ways to choose which r: so (a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + … + ⁿCₙbⁿ. There are n + 1 terms (r = 0 to n), and in each the powers of a and b add up to n."
+          },
+          {
+            "type": "figure",
+            "title": "Pascal’s triangle",
+            "body": "Row n lists the coefficients of (a + b)ⁿ, counted from r = 0. Each entry is the sum of the two above it, ⁿCᵣ₋₁ + ⁿCᵣ = ⁿ⁺¹Cᵣ: the two ringed entries of row 5, 10 and 10, make the highlighted 20 of row 6. So (a + b)⁶ = a⁶ + 6a⁵b + 15a⁴b² + 20a³b³ + 15a²b⁴ + 6ab⁵ + b⁶. Every row reads the same both ways, because ⁿCᵣ = ⁿCₙ₋ᵣ.",
+            "figure": {
+              "type": "pascal",
+              "rows": 6,
+              "highlight": [
+                [
+                  6,
+                  3
+                ]
+              ],
+              "ring": [
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "labels": true,
+              "caption": "Rows 0 to 6 of Pascal’s triangle",
+              "ariaSummary": "Pascal’s triangle from row 0 (1) to row 6 (1, 6, 15, 20, 15, 6, 1). The 20 in row 6 is highlighted, and the two 10s above it in row 5 are ringed."
+            }
+          },
+          {
+            "type": "check",
+            "questionId": "binomial-theorem-q-002"
+          },
+          {
+            "type": "simulation",
+            "simulationId": "binomial-builder"
+          },
+          {
+            "type": "text",
+            "title": "The general term",
+            "body": "Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ. The term number is r + 1, so the 4th term has r = 3. Raise everything in a and b to its power, numbers and signs included. To find the coefficient of xᵏ, write the power of x in Tᵣ₊₁ and solve for r: in (2x² − 1/x)⁸ the power is 2(8 − r) − r = 16 − 3r. The term independent of x is the one where the power is 0."
+          },
+          {
+            "type": "check",
+            "questionId": "binomial-theorem-q-003"
+          },
+          {
+            "type": "example",
+            "title": "The term independent of x",
+            "body": "(x² + 2/x)⁶: the power of x in Tᵣ₊₁ is 2(6 − r) − r = 12 − 3r = 0, so r = 4 and the constant is T₅ = ⁶C₄ × 2⁴ = 15 × 16 = 240. It is not the middle term T₄: that is the constant only when both powers of x are equal, as in (x + 1/x)⁶."
+          },
+          {
+            "type": "text",
+            "title": "Middle terms and the greatest coefficient",
+            "body": "With n even there are n + 1 (odd) terms and one middle term, T(n/2 + 1). With n odd there are two, T((n + 1)/2) and T((n + 3)/2). The binomial coefficients climb to the middle of the row and fall again, so the middle coefficient (or the two equal middle ones) is the greatest: ¹⁰C₅ = 252 for n = 10, ¹¹C₅ = ¹¹C₆ = 462 for n = 11."
+          },
+          {
+            "type": "text",
+            "title": "Sums of coefficients",
+            "body": "Put x = 1 and every term becomes its coefficient: the coefficients of (3x − 1)⁵ add up to 2⁵ = 32. Put x = −1 and the odd powers change sign, so the even-power coefficients add up to [f(1) + f(−1)] ÷ 2 and the odd-power ones to [f(1) − f(−1)] ÷ 2. For (1 + x)ⁿ the binomial coefficients add to 2ⁿ, and the alternate ones to 2ⁿ⁻¹ each."
+          },
+          {
+            "type": "check",
+            "questionId": "binomial-theorem-q-005"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "(a + b)ⁿ has n + 1 terms, but (a + b + c)ⁿ has ⁿ⁺²C₂: one for each way of sharing n among three letters. When the terms are all powers of one x, as in (x² + 1 + 1/x²)⁵, like terms collect and you count the different powers instead."
+          },
+          {
+            "type": "text",
+            "title": "Remainders by expansion",
+            "body": "To divide a big power by m, write the base (or a small power of it) as a multiple of m plus or minus 1. In (8 − 1)¹⁰¹ every term but the last is a multiple of 8, and the last is (−1)¹⁰¹ = −1, so 7¹⁰¹ leaves 8 − 1 = 7. The Remainders and Cyclicity topic covers the other methods (cycles of remainders, Fermat, Euler and Wilson); here we use only the binomial one."
+          },
+          {
+            "type": "check",
+            "questionId": "binomial-theorem-q-007"
+          }
+        ]
+      },
+      "xpReward": 20
+    },
+    {
+      "id": "binomial-theorem-level-1",
+      "topicId": "binomial-theorem",
+      "order": 1,
+      "title": "Binomial Rules",
+      "description": "The expansion, Pascal’s rule, the general term, middle terms, sums, counting terms and remainders.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "binomial-theorem-level-0"
+      ],
+      "conceptIds": [
+        "bt-expansion",
+        "bt-general-term",
+        "bt-middle",
+        "bt-sums",
+        "bt-terms",
+        "bt-remainders"
+      ],
+      "formulaIds": [
+        "bt-expansion-f",
+        "bt-pascal-f",
+        "bt-general-f",
+        "bt-power-f",
+        "bt-middle-f",
+        "bt-greatest-f",
+        "bt-sum-f",
+        "bt-alternate-f",
+        "bt-terms-f",
+        "bt-remainder-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "binomial-theorem-level-2",
+      "topicId": "binomial-theorem",
+      "order": 2,
+      "title": "Terms and Coefficients",
+      "description": "Counting terms, Pascal’s triangle, a named term, a coefficient, the sum of coefficients, middle terms and a remainder.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "binomial-theorem-level-1"
+      ],
+      "conceptIds": [
+        "bt-expansion",
+        "bt-general-term",
+        "bt-middle",
+        "bt-sums",
+        "bt-terms",
+        "bt-remainders"
+      ],
+      "questionIds": [
+        "binomial-theorem-q-001",
+        "binomial-theorem-q-002",
+        "binomial-theorem-q-003",
+        "binomial-theorem-q-004",
+        "binomial-theorem-q-005",
+        "binomial-theorem-q-006",
+        "binomial-theorem-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "binomial-theorem-level-3",
+      "topicId": "binomial-theorem",
+      "order": 3,
+      "title": "Solving for r",
+      "description": "Coefficients in (axᵖ + b/x^q)ⁿ, the constant term, the middle term, the greatest coefficient, n from a sum, three-letter counts and remainders.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "binomial-theorem-level-2"
+      ],
+      "conceptIds": [
+        "bt-expansion",
+        "bt-general-term",
+        "bt-middle",
+        "bt-sums",
+        "bt-terms",
+        "bt-remainders"
+      ],
+      "questionIds": [
+        "binomial-theorem-q-008",
+        "binomial-theorem-q-009",
+        "binomial-theorem-q-010",
+        "binomial-theorem-q-011",
+        "binomial-theorem-q-012",
+        "binomial-theorem-q-013",
+        "binomial-theorem-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "binomial-theorem-level-4",
+      "topicId": "binomial-theorem",
+      "order": 4,
+      "title": "Two Ideas at Once",
+      "description": "Products of expansions, the constant term and its place, alternate sums, n from a ratio, collected terms, last two digits and a series as an expansion.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 15,
+      "prerequisiteLevelIds": [
+        "binomial-theorem-level-3"
+      ],
+      "conceptIds": [
+        "bt-expansion",
+        "bt-general-term",
+        "bt-middle",
+        "bt-sums",
+        "bt-terms",
+        "bt-remainders"
+      ],
+      "questionIds": [
+        "binomial-theorem-q-015",
+        "binomial-theorem-q-016",
+        "binomial-theorem-q-017",
+        "binomial-theorem-q-018",
+        "binomial-theorem-q-019",
+        "binomial-theorem-q-020",
+        "binomial-theorem-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "binomial-theorem-level-5",
+      "topicId": "binomial-theorem",
+      "order": 5,
+      "title": "Mixed Binomial Practice",
+      "description": "Every kind of binomial question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "binomial-theorem-level-4"
+      ],
+      "conceptIds": [
+        "bt-expansion",
+        "bt-general-term",
+        "bt-middle",
+        "bt-sums",
+        "bt-terms",
+        "bt-remainders"
+      ],
+      "questionQuery": {
+        "topicId": "binomial-theorem",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "binomial-theorem-q-001",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-expansion",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many terms are there in the expansion of (2x − 3y)¹²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "24"
+        },
+        {
+          "id": "d",
+          "text": "91"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "(a + b)ⁿ has n + 1 terms, one for each r from 0 to 12: 12 + 1 = 13. The numbers 2 and −3 change what each term is, not how many there are. 12 leaves out the term with r = 0, the first term (2x)¹²; 24 doubles n; 91 = ¹⁴C₂ is the count for three different letters, (a + b + c)¹², not two.",
+      "solutionSteps": [
+        "(a + b)ⁿ has n + 1 terms.",
+        "n = 12 → 13 terms."
+      ],
+      "formulaIds": [
+        "bt-expansion-f"
+      ],
+      "method": "n + 1 terms for a binomial.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The power of the second term, r, runs from 0 to n."
+        },
+        {
+          "level": 2,
+          "text": "r = 0, 1, …, 12: count them."
+        }
+      ],
+      "commonMistakes": [
+        "12: counting n terms, forgetting r = 0.",
+        "24 or 91: doubling n, or using the three-letter count ⁿ⁺²C₂."
+      ],
+      "tags": [],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-002",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-expansion",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The figure shows Pascal’s triangle from row 0 to row 7, with two entries of row 7 hidden. What is the coefficient of a⁴b³ in the expansion of (a + b)⁷?",
+      "figure": {
+        "type": "pascal",
+        "rows": 7,
+        "hidden": [
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "labels": true,
+        "caption": "Pascal’s triangle, rows 0 to 7",
+        "ariaSummary": "Rows 0 to 7 of Pascal’s triangle. Row 6 reads 1, 6, 15, 20, 15, 6, 1. Row 7 reads 1, 7, 21, ?, ?, 21, 7, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "35"
+        },
+        {
+          "id": "c",
+          "text": "20"
+        },
+        {
+          "id": "d",
+          "text": "56"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The coefficients of (a + b)⁷ are row 7. In a⁴b³ the power of b is r = 3, so the coefficient is ⁷C₃, the entry numbered 3 when row 7 is counted from 0. Each entry is the sum of the two above it: ⁶C₂ + ⁶C₃ = 15 + 20 = 35 (and ⁷C₄ = 35 too, by symmetry). 21 is ⁷C₂, the third entry counted from 1; 20 is ⁶C₃, from row 6; 56 is ⁸C₃, which belongs to (a + b)⁸.",
+      "solutionSteps": [
+        "a⁴b³ in (a + b)⁷ has coefficient ⁷C₃.",
+        "From row 6: ⁷C₃ = ⁶C₂ + ⁶C₃ = 15 + 20.",
+        "= 35."
+      ],
+      "formulaIds": [
+        "bt-pascal-f",
+        "bt-expansion-f"
+      ],
+      "method": "Row n, entry r (both counted from 0), is the sum of the two entries above it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The coefficient of aⁿ⁻ʳbʳ is ⁿCᵣ. Which row and which entry is that?"
+        },
+        {
+          "level": 2,
+          "text": "The hidden entry sits below 15 and 20 in row 6."
+        }
+      ],
+      "commonMistakes": [
+        "21: counting the entries from 1, so taking ⁷C₂.",
+        "20 or 56: reading row 6 or row 8 instead of row 7."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-003",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the 4th term in the expansion of (x + 2)⁶, in descending powers of x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "240x²"
+        },
+        {
+          "id": "b",
+          "text": "60x⁴"
+        },
+        {
+          "id": "c",
+          "text": "160x³"
+        },
+        {
+          "id": "d",
+          "text": "20x³"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The 4th term is Tᵣ₊₁ with r = 3: T₄ = ⁶C₃ x³ 2³ = 20 × 8 × x³ = 160x³. 240x² = ⁶C₄ x² 2⁴ is the 5th term (r = 4, the slip of using the term number as r); 60x⁴ = ⁶C₂ x⁴ 2² is the 3rd term; 20x³ forgets to raise 2 to the power 3.",
+      "solutionSteps": [
+        "4th term → r = 3.",
+        "T₄ = ⁶C₃ × x³ × 2³.",
+        "= 20 × 8x³ = 160x³."
+      ],
+      "formulaIds": [
+        "bt-general-f"
+      ],
+      "method": "Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ with r one less than the term number.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "For the 4th term, r = 3."
+        },
+        {
+          "level": 2,
+          "text": "Work out ⁶C₃ × x³ × 2³."
+        }
+      ],
+      "commonMistakes": [
+        "240x²: taking r = 4 for the 4th term.",
+        "20x³: leaving out 2³; 60x⁴: taking r = 2."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-004",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the coefficient of x² in the expansion of (1 − 2x)⁸?",
+      "options": [
+        {
+          "id": "a",
+          "text": "56"
+        },
+        {
+          "id": "b",
+          "text": "−112"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "112"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Tᵣ₊₁ = ⁸Cᵣ (−2x)ʳ, and x² needs r = 2: ⁸C₂ × (−2)² = 28 × 4 = 112. (−2)² is positive, so −112 has the sign wrong; 56 = 28 × 2 forgets to square the 2; 28 is ⁸C₂ alone, without the 2 at all.",
+      "solutionSteps": [
+        "Tᵣ₊₁ = ⁸Cᵣ (−2x)ʳ.",
+        "x² → r = 2.",
+        "⁸C₂ × (−2)² = 28 × 4 = 112."
+      ],
+      "formulaIds": [
+        "bt-general-f"
+      ],
+      "method": "Pick r from the power of x, then raise the whole of −2x to that power.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The term in x² has r = 2."
+        },
+        {
+          "level": 2,
+          "text": "Square all of −2x, the number and the sign too."
+        }
+      ],
+      "commonMistakes": [
+        "−112: thinking a minus sign survives an even power.",
+        "56 or 28: squaring only the x, or dropping the 2."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-005",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-sums",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the sum of the coefficients in the expansion of (3x − 1)⁵?",
+      "options": [
+        {
+          "id": "a",
+          "text": "32"
+        },
+        {
+          "id": "b",
+          "text": "1,024"
+        },
+        {
+          "id": "c",
+          "text": "243"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Putting x = 1 turns every term into its coefficient, so the sum is (3 × 1 − 1)⁵ = 2⁵ = 32. 1,024 = 4⁵ treats −1 as +1; 243 = 3⁵ is only the coefficient of x⁵; 6 is the number of terms, not the sum of their coefficients.",
+      "solutionSteps": [
+        "Sum of coefficients = f(1).",
+        "(3 − 1)⁵ = 2⁵ = 32."
+      ],
+      "formulaIds": [
+        "bt-sum-f"
+      ],
+      "method": "Put x = 1.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What happens to each term when x = 1?"
+        },
+        {
+          "level": 2,
+          "text": "Work out (3 × 1 − 1)⁵."
+        }
+      ],
+      "commonMistakes": [
+        "1,024: dropping the minus sign, (3 + 1)⁵.",
+        "243 or 6: taking the leading coefficient, or counting the terms."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-006",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-middle",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which term or terms are the middle terms of the expansion of (2x + 3)⁹?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The 5th term only"
+        },
+        {
+          "id": "b",
+          "text": "The 5th and 6th terms"
+        },
+        {
+          "id": "c",
+          "text": "The 4th and 5th terms"
+        },
+        {
+          "id": "d",
+          "text": "The 6th term only"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "(2x + 3)⁹ has 9 + 1 = 10 terms, an even number, so there are two middle terms, with 4 terms before them and 4 after: the 5th and the 6th. These are T₅ and T₆, with r = 4 and r = 5. \"The 5th term only\" counts 9 terms instead of 10; \"the 4th and 5th terms\" gives the values of r, 4 and 5, as term numbers; \"the 6th term only\" uses n/2 + 1 = 5.5 rounded up, the rule for even n.",
+      "solutionSteps": [
+        "n = 9 → 10 terms.",
+        "An even number of terms has two middle ones.",
+        "T₅ and T₆ (r = 4 and 5)."
+      ],
+      "formulaIds": [
+        "bt-middle-f"
+      ],
+      "method": "n odd: two middle terms, T((n + 1)/2) and T((n + 3)/2).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many terms does a 9th power have?"
+        },
+        {
+          "level": 2,
+          "text": "With 10 terms, which two sit in the middle?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting n terms instead of n + 1, so finding one middle term.",
+        "Giving r = 4 and 5 as the term numbers."
+      ],
+      "tags": [],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-007",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-remainders",
+      "levelId": "binomial-theorem-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the remainder when 7¹⁰¹ is divided by 8?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "7 = 8 − 1, so 7¹⁰¹ = (8 − 1)¹⁰¹. Every term of the expansion except the last has a factor 8, and the last is (−1)¹⁰¹ = −1. A remainder of −1 on division by 8 is 8 − 1 = 7. 1 takes (−1)¹⁰¹ as +1, though the power is odd; 0 forgets the last term, which has no factor 8; 5 is the remainder of the exponent, 101 ÷ 8, not of the power.",
+      "solutionSteps": [
+        "7¹⁰¹ = (8 − 1)¹⁰¹.",
+        "All terms but the last are multiples of 8; the last is (−1)¹⁰¹ = −1.",
+        "Remainder = 8 − 1 = 7."
+      ],
+      "formulaIds": [
+        "bt-remainder-f"
+      ],
+      "method": "Write the base as a multiple of the divisor ± 1 and keep only the last term.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "7 is one less than 8."
+        },
+        {
+          "level": 2,
+          "text": "In (8 − 1)¹⁰¹ only the last term, (−1)¹⁰¹, is not a multiple of 8."
+        }
+      ],
+      "commonMistakes": [
+        "1: taking (−1) to an odd power as +1.",
+        "0 or 5: forgetting the last term, or dividing the exponent by 8."
+      ],
+      "tags": [],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-008",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the coefficient of x⁴ in the expansion of (2x² − 1/x)⁸?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−1,120"
+        },
+        {
+          "id": "b",
+          "text": "70"
+        },
+        {
+          "id": "c",
+          "text": "112"
+        },
+        {
+          "id": "d",
+          "text": "1,120"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Tᵣ₊₁ = ⁸Cᵣ (2x²)⁸⁻ʳ (−1/x)ʳ, and the power of x in it is 2(8 − r) − r = 16 − 3r. 16 − 3r = 4 gives r = 4: ⁸C₄ × 2⁴ × (−1)⁴ = 70 × 16 × 1 = 1,120. (−1)⁴ is +1, so −1,120 has the wrong sign; 70 leaves out 2⁴; 112 = ⁸C₆ × 2² comes from ignoring the x in −1/x and solving 2(8 − r) = 4.",
+      "solutionSteps": [
+        "Power of x in Tᵣ₊₁: 2(8 − r) − r = 16 − 3r.",
+        "16 − 3r = 4 → r = 4.",
+        "⁸C₄ × 2⁴ × (−1)⁴ = 70 × 16 = 1,120."
+      ],
+      "formulaIds": [
+        "bt-power-f",
+        "bt-general-f"
+      ],
+      "method": "Power of x in the general term = k; solve for r.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the power of x in ⁸Cᵣ (2x²)⁸⁻ʳ (−1/x)ʳ."
+        },
+        {
+          "level": 2,
+          "text": "The power is 16 − 3r. Set it equal to 4."
+        }
+      ],
+      "commonMistakes": [
+        "112: forgetting that 1/x lowers the power, so solving 2(8 − r) = 4.",
+        "−1,120 or 70: a sign slip on (−1)⁴, or leaving out 2⁴."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-009",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the term independent of x in the expansion of (x² + 2/x)⁶?",
+      "options": [
+        {
+          "id": "a",
+          "text": "240"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "60"
+        },
+        {
+          "id": "d",
+          "text": "160"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "In Tᵣ₊₁ = ⁶Cᵣ (x²)⁶⁻ʳ (2/x)ʳ the power of x is 2(6 − r) − r = 12 − 3r, which is 0 when r = 4: ⁶C₄ × 2⁴ = 15 × 16 = 240. 15 is ⁶C₄ without 2⁴; 60 = ⁶C₂ × 2² comes from setting 2r − (6 − r) = 0, the powers the wrong way round (r = 2); 160 = ⁶C₃ × 2³ is the middle term, which is the constant only when the two powers of x are equal, as in (x + 1/x)ⁿ.",
+      "solutionSteps": [
+        "Power of x: 2(6 − r) − r = 12 − 3r.",
+        "12 − 3r = 0 → r = 4.",
+        "T₅ = ⁶C₄ × 2⁴ = 240."
+      ],
+      "formulaIds": [
+        "bt-power-f",
+        "bt-constant-s"
+      ],
+      "method": "Set the power of x in Tᵣ₊₁ to 0.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the power of x in the general term."
+        },
+        {
+          "level": 2,
+          "text": "The power is 12 − 3r. When is it 0?"
+        }
+      ],
+      "commonMistakes": [
+        "160: assuming the middle term is the constant term.",
+        "15 or 60: leaving out 2⁴, or giving the powers to the wrong terms."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-010",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-middle",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the middle term in the expansion of (2x − 3)⁶?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4,320x³"
+        },
+        {
+          "id": "b",
+          "text": "−4,320x³"
+        },
+        {
+          "id": "c",
+          "text": "4,860x²"
+        },
+        {
+          "id": "d",
+          "text": "−1,080x³"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "There are 7 terms, so the middle one is T₄ (r = 3): ⁶C₃ (2x)³ (−3)³ = 20 × 8x³ × (−27) = −4,320x³. (−3)³ is negative, so 4,320x³ has lost the sign; 4,860x² = ⁶C₄ (2x)² (−3)⁴ is T₅, from taking r = 4 for the 4th term; −1,080x³ = 20 × 2 × (−27) cubes the x but not the 2.",
+      "solutionSteps": [
+        "7 terms → middle term T₄, r = 3.",
+        "T₄ = ⁶C₃ (2x)³ (−3)³.",
+        "= 20 × 8 × (−27) x³ = −4,320x³."
+      ],
+      "formulaIds": [
+        "bt-middle-f",
+        "bt-general-f"
+      ],
+      "method": "n even: the middle term is T(n/2 + 1).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many terms are there, and which one is in the middle?"
+        },
+        {
+          "level": 2,
+          "text": "T₄ has r = 3: work out ⁶C₃ (2x)³ (−3)³."
+        }
+      ],
+      "commonMistakes": [
+        "4,860x²: taking T₅ (r = 4) for the middle term.",
+        "4,320x³ or −1,080x³: losing the sign of (−3)³, or writing (2x)³ as 2x³."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-011",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-middle",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the greatest binomial coefficient in the expansion of (1 + x)¹¹?",
+      "options": [
+        {
+          "id": "a",
+          "text": "330"
+        },
+        {
+          "id": "b",
+          "text": "924"
+        },
+        {
+          "id": "c",
+          "text": "462"
+        },
+        {
+          "id": "d",
+          "text": "252"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The binomial coefficients ¹¹C₀, ¹¹C₁, …, ¹¹C₁₁ rise to the middle and then fall. With n = 11 odd there are two middle terms, T₆ and T₇, whose coefficients are equal: ¹¹C₅ = ¹¹C₆ = 462, the greatest. 330 = ¹¹C₄ stops one step short of the middle; 924 = ¹²C₆ is the middle of row 12; 252 = ¹⁰C₅ is the middle of row 10.",
+      "solutionSteps": [
+        "n = 11 is odd: the greatest coefficients are ¹¹C₅ = ¹¹C₆.",
+        "¹¹C₅ = 11 × 10 × 9 × 8 × 7 ÷ 120 = 462."
+      ],
+      "formulaIds": [
+        "bt-greatest-f"
+      ],
+      "method": "The middle coefficient(s) of the row are the greatest.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where in row 11 of Pascal’s triangle are the largest entries?"
+        },
+        {
+          "level": 2,
+          "text": "n is odd, so the two middle entries, ¹¹C₅ and ¹¹C₆, are equal."
+        }
+      ],
+      "commonMistakes": [
+        "924 or 252: taking the middle of row 12 or row 10.",
+        "330: taking ¹¹C₄, not the middle."
+      ],
+      "tags": [],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-012",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-sums",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "The binomial coefficients in the expansion of (1 + x)ⁿ add up to 4,096. What is the coefficient of the middle term?",
+      "options": [
+        {
+          "id": "a",
+          "text": "792"
+        },
+        {
+          "id": "b",
+          "text": "1,716"
+        },
+        {
+          "id": "c",
+          "text": "2,048"
+        },
+        {
+          "id": "d",
+          "text": "924"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "ⁿC₀ + ⁿC₁ + … + ⁿCₙ = 2ⁿ, and 2¹² = 4,096, so n = 12. There are 13 terms; the middle one is T₇, with coefficient ¹²C₆ = 924. 792 = ¹²C₅ is the coefficient of T₆; 1,716 = ¹³C₆ comes from solving 2ⁿ⁻¹ = 4,096 (n = 13); 2,048 is half the total, which is not the middle coefficient.",
+      "solutionSteps": [
+        "2ⁿ = 4,096 → n = 12.",
+        "13 terms → middle term T₇.",
+        "¹²C₆ = 924."
+      ],
+      "formulaIds": [
+        "bt-sum-f",
+        "bt-middle-f"
+      ],
+      "method": "Find n from 2ⁿ, then take the middle coefficient.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The binomial coefficients of (1 + x)ⁿ add up to 2ⁿ."
+        },
+        {
+          "level": 2,
+          "text": "n = 12, so the middle term is T₇."
+        }
+      ],
+      "commonMistakes": [
+        "1,716: using 2ⁿ⁻¹ for the sum, so n = 13.",
+        "792 or 2,048: taking T₆, or halving the total."
+      ],
+      "tags": [],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-013",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-terms",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "How many terms are there in the expansion of (a + b + c)¹⁰?",
+      "options": [
+        {
+          "id": "a",
+          "text": "66"
+        },
+        {
+          "id": "b",
+          "text": "11"
+        },
+        {
+          "id": "c",
+          "text": "30"
+        },
+        {
+          "id": "d",
+          "text": "55"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Each term is aⁱbʲcᵏ with i + j + k = 10, so there is one term for each way of sharing 10 among three letters: ¹²C₂ = 12 × 11 ÷ 2 = 66. 11 is the count for two letters, n + 1; 30 is 3 × 10; 55 = ¹¹C₂ uses n + 1 where the formula has n + 2.",
+      "solutionSteps": [
+        "Terms aⁱbʲcᵏ with i + j + k = 10.",
+        "Number = ⁿ⁺²C₂ = ¹²C₂.",
+        "= 66."
+      ],
+      "formulaIds": [
+        "bt-terms-f"
+      ],
+      "method": "Three different letters: ⁿ⁺²C₂ terms.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A term is fixed by the powers of a, b and c, which add up to 10."
+        },
+        {
+          "level": 2,
+          "text": "Count the ways: ⁿ⁺²C₂ with n = 10."
+        }
+      ],
+      "commonMistakes": [
+        "11: using n + 1, the rule for two letters.",
+        "55 or 30: using ⁿ⁺¹C₂, or 3n."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-014",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-remainders",
+      "levelId": "binomial-theorem-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "What is the remainder when 5⁹⁹ is divided by 13?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "5² = 25 = 26 − 1, one less than a multiple of 13. So 5⁹⁹ = 5 × (5²)⁴⁹ = 5 × (26 − 1)⁴⁹. Every term of the expansion except the last has a factor 26; the last is (−1)⁴⁹ = −1. The remainder is 5 × (−1) = −5, that is 13 − 5 = 8. 5 takes (−1)⁴⁹ as +1; 12 is 13 − 1, forgetting the leftover factor 5; 1 drops both the 5 and the sign.",
+      "solutionSteps": [
+        "5² = 26 − 1.",
+        "5⁹⁹ = 5 × (26 − 1)⁴⁹ → 5 × (−1)⁴⁹ = −5.",
+        "Remainder = 13 − 5 = 8."
+      ],
+      "formulaIds": [
+        "bt-remainder-f"
+      ],
+      "method": "Use a small power of the base that is a multiple of the divisor ± 1; keep the leftover factor.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "5² = 25 is one less than a multiple of 13."
+        },
+        {
+          "level": 2,
+          "text": "5⁹⁹ = 5 × (5²)⁴⁹. What does (26 − 1)⁴⁹ leave?"
+        }
+      ],
+      "commonMistakes": [
+        "5: treating (−1)⁴⁹ as +1.",
+        "12 or 1: forgetting the leftover factor 5."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-015",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "What is the coefficient of x⁴ in the expansion of (1 + 2x)(1 − x)⁸?",
+      "options": [
+        {
+          "id": "a",
+          "text": "70"
+        },
+        {
+          "id": "b",
+          "text": "182"
+        },
+        {
+          "id": "c",
+          "text": "−42"
+        },
+        {
+          "id": "d",
+          "text": "14"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "An x⁴ comes either from 1 × (the x⁴ term of (1 − x)⁸) or from 2x × (the x³ term). In (1 − x)⁸ the coefficient of x⁴ is ⁸C₄ = 70 and that of x³ is −⁸C₃ = −56. Total: 70 + 2 × (−56) = 70 − 112 = −42. 70 ignores the 2x; 182 = 70 + 112 forgets that the x³ coefficient is negative; 14 = 70 − 56 forgets to multiply by 2.",
+      "solutionSteps": [
+        "x⁴ = 1 × x⁴ or 2x × x³.",
+        "In (1 − x)⁸: x⁴ → 70, x³ → −56.",
+        "70 + 2 × (−56) = −42."
+      ],
+      "formulaIds": [
+        "bt-general-f",
+        "bt-power-f"
+      ],
+      "method": "In a product, add every way of making the power: one factor’s term times the other’s.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "x⁴ can come from 1 × x⁴ or from 2x × x³."
+        },
+        {
+          "level": 2,
+          "text": "Find the coefficients of x⁴ and x³ in (1 − x)⁸, with their signs."
+        }
+      ],
+      "commonMistakes": [
+        "70: using only the 1 of (1 + 2x).",
+        "182 or 14: losing the minus sign of the x³ term, or the factor 2."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-016",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In the expansion of (x³ − 2/x²)¹⁰, which term is independent of x, and what is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The 6th term, 13,440"
+        },
+        {
+          "id": "b",
+          "text": "The 7th term, −13,440"
+        },
+        {
+          "id": "c",
+          "text": "The 6th term, −8,064"
+        },
+        {
+          "id": "d",
+          "text": "The 7th term, 13,440"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "In Tᵣ₊₁ = ¹⁰Cᵣ (x³)¹⁰⁻ʳ (−2/x²)ʳ the power of x is 3(10 − r) − 2r = 30 − 5r, which is 0 when r = 6. That is T₇, the 7th term: ¹⁰C₆ × (−2)⁶ = 210 × 64 = 13,440. \"The 6th term, 13,440\" gives r = 6 as the term number; −13,440 has the sign of (−2)⁶ wrong, though an even power is positive; the 6th term, ¹⁰C₅(−2)⁵ = −8,064, is the middle term, which here still carries x⁵.",
+      "solutionSteps": [
+        "Power of x: 3(10 − r) − 2r = 30 − 5r.",
+        "30 − 5r = 0 → r = 6, so it is T₇.",
+        "¹⁰C₆ × (−2)⁶ = 210 × 64 = 13,440."
+      ],
+      "formulaIds": [
+        "bt-power-f",
+        "bt-constant-s"
+      ],
+      "method": "r = pn ÷ (p + q); the term number is r + 1.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The power of x in Tᵣ₊₁ is 30 − 5r."
+        },
+        {
+          "level": 2,
+          "text": "r = 6. Which term number is that, and what is (−2)⁶?"
+        }
+      ],
+      "commonMistakes": [
+        "Calling T₇ the 6th term because r = 6.",
+        "Keeping a minus sign on (−2)⁶, or taking the middle term as the constant."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-017",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-sums",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In the expansion of (2x − 1)⁷, what is the sum of the coefficients of the even powers of x (the constant term included)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−1,093"
+        },
+        {
+          "id": "b",
+          "text": "1,094"
+        },
+        {
+          "id": "c",
+          "text": "64"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Let f(x) = (2x − 1)⁷. f(1) = 1⁷ = 1 is the sum of all the coefficients; f(−1) = (−3)⁷ = −2,187 adds the even-power coefficients and subtracts the odd ones. Even powers: [f(1) + f(−1)] ÷ 2 = (1 − 2,187) ÷ 2 = −1,093. 1,094 = [f(1) − f(−1)] ÷ 2 is the sum for the odd powers; 64 = 2⁶ is the rule for plain binomial coefficients, which ignores the 2 and the −1; 1 is the sum of all the coefficients.",
+      "solutionSteps": [
+        "f(1) = 1, f(−1) = (−3)⁷ = −2,187.",
+        "Even powers: [f(1) + f(−1)] ÷ 2.",
+        "= (1 − 2,187) ÷ 2 = −1,093."
+      ],
+      "formulaIds": [
+        "bt-alternate-f",
+        "bt-sum-f"
+      ],
+      "method": "Even powers: [f(1) + f(−1)] ÷ 2.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out f(1) and f(−1) for f(x) = (2x − 1)⁷."
+        },
+        {
+          "level": 2,
+          "text": "Adding f(1) and f(−1) cancels the odd powers and doubles the even ones."
+        }
+      ],
+      "commonMistakes": [
+        "1,094: subtracting instead of adding, which gives the odd powers.",
+        "64 or 1: using 2ⁿ⁻¹, or adding every coefficient."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-018",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-general-term",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "In the expansion of (1 + x)ⁿ, the coefficient of the 6th term is twice the coefficient of the 5th term. What is n?",
+      "options": [
+        {
+          "id": "a",
+          "text": "17"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The 5th and 6th terms have coefficients ⁿC₄ and ⁿC₅, and ⁿC₅ ÷ ⁿC₄ = (n − 4) ÷ 5. Setting (n − 4) ÷ 5 = 2 gives n = 14; check: ¹⁴C₅ = 2,002 = 2 × 1,001 = 2 × ¹⁴C₄. 17 uses ⁿC₆ ÷ ⁿC₅ = (n − 5) ÷ 6, taking the term numbers as r; 12 uses (n − 4) ÷ 4, dividing by r instead of r + 1; 15 uses (n − 5) ÷ 5, mixing the two.",
+      "solutionSteps": [
+        "6th and 5th coefficients: ⁿC₅ and ⁿC₄.",
+        "ⁿC₅ ÷ ⁿC₄ = (n − 4) ÷ 5 = 2.",
+        "n = 14."
+      ],
+      "formulaIds": [
+        "bt-ratio-s",
+        "bt-general-f"
+      ],
+      "method": "ⁿCᵣ₊₁ ÷ ⁿCᵣ = (n − r) ÷ (r + 1).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The 5th term uses ⁿC₄ and the 6th uses ⁿC₅."
+        },
+        {
+          "level": 2,
+          "text": "ⁿC₅ ÷ ⁿC₄ = (n − 4) ÷ 5."
+        }
+      ],
+      "commonMistakes": [
+        "17: taking the 5th and 6th coefficients as ⁿC₅ and ⁿC₆.",
+        "12 or 15: dividing by r instead of r + 1, or mixing r and the term number."
+      ],
+      "tags": [],
+      "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-019",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-terms",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "After like terms are collected, how many terms are there in the expansion of (x² + 1 + 1/x²)⁵?",
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "11"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "A product of five factors, taking x² from i of them, 1 from j and 1/x² from k (i + j + k = 5), is x to the power 2(i − k). So the powers are the even numbers from −10 (k = 5) to 10 (i = 5): −10, −8, …, 0, …, 8, 10, eleven different powers. 21 = ⁷C₂ counts the choices of i, j and k before like terms are collected, but many of them give the same power; 6 is n + 1, the count for two terms; 10 forgets the constant term, x⁰.",
+      "solutionSteps": [
+        "A term is x to the power 2(i − k), with i + j + k = 5.",
+        "i − k runs from −5 to 5.",
+        "Powers −10, −8, …, 10: 11 terms."
+      ],
+      "formulaIds": [
+        "bt-terms-f"
+      ],
+      "method": "When the terms are powers of one x, count the different powers, not the choices.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the power of x in a general product of the five factors."
+        },
+        {
+          "level": 2,
+          "text": "The power is 2(i − k). Which values can i − k take?"
+        }
+      ],
+      "commonMistakes": [
+        "21: using ⁿ⁺²C₂, which is for three different letters that cannot be collected.",
+        "6 or 10: using n + 1, or leaving out the constant term."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-020",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-remainders",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "What are the last two digits of 11⁵⁶?",
+      "options": [
+        {
+          "id": "a",
+          "text": "01"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "51"
+        },
+        {
+          "id": "d",
+          "text": "61"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "11⁵⁶ = (1 + 10)⁵⁶ = 1 + ⁵⁶C₁ × 10 + ⁵⁶C₂ × 10² + …. Every term from the third on is a multiple of 100, so the last two digits come from 1 + 560 = 561: they are 61. 01 keeps only the first term; 60 leaves out the 1; 51 takes the tens digit of 56 (5) instead of its units digit (6) as the tens digit.",
+      "solutionSteps": [
+        "11⁵⁶ = (1 + 10)⁵⁶.",
+        "Mod 100 only 1 + 56 × 10 = 561 matters.",
+        "Last two digits: 61."
+      ],
+      "formulaIds": [
+        "bt-remainder-f",
+        "bt-expansion-f"
+      ],
+      "method": "Expand (1 + 10)ⁿ and keep the terms that are not multiples of 100.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write 11 as 1 + 10 and expand."
+        },
+        {
+          "level": 2,
+          "text": "From the third term on, every term has 10² in it."
+        }
+      ],
+      "commonMistakes": [
+        "01: keeping only the first term of the expansion.",
+        "60 or 51: dropping the 1, or using the wrong digit of the exponent."
+      ],
+      "tags": [],
+      "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "binomial-theorem-q-021",
+      "topicId": "binomial-theorem",
+      "conceptId": "bt-sums",
+      "levelId": "binomial-theorem-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "type": "single_choice",
+      "question": "What is the value of ¹⁰C₀ + 2 × ¹⁰C₁ + 2² × ¹⁰C₂ + … + 2¹⁰ × ¹⁰C₁₀?",
+      "options": [
+        {
+          "id": "a",
+          "text": "59,049"
+        },
+        {
+          "id": "b",
+          "text": "1,024"
+        },
+        {
+          "id": "c",
+          "text": "1,77,147"
+        },
+        {
+          "id": "d",
+          "text": "10,48,576"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "(1 + x)¹⁰ = ¹⁰C₀ + ¹⁰C₁x + ¹⁰C₂x² + … + ¹⁰C₁₀x¹⁰, so the sum is (1 + x)¹⁰ at x = 2: 3¹⁰ = 59,049. 1,024 = 2¹⁰ is the sum without the powers of 2; 1,77,147 = 3¹¹ takes the 11 terms as the power; 10,48,576 = 2¹⁰ × 2¹⁰ multiplies 2¹⁰ by the plain sum of the coefficients.",
+      "solutionSteps": [
+        "The sum is Σ ¹⁰Cᵣ 2ʳ.",
+        "That is (1 + x)¹⁰ at x = 2.",
+        "3¹⁰ = 59,049."
+      ],
+      "formulaIds": [
+        "bt-expansion-f",
+        "bt-sum-f"
+      ],
+      "method": "Recognise Σ ⁿCᵣ xʳ as (1 + x)ⁿ and put in the value of x.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Compare the sum with the expansion of (1 + x)¹⁰."
+        },
+        {
+          "level": 2,
+          "text": "Which value of x gives the factors 2ʳ?"
+        }
+      ],
+      "commonMistakes": [
+        "1,024: adding the binomial coefficients without the powers of 2.",
+        "1,77,147 or 10,48,576: using 11 as the power, or multiplying two sums."
+      ],
+      "tags": [],
+      "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

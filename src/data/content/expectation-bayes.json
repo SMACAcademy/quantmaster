@@ -1,0 +1,1962 @@
+{
+  "topicId": "expectation-bayes",
+  "concepts": [
+    {
+      "id": "eb-conditional",
+      "name": "Conditional probability",
+      "description": "P(A | B) is the chance of A once B is known to have happened: keep only the outcomes in B and ask what share of them are also in A. It is P(A and B) ÷ P(B), and it is usually different from P(B | A).",
+      "topicId": "expectation-bayes",
+      "sortOrder": 1
+    },
+    {
+      "id": "eb-independence",
+      "name": "Independent versus mutually exclusive",
+      "description": "Independent events do not change each other's chances: P(A and B) = P(A) × P(B). Mutually exclusive events cannot happen together: P(A and B) = 0. Two events that each have a positive chance cannot be both.",
+      "topicId": "expectation-bayes",
+      "sortOrder": 2
+    },
+    {
+      "id": "eb-total",
+      "name": "Total probability along a tree",
+      "description": "When an outcome can come about in several ways, multiply along each path of the tree and add the paths that end in it. The branches out of any point add up to 1.",
+      "topicId": "expectation-bayes",
+      "sortOrder": 3
+    },
+    {
+      "id": "eb-bayes",
+      "name": "Bayes' theorem",
+      "description": "Bayes reverses a tree: given what was seen (the evidence), the chance of each cause is its path's share of all the paths that end in that evidence. Bags, screening tests with false positives and reports from people who sometimes lie all work this way.",
+      "topicId": "expectation-bayes",
+      "sortOrder": 4
+    },
+    {
+      "id": "eb-expectation",
+      "name": "Expected value and fair games",
+      "description": "The expected value is the long-run average: each value times its probability, added up. A game is fair when the expected gain is zero, so the fair price to play is the expected prize.",
+      "topicId": "expectation-bayes",
+      "sortOrder": 5
+    },
+    {
+      "id": "eb-linearity",
+      "name": "Linearity of expectation",
+      "description": "The expected value of a sum is the sum of the expected values, even when the parts depend on each other. An expected count is the sum of the chances that each item is counted: fixed points, heads, faces seen.",
+      "topicId": "expectation-bayes",
+      "sortOrder": 6
+    },
+    {
+      "id": "eb-waiting",
+      "name": "Waiting for a first success",
+      "description": "If each independent try succeeds with probability p, the expected number of tries up to and including the first success is 1/p. Longer waits split into stages whose expected lengths add.",
+      "topicId": "expectation-bayes",
+      "sortOrder": 7
+    }
+  ],
+  "formulas": [
+    {
+      "id": "eb-cond-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-conditional",
+      "title": "Conditional probability",
+      "prompt": "How do you find P(A | B), the probability of A given B?",
+      "formula": "P(A | B) = P(A and B) ÷ P(B)",
+      "variables": [],
+      "explanation": "Knowing B shrinks the sample space to B. With equally likely outcomes it is a count: outcomes in both ÷ outcomes in B.",
+      "example": "A card is a face card; P(king | face card) = 4/12 = 1/3.",
+      "commonMistake": "Swapping the condition: P(A | B) and P(B | A) are different numbers.",
+      "applicationPrompt": "Two dice total 10. What is the chance both show 5?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-mult-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-conditional",
+      "title": "Multiplying along a tree",
+      "prompt": "What is P(A and B) in terms of a conditional probability?",
+      "formula": "P(A and B) = P(A) × P(B | A)",
+      "variables": [],
+      "explanation": "Each path of a tree is a product: the first branch's probability times the next branch's, which is conditional on the first.",
+      "example": "Box chosen with 1/2, then white with 3/5: P(box I and white) = 3/10.",
+      "commonMistake": "Multiplying by P(B) instead of P(B | A) when the first stage changes the second.",
+      "applicationPrompt": "Two cards are drawn without replacement. What is P(both aces)?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-indep-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-independence",
+      "title": "Independent events",
+      "prompt": "When are A and B independent?",
+      "formula": "A, B independent ⇔ P(A and B) = P(A) × P(B)\n⇔ P(A | B) = P(A)",
+      "variables": [],
+      "explanation": "Knowing one happened does not change the chance of the other. Test it with the product; do not guess it from the story.",
+      "example": "P(A) = 2/5, P(B) = 1/2, P(A and B) = 1/5 = 2/5 × 1/2: independent.",
+      "commonMistake": "Thinking independent means \"cannot happen together\".",
+      "applicationPrompt": "Two dice: are \"first die even\" and \"total 7\" independent?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-exclusive-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-independence",
+      "title": "Mutually exclusive events and the OR rule",
+      "prompt": "What is P(A or B), and what changes when A and B are mutually exclusive?",
+      "formula": "P(A or B) = P(A) + P(B) − P(A and B)\nMutually exclusive: P(A and B) = 0, so P(A or B) = P(A) + P(B)",
+      "variables": [],
+      "explanation": "Adding P(A) and P(B) counts \"both\" twice unless both cannot happen.",
+      "example": "Independent, P(A) = 1/3, P(B) = 1/4: P(A or B) = 1/3 + 1/4 − 1/12 = 1/2.",
+      "commonMistake": "Adding the probabilities of events that can happen together.",
+      "applicationPrompt": "P(A) = 1/2, P(B) = 1/3, independent. Find P(A or B).",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-total-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-total",
+      "title": "Total probability",
+      "prompt": "How do you find the chance of an outcome that can happen in several ways?",
+      "formula": "P(E) = P(H₁) × P(E | H₁) + P(H₂) × P(E | H₂) + …",
+      "variables": [],
+      "explanation": "H₁, H₂, … are the first-stage branches (they must cover every case once). Multiply along each path to E and add.",
+      "example": "Boxes chosen with 1/2 each, white with 3/5 and 1/4: P(white) = 3/10 + 1/8 = 17/40.",
+      "commonMistake": "Pooling all the balls together when the boxes are not equally likely per ball.",
+      "applicationPrompt": "Machine A makes 3/5 of the bolts with 1/20 faulty; B makes the rest with 1/10 faulty. Find P(faulty).",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-bayes-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "title": "Bayes' theorem",
+      "prompt": "Given the evidence E, what is the probability of the cause H?",
+      "formula": "P(H | E) = P(H) × P(E | H) ÷ P(E)\n= (H's path to E) ÷ (all paths to E)",
+      "variables": [],
+      "explanation": "The prior P(H) matters: when H is rare, most of the evidence comes from the other paths, even with an accurate test.",
+      "example": "1 in 50 carriers, 9/10 detected, 1/10 false positives: P(carrier | positive) = 9/58.",
+      "commonMistake": "Giving P(E | H) (how often the test is right) as the answer.",
+      "applicationPrompt": "A test detects 4/5 of cases with 1/10 false positives, and 1/10 of people have the disease. Find P(disease | positive).",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "eb-liar-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "title": "A report from someone who sometimes lies",
+      "prompt": "Someone who tells the truth with probability t reports that an event of chance p happened. What is the chance it did?",
+      "formula": "P(happened | reported) = p·t ÷ [p·t + (1 − p)(1 − t)]",
+      "variables": [],
+      "explanation": "Two paths give the report: it happened and they told the truth, or it did not and they lied. Two independent witnesses who agree multiply their truth chances on one path and their lie chances on the other.",
+      "example": "Truth 4/5, reports a six on a die: (1/6 × 4/5) ÷ (1/6 × 4/5 + 5/6 × 1/5) = 4/9.",
+      "commonMistake": "Giving the person's truth rate t as the answer.",
+      "applicationPrompt": "Truth 3/4, reports heads on a fair coin. Find P(heads).",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "eb-ev-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-expectation",
+      "title": "Expected value",
+      "prompt": "How do you find the expected value of a game or a random number?",
+      "formula": "E(X) = Σ x × P(X = x)",
+      "variables": [],
+      "explanation": "Weight each value by its probability. It is the average per play over many plays, and need not be a value X can take.",
+      "example": "Die: ₹18 on 6, ₹6 on 4 or 5: E = 18/6 + 6 × 2/6 = ₹5.",
+      "commonMistake": "Averaging the values without their probabilities.",
+      "applicationPrompt": "Find the expected value of one roll of a fair die.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-fair-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-expectation",
+      "title": "Fair games and fair prices",
+      "prompt": "What makes a game fair, and what is the fair price to play?",
+      "formula": "Expected gain = expected prize − price\nFair game: expected gain = 0, so fair price = expected prize",
+      "variables": [],
+      "explanation": "A positive expected gain favours the player, a negative one the stall.",
+      "example": "Two coins: ₹48 for two heads, ₹12 for one: fair price = 48/4 + 12/2 = ₹18.",
+      "commonMistake": "Forgetting to subtract the price, or forgetting that the price is paid on every play.",
+      "applicationPrompt": "Pay ₹5 to roll a die and win ₹ the number shown. Is it fair?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eb-linear-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-linearity",
+      "title": "Linearity of expectation",
+      "prompt": "How do you find the expected number of items that have some property?",
+      "formula": "E(X + Y) = E(X) + E(Y)\nExpected count = Σ P(item i is counted)",
+      "variables": [],
+      "explanation": "Write the count as a sum of 0-or-1 indicators, one per item. Each indicator's expectation is its probability. Dependence does not matter.",
+      "example": "5 letters at random in 5 envelopes: each is right with chance 1/5, so 5 × 1/5 = 1 is expected.",
+      "commonMistake": "Trying to find the whole distribution of the count first.",
+      "applicationPrompt": "A die is rolled 10 times. Find the expected number of sixes.",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "eb-sc-natural",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "title": "Natural frequencies for Bayes",
+      "prompt": "What is the quickest safe way through a Bayes question with percentages?",
+      "formula": "Pick a population (100, 1000 or 10,000) that makes every branch a whole number.\nCount each kind of evidence; answer = (the kind you want) ÷ (all of it).",
+      "variables": [],
+      "explanation": "Whole people are easier to check than products of fractions, and the false alarms from the big group cannot be forgotten.",
+      "example": "1 in 50 carriers, 9/10 detected, 1/10 false positives: of 500, 9 true and 49 false positives, so 9/58.",
+      "commonMistake": "Choosing a population that splits into fractions of people, then rounding.",
+      "applicationPrompt": "2% have it, the test finds 95% and wrongly flags 5% of the rest. Of 10,000 people, how many positives are real?",
+      "tags": [],
+      "difficulty": "easy",
+      "kind": "shortcut"
+    },
+    {
+      "id": "eb-sc-odds",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "title": "Bayes as odds",
+      "prompt": "How does evidence change the odds of a cause?",
+      "formula": "Odds after = odds before × P(E | H) ÷ P(E | not H)\nThen probability = odds ÷ (1 + odds)",
+      "variables": [],
+      "explanation": "Each independent piece of evidence multiplies the odds by its ratio, so two positive tests or two agreeing witnesses just multiply twice.",
+      "example": "Coin 1 : 1; witnesses 3/4 and 4/5 both say heads: odds = 1 × 3 × 4 = 12 : 1, so 12/13.",
+      "commonMistake": "Adding the ratios instead of multiplying them.",
+      "applicationPrompt": "Odds 1 : 9 before, a test with ratio (4/5) ÷ (1/10) = 8. What is the probability after one positive?",
+      "tags": [],
+      "difficulty": "medium",
+      "kind": "shortcut"
+    },
+    {
+      "id": "eb-geom-f",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-waiting",
+      "title": "Expected wait for a first success",
+      "prompt": "Each try succeeds with probability p, independently. How many tries do you expect to need?",
+      "formula": "Expected tries (including the success) = 1/p\nExpected failures before it = (1 − p)/p",
+      "variables": [],
+      "explanation": "For waits in stages, such as collecting n stickers, add the stage waits: n/n + n/(n − 1) + … + n/1.",
+      "example": "p = 2/5: expected throws = 5/2.",
+      "commonMistake": "Using (1 − p)/p when the question counts the successful try too.",
+      "applicationPrompt": "Expected rolls of a die until the first six?",
+      "tags": [
+        "core"
+      ],
+      "difficulty": "easy"
+    }
+  ],
+  "levels": [
+    {
+      "id": "expectation-bayes-level-0",
+      "topicId": "expectation-bayes",
+      "order": 0,
+      "title": "Given That, and On Average",
+      "description": "Conditional probability, independence, trees, Bayes' theorem, expected value, linearity and waiting times.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [],
+      "conceptIds": [
+        "eb-conditional",
+        "eb-independence",
+        "eb-total",
+        "eb-bayes",
+        "eb-expectation",
+        "eb-linearity",
+        "eb-waiting"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Conditional probability: shrink the sample space",
+            "body": "P(A | B), \"the probability of A given B\", is the chance of A once you know B happened. Keep only the outcomes in B and ask what share of them are in A: P(A | B) = P(A and B) ÷ P(B). Rearranged, P(A and B) = P(B) × P(A | B), the rule for multiplying along a tree. This topic builds on the Probability topic (counting outcomes, the complement, and the AND and OR rules); revise it first if those feel shaky.",
+            "topicLink": "probability"
+          },
+          {
+            "type": "check",
+            "questionId": "expectation-bayes-q-002"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Independent and mutually exclusive are different ideas. Independent: knowing one does not change the other, so P(A and B) = P(A) × P(B). Mutually exclusive: they cannot both happen, so P(A and B) = 0. Two events that each have a positive chance can never be both."
+          },
+          {
+            "type": "check",
+            "questionId": "expectation-bayes-q-004"
+          },
+          {
+            "type": "figure",
+            "title": "Total probability along a tree",
+            "body": "Multiply along each path, then add the paths that end in what you saw. Machine A makes 3/5 of the bolts and 1/20 of them are faulty; B makes 2/5 and 1/10 are faulty. P(faulty) = 3/100 + 1/25 = 3/100 + 4/100 = 7/100. Bayes reverses the tree: of the faulty bolts, a share 3/100 ÷ 7/100 = 3/7 came from A, less than half, although A makes more bolts.",
+            "figure": {
+              "type": "probtree",
+              "stages": [
+                "Machine",
+                "Bolt"
+              ],
+              "branches": [
+                {
+                  "label": "A",
+                  "p": "3/5",
+                  "children": [
+                    {
+                      "label": "Faulty",
+                      "p": "1/20",
+                      "mark": true
+                    },
+                    {
+                      "label": "Good",
+                      "p": "19/20"
+                    }
+                  ]
+                },
+                {
+                  "label": "B",
+                  "p": "2/5",
+                  "children": [
+                    {
+                      "label": "Faulty",
+                      "p": "1/10",
+                      "mark": true
+                    },
+                    {
+                      "label": "Good",
+                      "p": "9/10"
+                    }
+                  ]
+                }
+              ],
+              "products": true,
+              "caption": "Machine, then faulty or good, with each path's product",
+              "ariaSummary": "Probability tree. Machine A with 3/5: faulty 1/20 (path 3/100), good 19/20 (57/100). Machine B with 2/5: faulty 1/10 (path 1/25), good 9/10 (9/25). The faulty leaves are marked."
+            }
+          },
+          {
+            "type": "text",
+            "title": "Bayes' theorem",
+            "body": "P(H | E) = P(H) × P(E | H) ÷ P(E): the marked path through H divided by all the marked paths. When H is rare, most of the evidence comes from the other paths. With 1 carrier in 50, a test that finds 9 in 10 carriers and gives 1 in 10 false positives, only 9 of every 58 positives are carriers. A liar's report works the same way: one path is \"it happened and the report is true\", the other \"it did not happen and the report is a lie\"."
+          },
+          {
+            "type": "simulation",
+            "simulationId": "bayes-tree"
+          },
+          {
+            "type": "check",
+            "questionId": "expectation-bayes-q-009"
+          },
+          {
+            "type": "text",
+            "title": "Expected value, fair games and linearity",
+            "body": "The expected value E = Σ value × probability is the long-run average per play. A game is fair when the expected gain is 0, so the fair price to play is the expected prize. Linearity: the expected value of a sum is the sum of the expected values, even when the parts depend on each other, so an expected count is the sum of each item's chance of being counted. Each of 5 letters is in its own envelope with chance 1/5, so 1 letter is expected to be right. If each try succeeds with probability p, the expected number of tries up to the first success is 1/p."
+          },
+          {
+            "type": "check",
+            "questionId": "expectation-bayes-q-005"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Natural frequencies make Bayes quick: imagine 1000 people (or balls, or rolls), split them along the tree in whole numbers, and count. \"9 of the 58 positives are carriers\" is easier to trust than a formula."
+          },
+          {
+            "type": "check",
+            "questionId": "expectation-bayes-q-006"
+          }
+        ]
+      }
+    },
+    {
+      "id": "expectation-bayes-level-1",
+      "topicId": "expectation-bayes",
+      "order": 1,
+      "title": "Bayes and Expectation Rules",
+      "description": "Conditional probability, the product and OR rules, total probability, Bayes, expected value, fair price, linearity and 1/p.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "expectation-bayes-level-0"
+      ],
+      "conceptIds": [
+        "eb-conditional",
+        "eb-independence",
+        "eb-total",
+        "eb-bayes",
+        "eb-expectation",
+        "eb-linearity",
+        "eb-waiting"
+      ],
+      "formulaIds": [
+        "eb-cond-f",
+        "eb-mult-f",
+        "eb-indep-f",
+        "eb-exclusive-f",
+        "eb-total-f",
+        "eb-bayes-f",
+        "eb-liar-f",
+        "eb-ev-f",
+        "eb-fair-f",
+        "eb-linear-f",
+        "eb-sc-natural",
+        "eb-sc-odds",
+        "eb-geom-f"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25
+    },
+    {
+      "id": "expectation-bayes-level-2",
+      "topicId": "expectation-bayes",
+      "order": 2,
+      "title": "Given That",
+      "description": "A condition that shrinks the sample space, independent or exclusive, an expected prize, a first success and an expected count.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "expectation-bayes-level-1"
+      ],
+      "conceptIds": [
+        "eb-conditional",
+        "eb-independence",
+        "eb-total",
+        "eb-bayes",
+        "eb-expectation",
+        "eb-linearity",
+        "eb-waiting"
+      ],
+      "questionIds": [
+        "expectation-bayes-q-001",
+        "expectation-bayes-q-002",
+        "expectation-bayes-q-003",
+        "expectation-bayes-q-004",
+        "expectation-bayes-q-005",
+        "expectation-bayes-q-006",
+        "expectation-bayes-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35
+    },
+    {
+      "id": "expectation-bayes-level-3",
+      "topicId": "expectation-bayes",
+      "order": 3,
+      "title": "Trees and Reversals",
+      "description": "Total probability, a test with false positives, a liar's report, a fair fee, events on two dice, letters in envelopes and a waiting time.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "expectation-bayes-level-2"
+      ],
+      "conceptIds": [
+        "eb-conditional",
+        "eb-independence",
+        "eb-total",
+        "eb-bayes",
+        "eb-expectation",
+        "eb-linearity",
+        "eb-waiting"
+      ],
+      "questionIds": [
+        "expectation-bayes-q-008",
+        "expectation-bayes-q-009",
+        "expectation-bayes-q-010",
+        "expectation-bayes-q-011",
+        "expectation-bayes-q-012",
+        "expectation-bayes-q-013",
+        "expectation-bayes-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40
+    },
+    {
+      "id": "expectation-bayes-level-4",
+      "topicId": "expectation-bayes",
+      "order": 4,
+      "title": "Exam-Level Bayes and Expectation",
+      "description": "Three urns, two positive tests, a game with a fee, faces seen, a sticker collection, two witnesses and two heads in a row.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 16,
+      "prerequisiteLevelIds": [
+        "expectation-bayes-level-3"
+      ],
+      "conceptIds": [
+        "eb-conditional",
+        "eb-independence",
+        "eb-total",
+        "eb-bayes",
+        "eb-expectation",
+        "eb-linearity",
+        "eb-waiting"
+      ],
+      "questionIds": [
+        "expectation-bayes-q-015",
+        "expectation-bayes-q-016",
+        "expectation-bayes-q-017",
+        "expectation-bayes-q-018",
+        "expectation-bayes-q-019",
+        "expectation-bayes-q-020",
+        "expectation-bayes-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45
+    },
+    {
+      "id": "expectation-bayes-level-5",
+      "topicId": "expectation-bayes",
+      "order": 5,
+      "title": "Mixed Bayes and Expectation",
+      "description": "Every kind of conditional, Bayes and expected-value question, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [
+        "expectation-bayes-level-4"
+      ],
+      "conceptIds": [
+        "eb-conditional",
+        "eb-independence",
+        "eb-total",
+        "eb-bayes",
+        "eb-expectation",
+        "eb-linearity",
+        "eb-waiting"
+      ],
+      "questionQuery": {
+        "topicId": "expectation-bayes",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": "expectation-bayes-q-001",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-conditional",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "One card is drawn from a well-shuffled pack of 52. You are told that it is a face card (a jack, a queen or a king). What is the probability that it is a king?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "1/13"
+        },
+        {
+          "id": "c",
+          "text": "3/13"
+        },
+        {
+          "id": "d",
+          "text": "1/12"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Being told it is a face card shrinks the sample space to the 12 face cards, and 4 of them are kings: P(king | face card) = 4/12 = 1/3. By the formula, P(king and face card) ÷ P(face card) = (4/52) ÷ (12/52) = 1/3. 1/13 is P(king) from the whole pack, before you were told anything; 3/13 is P(face card), the condition rather than the event; 1/12 counts one king among the 12 face cards, the chance of one particular card such as the king of hearts.",
+      "solutionSteps": [
+        "Given: the card is one of the 12 face cards.",
+        "Kings among them: 4.",
+        "P(king | face card) = 4/12 = 1/3."
+      ],
+      "formulaIds": [
+        "eb-cond-f"
+      ],
+      "method": "Shrink the sample space to what you are told, then count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Once you know it is a face card, only the 12 face cards are possible."
+        },
+        {
+          "level": 2,
+          "text": "How many of those 12 cards are kings?"
+        }
+      ],
+      "commonMistakes": [
+        "1/13: ignoring what you were told and giving P(king) from the whole pack.",
+        "3/13: giving the chance of the condition, P(face card), instead of the event given it."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-002",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-conditional",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In a class of 40 students, 24 are girls. 15 of the girls and 6 of the boys wear glasses. A student picked at random wears glasses. What is the probability that the student is a girl?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3/8"
+        },
+        {
+          "id": "b",
+          "text": "5/7"
+        },
+        {
+          "id": "c",
+          "text": "5/8"
+        },
+        {
+          "id": "d",
+          "text": "21/40"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Given glasses, only the 15 + 6 = 21 students with glasses count, and 15 of them are girls: P(girl | glasses) = 15/21 = 5/7. 3/8 = 15/40 is P(girl and glasses), divided by all 40 students instead of the 21 with glasses; 5/8 = 15/24 is the reverse condition, P(glasses | girl); 21/40 is P(glasses), the condition itself.",
+      "solutionSteps": [
+        "Students with glasses: 15 + 6 = 21.",
+        "Girls among them: 15.",
+        "P(girl | glasses) = 15/21 = 5/7."
+      ],
+      "formulaIds": [
+        "eb-cond-f"
+      ],
+      "method": "Count only the students who meet the condition.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The student wears glasses, so count only the students with glasses."
+        },
+        {
+          "level": 2,
+          "text": "Of the 21 students with glasses, how many are girls?"
+        }
+      ],
+      "commonMistakes": [
+        "5/8: swapping the condition. P(glasses | girl) = 15/24 answers a different question.",
+        "3/8: dividing by all 40 students instead of the 21 with glasses."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-003",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-independence",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A and B are independent events with P(A) = 1/3 and P(B) = 1/4. What is P(A or B), the probability that at least one of them happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7/12"
+        },
+        {
+          "id": "b",
+          "text": "1/12"
+        },
+        {
+          "id": "c",
+          "text": "1/2"
+        },
+        {
+          "id": "d",
+          "text": "11/12"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Independent means P(A and B) = P(A) × P(B) = 1/12, so P(A or B) = 1/3 + 1/4 − 1/12 = 4/12 + 3/12 − 1/12 = 6/12 = 1/2. Check with the complement: P(neither) = 2/3 × 3/4 = 1/2, so P(at least one) = 1/2. 7/12 adds the two as if they were mutually exclusive and counts \"both\" twice; 1/12 is P(A and B); 11/12 is 1 − P(A and B), the chance that they do not both happen.",
+      "solutionSteps": [
+        "P(A and B) = 1/3 × 1/4 = 1/12, as A and B are independent.",
+        "P(A or B) = 1/3 + 1/4 − 1/12.",
+        "= 6/12 = 1/2."
+      ],
+      "formulaIds": [
+        "eb-indep-f",
+        "eb-exclusive-f"
+      ],
+      "method": "OR rule with the product for \"both\"; or 1 − P(neither).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Independent events are not mutually exclusive: both can happen."
+        },
+        {
+          "level": 2,
+          "text": "Use P(A or B) = P(A) + P(B) − P(A and B), with P(A and B) = P(A) × P(B)."
+        }
+      ],
+      "commonMistakes": [
+        "7/12: adding P(A) and P(B), which is right only for mutually exclusive events.",
+        "11/12: 1 − P(A and B) is the chance that not both happen, not the chance that at least one does."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-004",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-independence",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "For two events, P(A) = 2/5, P(B) = 1/2 and P(A and B) = 1/5. Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A and B are mutually exclusive but not independent"
+        },
+        {
+          "id": "b",
+          "text": "A and B are both independent and mutually exclusive"
+        },
+        {
+          "id": "c",
+          "text": "A and B are neither independent nor mutually exclusive"
+        },
+        {
+          "id": "d",
+          "text": "A and B are independent but not mutually exclusive"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Independent means P(A and B) = P(A) × P(B): 2/5 × 1/2 = 1/5, which matches, so A and B are independent. Mutually exclusive means they cannot happen together, P(A and B) = 0; here P(A and B) = 1/5, so they are not. \"Mutually exclusive but not independent\" mixes up \"no effect on each other\" with \"cannot happen together\"; \"both\" is impossible here, since exclusive needs P(A and B) = 0 but independence needs P(A and B) = 1/5; \"neither\" misses that the product matches.",
+      "solutionSteps": [
+        "P(A) × P(B) = 2/5 × 1/2 = 1/5 = P(A and B), so A and B are independent.",
+        "P(A and B) = 1/5, not 0, so they are not mutually exclusive."
+      ],
+      "formulaIds": [
+        "eb-indep-f",
+        "eb-exclusive-f"
+      ],
+      "method": "Independent: compare P(A and B) with the product. Exclusive: is P(A and B) zero?",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Test independence by multiplying P(A) and P(B)."
+        },
+        {
+          "level": 2,
+          "text": "Mutually exclusive events have P(A and B) = 0."
+        }
+      ],
+      "commonMistakes": [
+        "Treating \"independent\" and \"mutually exclusive\" as the same idea; events with positive chances that exclude each other are always dependent.",
+        "Comparing P(A) + P(B) = 9/10 with P(A and B) instead of the product."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-005",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-expectation",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A fair die is rolled once. You win ₹18 if it shows 6, ₹6 if it shows 4 or 5, and nothing otherwise. What are your expected winnings?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹5"
+        },
+        {
+          "id": "b",
+          "text": "₹8"
+        },
+        {
+          "id": "c",
+          "text": "₹4"
+        },
+        {
+          "id": "d",
+          "text": "₹12"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "E = Σ prize × probability = 18 × 1/6 + 6 × 2/6 + 0 × 3/6 = 3 + 2 + 0 = ₹5. Face by face: (0 + 0 + 0 + 6 + 6 + 18) ÷ 6 = 30 ÷ 6 = ₹5. ₹8 averages the three prize amounts, (18 + 6 + 0) ÷ 3, as if they were equally likely; ₹4 gives the ₹6 prize to one face instead of two; ₹12 averages the two prizes and ignores how likely they are.",
+      "solutionSteps": [
+        "P(6) = 1/6, P(4 or 5) = 2/6, P(1, 2 or 3) = 3/6.",
+        "E = 18 × 1/6 + 6 × 2/6 + 0 × 3/6.",
+        "= 3 + 2 + 0 = ₹5."
+      ],
+      "formulaIds": [
+        "eb-ev-f"
+      ],
+      "method": "Multiply each prize by its probability and add.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Multiply each prize by its probability, then add."
+        },
+        {
+          "level": 2,
+          "text": "The ₹6 prize comes on two of the six faces."
+        }
+      ],
+      "commonMistakes": [
+        "₹8: averaging the prize amounts without weighting them by their chances.",
+        "₹4: giving the ₹6 prize a chance of 1/6 instead of 2/6."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-006",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-waiting",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A basketball player scores each free throw with probability 2/5, independently of her other throws. She keeps throwing until she scores. What is the expected number of throws, counting the one that scores?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3/2"
+        },
+        {
+          "id": "b",
+          "text": "5/2"
+        },
+        {
+          "id": "c",
+          "text": "2/5"
+        },
+        {
+          "id": "d",
+          "text": "5/3"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "For independent tries that each succeed with probability p, the expected number of tries up to and including the first success is 1/p = 1 ÷ 2/5 = 5/2. 3/2 = (1 − p)/p is the expected number of misses before the first score, which leaves out the scoring throw; 2/5 is p itself; 5/3 = 1/(1 − p) uses the chance of missing in place of the chance of scoring.",
+      "solutionSteps": [
+        "Each throw scores with p = 2/5.",
+        "Expected throws up to the first score = 1/p.",
+        "= 5/2."
+      ],
+      "formulaIds": [
+        "eb-geom-f"
+      ],
+      "method": "Expected tries to a first success = 1/p.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "If something happens with probability p each time, how long do you wait on average?"
+        },
+        {
+          "level": 2,
+          "text": "Expected tries = 1 ÷ p."
+        }
+      ],
+      "commonMistakes": [
+        "3/2: counting only the misses, (1 − p)/p, and forgetting the throw that scores.",
+        "5/3: using the miss chance 3/5 in place of p."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-007",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-linearity",
+      "levelId": "expectation-bayes-level-2",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A fair die is rolled 12 times. What is the expected number of rolls that show a 5 or a 6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Each roll shows 5 or 6 with probability 2/6 = 1/3. The expected count is the sum of these chances over the 12 rolls (linearity of expectation): 12 × 1/3 = 4. 2 = 12 × 1/6 counts only the sixes; 6 is half the rolls, as if \"5 or 6\" were an even chance; 8 is the expected number of rolls that show 1 to 4.",
+      "solutionSteps": [
+        "P(5 or 6) on one roll = 2/6 = 1/3.",
+        "Expected count = the sum of the chances = 12 × 1/3.",
+        "= 4."
+      ],
+      "formulaIds": [
+        "eb-linear-f"
+      ],
+      "method": "An expected count is the sum of the chances of each item being counted.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is the chance that one roll shows a 5 or a 6?"
+        },
+        {
+          "level": 2,
+          "text": "Add that chance over the 12 rolls."
+        }
+      ],
+      "commonMistakes": [
+        "2: counting only sixes, 12 × 1/6.",
+        "8: counting the rolls that are not 5 or 6."
+      ],
+      "tags": [],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-008",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-total",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Box I holds 3 white and 2 black balls; box II holds 2 white and 6 black balls. A box is chosen at random and one ball is drawn from it. The tree shows the choices. What is the probability that the ball is white?",
+      "figure": {
+        "type": "probtree",
+        "stages": [
+          "Box",
+          "Ball"
+        ],
+        "branches": [
+          {
+            "label": "Box I",
+            "p": "1/2",
+            "children": [
+              {
+                "label": "White",
+                "p": "3/5",
+                "mark": true
+              },
+              {
+                "label": "Black",
+                "p": "2/5"
+              }
+            ]
+          },
+          {
+            "label": "Box II",
+            "p": "1/2",
+            "children": [
+              {
+                "label": "White",
+                "p": "1/4",
+                "mark": true
+              },
+              {
+                "label": "Black",
+                "p": "3/4"
+              }
+            ]
+          }
+        ],
+        "caption": "Choose a box, then draw a ball",
+        "ariaSummary": "Probability tree. Box I with 1/2, then white 3/5 or black 2/5. Box II with 1/2, then white 1/4 or black 3/4. The two white leaves are marked."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "5/13"
+        },
+        {
+          "id": "b",
+          "text": "17/40"
+        },
+        {
+          "id": "c",
+          "text": "17/20"
+        },
+        {
+          "id": "d",
+          "text": "3/10"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Multiply along each path that ends in white and add: P(white) = 1/2 × 3/5 + 1/2 × 2/8 = 3/10 + 1/8 = 12/40 + 5/40 = 17/40. 5/13 pools all the balls (5 white of 13), which would be right only if every ball were equally likely, but each ball in box I has chance 1/2 × 1/5 = 1/10 and each in box II only 1/2 × 1/8 = 1/16; 17/20 adds 3/5 and 1/4 without the 1/2 for choosing the box; 3/10 is only the box I path.",
+      "solutionSteps": [
+        "Box I path: 1/2 × 3/5 = 3/10.",
+        "Box II path: 1/2 × 2/8 = 1/8.",
+        "P(white) = 3/10 + 1/8 = 17/40."
+      ],
+      "formulaIds": [
+        "eb-total-f",
+        "eb-mult-f"
+      ],
+      "method": "Total probability: multiply along each path, add the paths that end in white.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two paths end in white: through box I and through box II."
+        },
+        {
+          "level": 2,
+          "text": "Each path is (chance of the box) × (chance of white from that box)."
+        }
+      ],
+      "commonMistakes": [
+        "5/13: pooling the balls of both boxes, though a ball in the smaller box is more likely to be drawn.",
+        "17/20: adding the two white chances without the 1/2 for the box."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-009",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "1 person in 50 in a town carries a virus. A test finds the virus in 9 out of 10 carriers, but it also gives a false positive for 1 in 10 people who do not carry it. A person picked at random tests positive. What is the probability that the person carries the virus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9/10"
+        },
+        {
+          "id": "b",
+          "text": "1/50"
+        },
+        {
+          "id": "c",
+          "text": "9/58"
+        },
+        {
+          "id": "d",
+          "text": "29/250"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Imagine 500 people: 10 carriers, of whom 9 test positive, and 490 non-carriers, of whom 49 test positive. Of the 9 + 49 = 58 positives, 9 are carriers: P(carrier | positive) = 9/58, about 16%. By Bayes: (1/50 × 9/10) ÷ (1/50 × 9/10 + 49/50 × 1/10) = (9/500) ÷ (58/500) = 9/58. 9/10 is the detection rate, P(positive | carrier), the reverse condition; 1/50 is the chance before the test; 29/250 = 58/500 is P(positive) itself.",
+      "solutionSteps": [
+        "P(carrier and positive) = 1/50 × 9/10 = 9/500.",
+        "P(non-carrier and positive) = 49/50 × 1/10 = 49/500.",
+        "P(positive) = 58/500.",
+        "P(carrier | positive) = 9/500 ÷ 58/500 = 9/58."
+      ],
+      "formulaIds": [
+        "eb-bayes-f",
+        "eb-total-f"
+      ],
+      "method": "Bayes: the carrier path's share of all the positive paths.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two kinds of people test positive: carriers and false positives."
+        },
+        {
+          "level": 2,
+          "text": "Picture 500 people and count the positives of each kind."
+        }
+      ],
+      "commonMistakes": [
+        "9/10: giving the test's detection rate, which is P(positive | carrier), not P(carrier | positive).",
+        "Forgetting the false positives from the 49 in 50 who are not carriers."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-010",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Ravi tells the truth 4 times out of 5. He rolls a fair die out of your sight and reports only whether it shows a six. He says it is a six. What is the probability that it really is a six?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4/9"
+        },
+        {
+          "id": "b",
+          "text": "4/5"
+        },
+        {
+          "id": "c",
+          "text": "3/10"
+        },
+        {
+          "id": "d",
+          "text": "1/6"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "He says \"six\" in two ways: it is a six and he tells the truth, 1/6 × 4/5 = 4/30, or it is not a six and he lies, 5/6 × 1/5 = 5/30. P(six | he says six) = 4/30 ÷ (4/30 + 5/30) = 4/9. 4/5 is how often he tells the truth, not how often a \"six\" report is right; 3/10 = 9/30 is the chance that he says \"six\" at all; 1/6 ignores his report.",
+      "solutionSteps": [
+        "Six and truth: 1/6 × 4/5 = 4/30.",
+        "Not six and a lie: 5/6 × 1/5 = 5/30.",
+        "P(six | says six) = 4 ÷ (4 + 5) = 4/9."
+      ],
+      "formulaIds": [
+        "eb-bayes-f",
+        "eb-liar-f"
+      ],
+      "method": "Two paths lead to the report; take the true one's share.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the ways he can end up saying \"six\"."
+        },
+        {
+          "level": 2,
+          "text": "One way is a six and the truth; the other is a non-six and a lie."
+        }
+      ],
+      "commonMistakes": [
+        "4/5: giving his truth rate as the answer.",
+        "Leaving out the lie path, which is likely because non-sixes are common."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-011",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-expectation",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A stall charges an entry fee to toss two fair coins. Two heads win ₹48, exactly one head wins ₹12, and no heads wins nothing. What entry fee makes the game fair, with an expected gain of zero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹20"
+        },
+        {
+          "id": "b",
+          "text": "₹15"
+        },
+        {
+          "id": "c",
+          "text": "₹30"
+        },
+        {
+          "id": "d",
+          "text": "₹18"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The outcomes HH, HT, TH and TT are equally likely. Expected prize = 48 × 1/4 + 12 × 2/4 + 0 × 1/4 = 12 + 6 = ₹18, and a fair game charges the expected prize, so the fee is ₹18. ₹20 averages the three prizes, (48 + 12 + 0) ÷ 3, but \"exactly one head\" is twice as likely as either of the others; ₹15 gives \"exactly one head\" a chance of 1/4 instead of 2/4 (it happens as HT or TH); ₹30 averages the two prizes and ignores the chances.",
+      "solutionSteps": [
+        "P(two heads) = 1/4, P(exactly one head) = 2/4, P(no heads) = 1/4.",
+        "Expected prize = 48 × 1/4 + 12 × 2/4 = 12 + 6 = ₹18.",
+        "Fair fee = expected prize = ₹18."
+      ],
+      "formulaIds": [
+        "eb-fair-f",
+        "eb-ev-f"
+      ],
+      "method": "Fair price = expected prize.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "List the four equally likely outcomes of two coins."
+        },
+        {
+          "level": 2,
+          "text": "A fair fee equals the expected prize."
+        }
+      ],
+      "commonMistakes": [
+        "₹20: averaging the prizes as if the three results were equally likely.",
+        "₹15: forgetting that one head can come as HT or TH."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-012",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-independence",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Two fair dice are rolled. Let A be \"the first die shows 6\", B be \"the total is 7\" and C be \"the total is 12\". Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B and C are independent"
+        },
+        {
+          "id": "b",
+          "text": "A and C are mutually exclusive"
+        },
+        {
+          "id": "c",
+          "text": "A and B are mutually exclusive"
+        },
+        {
+          "id": "d",
+          "text": "A and B are independent"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "P(A) = 6/36 = 1/6 and P(B) = 6/36 = 1/6, and A and B happen together only at (6, 1), so P(A and B) = 1/36 = 1/6 × 1/6: A and B are independent. B and C cannot happen together, though each is possible, so they are mutually exclusive and therefore not independent (1/6 × 1/36 is not 0); A and C both happen at (6, 6), so they are not mutually exclusive; A and B both happen at (6, 1), so they are not mutually exclusive either.",
+      "solutionSteps": [
+        "P(A) = 1/6, P(B) = 1/6, P(A and B) = P((6, 1)) = 1/36 = P(A) × P(B): independent.",
+        "B and C never happen together: exclusive, so dependent.",
+        "A and C share (6, 6); A and B share (6, 1): neither pair is exclusive."
+      ],
+      "formulaIds": [
+        "eb-indep-f",
+        "eb-exclusive-f"
+      ],
+      "method": "List the outcomes in each event, then test the product and the overlap.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write down the outcomes in A and B, and in A and C."
+        },
+        {
+          "level": 2,
+          "text": "Independent: P(both) = product. Mutually exclusive: no shared outcome."
+        }
+      ],
+      "commonMistakes": [
+        "Thinking events that cannot happen together are independent; they are as dependent as can be.",
+        "Assuming \"first die 6\" and \"total 7\" must be linked because the total uses the first die."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-013",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-linearity",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Five letters are put at random into five addressed envelopes, one letter in each. What is the expected number of letters that go into their own envelope?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/5"
+        },
+        {
+          "id": "b",
+          "text": "11/30"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "5/2"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Each letter lands in its own envelope with probability 1/5. By linearity of expectation the expected number of correct letters is the sum of these chances, 5 × 1/5 = 1, even though the letters are not independent of each other. 1/5 is the chance for one letter; 11/30 = 44/120 is the chance that no letter is in its own envelope; 5/2 assumes each letter is right half the time.",
+      "solutionSteps": [
+        "Letter k is in its own envelope with chance 1/5.",
+        "Expected number = sum over the 5 letters = 5 × 1/5.",
+        "= 1."
+      ],
+      "formulaIds": [
+        "eb-linear-f"
+      ],
+      "method": "Linearity: add each letter's chance of being right.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is the chance that one particular letter is in the right envelope?"
+        },
+        {
+          "level": 2,
+          "text": "Add that chance over all five letters; dependence does not matter."
+        }
+      ],
+      "commonMistakes": [
+        "1/5: the chance for one letter, not the expected number of letters.",
+        "11/30: the chance of no correct letter (a derangement), a different question."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-014",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-waiting",
+      "levelId": "expectation-bayes-level-3",
+      "difficulty": "medium",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Two fair dice are thrown together again and again until their total is 9 or more. What is the expected number of throws?",
+      "options": [
+        {
+          "id": "a",
+          "text": "18/5"
+        },
+        {
+          "id": "b",
+          "text": "5/18"
+        },
+        {
+          "id": "c",
+          "text": "13/5"
+        },
+        {
+          "id": "d",
+          "text": "11/4"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Totals of 9, 10, 11 and 12 come from 4 + 3 + 2 + 1 = 10 of the 36 outcomes, so each throw succeeds with p = 10/36 = 5/18. The expected number of throws up to the first success is 1/p = 18/5. 5/18 is p itself; 13/5 = (1 − p)/p counts only the failed throws; 11/4 treats the 11 possible totals (2 to 12) as equally likely, with 4 of them succeeding.",
+      "solutionSteps": [
+        "Outcomes with total 9 or more: 4 + 3 + 2 + 1 = 10 of 36.",
+        "p = 10/36 = 5/18.",
+        "Expected throws = 1/p = 18/5."
+      ],
+      "formulaIds": [
+        "eb-geom-f"
+      ],
+      "method": "Find p by counting outcomes, then expected throws = 1/p.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "First find the chance that one throw totals 9 or more."
+        },
+        {
+          "level": 2,
+          "text": "The totals 2 to 12 are not equally likely: count the 36 outcomes."
+        }
+      ],
+      "commonMistakes": [
+        "11/4: treating the 11 totals as equally likely.",
+        "13/5: counting the failed throws only, (1 − p)/p."
+      ],
+      "tags": [],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-015",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Urn X holds 2 red and 3 blue balls, urn Y holds 4 red and 1 blue, and urn Z holds 3 red and 3 blue. A fair die picks the urn: 1 means X, 2 or 3 means Y, and 4, 5 or 6 means Z. One ball is drawn from the chosen urn, and it is red. What is the probability that it came from urn Y?",
+      "figure": {
+        "type": "probtree",
+        "stages": [
+          "Urn",
+          "Ball"
+        ],
+        "branches": [
+          {
+            "label": "X",
+            "p": "1/6",
+            "children": [
+              {
+                "label": "Red",
+                "p": "2/5",
+                "mark": true
+              },
+              {
+                "label": "Blue",
+                "p": "3/5"
+              }
+            ]
+          },
+          {
+            "label": "Y",
+            "p": "1/3",
+            "children": [
+              {
+                "label": "Red",
+                "p": "4/5",
+                "mark": true
+              },
+              {
+                "label": "Blue",
+                "p": "1/5"
+              }
+            ]
+          },
+          {
+            "label": "Z",
+            "p": "1/2",
+            "children": [
+              {
+                "label": "Red",
+                "p": "1/2",
+                "mark": true
+              },
+              {
+                "label": "Blue",
+                "p": "1/2"
+              }
+            ]
+          }
+        ],
+        "caption": "The die picks the urn, then a ball is drawn",
+        "ariaSummary": "Probability tree. Urn X with 1/6: red 2/5, blue 3/5. Urn Y with 1/3: red 4/5, blue 1/5. Urn Z with 1/2: red 1/2, blue 1/2. The three red leaves are marked."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "4/15"
+        },
+        {
+          "id": "b",
+          "text": "16/35"
+        },
+        {
+          "id": "c",
+          "text": "4/9"
+        },
+        {
+          "id": "d",
+          "text": "7/12"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The red paths: X, 1/6 × 2/5 = 1/15; Y, 1/3 × 4/5 = 4/15; Z, 1/2 × 1/2 = 1/4. P(red) = 4/60 + 16/60 + 15/60 = 35/60 = 7/12, and P(Y | red) = (16/60) ÷ (35/60) = 16/35. 4/15 is P(Y and red), not divided by P(red); 4/9 counts red balls only (4 of the 2 + 4 + 3 = 9 red), ignoring the die and the urn sizes; 7/12 is P(red) itself.",
+      "solutionSteps": [
+        "P(X) = 1/6, P(Y) = 2/6 = 1/3, P(Z) = 3/6 = 1/2.",
+        "Red paths: 1/6 × 2/5 = 4/60, 1/3 × 4/5 = 16/60, 1/2 × 1/2 = 15/60.",
+        "P(red) = 35/60.",
+        "P(Y | red) = 16/35."
+      ],
+      "formulaIds": [
+        "eb-bayes-f",
+        "eb-total-f"
+      ],
+      "method": "Bayes on a three-branch tree: Y's red path over all the red paths.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Mark the three paths that end in red and find each product."
+        },
+        {
+          "level": 2,
+          "text": "P(Y | red) is the Y path divided by the sum of the red paths."
+        }
+      ],
+      "commonMistakes": [
+        "4/9: counting red balls across the urns, though the urns are chosen with different chances and hold different numbers of balls.",
+        "4/15: stopping at P(Y and red) without dividing by P(red)."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-016",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A disease affects 1 person in 10 in a group. A test detects it in 4 out of 5 people who have it, and gives a false positive for 1 in 10 people who do not. A person from the group takes the test twice, the two results being independent given whether the person has the disease, and both results are positive. What is the probability that the person has the disease?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8/17"
+        },
+        {
+          "id": "b",
+          "text": "16/25"
+        },
+        {
+          "id": "c",
+          "text": "64/73"
+        },
+        {
+          "id": "d",
+          "text": "8/125"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Has the disease and two positives: 1/10 × 4/5 × 4/5 = 64/1000. Does not, and two false positives: 9/10 × 1/10 × 1/10 = 9/1000. P(disease | two positives) = 64 ÷ (64 + 9) = 64/73. 8/17 is the answer after one positive, 8/100 ÷ (8/100 + 9/100), so the second test has been ignored; 16/25 is P(two positives | disease), the reverse condition; 8/125 = 64/1000 is P(disease and two positives), not divided by P(two positives).",
+      "solutionSteps": [
+        "Disease path: 1/10 × 4/5 × 4/5 = 64/1000.",
+        "No-disease path: 9/10 × 1/10 × 1/10 = 9/1000.",
+        "P(two positives) = 73/1000.",
+        "P(disease | two positives) = 64/73."
+      ],
+      "formulaIds": [
+        "eb-bayes-f",
+        "eb-indep-f"
+      ],
+      "method": "Bayes with the evidence \"two positives\": multiply both test results along each path.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Along each path, both test results must be positive: multiply their chances."
+        },
+        {
+          "level": 2,
+          "text": "Then divide the disease path by the sum of the two paths."
+        }
+      ],
+      "commonMistakes": [
+        "8/17: using only one positive result.",
+        "16/25: giving the chance of two positives for someone who has the disease."
+      ],
+      "tags": [],
+      "estimatedSeconds": 130,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-017",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-expectation",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "You pay ₹10 to roll two fair dice. You win ₹60 for a doublet (both dice the same) and ₹20 for a total of 7; otherwise you win nothing. What is your expected gain per game, after paying the fee?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹40/3 gain"
+        },
+        {
+          "id": "b",
+          "text": "₹5 loss"
+        },
+        {
+          "id": "c",
+          "text": "₹20/11 gain"
+        },
+        {
+          "id": "d",
+          "text": "₹10/3 gain"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Doublets are 6 of the 36 outcomes (chance 1/6), totals of 7 are another 6 (chance 1/6), and the two never overlap, since a doublet has an even total. Expected prize = 60 × 1/6 + 20 × 1/6 = 10 + 10/3 = 40/3, so the expected gain = 40/3 − 10 = ₹10/3 per game, about ₹3.33. \"₹40/3 gain\" forgets to take away the ₹10 fee; \"₹5 loss\" counts only double six as a doublet (1/36), giving 60/36 + 20/6 − 10 = −5; \"₹20/11 gain\" gives the total of 7 a chance of 1/11, as if the 11 totals were equally likely.",
+      "solutionSteps": [
+        "P(doublet) = 6/36 = 1/6; P(total 7) = 6/36 = 1/6; they never happen together.",
+        "Expected prize = 60 × 1/6 + 20 × 1/6 = 40/3.",
+        "Expected gain = 40/3 − 10.",
+        "= ₹10/3 gain."
+      ],
+      "formulaIds": [
+        "eb-ev-f",
+        "eb-fair-f"
+      ],
+      "method": "Expected gain = expected prize − fee.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the doublets and the totals of 7 among the 36 outcomes."
+        },
+        {
+          "level": 2,
+          "text": "Expected gain = expected prize − the ₹10 fee."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to subtract the fee, which is paid on every game.",
+        "Counting one doublet (double six) instead of six."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-018",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-linearity",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A fair die is rolled three times. What is the expected number of different faces that appear? (For example, 4, 1, 4 shows two different faces.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "91/36"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "91/216"
+        },
+        {
+          "id": "d",
+          "text": "5/3"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Use one indicator per face: face k appears at least once with probability 1 − (5/6)³ = 1 − 125/216 = 91/216. There are six faces, so by linearity the expected number of different faces is 6 × 91/216 = 91/36, about 2.53. Check by cases: all three the same has chance 6/216, exactly two different faces 90/216, three different 120/216, and (1 × 6 + 2 × 90 + 3 × 120) ÷ 216 = 546/216 = 91/36. 3 assumes the faces never repeat; 91/216 is the chance for one particular face, not multiplied by 6; 5/3 = 3 × 5/9 multiplies the number of rolls by the chance that all three differ.",
+      "solutionSteps": [
+        "P(face k never appears) = (5/6)³ = 125/216.",
+        "P(face k appears) = 91/216.",
+        "Expected different faces = 6 × 91/216.",
+        "= 91/36."
+      ],
+      "formulaIds": [
+        "eb-linear-f"
+      ],
+      "method": "Linearity with one indicator per face.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count faces, not rolls: for each face, what is the chance it appears at least once?"
+        },
+        {
+          "level": 2,
+          "text": "Use the complement: the chance a face never appears in three rolls is (5/6)³."
+        }
+      ],
+      "commonMistakes": [
+        "3: assuming the three rolls always differ.",
+        "91/216: the chance for one face, not multiplied by the six faces."
+      ],
+      "tags": [],
+      "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-019",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-waiting",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "Each packet of a snack holds one of 3 different stickers, each equally likely and independent of the other packets. What is the expected number of packets you must buy to collect all 3 stickers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "11/2"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Split the wait into stages. The first packet always gives a new sticker: 1 packet. After that a new sticker comes with probability 2/3, so the expected wait is 3/2 packets. For the last sticker the chance is 1/3, so the expected wait is 3 packets. By linearity the total is 1 + 3/2 + 3 = 11/2 = 5.5 packets. 3 assumes every packet brings a new sticker; 9 waits 3 packets for each sticker, using the last stage's chance throughout; 6 = 1 + 2 + 3 waits k packets for the k-th sticker instead of 3/(4 − k).",
+      "solutionSteps": [
+        "Stage 1: a new sticker with chance 1, wait 1.",
+        "Stage 2: chance 2/3, expected wait 3/2.",
+        "Stage 3: chance 1/3, expected wait 3.",
+        "Total = 1 + 3/2 + 3 = 11/2."
+      ],
+      "formulaIds": [
+        "eb-geom-f",
+        "eb-linear-f"
+      ],
+      "method": "Waits in stages: 1/p for each stage, added by linearity.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Once you have k stickers, what is the chance the next packet brings a new one?"
+        },
+        {
+          "level": 2,
+          "text": "Each stage is a wait for a first success: 1/p packets."
+        }
+      ],
+      "commonMistakes": [
+        "3: assuming no repeats.",
+        "9: using the hardest stage's chance, 1/3, for every sticker."
+      ],
+      "tags": [],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-020",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-bayes",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A fair coin is tossed where only Asha and Binu can see it. Asha tells the truth 3 times in 4 and Binu 4 times in 5, independently of each other. Both say the coin showed heads. What is the probability that it did?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3/5"
+        },
+        {
+          "id": "b",
+          "text": "13/20"
+        },
+        {
+          "id": "c",
+          "text": "19/20"
+        },
+        {
+          "id": "d",
+          "text": "12/13"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Heads, and both tell the truth: 1/2 × 3/4 × 4/5 = 12/40. Tails, and both lie (each then says heads): 1/2 × 1/4 × 1/5 = 1/40. P(heads | both say heads) = 12 ÷ (12 + 1) = 12/13. 3/5 = 3/4 × 4/5 is the chance both tell the truth, which ignores that two lies can also agree; 13/20 = 12/20 + 1/20 is the chance that they agree at all; 19/20 = 1 − 1/4 × 1/5 is the chance that at least one tells the truth.",
+      "solutionSteps": [
+        "Heads and both truthful: 1/2 × 3/4 × 4/5 = 12/40.",
+        "Tails and both lying: 1/2 × 1/4 × 1/5 = 1/40.",
+        "P(heads | both say heads) = 12/40 ÷ 13/40.",
+        "= 12/13."
+      ],
+      "formulaIds": [
+        "eb-bayes-f",
+        "eb-liar-f"
+      ],
+      "method": "Two paths give the agreeing report; take the true path's share.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How can both of them say heads? Either it is heads and both tell the truth, or tails and both lie."
+        },
+        {
+          "level": 2,
+          "text": "Divide the first path by the sum of the two paths."
+        }
+      ],
+      "commonMistakes": [
+        "3/5: the chance that both tell the truth, without asking how often two lies agree.",
+        "13/20: the chance that they agree, not the chance that agreement is right."
+      ],
+      "tags": [],
+      "estimatedSeconds": 110,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "expectation-bayes-q-021",
+      "topicId": "expectation-bayes",
+      "conceptId": "eb-waiting",
+      "levelId": "expectation-bayes-level-4",
+      "difficulty": "complex",
+      "learningStage": "independent",
+      "type": "single_choice",
+      "question": "A fair coin is tossed until two heads come up one after the other. What is the expected number of tosses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Let E be the expected number of tosses still needed from the start (or just after a tail), and F the number still needed just after a head. From the start one toss is made: a head moves to F and a tail starts again, so E = 1 + F/2 + E/2. After a head one toss is made: a head finishes and a tail starts again, so F = 1 + E/2. Then E = 1 + (1 + E/2)/2 + E/2 = 3/2 + 3E/4, so E/4 = 3/2 and E = 6. 4 = 1 ÷ 1/4 treats HH as a single try with chance 1/4 per toss; 8 waits for HH in separate pairs of tosses (4 pairs of 2), missing overlaps such as T, H, H; 3 is the expected wait for the first head (2) plus one toss, as if that toss were sure to be a head.",
+      "solutionSteps": [
+        "E = 1 + F/2 + E/2 (from the start or after a tail).",
+        "F = 1 + E/2 (just after a head).",
+        "E = 3/2 + 3E/4.",
+        "E = 6."
+      ],
+      "formulaIds": [
+        "eb-geom-f",
+        "eb-total-f"
+      ],
+      "method": "Condition on the first toss: one equation per state.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Keep track of the state: no head yet (or just a tail), or just one head."
+        },
+        {
+          "level": 2,
+          "text": "Write the expected tosses from each state in terms of the other, then solve."
+        }
+      ],
+      "commonMistakes": [
+        "4: treating \"two heads in a row\" as one event with chance 1/4 per toss.",
+        "8: looking only at separate pairs of tosses and missing overlapping runs."
+      ],
+      "tags": [],
+      "estimatedSeconds": 130,
+      "source": "original",
+      "version": 1,
+      "active": true
+    }
+  ]
+}

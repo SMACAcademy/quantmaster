@@ -90,11 +90,20 @@ import { figureImagesTemplates } from './templates/figureImages.js';
 import { countingFiguresTemplates } from './templates/countingFigures.js';
 import { truthConnectiveTemplates } from './templates/truthConnectives.js';
 import { quartilesPercentilesTemplates } from './templates/quartilesPercentiles.js';
+import { binomialTheoremTemplates } from './templates/binomialTheorem.js';
+import { expectationBayesTemplates } from './templates/expectationBayes.js';
+import { matricesTemplates } from './templates/matrices.js';
+import { timeSequenceTemplates } from './templates/timeSequence.js';
+import { maximaMinimaTemplates } from './templates/maximaMinima.js';
 import { QUESTION_SETS as FIRST_SETS, questionSetTemplates } from './templates/questionSets.js';
 import { BANK_SETS, bankTypeTemplates } from './templates/bankTypes.js';
 import { catHardTemplates } from './templates/catHard.js';
 import { threeStatementTemplates } from './templates/threeStatementDS.js';
 import { CODING_SETS, newPatternCodingTemplates } from './templates/newPatternCoding.js';
+import { NETWORK_SETS, networkFlowTemplates } from './templates/networksFlows.js';
+import { distributionsDerangementsTemplates } from './templates/distributionsDerangements.js';
+import { ELIGIBILITY_SETS, eligibilityTemplates } from './templates/eligibility.js';
+import { sineCosineRulesTemplates } from './templates/sineCosineRules.js';
 import { buildSet } from './sets.js';
 
 const TEMPLATES = [
@@ -190,6 +199,12 @@ const TEMPLATES = [
   ...truthConnectiveTemplates,
   // Quartiles, percentiles, box plots, the normal curve and scatter plots.
   ...quartilesPercentilesTemplates,
+  // The binomial theorem: terms, coefficients, sums, counts and remainders.
+  ...binomialTheoremTemplates,
+  // Time sequence and scheduling: late arrivals, buses every k minutes, day offsets, memories, watches.
+  ...timeSequenceTemplates,
+  // Maxima, minima and linear programming.
+  ...maximaMinimaTemplates,
   // Question sets: one chart, caselet or puzzle feeding five questions (sets.js).
   ...questionSetTemplates,
   // Bank question types: quantity comparison, "? ≈", bank series, a DI table and an eight-floor puzzle.
@@ -199,11 +214,23 @@ const TEMPLATES = [
   // Bank mains: three-statement data sufficiency (reasoning and quant).
   ...threeStatementTemplates,
   // New-pattern coding: sentence codes and conditional letter tables (a set included).
-  ...newPatternCodingTemplates
+  ...newPatternCodingTemplates,
+  // Networks and flow puzzles (a road set and a pipeline set included).
+  ...networkFlowTemplates,
+  // Conditional probability, Bayes and expected value.
+  ...expectationBayesTemplates,
+  // Matrices and determinants: products, determinants, inverses, Cramer's rule and powers.
+  ...matricesTemplates,
+  // Objects into boxes, derangements, rectangles on a grid and shortest routes.
+  ...distributionsDerangementsTemplates,
+  // Eligibility tests (decision making): one candidate, or five on one block (a set).
+  ...eligibilityTemplates,
+  // Sine and cosine rules, the ambiguous case, and coordinate-geometry loci and collinearity.
+  ...sineCosineRulesTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS, ...ELIGIBILITY_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };

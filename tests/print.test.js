@@ -151,6 +151,14 @@ describe('the night-before sheet and the formula index', () => {
     for (const entry of listed) expect(entry.formulas.length).toBeLessThanOrEqual(2);
   });
 
+  it('keeps one formula for a topic whose lines would run long, so the sheet keeps to four sides', () => {
+    const listed = masterSheet().flatMap((group) => group.topics);
+    const length = (entry) => entry.formulas.reduce((sum, card) => sum + `${card.title}: ${card.formula}`.length, 0) + (entry.trap ? entry.trap.length : 0);
+    for (const entry of listed) if (entry.formulas.length === 2) expect(length(entry)).toBeLessThanOrEqual(320);
+    const full = masterSheet({ maxChars: Infinity }).flatMap((group) => group.topics);
+    expect(listed.filter((entry) => entry.formulas.length === 1).length).toBeGreaterThan(full.filter((entry) => entry.formulas.length === 1).length);
+  });
+
   it('list every card once, A to Z', () => {
     const entries = formulaIndex();
     const all = topics.flatMap((topic) => formulaRepository.getByTopic(topic.id));

@@ -45,6 +45,15 @@ import { figureImagesSims } from './figureImages.js';
 import { countingFiguresSims } from './countingFigures.js';
 import { truthSims } from './truthConnectives.js';
 import { quartilesPercentilesSims } from './quartilesPercentiles.js';
+import { binomialTheoremSims } from './binomialTheorem.js';
+import { networkFlowSims } from './networksFlows.js';
+import { expectationBayesSims } from './expectationBayes.js';
+import { matricesSims } from './matrices.js';
+import { distributionsSims } from './distributions.js';
+import { eligibilitySims } from './eligibility.js';
+import { timeSequenceSims } from './timeSequence.js';
+import { sineCosineRulesSims } from './sineCosineRules.js';
+import { maximaMinimaSims } from './maximaMinima.js';
 import { seriesSims } from './reasoningSeries.js';
 import { operationsSims } from './reasoningOperations.js';
 import { machineSims } from './reasoningMachine.js';
@@ -145,7 +154,25 @@ export const SIMULATIONS = [
   // Truth-tellers, liars and logical connectives (truthConnectives.js).
   ...truthSims,
   // Quartiles, percentiles, box plots and the normal curve (quartilesPercentiles.js).
-  ...quartilesPercentilesSims
+  ...quartilesPercentilesSims,
+  // The binomial theorem on Pascal's triangle (binomialTheorem.js).
+  ...binomialTheoremSims,
+  // Networks and flow puzzles (networksFlows.js).
+  ...networkFlowSims,
+  // A probability tree grown stage by stage, then reversed by Bayes (expectationBayes.js).
+  ...expectationBayesSims,
+  // What a 2 × 2 matrix does to the unit square (matrices.js).
+  ...matricesSims,
+  // Distributions, derangements and grid counting (distributions.js).
+  ...distributionsSims,
+  // Eligibility tests: conditions, exceptions and the course of action (eligibility.js).
+  ...eligibilitySims,
+  // Time sequence and scheduling (timeSequence.js).
+  ...timeSequenceSims,
+  // The sine and cosine rules, and the ambiguous case (sineCosineRules.js).
+  ...sineCosineRulesSims,
+  // Maxima, minima and linear programming: the objective line (maximaMinima.js).
+  ...maximaMinimaSims
 ];
 
 const byId = new Map(SIMULATIONS.map((simulation) => [simulation.id, simulation]));

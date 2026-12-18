@@ -1,0 +1,1823 @@
+{
+  "topicId": "eligibility-tests",
+  "concepts": [
+    {
+      "id": "elg-format",
+      "name": "The decision-making format",
+      "description": "A block of conditions every candidate must meet, a few exceptions that send a case to an authority instead of rejecting it, and five courses of action printed in a fixed order: selected, not selected, refer to one authority, refer to another, data inadequate. Each candidate is one question; a block usually feeds four or five.",
+      "topicId": "eligibility-tests",
+      "sortOrder": 1
+    },
+    {
+      "id": "elg-dates",
+      "name": "Ages, experience and boundaries on the given date",
+      "description": "Age and experience are counted in completed years on the date the block names, not in the year of the exam. \"At least\", \"not less than\" and \"not more than\" include the boundary; \"more than\", \"above\" and \"below\" do not.",
+      "topicId": "eligibility-tests",
+      "sortOrder": 2
+    },
+    {
+      "id": "elg-exceptions",
+      "name": "Exceptions that replace one condition",
+      "description": "An exception reads \"fulfils all the conditions except (ii), but ...\". It replaces that one condition and nothing else: the candidate must meet every other condition, and then the case goes to the named authority instead of being selected.",
+      "topicId": "eligibility-tests",
+      "sortOrder": 3
+    },
+    {
+      "id": "elg-missing",
+      "name": "Missing data versus a failed condition",
+      "description": "A fact that is not given has not failed. If a condition cannot be checked, the data are inadequate, unless some other condition definitely fails with no exception: a definite failure decides the case whatever the missing fact would say.",
+      "topicId": "eligibility-tests",
+      "sortOrder": 4
+    }
+  ],
+  "formulas": [
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "elg-order-f",
+      "conceptId": "elg-format",
+      "title": "The order of checking",
+      "difficulty": "easy",
+      "prompt": "In what order do you decide a candidate's case?",
+      "formula": "1. Mark each condition: met, not met, or not given.\n2. Two or more not met: not selected.\n3. One not met: its exception met and all others met → refer; exception not met → not selected.\n4. None not met but one not given → data inadequate.\n5. All met → selected.",
+      "explanation": "Failures are looked at before missing facts, because a definite failure with no rescue settles the case whatever a missing fact would say. Exceptions are looked at only for a condition that fails.",
+      "example": "Age fails (no exception), experience not given: not selected, not \"data inadequate\".",
+      "commonMistake": "Choosing \"data inadequate\" the moment a fact is missing, before checking whether something else already fails.",
+      "applicationPrompt": "A candidate fails the written test (no exception covers it) and her age is not given. What is the decision?"
+    },
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "elg-age-f",
+      "conceptId": "elg-dates",
+      "title": "Age on the given date",
+      "difficulty": "easy",
+      "prompt": "How do you find a candidate's age on the date the block names?",
+      "formula": "Age = (year of the date − year of birth), minus 1 if the birthday has not yet come by that date.\nThe same for experience counted from a joining date.",
+      "explanation": "Age limits are in completed years on the stated date. A birthday that falls after that date has not been reached, so subtract one.",
+      "example": "Born 2 October 1993, as on 1 October 2024: 2024 − 1993 = 31, birthday not yet reached, so 30.",
+      "commonMistake": "Subtracting the years and forgetting to check whether the birthday has passed.",
+      "applicationPrompt": "Born 30 June 1997. How old on 1 July 2025?"
+    },
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "elg-boundary-f",
+      "conceptId": "elg-dates",
+      "title": "Boundary words",
+      "difficulty": "easy",
+      "prompt": "Which words include the boundary value, and which exclude it?",
+      "formula": "At least, not less than, minimum, up to, not more than, maximum: boundary allowed (≥ or ≤).\nMore than, above, exceeding, less than, below: boundary not allowed (> or <).",
+      "explanation": "Every block is written so that a candidate sits exactly on a boundary somewhere. Read the words, not the number.",
+      "example": "\"More than 75%\": a student with exactly 75% fails. \"At least 22 years\": a candidate who turns 22 that day qualifies.",
+      "commonMistake": "Treating \"more than 50%\" as \"50% or more\".",
+      "applicationPrompt": "The rule says \"more than 50% in the test\". Does 50% qualify?"
+    },
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "elg-exception-f",
+      "conceptId": "elg-exceptions",
+      "title": "An exception replaces one condition",
+      "difficulty": "medium",
+      "prompt": "When does an exception send the case to an authority?",
+      "formula": "Exception for (ii) applies only if:\n• condition (ii) is not met,\n• every other condition is met,\n• the exception's own requirement is met.\nThen: refer to the named authority, never \"selected\".",
+      "explanation": "\"Fulfils all the conditions except (ii), but ...\" means the exception stands in for (ii) alone. It cannot rescue two failures, and a candidate who meets (ii) does not need it.",
+      "example": "Graduation 47% (needs 50%), postgraduate 58% (exception needs 55%), everything else met: refer to the authority named in that exception.",
+      "commonMistake": "Using an exception when a second condition also fails, or choosing \"selected\" when the exception applies.",
+      "applicationPrompt": "Two conditions fail and each has its own exception that the candidate meets. What is the decision?"
+    },
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "elg-two-fail-f",
+      "conceptId": "elg-exceptions",
+      "title": "Two failures: not selected",
+      "difficulty": "medium",
+      "prompt": "A candidate fails two conditions, and an exception covers one of them. What happens?",
+      "formula": "Two (or more) conditions not met → not selected,\neven if an exception would cover each of them on its own.",
+      "explanation": "Each exception requires every other condition to be met, and with two failures neither exception's requirement holds.",
+      "example": "NET not cleared (PhD exception met) and only 2 years of teaching (papers exception met): not selected.",
+      "commonMistake": "Referring to the authority of whichever exception was checked first."
+    },
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "core"
+      ],
+      "id": "elg-missing-f",
+      "conceptId": "elg-missing",
+      "title": "Missing is not failed",
+      "difficulty": "medium",
+      "prompt": "When is the answer \"data inadequate\"?",
+      "formula": "Data inadequate when the decision would change depending on a fact that is not given:\n• a condition cannot be checked and nothing else fails, or\n• the exception for a failed condition cannot be checked, or\n• the exception is met but another condition cannot be checked.",
+      "explanation": "Never assume a missing fact: not good, not bad. But a fact that cannot change the outcome (an exception for a condition already met) does not matter.",
+      "example": "Fails the written test, exception met, bank experience not given: data inadequate (the exception needs every other condition met).",
+      "commonMistake": "Treating a fact that is not mentioned as a failure (\"she did not say she is willing, so she is not\").",
+      "applicationPrompt": "Every condition is met and nothing is said about a postgraduate degree, which only an exception mentions. Does the missing degree matter?"
+    },
+    {
+      "topicId": "eligibility-tests",
+      "variables": [],
+      "tags": [
+        "shortcut"
+      ],
+      "id": "elg-sc-grid",
+      "conceptId": "elg-format",
+      "kind": "shortcut",
+      "title": "A tick grid for the whole set",
+      "difficulty": "easy",
+      "prompt": "What is the fastest way through a set of five candidates?",
+      "formula": "Rows: candidates. Columns: conditions (i), (ii), ...\nMark ✓ met, ✗ not met, ? not given.\nOne ✗ under a column that has an exception → check that exception.\nTwo ✗ → not selected. No ✗ but a ? → data inadequate.",
+      "explanation": "Reading the block once and marking a grid avoids rereading the conditions for every candidate, and the pattern of marks gives the answer at a glance.",
+      "example": "✓ ✗ ✓ ✓ with an exception on column 2 that is met: refer.",
+      "commonMistake": "Marking a missing fact as ✗."
+    }
+  ],
+  "levels": [
+    {
+      "id": "eligibility-tests-level-0",
+      "topicId": "eligibility-tests",
+      "order": 0,
+      "title": "Who Gets the Job?",
+      "description": "The decision-making format: conditions on a date, exceptions that refer a case, and the five courses of action.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 12,
+      "prerequisiteLevelIds": [],
+      "lesson": {
+        "blocks": [
+          {
+            "type": "simulation",
+            "simulationId": "eligibility-checker"
+          },
+          {
+            "type": "text",
+            "title": "What the question looks like",
+            "body": "Bank prelims and mains papers print a recruitment notice: a candidate must meet conditions (i), (ii), (iii) and so on, all counted on one date. Then come exceptions: \"if a candidate fulfils all the conditions except (ii), but has ..., the case is to be referred to the General Manager\". Four or five candidates follow, and for each you choose one of five courses of action, always printed in the same order: selected, not selected, refer to one authority, refer to the other, data inadequate."
+          },
+          {
+            "type": "text",
+            "title": "The order of checking",
+            "body": "Mark each condition ✓ met, ✗ not met or ? not given, then decide in this order. Two or more ✗: not selected. One ✗: if its exception is met (and everything else is ✓), refer the case to that authority; if not, not selected. No ✗ but a ?: data inadequate. All ✓: selected. Failures come before missing facts, because a definite failure decides the case whatever the missing fact would say."
+          },
+          {
+            "type": "check",
+            "questionId": "eligibility-tests-q-001"
+          },
+          {
+            "type": "text",
+            "title": "Ages and experience on the date",
+            "body": "Every age and every length of experience is counted on the date the notice names, in completed years. Subtract the years, then ask: has the birthday (or the joining anniversary) come by that date? If not, take one off. Then read the boundary words: \"at least\" and \"not more than\" include the boundary, \"more than\" and \"below\" do not."
+          },
+          {
+            "type": "example",
+            "title": "One day matters",
+            "body": "The limit is \"not more than 30 years on 1 October 2024\". A candidate born on 2 October 1993 looks 31 (2024 − 1993), but her birthday has not come: she is 30 and qualifies. One born on 1 October 1993 turns 31 that day and does not."
+          },
+          {
+            "type": "check",
+            "questionId": "eligibility-tests-q-005"
+          },
+          {
+            "type": "text",
+            "title": "Exceptions replace one condition",
+            "body": "An exception never makes a candidate \"selected\": it sends the case to the authority it names. And it stands in for its own condition only, so the candidate must meet every other condition. Two failed conditions mean \"not selected\", even if each has an exception the candidate would meet on its own."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A fact that is not given has not failed. If nothing is said about the bond, do not mark it ✗: mark it ?, and the answer is \"data inadequate\" unless another condition definitely fails. A missing fact that only an exception asks about does not matter when the condition it replaces is met."
+          },
+          {
+            "type": "check",
+            "questionId": "eligibility-tests-q-004"
+          }
+        ]
+      },
+      "xpReward": 20,
+      "conceptIds": [
+        "elg-format",
+        "elg-dates",
+        "elg-exceptions",
+        "elg-missing"
+      ]
+    },
+    {
+      "id": "eligibility-tests-level-1",
+      "topicId": "eligibility-tests",
+      "order": 1,
+      "title": "Decision Rules",
+      "description": "The order of checking, age on the date, boundary words, exceptions, two failures and missing data.",
+      "type": "formula_revision",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "eligibility-tests-level-0"
+      ],
+      "formulaIds": [
+        "elg-order-f",
+        "elg-age-f",
+        "elg-boundary-f",
+        "elg-exception-f",
+        "elg-two-fail-f",
+        "elg-missing-f",
+        "elg-sc-grid"
+      ],
+      "passCriteria": {
+        "minimumRecalled": 3
+      },
+      "xpReward": 25,
+      "conceptIds": [
+        "elg-format",
+        "elg-dates",
+        "elg-exceptions",
+        "elg-missing"
+      ]
+    },
+    {
+      "id": "eligibility-tests-level-2",
+      "topicId": "eligibility-tests",
+      "order": 2,
+      "title": "First Candidates",
+      "description": "A four-candidate Sales Officer set, an age that is one day short, a missing fact that does not matter, and \"more than\" at the boundary.",
+      "type": "easy_practice",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "eligibility-tests-level-1"
+      ],
+      "questionIds": [
+        "eligibility-tests-q-001",
+        "eligibility-tests-q-002",
+        "eligibility-tests-q-003",
+        "eligibility-tests-q-004",
+        "eligibility-tests-q-005",
+        "eligibility-tests-q-006",
+        "eligibility-tests-q-007"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 35,
+      "conceptIds": [
+        "elg-format",
+        "elg-dates",
+        "elg-exceptions",
+        "elg-missing"
+      ]
+    },
+    {
+      "id": "eligibility-tests-level-3",
+      "topicId": "eligibility-tests",
+      "order": 3,
+      "title": "A Bank PO Set",
+      "description": "Five Probationary Officer candidates, two failures with one exception, and an exception for an upper age limit.",
+      "type": "medium_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "prerequisiteLevelIds": [
+        "eligibility-tests-level-2"
+      ],
+      "questionIds": [
+        "eligibility-tests-q-008",
+        "eligibility-tests-q-009",
+        "eligibility-tests-q-010",
+        "eligibility-tests-q-011",
+        "eligibility-tests-q-012",
+        "eligibility-tests-q-013",
+        "eligibility-tests-q-014"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 3
+      },
+      "xpReward": 40,
+      "conceptIds": [
+        "elg-format",
+        "elg-dates",
+        "elg-exceptions",
+        "elg-missing"
+      ]
+    },
+    {
+      "id": "eligibility-tests-level-4",
+      "topicId": "eligibility-tests",
+      "order": 4,
+      "title": "Mains-Level Blocks",
+      "description": "Six conditions and two exceptions with experience counted from joining dates, then two hard single cases.",
+      "type": "complex_practice",
+      "difficulty": "complex",
+      "estimatedMinutes": 18,
+      "prerequisiteLevelIds": [
+        "eligibility-tests-level-3"
+      ],
+      "questionIds": [
+        "eligibility-tests-q-015",
+        "eligibility-tests-q-016",
+        "eligibility-tests-q-017",
+        "eligibility-tests-q-018",
+        "eligibility-tests-q-019",
+        "eligibility-tests-q-020",
+        "eligibility-tests-q-021"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 4
+      },
+      "xpReward": 45,
+      "conceptIds": [
+        "elg-format",
+        "elg-dates",
+        "elg-exceptions",
+        "elg-missing"
+      ]
+    },
+    {
+      "id": "eligibility-tests-level-5",
+      "topicId": "eligibility-tests",
+      "order": 5,
+      "title": "Mixed Decisions",
+      "description": "Eligibility cases of every kind, shuffled.",
+      "type": "mixed_practice",
+      "difficulty": "medium",
+      "estimatedMinutes": 14,
+      "questionQuery": {
+        "topicId": "eligibility-tests",
+        "difficulties": [
+          "easy",
+          "medium",
+          "complex"
+        ],
+        "count": 8,
+        "preferUnseen": true
+      },
+      "prerequisiteLevelIds": [
+        "eligibility-tests-level-4"
+      ],
+      "passCriteria": {
+        "minimumAccuracy": 70,
+        "minimumQuestionsAttempted": 5
+      },
+      "xpReward": 50,
+      "conceptIds": [
+        "elg-format",
+        "elg-dates",
+        "elg-exceptions",
+        "elg-missing"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-001",
+      "conceptId": "elg-format",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A company is recruiting Sales Officers. A candidate must:\n(i) be at least 21 and not more than 28 years old on 1 June 2025 (age in completed years);\n(ii) be a graduate with at least 50% marks;\n(iii) have secured at least 40% marks in the selection test;\n(iv) be willing to work in any district of the state.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has a postgraduate degree with at least 55% marks, the case is to be referred to the Regional Manager;\n(b) condition (iii), but has at least 2 years of experience in sales, the case is to be referred to the Sales Director.\nDo not assume anything that is not given. All the cases are as on 1 June 2025. Decide the course of action for each candidate.",
+      "question": "Ananya Iyer was born on 12 March 2000. She graduated with 64% marks and scored 52% in the selection test. She is willing to work in any district of the state.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Regional Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Sales Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Every condition is met, so the exceptions never come into play. Every condition is met, so Ananya is to be selected. \"The candidate is not to be selected\" is wrong: no condition fails. \"The case is to be referred to the Regional Manager\" is wrong: exception (a) only replaces condition (ii), which Ananya meets. \"The case is to be referred to the Sales Director\" is wrong: exception (b) only replaces condition (iii), which Ananya meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 12 March 2000, so 25 on 1 June 2025 (needed: 21 to 28); (ii) Graduation: 64% (needed: at least 50%); (iii) Selection test: 52% (needed: at least 40%); (iv) Willingness to work in any district: willing (needed: willing).",
+        "Every condition is met, so Ananya is to be selected."
+      ],
+      "formulaIds": [
+        "elg-order-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 June 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Check every boundary carefully. Does any condition actually fail?"
+        }
+      ],
+      "commonMistakes": [
+        "Looking for a reason to reject: when every condition is met, the exceptions do not matter.",
+        "Misreading a boundary value as a failure."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-002",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A company is recruiting Sales Officers. A candidate must:\n(i) be at least 21 and not more than 28 years old on 1 June 2025 (age in completed years);\n(ii) be a graduate with at least 50% marks;\n(iii) have secured at least 40% marks in the selection test;\n(iv) be willing to work in any district of the state.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has a postgraduate degree with at least 55% marks, the case is to be referred to the Regional Manager;\n(b) condition (iii), but has at least 2 years of experience in sales, the case is to be referred to the Sales Director.\nDo not assume anything that is not given. All the cases are as on 1 June 2025. Decide the course of action for each candidate.",
+      "question": "Bharat Solanki was born on 5 September 1999. He graduated with 47% marks and then completed a postgraduate degree with 58% marks. He scored 45% in the selection test and is willing to work in any district of the state.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Regional Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Sales Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "A graduation score of 47% fails condition (ii), but that is the one condition exception (a) can replace. Only condition (ii) fails and exception (a) replaces it, so the case is to be referred to the Regional Manager. \"The candidate is to be selected\" is wrong: condition (ii) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (a), which replaces condition (ii). \"The case is to be referred to the Sales Director\" is wrong: exception (b) only replaces condition (iii), which Bharat meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 5 September 1999, so 25 on 1 June 2025 (needed: 21 to 28); (iii) Selection test: 45% (needed: at least 40%); (iv) Willingness to work in any district: willing (needed: willing).",
+        "Not met: (ii) Graduation: 47% (needed: at least 50%).",
+        "Exception (a) replaces condition (ii) and needs postgraduate degree with at least 55%. Bharat: 58%, so the exception is met.",
+        "Only condition (ii) fails and exception (a) replaces it, so the case is to be referred to the Regional Manager."
+      ],
+      "formulaIds": [
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 June 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-003",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A company is recruiting Sales Officers. A candidate must:\n(i) be at least 21 and not more than 28 years old on 1 June 2025 (age in completed years);\n(ii) be a graduate with at least 50% marks;\n(iii) have secured at least 40% marks in the selection test;\n(iv) be willing to work in any district of the state.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has a postgraduate degree with at least 55% marks, the case is to be referred to the Regional Manager;\n(b) condition (iii), but has at least 2 years of experience in sales, the case is to be referred to the Sales Director.\nDo not assume anything that is not given. All the cases are as on 1 June 2025. Decide the course of action for each candidate.",
+      "question": "Charu Malhotra, born on 20 January 1998, graduated with 55% marks. She scored 36% in the selection test and has 3 years of experience in sales. She is willing to work in any district of the state.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Regional Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Sales Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "The selection test is failed, and exception (b) replaces exactly that condition. Only condition (iii) fails and exception (b) replaces it, so the case is to be referred to the Sales Director. \"The candidate is to be selected\" is wrong: condition (iii) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (b), which replaces condition (iii). \"The case is to be referred to the Regional Manager\" is wrong: exception (a) only replaces condition (ii), which Charu meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 20 January 1998, so 27 on 1 June 2025 (needed: 21 to 28); (ii) Graduation: 55% (needed: at least 50%); (iv) Willingness to work in any district: willing (needed: willing).",
+        "Not met: (iii) Selection test: 36% (needed: at least 40%).",
+        "Exception (b) replaces condition (iii) and needs at least 2 years in sales. Charu: 3 years, so the exception is met.",
+        "Only condition (iii) fails and exception (b) replaces it, so the case is to be referred to the Sales Director."
+      ],
+      "formulaIds": [
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 June 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-004",
+      "conceptId": "elg-missing",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A company is recruiting Sales Officers. A candidate must:\n(i) be at least 21 and not more than 28 years old on 1 June 2025 (age in completed years);\n(ii) be a graduate with at least 50% marks;\n(iii) have secured at least 40% marks in the selection test;\n(iv) be willing to work in any district of the state.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has a postgraduate degree with at least 55% marks, the case is to be referred to the Regional Manager;\n(b) condition (iii), but has at least 2 years of experience in sales, the case is to be referred to the Sales Director.\nDo not assume anything that is not given. All the cases are as on 1 June 2025. Decide the course of action for each candidate.",
+      "question": "Deepak Rawat was born on 18 November 2001. He graduated with 60% marks and scored 48% in the selection test.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Regional Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Sales Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Nothing is said about working in any district: a missing fact is not a failed condition. No condition fails, but condition (iv) cannot be checked, so the data are not adequate. \"The candidate is to be selected\" is wrong: condition (iv) cannot be confirmed from the facts given. \"The candidate is not to be selected\" is wrong: it treats the missing willingness to work in any district as a failure, but a fact that is not given has not failed. \"The case is to be referred to the Regional Manager\" is wrong: exception (a) only replaces condition (ii), which Deepak meets. \"The case is to be referred to the Sales Director\" is wrong: exception (b) only replaces condition (iii), which Deepak meets.",
+      "solutionSteps": [
+        "Met: (i) Age: born 18 November 2001, so 23 on 1 June 2025 (needed: 21 to 28); (ii) Graduation: 60% (needed: at least 50%); (iii) Selection test: 48% (needed: at least 40%).",
+        "Not given: (iv) willingness to work in any district, so that condition cannot be checked.",
+        "No condition fails, but condition (iv) cannot be checked, so the data are not adequate."
+      ],
+      "formulaIds": [
+        "elg-missing-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 June 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Is any condition impossible to check from the description? Does anything else fail?"
+        }
+      ],
+      "commonMistakes": [
+        "Treating a fact that is not mentioned as a failed condition.",
+        "Assuming the candidate meets a condition the description does not mention."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "e"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-005",
+      "conceptId": "elg-dates",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A university is recruiting Library Assistants. A candidate must:\n(i) be at least 20 and not more than 25 years old on 1 August 2024 (age in completed years);\n(ii) have passed Class XII with at least 55% marks;\n(iii) hold a certificate in library science.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but holds a diploma in computer applications, the case is to be referred to the Chief Librarian;\n(b) condition (iii), but has at least 1 year of experience in a library, the case is to be referred to the Registrar.\nDo not assume anything that is not given. All the cases are as on 1 August 2024. Decide the course of action for each candidate.",
+      "question": "Esha Pillai was born on 2 August 1998. She passed Class XII with 61% marks and holds a certificate in library science.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Chief Librarian"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Registrar"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Her 26th birthday falls one day after 1 August 2024, so on that date she is still 25. Every condition is met, so Esha is to be selected. \"The candidate is not to be selected\" is wrong: no condition fails. \"The case is to be referred to the Chief Librarian\" is wrong: exception (a) only replaces condition (ii), which Esha meets. \"The case is to be referred to the Registrar\" is wrong: exception (b) only replaces condition (iii), which Esha meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 2 August 1998, so 25 on 1 August 2024 (needed: 20 to 25); (ii) Class XII: 61% (needed: at least 55%); (iii) Certificate in library science: holds one (needed: a certificate).",
+        "Every condition is met, so Esha is to be selected."
+      ],
+      "formulaIds": [
+        "elg-age-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 August 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Check every boundary carefully. Does any condition actually fail?"
+        }
+      ],
+      "commonMistakes": [
+        "Looking for a reason to reject: when every condition is met, the exceptions do not matter.",
+        "Misreading a boundary value as a failure."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-006",
+      "conceptId": "elg-missing",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A power company is recruiting Junior Engineers. A candidate must:\n(i) have an engineering degree with at least 60% marks;\n(ii) have at least 1 year of work experience;\n(iii) have secured at least 50% marks in the written test.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has a postgraduate degree in engineering, the case is to be referred to the Chief Engineer;\n(b) condition (ii), but has a GATE score of at least 600, the case is to be referred to the Managing Director.\nDo not assume anything that is not given. All the cases are as on 1 April 2025. Decide the course of action for each candidate.",
+      "question": "Farhan Qureshi has an engineering degree with 66% marks. He scored 43% in the written test.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Chief Engineer"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Managing Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "His experience is not given, but the written test is failed and has no exception, so the case is decided anyway. Condition (iii) is not met and no exception replaces it, so Farhan is not to be selected, whatever the missing facts say. \"The candidate is to be selected\" is wrong: condition (iii) is not met. \"The case is to be referred to the Chief Engineer\" is wrong: exception (a) only replaces condition (i), which Farhan meets. \"The case is to be referred to the Managing Director\" is wrong: exception (b) only replaces condition (ii), which is not shown to fail. \"The data provided are not adequate to take a decision\" is wrong: the work experience is not given, but condition (iii) fails and decides the case anyway.",
+      "solutionSteps": [
+        "Met: (i) Engineering degree: 66% (needed: at least 60%).",
+        "Not met: (iii) Written test: 43% (needed: at least 50%).",
+        "Not given: (ii) work experience, so that condition cannot be checked.",
+        "Condition (iii) is not met and no exception replaces it, so Farhan is not to be selected, whatever the missing facts say."
+      ],
+      "formulaIds": [
+        "elg-missing-f",
+        "elg-order-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 April 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "One condition clearly fails. Does any exception cover it? If not, does the missing fact still matter?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"data inadequate\" because a fact is missing, though a definite failure already decides the case.",
+        "Looking for an exception that the block does not give."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-007",
+      "conceptId": "elg-dates",
+      "levelId": "eligibility-tests-level-2",
+      "difficulty": "easy",
+      "learningStage": "independent",
+      "context": "A college awards a merit scholarship. A student must:\n(i) have scored more than 75% marks in the final examination;\n(ii) have a family income of not more than ₹6 lakh a year;\n(iii) have an attendance of at least 80%.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has won a medal at a state-level sports meet, the case is to be referred to the Dean;\n(b) condition (iii), but has a medical certificate for the days missed, the case is to be referred to the Principal.\nDo not assume anything that is not given. All the cases are as on 1 July 2025. Decide the course of action for each candidate.",
+      "question": "Gauri Deshmukh scored 75% in the final examination. Her family income is ₹5.4 lakh a year and her attendance is 88%. She won a silver medal at a state-level sports meet.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Dean"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Principal"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "75% is not more than 75%, so condition (i) fails; the medal is exactly what exception (a) asks for. Only condition (i) fails and exception (a) replaces it, so the case is to be referred to the Dean. \"The candidate is to be selected\" is wrong: condition (i) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (a), which replaces condition (i). \"The case is to be referred to the Principal\" is wrong: exception (b) only replaces condition (iii), which Gauri meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (ii) Family income: ₹5.4 lakh (needed: not more than ₹6 lakh); (iii) Attendance: 88% (needed: at least 80%).",
+        "Not met: (i) Final examination: 75% (needed: more than 75%).",
+        "Exception (a) replaces condition (i) and needs a state-level medal. Gauri: won a medal at a state-level meet, so the exception is met.",
+        "Only condition (i) fails and exception (a) replaces it, so the case is to be referred to the Dean."
+      ],
+      "formulaIds": [
+        "elg-boundary-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 July 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 45,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-008",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A bank is recruiting Probationary Officers. A candidate must:\n(i) be a graduate with at least 60% marks;\n(ii) be at least 21 and not more than 30 years old on 1 October 2024 (age in completed years);\n(iii) have at least 2 years of work experience in a bank;\n(iv) have secured at least 45% marks in the written test;\n(v) have secured at least 40% marks in the interview.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has a postgraduate degree in commerce or economics with at least 65% marks, the case is to be referred to the General Manager;\n(b) condition (iv), but has secured at least 40% marks in the written test and at least 60% marks in the interview, the case is to be referred to the Executive Director.\nDo not assume anything that is not given. All the cases are as on 1 October 2024. Decide the course of action for each candidate.",
+      "question": "Harish Kulkarni was born on 3 March 1996. He graduated with 58% marks and has a postgraduate degree in commerce with 68% marks. He has worked in a bank for 3 years. He scored 52% in the written test and 47% in the interview.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the General Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Executive Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Graduation is the only failed condition, and his postgraduate marks clear the 65% the exception asks for. Only condition (i) fails and exception (a) replaces it, so the case is to be referred to the General Manager. \"The candidate is to be selected\" is wrong: condition (i) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (a), which replaces condition (i). \"The case is to be referred to the Executive Director\" is wrong: exception (b) only replaces condition (iv), which Harish meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (ii) Age: born 3 March 1996, so 28 on 1 October 2024 (needed: 21 to 30); (iii) Bank experience: 3 years (needed: at least 2 years); (iv) Written test: 52% (needed: at least 45%); (v) Interview: 47% (needed: at least 40%).",
+        "Not met: (i) Graduation: 58% (needed: at least 60%).",
+        "Exception (a) replaces condition (i) and needs postgraduate degree with at least 65%. Harish: 68%, so the exception is met.",
+        "Only condition (i) fails and exception (a) replaces it, so the case is to be referred to the General Manager."
+      ],
+      "formulaIds": [
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 October 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-009",
+      "conceptId": "elg-dates",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A bank is recruiting Probationary Officers. A candidate must:\n(i) be a graduate with at least 60% marks;\n(ii) be at least 21 and not more than 30 years old on 1 October 2024 (age in completed years);\n(iii) have at least 2 years of work experience in a bank;\n(iv) have secured at least 45% marks in the written test;\n(v) have secured at least 40% marks in the interview.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has a postgraduate degree in commerce or economics with at least 65% marks, the case is to be referred to the General Manager;\n(b) condition (iv), but has secured at least 40% marks in the written test and at least 60% marks in the interview, the case is to be referred to the Executive Director.\nDo not assume anything that is not given. All the cases are as on 1 October 2024. Decide the course of action for each candidate.",
+      "question": "Indira Bose was born on 2 October 1993. She graduated with 71% marks and has 4 years of work experience in a bank. She scored 49% in the written test and 44% in the interview.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the General Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Executive Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "2024 − 1993 = 31, but her birthday is 2 October: on 1 October 2024 she is 30, still within the limit. Every condition is met, so Indira is to be selected. \"The candidate is not to be selected\" is wrong: no condition fails. \"The case is to be referred to the General Manager\" is wrong: exception (a) only replaces condition (i), which Indira meets. \"The case is to be referred to the Executive Director\" is wrong: exception (b) only replaces condition (iv), which Indira meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Graduation: 71% (needed: at least 60%); (ii) Age: born 2 October 1993, so 30 on 1 October 2024 (needed: 21 to 30); (iii) Bank experience: 4 years (needed: at least 2 years); (iv) Written test: 49% (needed: at least 45%); (v) Interview: 44% (needed: at least 40%).",
+        "Every condition is met, so Indira is to be selected."
+      ],
+      "formulaIds": [
+        "elg-age-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 October 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Check every boundary carefully. Does any condition actually fail?"
+        }
+      ],
+      "commonMistakes": [
+        "Looking for a reason to reject: when every condition is met, the exceptions do not matter.",
+        "Misreading a boundary value as a failure."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-010",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A bank is recruiting Probationary Officers. A candidate must:\n(i) be a graduate with at least 60% marks;\n(ii) be at least 21 and not more than 30 years old on 1 October 2024 (age in completed years);\n(iii) have at least 2 years of work experience in a bank;\n(iv) have secured at least 45% marks in the written test;\n(v) have secured at least 40% marks in the interview.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has a postgraduate degree in commerce or economics with at least 65% marks, the case is to be referred to the General Manager;\n(b) condition (iv), but has secured at least 40% marks in the written test and at least 60% marks in the interview, the case is to be referred to the Executive Director.\nDo not assume anything that is not given. All the cases are as on 1 October 2024. Decide the course of action for each candidate.",
+      "question": "Jatin Arora was born on 11 December 1997. He graduated with 66% marks and has worked in a bank for 2 years. He scored 42% in the written test and 63% in the interview.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the General Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Executive Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "The written test (42%) fails condition (iv), and exception (b) needs at least 40% there and 60% in the interview: both hold. Only condition (iv) fails and exception (b) replaces it, so the case is to be referred to the Executive Director. \"The candidate is to be selected\" is wrong: condition (iv) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (b), which replaces condition (iv). \"The case is to be referred to the General Manager\" is wrong: exception (a) only replaces condition (i), which Jatin meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Graduation: 66% (needed: at least 60%); (ii) Age: born 11 December 1997, so 26 on 1 October 2024 (needed: 21 to 30); (iii) Bank experience: 2 years (needed: at least 2 years); (v) Interview: 63% (needed: at least 40%).",
+        "Not met: (iv) Written test: 42% (needed: at least 45%).",
+        "Exception (b) replaces condition (iv) and needs written test at least 40% and interview at least 60%. Jatin: 42% and 63%, so the exception is met.",
+        "Only condition (iv) fails and exception (b) replaces it, so the case is to be referred to the Executive Director."
+      ],
+      "formulaIds": [
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 October 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-011",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A bank is recruiting Probationary Officers. A candidate must:\n(i) be a graduate with at least 60% marks;\n(ii) be at least 21 and not more than 30 years old on 1 October 2024 (age in completed years);\n(iii) have at least 2 years of work experience in a bank;\n(iv) have secured at least 45% marks in the written test;\n(v) have secured at least 40% marks in the interview.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has a postgraduate degree in commerce or economics with at least 65% marks, the case is to be referred to the General Manager;\n(b) condition (iv), but has secured at least 40% marks in the written test and at least 60% marks in the interview, the case is to be referred to the Executive Director.\nDo not assume anything that is not given. All the cases are as on 1 October 2024. Decide the course of action for each candidate.",
+      "question": "Kavya Menon was born on 7 May 1999. She graduated with 55% marks and has a postgraduate degree in economics with 61% marks. She has 3 years of work experience in a bank and scored 50% in the written test and 52% in the interview.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the General Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Executive Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Graduation fails and the exception needs 65% in the postgraduate degree; 61% falls short, so nothing rescues her. Condition (i) is not met and the exception that replaces it is not met either, so Kavya is not to be selected. \"The candidate is to be selected\" is wrong: condition (i) is not met. \"The case is to be referred to the General Manager\" is wrong: exception (a) needs postgraduate degree with at least 65%, which Kavya does not have. \"The case is to be referred to the Executive Director\" is wrong: exception (b) only replaces condition (iv), which Kavya meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (ii) Age: born 7 May 1999, so 25 on 1 October 2024 (needed: 21 to 30); (iii) Bank experience: 3 years (needed: at least 2 years); (iv) Written test: 50% (needed: at least 45%); (v) Interview: 52% (needed: at least 40%).",
+        "Not met: (i) Graduation: 55% (needed: at least 60%).",
+        "Exception (a) replaces condition (i) and needs postgraduate degree with at least 65%. Kavya: 61%, so the exception is not met.",
+        "Condition (i) is not met and the exception that replaces it is not met either, so Kavya is not to be selected."
+      ],
+      "formulaIds": [
+        "elg-exception-f",
+        "elg-boundary-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 October 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "One condition fails. Check the exception for it number by number."
+        }
+      ],
+      "commonMistakes": [
+        "Applying the exception without checking its own requirement.",
+        "Treating a value just below the exception's threshold as good enough."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-012",
+      "conceptId": "elg-missing",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A bank is recruiting Probationary Officers. A candidate must:\n(i) be a graduate with at least 60% marks;\n(ii) be at least 21 and not more than 30 years old on 1 October 2024 (age in completed years);\n(iii) have at least 2 years of work experience in a bank;\n(iv) have secured at least 45% marks in the written test;\n(v) have secured at least 40% marks in the interview.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but has a postgraduate degree in commerce or economics with at least 65% marks, the case is to be referred to the General Manager;\n(b) condition (iv), but has secured at least 40% marks in the written test and at least 60% marks in the interview, the case is to be referred to the Executive Director.\nDo not assume anything that is not given. All the cases are as on 1 October 2024. Decide the course of action for each candidate.",
+      "question": "Lokesh Yadav was born on 25 January 1995. He graduated with 62% marks, scored 44% in the written test and 66% in the interview.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the General Manager"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Executive Director"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Exception (b) would cover his written test, but an exception needs every other condition met, and his bank experience is not given. Exception (b) would cover condition (iv), but it needs every other condition met, and condition (iii) cannot be checked: the data are not adequate. \"The candidate is to be selected\" is wrong: condition (iv) is not met. \"The candidate is not to be selected\" is wrong: exception (b) is met, and it is the missing bank experience, not a failure, that stops the referral. \"The case is to be referred to the General Manager\" is wrong: exception (a) only replaces condition (i), which Lokesh meets. \"The case is to be referred to the Executive Director\" is wrong: exception (b) needs every other condition met, and condition (iii) cannot be checked.",
+      "solutionSteps": [
+        "Met: (i) Graduation: 62% (needed: at least 60%); (ii) Age: born 25 January 1995, so 29 on 1 October 2024 (needed: 21 to 30); (v) Interview: 66% (needed: at least 40%).",
+        "Not met: (iv) Written test: 44% (needed: at least 45%).",
+        "Not given: (iii) bank experience, so that condition cannot be checked.",
+        "Exception (b) replaces condition (iv) and needs written test at least 40% and interview at least 60%. Lokesh: 44% and 66%, so the exception is met.",
+        "Exception (b) would cover condition (iv), but it needs every other condition met, and condition (iii) cannot be checked: the data are not adequate."
+      ],
+      "formulaIds": [
+        "elg-missing-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 October 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "The exception fits, but are all the other conditions shown to be met?"
+        }
+      ],
+      "commonMistakes": [
+        "Referring the case without checking that every other condition is met.",
+        "Choosing \"not selected\": the missing fact may well be met."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "e"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-013",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A charity is recruiting Field Officers. A candidate must:\n(i) be at least 23 and not more than 32 years old on 1 January 2025 (age in completed years);\n(ii) hold a master's degree in social work;\n(iii) have at least 3 years of field experience;\n(iv) be able to speak Marathi.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but holds a master's degree in sociology, the case is to be referred to the Programme Director;\n(b) condition (iii), but has at least 2 years of field experience and a certificate in rural development, the case is to be referred to the Board of Trustees.\nDo not assume anything that is not given. All the cases are as on 1 January 2025. Decide the course of action for each candidate.",
+      "question": "Meera Joshi was born on 15 February 1994. She does not have a master's degree in social work but holds a master's degree in sociology. She has 4 years of field experience. She does not speak Marathi.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Programme Director"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Board of Trustees"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Two conditions fail. Exception (a) would cover the degree, but only for a candidate who meets every other condition, and Marathi has no exception. Conditions (ii) and (iv) are both not met. An exception applies only when every other condition is met, so Meera is not to be selected. \"The candidate is to be selected\" is wrong: conditions (ii) and (iv) are not met. \"The case is to be referred to the Programme Director\" is wrong: exception (a) needs every other condition met, but condition (iv) also fails. \"The case is to be referred to the Board of Trustees\" is wrong: exception (b) only replaces condition (iii), which Meera meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 15 February 1994, so 30 on 1 January 2025 (needed: 23 to 32); (iii) Field experience: 4 years (needed: at least 3 years).",
+        "Not met: (ii) Social work degree: does not have a master's degree in social work (needed: a social work degree); (iv) Marathi: does not speak Marathi (needed: speaks Marathi).",
+        "Conditions (ii) and (iv) are both not met. An exception applies only when every other condition is met, so Meera is not to be selected."
+      ],
+      "formulaIds": [
+        "elg-two-fail-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 January 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "How many conditions fail? An exception needs every other condition met."
+        }
+      ],
+      "commonMistakes": [
+        "Using an exception for one failure while a second condition also fails.",
+        "Referring the case to the authority of the first exception checked."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-014",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-3",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "context": "A school is recruiting Teachers. A candidate must:\n(i) be not more than 35 years old on 1 June 2024 (age in completed years);\n(ii) hold a B.Ed. degree;\n(iii) be a graduate with at least 50% marks;\n(iv) have at least 2 years of teaching experience.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (i), but is more than 35 and not more than 40 years old on that date and has at least 8 years of teaching experience, the case is to be referred to the Managing Committee;\n(b) condition (iv), but has a master's degree in the subject to be taught, the case is to be referred to the Principal.\nDo not assume anything that is not given. All the cases are as on 1 June 2024. Decide the course of action for each candidate.",
+      "question": "Nikhil Sharma was born on 20 April 1987. He holds a B.Ed. degree, graduated with 57% marks and has 9 years of teaching experience.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Principal"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Managing Committee"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "On 1 June 2024 he is 37: too old for condition (i), but within the 35-to-40 band of exception (a), with 9 years of teaching. Only condition (i) fails and exception (a) replaces it, so the case is to be referred to the Managing Committee. \"The candidate is to be selected\" is wrong: condition (i) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (a), which replaces condition (i). \"The case is to be referred to the Principal\" is wrong: exception (b) only replaces condition (iv), which Nikhil meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (ii) B.Ed.: holds one (needed: a B.Ed.); (iii) Graduation: 57% (needed: at least 50%); (iv) Teaching experience: 9 years (needed: at least 2 years).",
+        "Not met: (i) Age: born 20 April 1987, so 37 on 1 June 2024 (needed: not more than 35).",
+        "Exception (a) replaces condition (i) and needs age above 35 up to 40 and at least 8 years of teaching. Nikhil: born 20 April 1987, so 37 on 1 June 2024 and 9 years, so the exception is met.",
+        "Only condition (i) fails and exception (a) replaces it, so the case is to be referred to the Managing Committee."
+      ],
+      "formulaIds": [
+        "elg-exception-f",
+        "elg-age-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 June 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 60,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-015",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A company is recruiting Management Trainees. A candidate must:\n(i) be at least 22 and not more than 28 years old on 1 July 2025 (age in completed years);\n(ii) be a graduate with at least 60% marks;\n(iii) hold a postgraduate degree or diploma in management with at least 55% marks;\n(iv) have at least 1 year of work experience after the management course, counted to 1 July 2025;\n(v) have secured more than 50% marks in the selection test;\n(vi) agree to sign a service bond of 3 years.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has at least 70% marks in the management course, the case is to be referred to the Vice-President (HR);\n(b) condition (v), but has secured at least 45% marks in the selection test and has at least 2 years of work experience after the management course, the case is to be referred to the Chief Executive Officer.\nDo not assume anything that is not given. All the cases are as on 1 July 2025. Decide the course of action for each candidate.",
+      "question": "Omkar Patil was born on 9 July 1997. He graduated with 57% marks and completed a management degree with 72% marks. He has been working since 1 August 2023, after the course. He scored 56% in the selection test and has agreed to sign the service bond.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Vice-President (HR)"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Chief Executive Officer"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "He is 27 on 1 July 2025 and has 1 completed year of work. Only graduation fails, and his 72% in management meets exception (a). Only condition (ii) fails and exception (a) replaces it, so the case is to be referred to the Vice-President (HR). \"The candidate is to be selected\" is wrong: condition (ii) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (a), which replaces condition (ii). \"The case is to be referred to the Chief Executive Officer\" is wrong: exception (b) only replaces condition (v), which Omkar meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 9 July 1997, so 27 on 1 July 2025 (needed: 22 to 28); (iii) Management course: 72% (needed: at least 55%); (iv) Work experience: since 1 August 2023, so 1 completed year by 1 July 2025 (needed: at least 1 completed year); (v) Selection test: 56% (needed: more than 50%); (vi) Service bond: has agreed (needed: agrees to the bond).",
+        "Not met: (ii) Graduation: 57% (needed: at least 60%).",
+        "Exception (a) replaces condition (ii) and needs management course at least 70%. Omkar: 72%, so the exception is met.",
+        "Only condition (ii) fails and exception (a) replaces it, so the case is to be referred to the Vice-President (HR)."
+      ],
+      "formulaIds": [
+        "elg-exception-f",
+        "elg-age-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 July 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "c"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-016",
+      "conceptId": "elg-dates",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A company is recruiting Management Trainees. A candidate must:\n(i) be at least 22 and not more than 28 years old on 1 July 2025 (age in completed years);\n(ii) be a graduate with at least 60% marks;\n(iii) hold a postgraduate degree or diploma in management with at least 55% marks;\n(iv) have at least 1 year of work experience after the management course, counted to 1 July 2025;\n(v) have secured more than 50% marks in the selection test;\n(vi) agree to sign a service bond of 3 years.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has at least 70% marks in the management course, the case is to be referred to the Vice-President (HR);\n(b) condition (v), but has secured at least 45% marks in the selection test and has at least 2 years of work experience after the management course, the case is to be referred to the Chief Executive Officer.\nDo not assume anything that is not given. All the cases are as on 1 July 2025. Decide the course of action for each candidate.",
+      "question": "Pooja Reddy was born on 30 June 1997. She graduated with 64% marks and has a management diploma with 61% marks. She has been working since 1 June 2023, after the course. She scored 48% in the selection test and has agreed to sign the service bond.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Vice-President (HR)"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Chief Executive Officer"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "She turned 28 the day before 1 July 2025, still within the limit. 48% fails condition (v), but she has at least 45% and 2 completed years of work. Only condition (v) fails and exception (b) replaces it, so the case is to be referred to the Chief Executive Officer. \"The candidate is to be selected\" is wrong: condition (v) is not met. \"The candidate is not to be selected\" is wrong: it ignores exception (b), which replaces condition (v). \"The case is to be referred to the Vice-President (HR)\" is wrong: exception (a) only replaces condition (ii), which Pooja meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 30 June 1997, so 28 on 1 July 2025 (needed: 22 to 28); (ii) Graduation: 64% (needed: at least 60%); (iii) Management course: 61% (needed: at least 55%); (iv) Work experience: since 1 June 2023, so 2 completed years by 1 July 2025 (needed: at least 1 completed year); (vi) Service bond: has agreed (needed: agrees to the bond).",
+        "Not met: (v) Selection test: 48% (needed: more than 50%).",
+        "Exception (b) replaces condition (v) and needs selection test at least 45% and at least 2 completed years of work. Pooja: 48% and since 1 June 2023, so 2 completed years by 1 July 2025, so the exception is met.",
+        "Only condition (v) fails and exception (b) replaces it, so the case is to be referred to the Chief Executive Officer."
+      ],
+      "formulaIds": [
+        "elg-age-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 July 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Exactly one condition fails. Is there an exception for it, and does the candidate meet it?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing \"not selected\" without checking whether an exception replaces the failed condition.",
+        "Choosing \"selected\": an exception refers the case, it does not select."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "d"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-017",
+      "conceptId": "elg-dates",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A company is recruiting Management Trainees. A candidate must:\n(i) be at least 22 and not more than 28 years old on 1 July 2025 (age in completed years);\n(ii) be a graduate with at least 60% marks;\n(iii) hold a postgraduate degree or diploma in management with at least 55% marks;\n(iv) have at least 1 year of work experience after the management course, counted to 1 July 2025;\n(v) have secured more than 50% marks in the selection test;\n(vi) agree to sign a service bond of 3 years.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has at least 70% marks in the management course, the case is to be referred to the Vice-President (HR);\n(b) condition (v), but has secured at least 45% marks in the selection test and has at least 2 years of work experience after the management course, the case is to be referred to the Chief Executive Officer.\nDo not assume anything that is not given. All the cases are as on 1 July 2025. Decide the course of action for each candidate.",
+      "question": "Rahul Verma was born on 15 March 1999. He graduated with 62% marks and has a management degree with 58% marks. He has been working since 1 March 2024, after the course. He scored 50% in the selection test and has agreed to sign the service bond.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Vice-President (HR)"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Chief Executive Officer"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "50% is not more than 50%, so condition (v) fails. Exception (b) needs 2 completed years of work, and he has only 1. Condition (v) is not met and the exception that replaces it is not met either, so Rahul is not to be selected. \"The candidate is to be selected\" is wrong: condition (v) is not met. \"The case is to be referred to the Vice-President (HR)\" is wrong: exception (a) only replaces condition (ii), which Rahul meets. \"The case is to be referred to the Chief Executive Officer\" is wrong: exception (b) needs selection test at least 45% and at least 2 completed years of work, which Rahul does not have. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 15 March 1999, so 26 on 1 July 2025 (needed: 22 to 28); (ii) Graduation: 62% (needed: at least 60%); (iii) Management course: 58% (needed: at least 55%); (iv) Work experience: since 1 March 2024, so 1 completed year by 1 July 2025 (needed: at least 1 completed year); (vi) Service bond: has agreed (needed: agrees to the bond).",
+        "Not met: (v) Selection test: 50% (needed: more than 50%).",
+        "Exception (b) replaces condition (v) and needs selection test at least 45% and at least 2 completed years of work. Rahul: 50% and since 1 March 2024, so 1 completed year by 1 July 2025, so the exception is not met.",
+        "Condition (v) is not met and the exception that replaces it is not met either, so Rahul is not to be selected."
+      ],
+      "formulaIds": [
+        "elg-boundary-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 July 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "One condition fails. Check the exception for it number by number."
+        }
+      ],
+      "commonMistakes": [
+        "Applying the exception without checking its own requirement.",
+        "Treating a value just below the exception's threshold as good enough."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-018",
+      "conceptId": "elg-dates",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A company is recruiting Management Trainees. A candidate must:\n(i) be at least 22 and not more than 28 years old on 1 July 2025 (age in completed years);\n(ii) be a graduate with at least 60% marks;\n(iii) hold a postgraduate degree or diploma in management with at least 55% marks;\n(iv) have at least 1 year of work experience after the management course, counted to 1 July 2025;\n(v) have secured more than 50% marks in the selection test;\n(vi) agree to sign a service bond of 3 years.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has at least 70% marks in the management course, the case is to be referred to the Vice-President (HR);\n(b) condition (v), but has secured at least 45% marks in the selection test and has at least 2 years of work experience after the management course, the case is to be referred to the Chief Executive Officer.\nDo not assume anything that is not given. All the cases are as on 1 July 2025. Decide the course of action for each candidate.",
+      "question": "Sana Khan was born on 1 July 2003. She graduated with 68% marks and has a management degree with 66% marks. She has been working since 2 June 2024, after the course. She scored 61% in the selection test and has agreed to sign the service bond.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Vice-President (HR)"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Chief Executive Officer"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "She turns 22 exactly on 1 July 2025, and \"at least 22\" includes 22. Her first year of work was completed on 2 June 2025. Every condition is met, so Sana is to be selected. \"The candidate is not to be selected\" is wrong: no condition fails. \"The case is to be referred to the Vice-President (HR)\" is wrong: exception (a) only replaces condition (ii), which Sana meets. \"The case is to be referred to the Chief Executive Officer\" is wrong: exception (b) only replaces condition (v), which Sana meets. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 1 July 2003, so 22 on 1 July 2025 (needed: 22 to 28); (ii) Graduation: 68% (needed: at least 60%); (iii) Management course: 66% (needed: at least 55%); (iv) Work experience: since 2 June 2024, so 1 completed year by 1 July 2025 (needed: at least 1 completed year); (v) Selection test: 61% (needed: more than 50%); (vi) Service bond: has agreed (needed: agrees to the bond).",
+        "Every condition is met, so Sana is to be selected."
+      ],
+      "formulaIds": [
+        "elg-boundary-f",
+        "elg-age-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 July 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "Check every boundary carefully. Does any condition actually fail?"
+        }
+      ],
+      "commonMistakes": [
+        "Looking for a reason to reject: when every condition is met, the exceptions do not matter.",
+        "Misreading a boundary value as a failure."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "a"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-019",
+      "conceptId": "elg-missing",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A company is recruiting Management Trainees. A candidate must:\n(i) be at least 22 and not more than 28 years old on 1 July 2025 (age in completed years);\n(ii) be a graduate with at least 60% marks;\n(iii) hold a postgraduate degree or diploma in management with at least 55% marks;\n(iv) have at least 1 year of work experience after the management course, counted to 1 July 2025;\n(v) have secured more than 50% marks in the selection test;\n(vi) agree to sign a service bond of 3 years.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (ii), but has at least 70% marks in the management course, the case is to be referred to the Vice-President (HR);\n(b) condition (v), but has secured at least 45% marks in the selection test and has at least 2 years of work experience after the management course, the case is to be referred to the Chief Executive Officer.\nDo not assume anything that is not given. All the cases are as on 1 July 2025. Decide the course of action for each candidate.",
+      "question": "Tarun Gill was born on 12 August 1996. He graduated with 59% marks and has completed a postgraduate diploma in management. He has been working since 1 January 2024, after the course. He scored 53% in the selection test and has agreed to sign the service bond.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Vice-President (HR)"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Chief Executive Officer"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "Graduation fails. Whether exception (a) applies, and whether he meets condition (iii) at all, depends on his management marks, which are not given. Condition (ii) is not met, and whether exception (a) applies cannot be checked from the facts given, so the data are not adequate. \"The candidate is to be selected\" is wrong: condition (ii) is not met. \"The candidate is not to be selected\" is wrong: it assumes exception (a) fails, but the facts it needs are not given. \"The case is to be referred to the Vice-President (HR)\" is wrong: exception (a) needs management course at least 70%, and that is not given. \"The case is to be referred to the Chief Executive Officer\" is wrong: exception (b) only replaces condition (v), which Tarun meets.",
+      "solutionSteps": [
+        "Met: (i) Age: born 12 August 1996, so 28 on 1 July 2025 (needed: 22 to 28); (iv) Work experience: since 1 January 2024, so 1 completed year by 1 July 2025 (needed: at least 1 completed year); (v) Selection test: 53% (needed: more than 50%); (vi) Service bond: has agreed (needed: agrees to the bond).",
+        "Not met: (ii) Graduation: 59% (needed: at least 60%).",
+        "Not given: (iii) management course, so that condition cannot be checked.",
+        "Exception (a) replaces condition (ii) and needs management course at least 70%. Tarun: not given, so the exception is impossible to check.",
+        "Condition (ii) is not met, and whether exception (a) applies cannot be checked from the facts given, so the data are not adequate."
+      ],
+      "formulaIds": [
+        "elg-missing-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 July 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "A condition fails. Can you check the exception for it from the facts given?"
+        }
+      ],
+      "commonMistakes": [
+        "Assuming the exception fails because its facts are not given.",
+        "Assuming the exception holds and referring the case."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "e"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-020",
+      "conceptId": "elg-exceptions",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A university is recruiting Assistant Professors. A candidate must:\n(i) be not more than 40 years old on 1 September 2024 (age in completed years);\n(ii) hold a master's degree with at least 55% marks;\n(iii) have cleared the National Eligibility Test (NET);\n(iv) have at least 3 years of teaching experience, counted to 1 September 2024;\n(v) have published at least 2 research papers.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (iii), but holds a PhD, the case is to be referred to the Dean of Faculty;\n(b) condition (iv), but has published at least 5 research papers, the case is to be referred to the Vice-Chancellor.\nDo not assume anything that is not given. All the cases are as on 1 September 2024. Decide the course of action for each candidate.",
+      "question": "Uma Krishnan was born on 3 September 1983. She has a master's degree with 58% marks. She has not cleared the NET but holds a PhD. She has been teaching since 15 September 2021 and has published 6 research papers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Dean of Faculty"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the Vice-Chancellor"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "She is 40 on 1 September 2024 (her birthday is two days later), but two conditions fail: NET and 3 years of teaching (she has 2 completed years). Each exception alone would rescue one, but an exception needs every other condition met. Conditions (iii) and (iv) are both not met. An exception applies only when every other condition is met, so Uma is not to be selected. \"The candidate is to be selected\" is wrong: conditions (iii) and (iv) are not met. \"The case is to be referred to the Dean of Faculty\" is wrong: exception (a) needs every other condition met, but condition (iv) also fails. \"The case is to be referred to the Vice-Chancellor\" is wrong: exception (b) needs every other condition met, but condition (iii) also fails. \"The data provided are not adequate to take a decision\" is wrong: every fact the decision needs is given.",
+      "solutionSteps": [
+        "Met: (i) Age: born 3 September 1983, so 40 on 1 September 2024 (needed: not more than 40); (ii) Master's degree: 58% (needed: at least 55%); (v) Research papers: 6 research papers (needed: at least 2).",
+        "Not met: (iii) NET: has not cleared the NET (needed: cleared NET); (iv) Teaching experience: since 15 September 2021, so 2 completed years by 1 September 2024 (needed: at least 3 completed years).",
+        "Conditions (iii) and (iv) are both not met. An exception applies only when every other condition is met, so Uma is not to be selected."
+      ],
+      "formulaIds": [
+        "elg-two-fail-f",
+        "elg-age-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 September 2024 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "How many conditions fail? An exception needs every other condition met."
+        }
+      ],
+      "commonMistakes": [
+        "Using an exception for one failure while a second condition also fails.",
+        "Referring the case to the authority of the first exception checked."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "b"
+      ]
+    },
+    {
+      "topicId": "eligibility-tests",
+      "source": "original",
+      "version": 1,
+      "active": true,
+      "tags": [
+        "bank"
+      ],
+      "type": "single_choice",
+      "id": "eligibility-tests-q-021",
+      "conceptId": "elg-missing",
+      "levelId": "eligibility-tests-level-4",
+      "difficulty": "complex",
+      "learningStage": "challenge",
+      "context": "A port trust is recruiting Security Officers. A candidate must:\n(i) be at least 25 and not more than 35 years old on 1 March 2025 (age in completed years);\n(ii) have served for at least 5 years in the armed forces or the police;\n(iii) be at least 165 cm tall;\n(iv) be a graduate;\n(v) have secured at least 60% marks in the physical test.\nHowever, if a candidate fulfils all these conditions except\n(a) condition (iv), but has passed Class XII and has served for at least 8 years, the case is to be referred to the Chief Security Officer;\n(b) condition (i), but is more than 35 and not more than 40 years old on that date and has served for at least 10 years, the case is to be referred to the General Manager (Administration).\nDo not assume anything that is not given. All the cases are as on 1 March 2025. Decide the course of action for each candidate.",
+      "question": "Vikram Singh was born on 28 February 1989. He has served in the army for 11 years. He is 170 cm tall and is a graduate.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The candidate is to be selected"
+        },
+        {
+          "id": "b",
+          "text": "The candidate is not to be selected"
+        },
+        {
+          "id": "c",
+          "text": "The case is to be referred to the Chief Security Officer"
+        },
+        {
+          "id": "d",
+          "text": "The case is to be referred to the General Manager (Administration)"
+        },
+        {
+          "id": "e",
+          "text": "The data provided are not adequate to take a decision"
+        }
+      ],
+      "explanation": "At 36 he fails condition (i), and exception (b) fits (above 35, not above 40, 11 years of service), but his physical test marks are not given. Exception (b) would cover condition (i), but it needs every other condition met, and condition (v) cannot be checked: the data are not adequate. \"The candidate is to be selected\" is wrong: condition (i) is not met. \"The candidate is not to be selected\" is wrong: exception (b) is met, and it is the missing physical test, not a failure, that stops the referral. \"The case is to be referred to the Chief Security Officer\" is wrong: exception (a) only replaces condition (iv), which Vikram meets. \"The case is to be referred to the General Manager (Administration)\" is wrong: exception (b) needs every other condition met, and condition (v) cannot be checked.",
+      "solutionSteps": [
+        "Met: (ii) Service: 11 years (needed: at least 5 years); (iii) Height: 170 cm (needed: at least 165 cm); (iv) Graduate: yes (needed: a graduate).",
+        "Not met: (i) Age: born 28 February 1989, so 36 on 1 March 2025 (needed: 25 to 35).",
+        "Not given: (v) physical test, so that condition cannot be checked.",
+        "Exception (b) replaces condition (i) and needs age above 35 up to 40 and at least 10 years of service. Vikram: born 28 February 1989, so 36 on 1 March 2025 and 11 years, so the exception is met.",
+        "Exception (b) would cover condition (i), but it needs every other condition met, and condition (v) cannot be checked: the data are not adequate."
+      ],
+      "formulaIds": [
+        "elg-missing-f",
+        "elg-exception-f"
+      ],
+      "method": "Mark each condition met, not met or not given on the stated date; look at failures first, then exceptions, then missing facts.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out every fact as on 1 March 2025 and mark each condition ✓ met, ✗ not met or ? not given."
+        },
+        {
+          "level": 2,
+          "text": "The exception fits, but are all the other conditions shown to be met?"
+        }
+      ],
+      "commonMistakes": [
+        "Referring the case without checking that every other condition is met.",
+        "Choosing \"not selected\": the missing fact may well be met."
+      ],
+      "estimatedSeconds": 90,
+      "correctAnswer": [
+        "e"
+      ]
+    }
+  ]
+}
