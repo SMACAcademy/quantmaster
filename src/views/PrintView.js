@@ -209,6 +209,10 @@ function noteBlock(block, checks) {
     }
     case 'figure':
       return el('div.pn.pn--figure', {}, [title, figureWidget(block.figure), block.body ? el('p.pn__body', { text: block.body }) : null]);
+    case 'table':
+      return el('div.pn.pn--figure', {}, [title, dataTable(block.table), el('p.pn__body', { text: block.body })]);
+    case 'chart':
+      return el('div.pn.pn--figure', {}, [title, chartWidget(block.chart), el('p.pn__body', { text: block.body })]);
     case 'simulation': {
       const meta = getSimulationMeta(block.simulationId);
       return meta ? el('p.pn.pn--sim', { text: `In the app: the "${meta.title}" simulation lets you try this with your own numbers.` }) : null;

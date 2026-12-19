@@ -152,6 +152,8 @@
       "explanation": "A lives inside B, and B is kept apart from C, so A is too.",
       "example": "All roses are flowers; No flowers are trees ⇒ No roses are trees.",
       "commonMistake": "Reading it in the other order: No A are B + All B are C does not give No A are C (it gives only Some C are not A).",
+      "useWhen": "The “All” statement ends on the same group where the “No” statement starts: All A are B, No B are C.",
+      "avoidWhen": "The order is No, then All: No A are B, All B are C. Then A may still meet C, and only “Some C are not A” is certain.",
       "applicationPrompt": "All kites are birds; No birds are clouds. Are some kites clouds?",
       "tags": [
         "shortcut"
@@ -170,6 +172,8 @@
       "explanation": "The A’s that are B are kept out of C.",
       "example": "Some doctors are teachers; No teachers are singers ⇒ Some doctors are not singers.",
       "commonMistake": "Writing it the other way round as \"Some singers are not doctors\".",
+      "useWhen": "A “Some” and a “No” share a group: Some A are B, No B are C. It also works when the “No” comes first.",
+      "avoidWhen": "The conclusion is reversed, as in “Some C are not A”, or says “No A are C”. Neither is certain.",
       "applicationPrompt": "Some cats are dogs; No dogs are wolves. What follows about cats and wolves?",
       "tags": [
         "shortcut"
@@ -188,6 +192,8 @@
       "explanation": "A and C can both touch B in different places, or in the same place.",
       "example": "Some pens are books; Some books are bags: \"Some pens are bags\" or \"No pens are bags\" — either.",
       "commonMistake": "Concluding \"Some A are C\".",
+      "useWhen": "The only link between the two groups is through two “Some” statements.",
+      "avoidWhen": "An “All” or a “No” is also in the chain. Some + All gives Some, and Some + No gives Some … not.",
       "applicationPrompt": "Some P are Q; Some Q are R. Does \"Some P are R\" follow?",
       "tags": [
         "shortcut"
@@ -317,9 +323,123 @@
       "xpReward": 35
     },
     {
-      "id": "syllogism-level-3",
+      "id": "syllogism-level-6",
       "topicId": "syllogism",
       "order": 3,
+      "title": "Either–Or: One of the Two Must Be True",
+      "description": "Two conclusions can each be uncertain while one of them is sure to hold.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "syllogism-level-2"
+      ],
+      "conceptIds": [
+        "sy-either"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Rain, or no rain",
+            "body": "Will it rain tomorrow? You cannot say “yes” for certain, and you cannot say “no” for certain. But you can promise that it will either rain or not rain.\n\nAn either–or answer is the same. Each conclusion fails on its own, but together they cover everything that can happen."
+          },
+          {
+            "type": "figure",
+            "title": "One drawing the statements allow",
+            "figure": {
+              "type": "classes",
+              "panels": [
+                {
+                  "names": [
+                    "Nurses",
+                    "Members",
+                    "Runners"
+                  ],
+                  "relations": {
+                    "ab": "inside",
+                    "ac": "apart",
+                    "bc": "overlap"
+                  }
+                }
+              ],
+              "caption": "All nurses are members. Some members are runners.",
+              "ariaSummary": "The nurses circle is inside the members circle. The runners circle crosses the members circle but does not touch the nurses circle."
+            },
+            "body": "Statements: All nurses are members. Some members are runners.\n\nHere the runners touch members but stay away from nurses. So in this drawing “No nurses are runners” is true."
+          },
+          {
+            "type": "figure",
+            "title": "Another drawing they allow",
+            "figure": {
+              "type": "classes",
+              "panels": [
+                {
+                  "names": [
+                    "Nurses",
+                    "Members",
+                    "Runners"
+                  ],
+                  "relations": {
+                    "ab": "inside",
+                    "ac": "overlap",
+                    "bc": "overlap"
+                  }
+                }
+              ],
+              "caption": "The same two statements, drawn another way",
+              "ariaSummary": "The nurses circle is inside the members circle. The runners circle crosses both of them."
+            },
+            "body": "Both statements are still true, but now “Some nurses are runners” is true.\n\nSo neither conclusion is certain. Yet every drawing has the two circles either touching or not touching. There is no third choice, so one of the two conclusions must hold."
+          },
+          {
+            "type": "table",
+            "title": "Which pairs leave no third choice?",
+            "table": {
+              "caption": "Pairs of conclusions about the same A and B",
+              "headers": [
+                "Pair",
+                "Either–or?"
+              ],
+              "rows": [
+                [
+                  "Some A are B / No A are B",
+                  "Yes"
+                ],
+                [
+                  "All A are B / Some A are not B",
+                  "Yes"
+                ],
+                [
+                  "All A are B / No A are B",
+                  "No"
+                ]
+              ]
+            },
+            "body": "In the last pair both can fail together: some A are B and the rest are not. That is the third choice, so the pair is not either–or."
+          },
+          {
+            "type": "example",
+            "title": "Three questions, in this order",
+            "body": "I. All cooks are hikers. II. Some hikers are not cooks.\n1. Is either one certain by itself? If yes, stop. It is not either–or.\n2. Are both about the same two groups, in the right order? Here I is about all cooks, but II is about some hikers.\n3. Is the pair on the list? “All cooks are hikers” needs “Some cooks are not hikers”.\nThis pair fails question 2, so it is not either–or."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The order matters for All / Some … not. It does not matter for Some / No, because both of those can be read from either end."
+          },
+          {
+            "type": "check",
+            "questionId": "syllogism-q-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syllogism-level-3",
+      "topicId": "syllogism",
+      "order": 4,
       "title": "Linked Statements and Either–Or",
       "description": "Some–No chains, either–or pairs, and a select-all check.",
       "type": "medium_practice",
@@ -348,9 +468,104 @@
       "xpReward": 45
     },
     {
+      "id": "syllogism-level-7",
+      "topicId": "syllogism",
+      "order": 5,
+      "title": "Possible, and Only a Few",
+      "description": "A possibility needs one good drawing. “Only a few” quietly says two things.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "syllogism-level-3"
+      ],
+      "conceptIds": [
+        "sy-possibility",
+        "sy-only-few"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Certain and possible are different questions",
+            "body": "A bus can be late. “The bus will be late” is not certain, but “The bus being late is a possibility” is true.\n\nFor a definite conclusion, you try to break it. One bad drawing is enough to reject it. For a possibility, you try to make it. One good drawing is enough to accept it."
+          },
+          {
+            "type": "figure",
+            "title": "One good drawing is enough",
+            "figure": {
+              "type": "classes",
+              "panels": [
+                {
+                  "names": [
+                    "Dancers",
+                    "Pilots",
+                    "Readers"
+                  ],
+                  "relations": {
+                    "ab": "apart",
+                    "ac": "inside",
+                    "bc": "inside"
+                  }
+                }
+              ],
+              "caption": "No dancers are pilots. All pilots are readers.",
+              "ariaSummary": "The dancers circle and the pilots circle are both inside the readers circle and do not touch each other."
+            },
+            "body": "Statements: No dancers are pilots. All pilots are readers.\n\nHere every dancer is a reader and both statements are still true. So “All dancers being readers is a possibility” follows.\n\nBut no drawing can give “Some dancers being pilots”. The first statement forbids it."
+          },
+          {
+            "type": "example",
+            "title": "What can block a possibility?",
+            "body": "Some guards are cooks. No cooks are singers.\nThe guards who are cooks are not singers. So it is certain that some guards are not singers.\n“All guards being singers is a possibility”: blocked, because those guards can never be singers.\n“All singers being guards is a possibility”: allowed. Draw singers inside guards, away from cooks."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "An “All” possibility is blocked when you can prove “Some … not”. A “Some” possibility is blocked when you can prove “No”. If you can prove neither, the possibility follows."
+          },
+          {
+            "type": "check",
+            "questionId": "syllogism-q-024"
+          },
+          {
+            "type": "text",
+            "title": "“Only a few” says two things",
+            "body": "“Only a few seats are taken” tells you that some seats are taken. It also tells you that some are not.\n\nSo split “Only a few A are B” into two statements: Some A are B, and Some A are not B. After that, use the usual rules."
+          },
+          {
+            "type": "figure",
+            "title": "It speaks only about A",
+            "figure": {
+              "type": "classes",
+              "panels": [
+                {
+                  "names": [
+                    "Coders",
+                    "Artists"
+                  ],
+                  "relations": {
+                    "ab": "around"
+                  }
+                }
+              ],
+              "caption": "Only a few coders are artists",
+              "ariaSummary": "The artists circle is inside the coders circle."
+            },
+            "body": "Only a few coders are artists. “All coders being artists” is blocked, because some coders are outside.\n\nBut the statement says nothing about artists who are not coders. In this drawing every artist is a coder, and the statement is still true. So “All artists being coders is a possibility” follows."
+          },
+          {
+            "type": "check",
+            "questionId": "syllogism-q-025"
+          }
+        ]
+      }
+    },
+    {
       "id": "syllogism-level-4",
       "topicId": "syllogism",
-      "order": 4,
+      "order": 6,
       "title": "Possibilities, Only a Few, Three Statements",
       "description": "Possibility conclusions, \"only a few\", and three-statement chains.",
       "type": "complex_practice",
@@ -385,7 +600,7 @@
     {
       "id": "syllogism-level-5",
       "topicId": "syllogism",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Syllogism Practice",
       "description": "All syllogism patterns, shuffled.",
       "type": "mixed_practice",
@@ -631,6 +846,7 @@
         "e"
       ],
       "explanation": "Pens sit inside pencils and pencils inside erasers, so pens sit inside erasers: I follows. The pens are erasers that exist, so some erasers are pens: II follows too.",
+      "examWay": "All + All gives All, so I holds. II is I read from the other end, where All becomes Some. Both conclusions I and II follow.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "Pens ⊂ pencils ⊂ erasers, so all pens are erasers (I).",
@@ -695,6 +911,7 @@
         "a"
       ],
       "explanation": "The cups that are plates are inside the plates circle, which is inside bowls, so those cups are bowls: I follows. Bowls can be larger than plates, so \"All bowls are plates\" does not follow.",
+      "examWay": "Some + All gives Some, so I holds. II turns “All plates are bowls” round, and All never turns round. Only conclusion I follows.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "The cup–plate overlap lies inside bowls, so some cups are bowls (I).",
@@ -759,6 +976,7 @@
         "a"
       ],
       "explanation": "Roses are inside flowers, and flowers are apart from trees, so roses are apart from trees: I follows. II says roses and trees share a member, which I rules out.",
+      "examWay": "All then No gives No, so I holds. II says the opposite, so it must fail. Only conclusion I follows.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "Roses ⊂ flowers, flowers apart from trees.",
@@ -824,6 +1042,7 @@
         "a"
       ],
       "explanation": "The doctors who are teachers cannot be singers, so at least those doctors are not singers: I follows. Other doctors might still be singers, so II does not follow.",
+      "examWay": "Some then No gives “Some … not”, which is I. II claims all doctors, which is too much. Only conclusion I follows.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "The doctor–teacher overlap lies outside singers.",
@@ -955,6 +1174,7 @@
         "c"
       ],
       "explanation": "Some + Some gives no link between pens and bags, so neither I nor II follows. But they are a complementary pair about pens and bags (\"Some\" against \"No\"): one of them must be true. So either I or II follows.",
+      "examWay": "Two “Some” statements prove nothing about pens and bags. But I and II are a Some / No pair on them. Either conclusion I or II follows.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "Pens and bags each touch books, but may or may not touch each other: neither conclusion is certain.",
@@ -1021,6 +1241,7 @@
         "c"
       ],
       "explanation": "Rings are inside coins, and coins only partly touch chains, so the rings may all be chains, partly chains, or not chains at all. Neither conclusion is certain, but \"All rings are chains\" and \"Some rings are not chains\" are exact opposites: one must be true.",
+      "examWay": "All then Some proves nothing about rings and chains. But I and II are an All / Some … not pair on rings. Either conclusion I or II follows.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "Rings ⊂ coins; chains overlap coins somewhere.",
@@ -1151,6 +1372,7 @@
         "b"
       ],
       "explanation": "Kites are inside birds, and birds are apart from clouds, so no kites are clouds: II follows outright. Because II is certain, this is not an either-or case: only II follows.",
+      "examWay": "All then No gives No, which is II. When one is certain, either–or is out. Only conclusion II follows.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "Kites ⊂ birds, birds apart from clouds: No kites are clouds (II).",
@@ -1217,6 +1439,7 @@
         "e"
       ],
       "explanation": "Draw chairs inside desks inside or overlapping tables: nothing forbids it, so \"All chairs being desks\" is possible (I). Draw tables equal to chairs: All chairs are tables still holds, and desks can still overlap tables, so \"All tables being chairs\" is possible too (II).",
+      "examWay": "The statements have no “No”, no “Some … not” and no “Only a few”. Then nothing is forbidden: one circle for all three fits. Both conclusions I and II follow.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "I: put the chairs circle inside the part where tables and desks meet. No statement is broken.",
@@ -1412,6 +1635,7 @@
         "e"
       ],
       "explanation": "Singers sit inside dancers and poets overlap dancers somewhere, so poets can reach the singers: I is possible. Poets could even sit inside singers: they would still be dancers, and some dancers would still be poets. So II is possible too.",
+      "examWay": "There is no “No”, “Some … not” or “Only a few” in the statements, so one circle for all three groups fits them. Both conclusions I and II follow.",
       "solutionSteps": [
         "Draw the least-overlap diagram for the statements.",
         "Move the poets circle over the singers: no statement breaks, so I is possible.",
@@ -1476,6 +1700,7 @@
         "b"
       ],
       "explanation": "\"Only a few teachers are writers\" means some teachers are writers and some are not. So all teachers being writers is impossible (I fails). The teachers who are writers are inside poets, so some teachers are poets (II).",
+      "examWay": "“Only a few” rules out “All”, so I fails. Some + All gives Some, so II holds. Only conclusion II follows.",
       "solutionSteps": [
         "Split the first statement: Some teachers are writers; Some teachers are not writers.",
         "I needs all teachers to be writers: impossible.",
@@ -1540,6 +1765,7 @@
         "a"
       ],
       "explanation": "Some coins are rings, and no ring is a chain, so those coins are not chains: I follows. For II, all coins would have to be chains, including the ring-coins, which \"No rings are chains\" forbids.",
+      "examWay": "Some + No gives “Some coins are not chains”, which is I. That same fact blocks “All coins being chains”. Only conclusion I follows.",
       "solutionSteps": [
         "Some coins are rings (and some are not).",
         "The ring-coins are outside chains: Some coins are not chains (I).",
@@ -1822,6 +2048,197 @@
       ],
       "tags": [],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "syllogism-q-023",
+      "topicId": "syllogism",
+      "conceptId": "sy-either",
+      "levelId": "syllogism-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which conclusion(s) follow? Take the statements to be true even if they seem to be at variance with known facts.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only conclusion I follows"
+        },
+        {
+          "id": "b",
+          "text": "Only conclusion II follows"
+        },
+        {
+          "id": "c",
+          "text": "Either conclusion I or II follows"
+        },
+        {
+          "id": "d",
+          "text": "Neither conclusion I nor II follows"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "context": "Statements:\nNo tailors are drummers.\nAll drummers are joggers.\nConclusions:\nI. Some tailors are joggers.\nII. No joggers are tailors.",
+      "explanation": "Joggers can be a bigger circle than drummers, so tailors may or may not touch the part outside drummers. Neither conclusion is certain. But “Some tailors are joggers” and “No joggers are tailors” are a Some / No pair on the same two groups, so either I or II follows. “Only II” treats No + All as if it gave No. “Only I” takes a drawing where they touch as the only drawing. “Neither” stops before checking for the pair.",
+      "solutionSteps": [
+        "Drummers are inside joggers, and tailors are apart from drummers.",
+        "Tailors may touch the rest of the joggers or stay away: I and II are both uncertain.",
+        "I and II are a Some / No pair on tailors and joggers.",
+        "One of them must hold: either I or II follows."
+      ],
+      "formulaIds": [
+        "sy-either-f"
+      ],
+      "method": "Test each conclusion alone, then look for a pair with no third choice.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Can you draw tailors touching joggers? Can you draw them apart?"
+        },
+        {
+          "level": 2,
+          "text": "“No joggers are tailors” says the same as “No tailors are joggers”."
+        }
+      ],
+      "commonMistakes": [
+        "Reading No + All as No, and choosing only II.",
+        "Stopping at “neither” without checking the pair."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "syllogism-q-024",
+      "topicId": "syllogism",
+      "conceptId": "sy-possibility",
+      "levelId": "syllogism-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which one of the following follows from the statements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All gardeners being sailors is a possibility."
+        },
+        {
+          "id": "b",
+          "text": "All sailors being gardeners is a possibility."
+        },
+        {
+          "id": "c",
+          "text": "Some gardeners are sailors."
+        },
+        {
+          "id": "d",
+          "text": "Some bakers being sailors is a possibility."
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "context": "Statements:\nSome gardeners are bakers.\nNo bakers are sailors.",
+      "explanation": "Sailors can be drawn inside gardeners, away from the bakers, and both statements still hold. So all sailors being gardeners is possible. All gardeners being sailors is blocked: the gardeners who are bakers cannot be sailors. “Some gardeners are sailors” is possible but not certain. Some bakers being sailors breaks “No bakers are sailors”.",
+      "solutionSteps": [
+        "The gardeners who are bakers can never be sailors, so “All gardeners being sailors” is blocked.",
+        "Draw sailors inside gardeners, away from bakers: both statements hold.",
+        "So “All sailors being gardeners” is possible."
+      ],
+      "formulaIds": [
+        "sy-possibility-f",
+        "sy-sc-some-no"
+      ],
+      "method": "Look for one drawing that keeps every statement true.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which gardeners can never be sailors?"
+        },
+        {
+          "level": 2,
+          "text": "Can the sailors circle fit inside the gardeners circle?"
+        }
+      ],
+      "commonMistakes": [
+        "Mixing up “All gardeners being sailors” with “All sailors being gardeners”.",
+        "Accepting a definite “Some” because one drawing shows it."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "syllogism-q-025",
+      "topicId": "syllogism",
+      "conceptId": "sy-only-few",
+      "levelId": "syllogism-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which one of the following follows from the statements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some lawyers are not skaters."
+        },
+        {
+          "id": "b",
+          "text": "All lawyers being skaters is a possibility."
+        },
+        {
+          "id": "c",
+          "text": "Some skaters are not lawyers."
+        },
+        {
+          "id": "d",
+          "text": "No campers are lawyers."
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "context": "Statements:\nOnly a few lawyers are skaters.\nAll skaters are campers.",
+      "explanation": "“Only a few lawyers are skaters” means some lawyers are skaters and some lawyers are not skaters. The second half is the answer. It also blocks “All lawyers being skaters”. “Some skaters are not lawyers” turns the statement round: all the skaters may be lawyers. “No campers are lawyers” is false, because the lawyers who are skaters are campers.",
+      "solutionSteps": [
+        "Split the first statement: some lawyers are skaters, and some lawyers are not skaters.",
+        "The second part is exactly one of the options.",
+        "It also rules out all lawyers being skaters."
+      ],
+      "formulaIds": [
+        "sy-only-few-f"
+      ],
+      "method": "Split “only a few” into Some and Some … not.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "“Only a few” tells you about two kinds of lawyers."
+        },
+        {
+          "level": 2,
+          "text": "It tells you nothing about skaters who are not lawyers."
+        }
+      ],
+      "commonMistakes": [
+        "Reading “only a few” as plain “some”, which leaves “all” possible.",
+        "Turning “Some lawyers are not skaters” round."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

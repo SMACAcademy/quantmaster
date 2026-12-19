@@ -49,7 +49,7 @@ export const LEVEL_TYPES = [
 ];
 export const DIFFICULTIES = ['easy', 'medium', 'complex', 'hard'];
 export const LEARNING_STAGES = ['foundation', 'recognition', 'guided', 'independent', 'mixed', 'challenge'];
-export const LESSON_BLOCK_TYPES = ['text', 'example', 'formula', 'callout', 'check', 'simulation', 'figure'];
+export const LESSON_BLOCK_TYPES = ['text', 'example', 'formula', 'callout', 'check', 'simulation', 'figure', 'table', 'chart'];
 export const CARD_KINDS = ['formula', 'shortcut'];
 const DEFAULT_STAGE = { easy: 'independent', medium: 'guided', complex: 'challenge' };
 const NONE = 'none';

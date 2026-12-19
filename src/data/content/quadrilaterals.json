@@ -118,6 +118,8 @@
       "explanation": "The diagonals bisect each other at right angles, making four right triangles.",
       "example": "Diagonals 16 and 12: halves 8 and 6, side 10, area 96.",
       "commonMistake": "Using the full diagonals as the legs of the right triangle.",
+      "useWhen": "Both diagonals of a rhombus are given and you need its side, perimeter or area.",
+      "avoidWhen": "The shape is a parallelogram with unequal sides. Its diagonals do not cross at 90°, so use base × height for the area.",
       "applicationPrompt": "A rhombus has side 13 and one diagonal 24. Find its area.",
       "tags": [
         "shortcut"
@@ -136,6 +138,8 @@
       "explanation": "The diagonal is the hypotenuse of a right triangle with the two sides as legs.",
       "example": "A 24 × 7 rectangle has diagonal 25.",
       "commonMistake": "Adding the sides.",
+      "useWhen": "A rectangle’s two sides are given, or one side and the diagonal, and the numbers look like a multiple of a triplet.",
+      "avoidWhen": "The shape is a slanted parallelogram. Its corners are not 90°, so Pythagoras does not give the diagonal.",
       "applicationPrompt": "A rectangle's diagonal is 17 and one side is 8. Find its area.",
       "tags": [
         "shortcut"
@@ -222,9 +226,169 @@
       "xpReward": 25
     },
     {
-      "id": "quadrilaterals-level-2",
+      "id": "quadrilaterals-level-6",
       "topicId": "quadrilaterals",
       "order": 2,
+      "title": "Parallelograms, Rectangles and Squares",
+      "description": "What changes, and what stays the same, when you push a rectangle sideways.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "quadrilaterals-level-1"
+      ],
+      "conceptIds": [
+        "quad-parallelogram",
+        "quad-rectangle"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Push a rectangle sideways",
+            "body": "Join four sticks at the corners to make a rectangle, 8 cm by 5 cm. Now push the top stick to the right. The sticks keep their lengths, and opposite sticks stay parallel. Only the corners change.\n\nTwo corners close from 90° to, say, 70°. The other two open by the same amount, to 110°. The shape is now a parallelogram. Opposite angles are equal, and neighbouring angles add up to 180°."
+          },
+          {
+            "type": "figure",
+            "title": "Its two diagonals",
+            "figure": {
+              "type": "diagram",
+              "caption": "Parallelogram ABCD with its diagonals crossing at O",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    -14,
+                    12
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 8,
+                  "y": 0,
+                  "labelOffset": [
+                    8,
+                    12
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 11,
+                  "y": 5,
+                  "labelOffset": [
+                    8,
+                    -6
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 3,
+                  "y": 5,
+                  "labelOffset": [
+                    -14,
+                    -6
+                  ]
+                },
+                {
+                  "id": "O",
+                  "x": 5.5,
+                  "y": 2.5,
+                  "labelOffset": [
+                    -4,
+                    -12
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "C",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "D",
+                  "style": "dashed"
+                }
+              ],
+              "ticks": [
+                {
+                  "on": [
+                    "A",
+                    "O"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "O",
+                    "C"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "B",
+                    "O"
+                  ],
+                  "count": 2
+                },
+                {
+                  "on": [
+                    "O",
+                    "D"
+                  ],
+                  "count": 2
+                }
+              ],
+              "ariaSummary": "Parallelogram ABCD with diagonals AC and BD crossing at O. Single tick marks show AO equal to OC, and double tick marks show BO equal to OD. AC is longer than BD."
+            },
+            "body": "Each diagonal cuts the other in half: AO = OC and BO = OD. But the diagonals are not equal. The push made AC longer and BD shorter. Either diagonal also cuts the shape into two triangles that match exactly, which is why opposite sides and opposite angles are equal."
+          },
+          {
+            "type": "example",
+            "title": "Angles in a ratio",
+            "body": "Two neighbouring angles of a parallelogram are in the ratio 2 : 7.\nNeighbours add up to 180°, and there are 2 + 7 = 9 parts.\nOne part = 180 ÷ 9 = 20°\nThe angles are 40° and 140°, then 40° and 140° again\nCheck: 40 + 140 + 40 + 140 = 360"
+          },
+          {
+            "type": "check",
+            "questionId": "quadrilaterals-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Stand it up straight again",
+            "body": "Push the sticks back to a rectangle. The long diagonal shrinks, the short one grows, and when every corner is 90° they are the same length. So a rectangle is a parallelogram with equal diagonals.\n\nEqual diagonals that cut each other in half give four equal pieces: OA = OB = OC = OD. That is why the triangles round O have two equal sides. If the four sides are equal as well, the shape is a square, and its diagonals also cross at 90°."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "In a rectangle that is not a square, the diagonals are equal but they do not cross at 90°. “Equal” and “at right angles” are two different facts."
+          },
+          {
+            "type": "check",
+            "questionId": "quadrilaterals-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quadrilaterals-level-2",
+      "topicId": "quadrilaterals",
+      "order": 3,
       "title": "Direct Quadrilateral Facts",
       "description": "Angle sum, parallelogram definition, and rectangle diagonals.",
       "type": "easy_practice",
@@ -252,9 +416,222 @@
       "xpReward": 35
     },
     {
+      "id": "quadrilaterals-level-7",
+      "topicId": "quadrilaterals",
+      "order": 4,
+      "title": "The Rhombus and Its Four Right Triangles",
+      "description": "Why the diagonals of a rhombus cross at 90°, and how that gives the side and the area.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "quadrilaterals-level-2"
+      ],
+      "conceptIds": [
+        "quad-rhombus"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Four equal sticks",
+            "body": "Join four equal sticks to make a square, then lean it over. The sides are still equal but the corners are not 90°. This is a rhombus. Opposite sides are parallel, so everything true of a parallelogram is true here too.\n\nNow look at corners B and D. Both are the same distance from A and from C, because all the sticks are equal. So the line BD runs exactly through the middle of AC and crosses it at 90°."
+          },
+          {
+            "type": "figure",
+            "title": "Four matching right triangles",
+            "figure": {
+              "type": "diagram",
+              "caption": "Rhombus ABCD with half-diagonals 12 cm and 5 cm",
+              "points": [
+                {
+                  "id": "A",
+                  "x": -12,
+                  "y": 0,
+                  "labelOffset": [
+                    -16,
+                    4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 0,
+                  "y": 5,
+                  "labelOffset": [
+                    -4,
+                    -10
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 12,
+                  "y": 0,
+                  "labelOffset": [
+                    8,
+                    4
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": -5,
+                  "labelOffset": [
+                    -4,
+                    18
+                  ]
+                },
+                {
+                  "id": "O",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    6,
+                    15
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "O",
+                  "style": "dashed",
+                  "label": "12 cm",
+                  "labelOffset": [
+                    6,
+                    12
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "C",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "B",
+                  "style": "dashed",
+                  "label": "5 cm",
+                  "labelOffset": [
+                    19,
+                    4
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "D",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "13 cm",
+                  "labelOffset": [
+                    -10,
+                    -13
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "A",
+                        "B",
+                        "O"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "O",
+                  "from": "A",
+                  "to": "B"
+                }
+              ],
+              "ariaSummary": "Rhombus ABCD with diagonals crossing at right angles at O. OA is 12 cm, OB is 5 cm and side AB is 13 cm. The right triangle AOB is shaded."
+            },
+            "body": "The diagonals are 24 cm and 10 cm, so the halves are 12 cm and 5 cm. Each side is the longest side of a right triangle: √(144 + 25) = √169 = 13 cm. Each small triangle has area ½ × 12 × 5 = 30 cm², so the rhombus is 4 × 30 = 120 cm². That is also ½ × 24 × 10."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Halve both diagonals before using Pythagoras. The full diagonals 24 and 10 would give 26, which is twice the side."
+          },
+          {
+            "type": "example",
+            "title": "From the side back to the area",
+            "body": "A rhombus has side 17 cm and one diagonal of 16 cm.\nHalf of that diagonal: 8 cm\nOther half: √(17² − 8²) = √225 = 15 cm\nOther diagonal: 30 cm\nArea: ½ × 16 × 30 = 240 cm²"
+          },
+          {
+            "type": "table",
+            "title": "Which shape has what",
+            "table": {
+              "caption": "What the diagonals always do. (In all four shapes, opposite sides are equal.)",
+              "headers": [
+                "Shape",
+                "Halve each other",
+                "Equal",
+                "Cross at 90°"
+              ],
+              "rows": [
+                [
+                  "Parallelogram",
+                  "Yes",
+                  "No",
+                  "No"
+                ],
+                [
+                  "Rectangle",
+                  "Yes",
+                  "Yes",
+                  "No"
+                ],
+                [
+                  "Rhombus",
+                  "Yes",
+                  "No",
+                  "Yes"
+                ],
+                [
+                  "Square",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ]
+              ]
+            },
+            "body": "“No” means not always. The rectangle and the rhombus each add one fact about the diagonals to the parallelogram. The square has both, because it is a rectangle and a rhombus at the same time."
+          },
+          {
+            "type": "check",
+            "questionId": "quadrilaterals-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "quadrilaterals-level-3",
       "topicId": "quadrilaterals",
-      "order": 3,
+      "order": 5,
       "title": "Parallelogram, Rhombus and Trapezium Angles",
       "description": "Consecutive angles, the rhombus side relationship, and trapezium/rhombus classification.",
       "type": "medium_practice",
@@ -284,7 +661,7 @@
     {
       "id": "quadrilaterals-level-4",
       "topicId": "quadrilaterals",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Quadrilateral Problems",
       "description": "Solving for an unknown using opposite angles, and the rhombus diagonal-to-side relationship.",
       "type": "complex_practice",
@@ -312,7 +689,7 @@
     {
       "id": "quadrilaterals-level-5",
       "topicId": "quadrilaterals",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Quadrilaterals Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -377,8 +754,8 @@
           },
           {
             "id": "C",
-            "x": 6,
-            "y": 5,
+            "x": 8.26,
+            "y": 2.94,
             "labelOffset": [
               10,
               -10
@@ -386,8 +763,8 @@
           },
           {
             "id": "D",
-            "x": 1,
-            "y": 5,
+            "x": 0.87,
+            "y": 4.92,
             "labelOffset": [
               -12,
               -10
@@ -1003,6 +1380,7 @@
         "unit": "cm"
       },
       "explanation": "Triangle OAB is right-angled at O, so AB = √(OA² + OB²) = √(3² + 4²) = √25 = 5 cm.",
+      "examWay": "Legs 3 and 4 make a 3-4-5 triangle, so AB = 5.",
       "solutionSteps": [
         "3² + 4² = 9 + 16 = 25.",
         "√25 = 5."
@@ -1071,7 +1449,7 @@
           },
           {
             "id": "D",
-            "x": 2,
+            "x": 1.46,
             "y": 4,
             "labelOffset": [
               -12,
@@ -1307,6 +1685,7 @@
         "unit": "°"
       },
       "explanation": "Opposite angles are equal: 2x + 20 = 3x − 10, so x = 30. Angle A = 2(30) + 20 = 80°.",
+      "examWay": "The angles are equal, so the one extra x makes up the gap of 20 + 10 = 30. Angle A = 60 + 20 = 80.",
       "solutionSteps": [
         "2x + 20 = 3x − 10.",
         "30 = x.",
@@ -1457,6 +1836,7 @@
         "unit": "cm"
       },
       "explanation": "Half-diagonals are 8 cm and 6 cm. Side = √(8² + 6²) = √(64 + 36) = √100 = 10 cm.",
+      "examWay": "The halves are 8 and 6, which belong to 6-8-10: the side is 10.",
       "solutionSteps": [
         "Half-diagonals: 16 ÷ 2 = 8, 12 ÷ 2 = 6.",
         "8² + 6² = 64 + 36 = 100.",
@@ -1583,6 +1963,7 @@
         "unit": "°"
       },
       "explanation": "The angles of a quadrilateral add up to 360°: x + 2x + 3x + 4x = 10x = 360, so x = 36. The largest angle is 4x = 4 × 36 = 144°.",
+      "examWay": "The largest angle has 4 of the 10 equal parts: 4/10 of 360 = 144.",
       "solutionSteps": [
         "x + 2x + 3x + 4x = 360.",
         "10x = 360, so x = 36.",
@@ -1713,6 +2094,7 @@
         "unit": "cm"
       },
       "explanation": "The diagonal is the hypotenuse of right triangle ABC: AC = √(24² + 7²) = √(576 + 49) = √625 = 25 cm.",
+      "examWay": "7 and 24 belong to the triplet 7-24-25, so the diagonal is 25.",
       "solutionSteps": [
         "AC² = 24² + 7² = 576 + 49 = 625.",
         "AC = √625 = 25 cm."
@@ -1769,6 +2151,7 @@
         "d"
       ],
       "explanation": "Every parallelogram already has diagonals that bisect each other and equal opposite angles, so those do not single out a rhombus. Equal diagonals belong to rectangles, and a rhombus that is not a square does not have them. Diagonals that cross at right angles hold for every rhombus but fail for a general parallelogram.",
+      "examWay": "Halved diagonals and equal opposite angles are true of every parallelogram. Equal diagonals are a rectangle fact. One property is left: Its diagonals cross at right angles.",
       "solutionSteps": [
         "Diagonals bisect each other: true of every parallelogram.",
         "Opposite angles equal: true of every parallelogram.",
@@ -1922,6 +2305,7 @@
         "unit": "°"
       },
       "explanation": "Angle AOB = 180° − 70° = 110°, since AOB and BOC lie on the straight line BD. The diagonals of a rectangle are equal and bisect each other, so OA = OB and triangle AOB is isosceles. Angle OAB = (180° − 110°) ÷ 2 = 35°.",
+      "examWay": "70° is the outside angle of triangle AOB at O. It is the sum of the two base angles, which are equal: 70 ÷ 2 = 35.",
       "solutionSteps": [
         "Angle AOB = 180° − 70° = 110° (straight line BD).",
         "OA = OB, because equal diagonals bisect each other.",
@@ -1948,6 +2332,290 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quadrilaterals-q-014",
+      "topicId": "quadrilaterals",
+      "conceptId": "quad-parallelogram",
+      "levelId": "quadrilaterals-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "One angle of a parallelogram is 36° more than the angle next to it. What is the smaller angle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "108°"
+        },
+        {
+          "id": "b",
+          "text": "54°"
+        },
+        {
+          "id": "c",
+          "text": "162°"
+        },
+        {
+          "id": "d",
+          "text": "72°"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Neighbouring angles add up to 180°. Take off the extra 36 and the two would be equal: 144 ÷ 2 = 72°. 108° is the larger angle. 54° takes 36 away from 90. 162° comes from making the pair add up to 360°.",
+      "solutionSteps": [
+        "The two angles are x and x + 36, and they add up to 180°.",
+        "2x = 180 − 36 = 144.",
+        "x = 72°. Check: 72 + 108 = 180."
+      ],
+      "formulaIds": [
+        "quad-parallelogram-f"
+      ],
+      "method": "Neighbouring angles add up to 180°.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Angles next to each other are not equal here. What do they add up to?"
+        },
+        {
+          "level": 2,
+          "text": "Take the extra 36° away first, then share equally."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the larger angle.",
+        "Making two neighbours add up to 360°."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quadrilaterals-q-015",
+      "topicId": "quadrilaterals",
+      "conceptId": "quad-rectangle",
+      "levelId": "quadrilaterals-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "In rectangle ABCD, the diagonals meet at O. OA = 6.5 cm and AB = 12 cm. How long is BC, in cm?",
+      "answer": {
+        "value": 5,
+        "tolerance": 0,
+        "unit": "cm"
+      },
+      "figure": {
+        "type": "diagram",
+        "caption": "Rectangle ABCD with diagonals meeting at O",
+        "points": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0,
+            "labelOffset": [
+              -14,
+              12
+            ]
+          },
+          {
+            "id": "B",
+            "x": 12,
+            "y": 0,
+            "labelOffset": [
+              8,
+              12
+            ]
+          },
+          {
+            "id": "C",
+            "x": 12,
+            "y": 5,
+            "labelOffset": [
+              8,
+              -6
+            ]
+          },
+          {
+            "id": "D",
+            "x": 0,
+            "y": 5,
+            "labelOffset": [
+              -14,
+              -6
+            ]
+          },
+          {
+            "id": "O",
+            "x": 6,
+            "y": 2.5,
+            "labelOffset": [
+              -4,
+              -12
+            ]
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "O",
+            "label": "6.5 cm",
+            "labelOffset": [
+              -12,
+              -14
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "O",
+            "to": "C"
+          },
+          {
+            "type": "segment",
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "B",
+            "label": "12 cm",
+            "labelOffset": [
+              0,
+              15
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "B",
+            "to": "C",
+            "label": "?",
+            "labelOffset": [
+              14,
+              0
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "at": "B",
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "ariaSummary": "Rectangle ABCD with diagonals AC and BD meeting at O. OA is 6.5 cm, AB is 12 cm and BC is marked with a question mark."
+      },
+      "explanation": "O cuts the diagonal in half, so AC = 2 × 6.5 = 13 cm. Triangle ABC has a right angle at B, so BC² = 13² − 12² = 25 and BC = 5 cm.",
+      "examWay": "The whole diagonal is 13, and 5-12-13 is a triplet: BC = 5.",
+      "solutionSteps": [
+        "AC = 2 × OA = 13 cm.",
+        "BC² = 13² − 12² = 169 − 144 = 25.",
+        "BC = 5 cm."
+      ],
+      "formulaIds": [
+        "quad-rectangle-f",
+        "quad-sc-rectangle-diagonal"
+      ],
+      "method": "Double the half-diagonal, then use Pythagoras.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "OA is only half of the diagonal."
+        },
+        {
+          "level": 2,
+          "text": "AC is the longest side of triangle ABC, so subtract squares."
+        }
+      ],
+      "commonMistakes": [
+        "Using 6.5 as if it were the whole diagonal."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quadrilaterals-q-016",
+      "topicId": "quadrilaterals",
+      "conceptId": "quad-rhombus",
+      "levelId": "quadrilaterals-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The perimeter of a rhombus is 100 cm and one diagonal is 48 cm. How long is the other diagonal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 cm"
+        },
+        {
+          "id": "b",
+          "text": "14 cm"
+        },
+        {
+          "id": "c",
+          "text": "2 cm"
+        },
+        {
+          "id": "d",
+          "text": "52 cm"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Each side is 25 cm and half the known diagonal is 24 cm. The other half is √(625 − 576) = 7 cm, so the whole diagonal is 14 cm. 7 cm stops at the half. 2 cm subtracts 24 from 25 and doubles. 52 cm takes 48 from the perimeter.",
+      "examWay": "Side 25 and half-diagonal 24 belong to 7-24-25, so the other half is 7 and the diagonal is 14 cm.",
+      "solutionSteps": [
+        "Side = 100 ÷ 4 = 25 cm.",
+        "Half of 48 is 24 cm.",
+        "Other half = √(25² − 24²) = √49 = 7 cm.",
+        "Other diagonal = 2 × 7 = 14 cm."
+      ],
+      "formulaIds": [
+        "quad-rhombus-f",
+        "quad-sc-rhombus"
+      ],
+      "method": "Work in one of the four right triangles: side, half-diagonal, half-diagonal.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "All four sides are equal, so find one side first."
+        },
+        {
+          "level": 2,
+          "text": "Halve the 48 before using Pythagoras."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at the half-diagonal.",
+        "Subtracting lengths instead of squares."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

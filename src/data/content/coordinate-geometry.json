@@ -149,6 +149,8 @@
       "explanation": "This is the shoelace formula; it needs only subtraction and multiplication.",
       "example": "(0, 0), (4, 0), (0, 3): ½ × |0 + 4 × 3 + 0| = 6.",
       "commonMistake": "Dropping the ½ or the absolute value.",
+      "useWhen": "Three corners are given and no side is level or upright, or you must test if three points are in a line.",
+      "avoidWhen": "One side is level or upright. Then ½ × base × height can be read straight from the coordinates.",
       "applicationPrompt": "Are (1, 2), (3, 6) and (5, 10) in a straight line?",
       "tags": [
         "shortcut"
@@ -167,6 +169,8 @@
       "explanation": "Each coordinate is a weighted average, weighted towards the end it is closer to.",
       "example": "(1, 2) to (7, 8) in 1 : 2 gives (3, 4).",
       "commonMistake": "Pairing m with the first point instead of the second.",
+      "useWhen": "A point divides a segment inside it in a ratio other than 1 : 1, such as 2 : 3.",
+      "avoidWhen": "The ratio is 1 : 1: take the plain averages. If the point is outside the segment, use m − n and minus signs.",
       "applicationPrompt": "Find the point dividing (−2, 4) to (8, −1) in the ratio 3 : 2.",
       "tags": [
         "shortcut"
@@ -185,6 +189,8 @@
       "explanation": "Divide the equation by c to read the intercepts straight off.",
       "example": "3x + 4y = 12 is x/4 + y/3 = 1: intercepts 4 and 3, triangle area 6.",
       "commonMistake": "Reading the coefficients 3 and 4 as the intercepts.",
+      "useWhen": "The question asks where a line meets the axes, or for the area of the triangle it makes with them.",
+      "avoidWhen": "The line passes through the origin, as in 3x + 4y = 0. Both crossings are then at 0 and there is no triangle.",
       "applicationPrompt": "Find the area cut off by 5x − 2y = 20 and the axes.",
       "tags": [
         "shortcut"
@@ -237,6 +243,8 @@
       "explanation": "Knowing the shape first tells you which answer options can be right before you expand anything.",
       "example": "A(0, 2), B(4, 0), PA² + PB² = 30: a circle centred at (2, 1).",
       "commonMistake": "Expecting a circle from PA = PB; the squares cancel and a line is left.",
+      "useWhen": "The options name different shapes, or you want to rule some out before expanding.",
+      "avoidWhen": "All the options are the same shape with different numbers. Then test a point in each, or expand.",
       "applicationPrompt": "What is the locus of P if PA = 3PB?",
       "tags": [
         "shortcut"
@@ -355,9 +363,200 @@
       "xpReward": 25
     },
     {
-      "id": "coordinate-geometry-level-2",
+      "id": "coordinate-geometry-level-6",
       "topicId": "coordinate-geometry",
       "order": 2,
+      "title": "Slope: How Steep a Line Is",
+      "description": "Rise for every step to the right, and how it tells you if two lines are parallel or at 90°.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "coordinate-geometry-level-1"
+      ],
+      "conceptIds": [
+        "cg-slope",
+        "cg-parallelperp"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A ramp at a shop door",
+            "body": "A ramp goes 8 m along the ground and rises 2 m. For every 1 m along, it rises 2 ÷ 8 = 1/4 m. That number, the rise for each step along, is the slope.\n\nA ramp that rises 6 m over the same 8 m has slope 3/4 and is much steeper. A flat floor has slope 0."
+          },
+          {
+            "type": "figure",
+            "title": "Reading the slope from two points",
+            "figure": {
+              "type": "coordinate-plane",
+              "caption": "The line through A(2, 1) and B(6, 4)",
+              "xRange": [
+                -1,
+                8
+              ],
+              "yRange": [
+                -1,
+                7
+              ],
+              "points": [
+                {
+                  "id": "A",
+                  "x": 2,
+                  "y": 1,
+                  "label": "A(2, 1)",
+                  "labelOffset": [
+                    -44,
+                    -8
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 6,
+                  "y": 4,
+                  "label": "B(6, 4)",
+                  "labelOffset": [
+                    -50,
+                    -8
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 6,
+                  "y": 1,
+                  "label": "C(6, 1)",
+                  "labelOffset": [
+                    8,
+                    -6
+                  ]
+                }
+              ],
+              "lines": [
+                {
+                  "through": [
+                    "A",
+                    "B"
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "from": "A",
+                  "to": "C",
+                  "style": "dashed"
+                },
+                {
+                  "from": "C",
+                  "to": "B",
+                  "style": "dashed"
+                }
+              ],
+              "ariaSummary": "A line through A(2, 1) and B(6, 4). A dashed path goes right from A to C(6, 1) and then up to B."
+            },
+            "body": "Go from A to B in two moves. Right from 2 to 6 is a run of 4. Up from 1 to 4 is a rise of 3. The slope is 3/4. Any other two points on this line make a triangle of the same shape, so they give 3/4 as well."
+          },
+          {
+            "type": "example",
+            "title": "A line that goes down",
+            "body": "Find the slope through (−2, 7) and (4, −5).\nRise: −5 − 7 = −12, so it falls by 12\nRun: 4 − (−2) = 6\nSlope = −12 ÷ 6 = −2: down 2 for every step right"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Take both differences in the same order, second point minus first point. If you swap the order in only one of them, the sign comes out wrong. For an upright line the run is 0, so it has no slope at all."
+          },
+          {
+            "type": "check",
+            "questionId": "coordinate-geometry-q-025"
+          },
+          {
+            "type": "figure",
+            "title": "Turn the line by 90°",
+            "figure": {
+              "type": "coordinate-plane",
+              "caption": "Two lines through O that meet at 90°",
+              "xRange": [
+                -5,
+                6
+              ],
+              "yRange": [
+                -4,
+                7
+              ],
+              "points": [
+                {
+                  "id": "O",
+                  "x": 0,
+                  "y": 0,
+                  "label": "O",
+                  "labelOffset": [
+                    5,
+                    -15
+                  ]
+                },
+                {
+                  "id": "P",
+                  "x": 4,
+                  "y": 3,
+                  "label": "P(4, 3)",
+                  "labelOffset": [
+                    8,
+                    12
+                  ]
+                },
+                {
+                  "id": "Q",
+                  "x": -3,
+                  "y": 4,
+                  "label": "Q(−3, 4)",
+                  "labelOffset": [
+                    10,
+                    -10
+                  ]
+                }
+              ],
+              "lines": [
+                {
+                  "through": [
+                    "O",
+                    "P"
+                  ]
+                },
+                {
+                  "through": [
+                    "O",
+                    "Q"
+                  ],
+                  "style": "dashed"
+                }
+              ],
+              "ariaSummary": "A solid line through O and P(4, 3), and a dashed line through O and Q(−3, 4), at right angles to it."
+            },
+            "body": "To reach P you go 4 right and 3 up. Turn the whole picture a quarter turn and the same moves become 4 up and 3 left, which is Q. The slopes are 3/4 and 4/(−3) = −4/3. The fraction has turned upside down and the sign has changed. Multiply them: 3/4 × (−4/3) = −1."
+          },
+          {
+            "type": "formula",
+            "title": "Comparing two lines",
+            "body": "Parallel: the slopes are equal\nPerpendicular: slope₁ × slope₂ = −1",
+            "caption": "In y = mx + c the slope is m, because each step right adds m to y. For y = 4x + 1 the slope is 4."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "For a perpendicular line do both things: turn the fraction upside down and change the sign. A line of slope 4 needs −1/4. Neither 1/4 nor −4 is enough."
+          },
+          {
+            "type": "check",
+            "questionId": "coordinate-geometry-q-026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coordinate-geometry-level-2",
+      "topicId": "coordinate-geometry",
+      "order": 3,
       "title": "Direct Calculations",
       "description": "Distance, midpoint, and reading the slope formula.",
       "type": "easy_practice",
@@ -392,9 +591,111 @@
       "xpReward": 35
     },
     {
+      "id": "coordinate-geometry-level-7",
+      "topicId": "coordinate-geometry",
+      "order": 4,
+      "title": "Writing the Equation of a Line",
+      "description": "From a starting value and a slope to an equation, and back to the points where it meets the axes.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "coordinate-geometry-level-2"
+      ],
+      "conceptIds": [
+        "cg-lineeq"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "An auto fare",
+            "body": "An auto charges ₹30 to start and ₹15 for each km. After x km the fare is y = 15x + 30.\n\nThat is the equation of a line. The 15 is the slope: what each extra km adds. The 30 is the starting value, where x is 0. Every line that is not upright can be written like this: y = mx + c."
+          },
+          {
+            "type": "figure",
+            "title": "The two numbers on a graph",
+            "figure": {
+              "type": "coordinate-plane",
+              "caption": "The line y = ½x + 2",
+              "xRange": [
+                -5,
+                7
+              ],
+              "yRange": [
+                -2,
+                7
+              ],
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 2,
+                  "label": "(0, 2)",
+                  "labelOffset": [
+                    8,
+                    14
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 4,
+                  "y": 4,
+                  "label": "(4, 4)",
+                  "labelOffset": [
+                    6,
+                    16
+                  ]
+                }
+              ],
+              "lines": [
+                {
+                  "through": [
+                    "A",
+                    "B"
+                  ]
+                }
+              ],
+              "ariaSummary": "The line y = ½x + 2 drawn through (0, 2), where it crosses the y-axis, and (4, 4)."
+            },
+            "body": "The line crosses the upright axis at 2, so c = 2. From there to (4, 4) it goes 4 right and 2 up, so m = 2/4 = ½. Check the point: half of 4, plus 2, is 4."
+          },
+          {
+            "type": "text",
+            "title": "When you do not know the start",
+            "body": "Suppose the slope is −2 and the line passes through (2, 9). From x = 2 back to x = 0 is 2 steps left. Each step right takes 2 off, so each step left adds 2: the value at 0 is 9 + 4 = 13. So the line is y = −2x + 13.\n\nThe formula y − y₁ = m(x − x₁) does the same thing in one line. It says: the rise from the known point is the slope times the run."
+          },
+          {
+            "type": "example",
+            "title": "From two points",
+            "body": "Find the line through (2, 9) and (5, 3).\nSlope = (3 − 9) ÷ (5 − 2) = −6 ÷ 3 = −2\ny − 9 = −2(x − 2)\ny = −2x + 4 + 9 = −2x + 13\nCheck with the other point: −2 × 5 + 13 = 3"
+          },
+          {
+            "type": "check",
+            "questionId": "coordinate-geometry-q-027"
+          },
+          {
+            "type": "text",
+            "title": "Lines written as 5x + 2y = 20",
+            "body": "To see where it meets the axes, put 0 for one letter at a time. With y = 0, 5x = 20 and x = 4. With x = 0, 2y = 20 and y = 10. So it passes through (4, 0) and (0, 10).\n\nTo read the slope, get y alone first: 2y = −5x + 20, so y = −(5/2)x + 10. The slope is −5/2."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "In 5x + 2y = 20 the slope is not 5, and the line does not meet the axes at 5 and 2. You can read the slope straight off only when y stands alone."
+          },
+          {
+            "type": "check",
+            "questionId": "coordinate-geometry-q-028"
+          }
+        ]
+      }
+    },
+    {
       "id": "coordinate-geometry-level-3",
       "topicId": "coordinate-geometry",
-      "order": 3,
+      "order": 5,
       "title": "Slope, Equations and Relationships",
       "description": "Computing slope, building line equations, and parallel/perpendicular slopes.",
       "type": "medium_practice",
@@ -432,7 +733,7 @@
     {
       "id": "coordinate-geometry-level-4",
       "topicId": "coordinate-geometry",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Coordinate Problems",
       "description": "Building a full line equation, and combining distances for a triangle's perimeter.",
       "type": "complex_practice",
@@ -465,7 +766,7 @@
     {
       "id": "coordinate-geometry-level-5",
       "topicId": "coordinate-geometry",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Coordinate Geometry Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -546,6 +847,7 @@
         "tolerance": 0
       },
       "explanation": "Distance = √[(4−1)² + (6−2)²] = √(9 + 16) = √25 = 5.",
+      "examWay": "The gaps are 3 and 4, so it is a 3-4-5 triangle: 5.",
       "solutionSteps": [
         "(4−1)² = 9; (6−2)² = 16.",
         "9 + 16 = 25.",
@@ -889,6 +1191,7 @@
         "tolerance": 0
       },
       "explanation": "Distance = √[(3−(−2))² + (13−1)²] = √(25 + 144) = √169 = 13.",
+      "examWay": "The gaps are 5 across and 12 up: a 5-12-13 triangle, so 13.",
       "solutionSteps": [
         "(3−(−2))² = 25; (13−1)² = 144.",
         "25 + 144 = 169.",
@@ -1029,6 +1332,7 @@
         "tolerance": 0
       },
       "explanation": "Slope = (11−3)/(6−2) = 8/4 = 2. Equation: y − 3 = 2(x − 2), so y = 2x − 1. When x = 10: y = 2(10) − 1 = 19.",
+      "examWay": "From 6 to 10 is the same run as from 2 to 6, so y goes up by 8 again: 11 + 8 = 19.",
       "solutionSteps": [
         "Slope = 8/4 = 2.",
         "y − 3 = 2(x − 2) → y = 2x − 1.",
@@ -1229,6 +1533,7 @@
         "b"
       ],
       "explanation": "The midpoint is the average of the endpoints, so each coordinate of B = 2 × M − A: x = 2 × 4 − 1 = 7 and y = 2 × 1 − (-3) = 5. B = (7, 5).",
+      "examWay": "From A to M is 3 right and 4 up. Do the same again from M: (7, 5).",
       "solutionSteps": [
         "x: (1 + x) ÷ 2 = 4, so x = 8 − 1 = 7.",
         "y: (-3 + y) ÷ 2 = 1, so y = 2 + 3 = 5.",
@@ -1367,6 +1672,7 @@
         "tolerance": 0
       },
       "explanation": "Section formula with m : n = 1 : 2: x = (m x₂ + n x₁) ÷ (m + n) = (1 × 11 + 2 × 2) ÷ 3 = 15 ÷ 3 = 5. (P = (5, 3), one-third of the way from A to B.)",
+      "examWay": "P is one third of the way along. The x-gap is 9, and a third of it is 3: 2 + 3 = 5.",
       "solutionSteps": [
         "m = 1, n = 2; x₁ = 2, x₂ = 11.",
         "x = (1 × 11 + 2 × 2) ÷ (1 + 2).",
@@ -1562,6 +1868,7 @@
         "tolerance": 0
       },
       "explanation": "Collinear points make a triangle of zero area: 1(7 − k) + 3(k − 3) + 5(3 − 7) = 7 − k + 3k − 9 − 20 = 2k − 22 = 0, so k = 11. Check by slopes: (7 − 3) ÷ (3 − 1) = 2, and (11 − 7) ÷ (5 − 3) = 2.",
+      "examWay": "From the first point to the second, x goes up by 2 and y by 4. The next step in x is also 2, so k = 7 + 4 = 11.",
       "solutionSteps": [
         "Area = 0: 1(7 − k) + 3(k − 3) + 5(3 − 7) = 0.",
         "2k − 22 = 0.",
@@ -1804,6 +2111,7 @@
         "b"
       ],
       "explanation": "(x + 1)² + (y − 3)² = (x − 5)² + (y + 1)²: the squares cancel and 2x + 1 − 6y + 9 = −10x + 25 + 2y + 1, so 12x − 8y = 16, that is 3x − 2y = 4. It passes through the midpoint (2, 1) and has slope 3/2, perpendicular to AB (slope −2/3). 2x + 3y = 7 goes through the midpoint but with AB’s own slope, so it is parallel to AB. 3x − 2y = −4 moves the constant across with the wrong sign (it misses the midpoint). 3x + 2y = 8 has a sign slip on y.",
+      "examWay": "AB has slope −2/3, so the path has slope 3/2 and must begin 3x − 2y. At the midpoint (2, 1) that is 6 − 2 = 4: 3x − 2y = 4.",
       "solutionSteps": [
         "PA² = PB²: (x + 1)² + (y − 3)² = (x − 5)² + (y + 1)².",
         "2x − 6y + 10 = −10x + 2y + 26, so 12x − 8y = 16.",
@@ -1865,6 +2173,7 @@
         "d"
       ],
       "explanation": "PA² = 4PB²: x² + y² = 4[(x − 3)² + y²] = 4x² − 24x + 36 + 4y², so 3x² + 3y² − 24x + 36 = 0, x² + y² − 8x + 12 = 0 and (x − 4)² + y² = 4: a circle with centre (4, 0) and radius 2. It crosses the x-axis at (2, 0) and (6, 0), the points that divide AB in the ratio 2 : 1 inside and outside. The perpendicular bisector is the path for PA = PB. x = 2 is only the line through one of those points. Radius 4 reads r² = 4 as r = 4.",
+      "examWay": "Test points on the x-axis: (2, 0) is 2 from A and 1 from B, and (6, 0) is 6 and 3. They are the ends of a diameter: A circle with centre (4, 0) and radius 2.",
       "solutionSteps": [
         "PA² = 4 PB²: x² + y² = 4(x − 3)² + 4y².",
         "3x² + 3y² − 24x + 36 = 0, so x² + y² − 8x + 12 = 0.",
@@ -1926,6 +2235,7 @@
         "a"
       ],
       "explanation": "Area = ½ |2(3 − 5) + 6(5 − 1) + k(1 − 3)| = ½ |20 − 2k| = |10 − k|. Setting |10 − k| = 6 gives k = 4 or k = 16: one point on each side of the line AB. \"4 only\" drops the absolute value and keeps one sign. 7 or 13 forgets the ½ (sets |20 − 2k| = 6). k = 10 is the value that makes the area zero: the three points would be in a line.",
+      "examWay": "At height 5, line AB is at x = 10. The area is ½ × |k − 10| × (3 − 1) = |k − 10|. It is 6 when k is 6 either side of 10: 4 or 16.",
       "solutionSteps": [
         "Bracket: 2(3 − 5) + 6(5 − 1) + k(1 − 3) = −4 + 24 − 2k = 20 − 2k.",
         "Area = ½ |20 − 2k| = |10 − k| = 6.",
@@ -1987,6 +2297,7 @@
         "d"
       ],
       "explanation": "x² + (y − 2)² + (x − 4)² + y² = 30 gives 2x² + 2y² − 8x − 4y + 20 = 30. Divide by 2: x² + y² − 4x − 2y = 5, so (x − 2)² + (y − 1)² = 10: a circle centred at the midpoint (2, 1) of AB with radius √10. Centre (4, 2) and radius √30 come from completing the square without first dividing by 2. Radius √30 with centre (2, 1) takes the 30 in the question as r². The perpendicular bisector is the path for PA = PB, a difference of squares equal to zero, not a fixed sum.",
+      "examWay": "The centre is the midpoint (2, 1). Half of 30 is 15, less the square of half of AB, which is 5, leaves r² = 10: A circle with centre (2, 1) and radius √10.",
       "solutionSteps": [
         "x² + (y − 2)² + (x − 4)² + y² = 30.",
         "2x² + 2y² − 8x − 4y + 20 = 30, so x² + y² − 4x − 2y = 5.",
@@ -2048,6 +2359,7 @@
         "b"
       ],
       "explanation": "Distance to S: √[(x − 1)² + (y − 3)²]; distance to the line y = −1: |y + 1|. Squaring and setting them equal: (x − 1)² + y² − 6y + 9 = y² + 2y + 1, so (x − 1)² = 8y − 8 = 8(y − 1). The path is a parabola with its lowest point (1, 1), halfway between S and the line. (x − 1)² = 8(y − 3) puts the vertex at S itself. (x − 1)² = 4(y − 1) uses 4 for 4a, but the vertex is 2 units from S, so 4a = 8. (y − 3)² = 8(x − 1) swaps x and y, a parabola opening sideways.",
+      "examWay": "Test (5, 3): it is 4 from S and 4 from the line, so it is on the path. Only (x − 1)² = 8(y − 1) fits it: 16 = 8 × 2.",
       "solutionSteps": [
         "PS² = (x − 1)² + (y − 3)²; distance to y = −1 is |y + 1|.",
         "(x − 1)² + (y − 3)² = (y + 1)².",
@@ -2110,6 +2422,7 @@
         "a"
       ],
       "explanation": "With P(x, y): area = ½ |x(2 − 6) + 1(6 − y) + 4(y − 2)| = ½ |−4x + 3y − 2|. Area 10 gives |4x − 3y + 2| = 20, so 4x − 3y = 18 or 4x − 3y = −22: two lines parallel to AB, one on each side. (Check: AB = 5, so the height must be 2 × 10 ÷ 5 = 4, and the lines are 40 ÷ 5 = 8 apart, 4 on each side.) One line keeps only one sign. 4x − 3y = 8 and −12 forget the ½. A circle would need a fixed distance from a point, not from the line AB.",
+      "examWay": "A fixed area means two lines, equally far on each side of AB. Line AB is 4x − 3y = −2 and its length is 5, so each height is 4, a change of 4 × 5 = 20: The two lines 4x − 3y = 18 and 4x − 3y = −22.",
       "solutionSteps": [
         "Area = ½ |x(2 − 6) + 1(6 − y) + 4(y − 2)| = ½ |−4x + 3y − 2|.",
         "|4x − 3y + 2| = 20.",
@@ -2197,6 +2510,238 @@
       ],
       "tags": [],
       "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-025",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-slope",
+      "levelId": "coordinate-geometry-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the slope of the line through (−3, 4) and (5, −2)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−3/4"
+        },
+        {
+          "id": "b",
+          "text": "3/4"
+        },
+        {
+          "id": "c",
+          "text": "−4/3"
+        },
+        {
+          "id": "d",
+          "text": "−3"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The rise is −2 − 4 = −6 and the run is 5 − (−3) = 8, so the slope is −6/8 = −3/4. 3/4 loses the minus sign. −4/3 divides the run by the rise. −3 takes the run as 5 − 3 = 2.",
+      "solutionSteps": [
+        "Rise = −2 − 4 = −6.",
+        "Run = 5 − (−3) = 8.",
+        "Slope = −6/8 = −3/4."
+      ],
+      "formulaIds": [
+        "cg-slope-f"
+      ],
+      "method": "Slope = rise ÷ run, with both differences in the same order.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How far down does the line go between the two points?"
+        },
+        {
+          "level": 2,
+          "text": "From −3 to 5 is more than 2 steps."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing the run by the rise.",
+        "Taking 5 − (−3) as 2."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-026",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-parallelperp",
+      "levelId": "coordinate-geometry-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which line is perpendicular to y = (2/5)x + 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y = (5/2)x + 3"
+        },
+        {
+          "id": "b",
+          "text": "y = −(2/5)x + 3"
+        },
+        {
+          "id": "c",
+          "text": "y = −(5/2)x + 1"
+        },
+        {
+          "id": "d",
+          "text": "y = (2/5)x − 1"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The slope 2/5 turned upside down with the sign changed is −5/2, so the line is y = −(5/2)x + 1. Check: 2/5 × (−5/2) = −1. y = (5/2)x + 3 does not change the sign. y = −(2/5)x + 3 does not turn the fraction over. y = (2/5)x − 1 is parallel.",
+      "solutionSteps": [
+        "The slope of the given line is 2/5.",
+        "Turn it over and change the sign: −5/2.",
+        "y = −(5/2)x + 1 has that slope. The number added at the end does not matter."
+      ],
+      "formulaIds": [
+        "cg-parallelperp-f"
+      ],
+      "method": "The two slopes must multiply to −1.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Read the slope of each line: the number multiplying x."
+        },
+        {
+          "level": 2,
+          "text": "Which slope gives −1 when multiplied by 2/5?"
+        }
+      ],
+      "commonMistakes": [
+        "Turning the fraction over without changing the sign.",
+        "Changing the sign without turning the fraction over."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-027",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-lineeq",
+      "levelId": "coordinate-geometry-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A line has slope −3 and passes through (2, 5). Where does it cross the y-axis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(0, −1)"
+        },
+        {
+          "id": "b",
+          "text": "(0, 11)"
+        },
+        {
+          "id": "c",
+          "text": "(0, 5)"
+        },
+        {
+          "id": "d",
+          "text": "(0, 17)"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Put the point into y = −3x + c: 5 = −6 + c, so c = 11 and the line crosses at (0, 11). (0, −1) goes down by 6 in place of up. (0, 5) uses the y of the given point. (0, 17) mixes up the two coordinates and solves 2 = −3 × 5 + c.",
+      "examWay": "Go 2 steps left from x = 2 to x = 0. The line falls 3 per step right, so it climbs 6 going left: 5 + 6 = 11, at (0, 11).",
+      "solutionSteps": [
+        "The line is y = −3x + c.",
+        "Through (2, 5): 5 = −3 × 2 + c, so c = 11.",
+        "It crosses the y-axis at (0, 11)."
+      ],
+      "formulaIds": [
+        "cg-lineeq-f"
+      ],
+      "method": "Put the known point into y = mx + c to find c.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "On the y-axis, x is 0."
+        },
+        {
+          "level": 2,
+          "text": "Moving left along a falling line takes you up."
+        }
+      ],
+      "commonMistakes": [
+        "Losing the minus sign of the slope.",
+        "Taking the y of the given point as c."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "coordinate-geometry-q-028",
+      "topicId": "coordinate-geometry",
+      "conceptId": "cg-lineeq",
+      "levelId": "coordinate-geometry-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "The line 2x + 5y = 30 makes a triangle with the two axes. What is its area, in square units?",
+      "answer": {
+        "value": 45,
+        "tolerance": 0
+      },
+      "explanation": "With y = 0, x = 15. With x = 0, y = 6. The axes meet at 90°, so these two lengths are the base and the height: ½ × 15 × 6 = 45.",
+      "solutionSteps": [
+        "Put y = 0: 2x = 30, so x = 15.",
+        "Put x = 0: 5y = 30, so y = 6.",
+        "Area = ½ × 15 × 6 = 45."
+      ],
+      "formulaIds": [
+        "cg-sc-intercepts"
+      ],
+      "method": "Find where the line meets each axis, then use ½ × base × height.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is x when y is 0?"
+        },
+        {
+          "level": 2,
+          "text": "The corner at the origin is a right angle."
+        }
+      ],
+      "commonMistakes": [
+        "Using 2 and 5 as the two lengths.",
+        "Leaving out the ½, which gives 90."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

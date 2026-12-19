@@ -162,6 +162,8 @@
       "explanation": "Each person known to be below needs a floor of their own under X, and each one above a floor over X.",
       "example": "6 floors; someone is below Kavin and Nila above him, with the top floor taken: Kavin is on 2, 3 or 4.",
       "commonMistake": "Forgetting floors already taken by fixed people.",
+      "useWhen": "Clues say only “somewhere above” or “somewhere below”, and no clue gives the person a floor.",
+      "avoidWhen": "A clue fixes the floor, or says “immediately above”. Then place it at once. A range is only for loose clues.",
       "applicationPrompt": "In 5 floors, two people live below A and one above. Which floors can A be on?",
       "tags": [
         "shortcut"
@@ -180,6 +182,8 @@
       "explanation": "Only one direction fits inside the building, so the gap clue fixes B at once.",
       "example": "A on floor 2, two people between: 2 − 3 < 1, so B is on floor 5.",
       "commonMistake": "Writing down both cases when one of them falls off the building.",
+      "useWhen": "One person’s floor is known and near the top or bottom, and the clue says exactly k people are between.",
+      "avoidWhen": "The known floor is near the middle, so both directions fit. Then write two cases.",
       "applicationPrompt": "A is on floor 7 of 8 and two people live between A and B. Where is B?",
       "tags": [
         "shortcut"
@@ -279,9 +283,79 @@
       "xpReward": 25
     },
     {
-      "id": "puzzles-level-2",
+      "id": "puzzles-level-6",
       "topicId": "puzzles",
       "order": 2,
+      "title": "Putting Days and Months in Order",
+      "description": "Number the days, hang each clue on a fixed one, and read “after” and “between” exactly.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "puzzles-level-1"
+      ],
+      "conceptIds": [
+        "pz-schedule"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A week is a line of boxes",
+            "body": "Four tests run from Monday to Thursday. Maths is on Tuesday. Hindi is on the day immediately after Maths. Science is on some day after Hindi. English is the fourth test.\n\nHindi must be Wednesday. “Some day after Hindi” could mean many days in a long week, but here only Thursday is left. So English is on Monday.\n\nWrite the days as 1, 2, 3, 4 and every clue becomes a small sum."
+          },
+          {
+            "type": "table",
+            "title": "What each phrase tells you",
+            "table": {
+              "caption": "If X is on day 3 of a seven-day week",
+              "headers": [
+                "The clue says",
+                "Y can be on day"
+              ],
+              "rows": [
+                [
+                  "Y is immediately after X",
+                  "4"
+                ],
+                [
+                  "Y is some day after X",
+                  "4, 5, 6 or 7"
+                ],
+                [
+                  "Two people are between X and Y",
+                  "6"
+                ],
+                [
+                  "One person is between X and Y",
+                  "1 or 5"
+                ]
+              ]
+            },
+            "body": "“Immediately after” fixes one day. “Some day after” gives a range.\n\nTwo people between means 3 steps, not 2. From day 3 that is day 6, because day 0 does not exist. One person between means 2 steps, and here both directions fit."
+          },
+          {
+            "type": "example",
+            "title": "Months work from the list",
+            "body": "Four friends were born in February, April, July and October.\nNumber them in the list: 1, 2, 3, 4\nRavi was born in April, and Sana in the next month of the list: 2 + 1 = 3, July\nOne person was born between Tara and Sana: 3 − 2 = 1, February\nUday gets October"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Count places in the list, not months on the calendar. After April, the next month here is July. May is not in the puzzle at all."
+          },
+          {
+            "type": "check",
+            "questionId": "puzzles-q-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puzzles-level-2",
+      "topicId": "puzzles",
+      "order": 3,
       "title": "Floors and Days",
       "description": "Five floors and a week of clinic visits.",
       "type": "easy_practice",
@@ -310,9 +384,88 @@
       "xpReward": 35
     },
     {
+      "id": "puzzles-level-7",
+      "topicId": "puzzles",
+      "order": 4,
+      "title": "Stacks of Boxes",
+      "description": "Count from the correct end, and move joined boxes as one block.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "puzzles-level-2"
+      ],
+      "conceptIds": [
+        "pz-box"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "First, agree where position 1 is",
+            "body": "In a stack of five, which box is “second from the top”? If the bottom is position 1, the top is 5, so second from the top is 4.\n\nSome questions call the top position 1. Write the numbers beside your column before you place anything, and write “top” at the top."
+          },
+          {
+            "type": "table",
+            "title": "A finished stack",
+            "table": {
+              "caption": "Five boxes, position 1 at the bottom",
+              "headers": [
+                "Position",
+                "Box"
+              ],
+              "rows": [
+                [
+                  "5 (top)",
+                  "E"
+                ],
+                [
+                  "4",
+                  "B"
+                ],
+                [
+                  "3",
+                  "A"
+                ],
+                [
+                  "2",
+                  "C"
+                ],
+                [
+                  "1 (bottom)",
+                  "D"
+                ]
+              ]
+            },
+            "body": "The clues were: D is at position 1, exactly two boxes are between D and B, and A is immediately above C.\n\nTwo boxes between means 3 steps: B is at 1 + 3 = 4. That leaves 2, 3 and 5."
+          },
+          {
+            "type": "example",
+            "title": "A joined pair needs two touching places",
+            "body": "A is immediately above C, so they move together as one block.\nFree places: 2, 3 and 5\nOnly 2 and 3 touch each other\nSo C is at 2, A is at 3, and E takes 5"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Place the longest block or the widest gap first. It has the fewest places to go, so it settles the most."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "“G is immediately above H” puts G on the higher number. When you write a block on paper, write the upper box on the upper line."
+          },
+          {
+            "type": "check",
+            "questionId": "puzzles-q-024"
+          }
+        ]
+      }
+    },
+    {
       "id": "puzzles-level-3",
       "topicId": "puzzles",
-      "order": 3,
+      "order": 5,
       "title": "Boxes, Months and Grids",
       "description": "A stack of boxes, birthdays in listed months, and a city–fruit grid.",
       "type": "medium_practice",
@@ -344,9 +497,89 @@
       "xpReward": 45
     },
     {
+      "id": "puzzles-level-8",
+      "topicId": "puzzles",
+      "order": 6,
+      "title": "Follow Both Cases to the End",
+      "description": "When a clue allows two places, keep both columns alive and read what they share.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "puzzles-level-3"
+      ],
+      "conceptIds": [
+        "pz-cases"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two roads, one dead end",
+            "body": "Five people live on floors 1 to 5. Ritu lives on floor 3, and only one person lives between Ritu and Salim. So Salim is on floor 1 or floor 5.\n\nTry both. The next clue says Tina lives immediately above Salim. If Salim is on floor 5, there is no floor for Tina. That case is dead. So Salim is on floor 1 and Tina on floor 2.\n\nYou did not guess. The building threw out the wrong case for you."
+          },
+          {
+            "type": "table",
+            "title": "Sometimes both cases live",
+            "table": {
+              "caption": "Umesh and Varun still have to be placed",
+              "headers": [
+                "Floor",
+                "Case A",
+                "Case B"
+              ],
+              "rows": [
+                [
+                  "5",
+                  "Umesh",
+                  "Varun"
+                ],
+                [
+                  "4",
+                  "Varun",
+                  "Umesh"
+                ],
+                [
+                  "3",
+                  "Ritu",
+                  "Ritu"
+                ],
+                [
+                  "2",
+                  "Tina",
+                  "Tina"
+                ],
+                [
+                  "1",
+                  "Salim",
+                  "Salim"
+                ]
+              ]
+            },
+            "body": "No clue separates Umesh and Varun, so both columns are allowed.\n\n“Who lives on floor 2?” has a certain answer, Tina, because both columns say so. “Who lives on the top floor?” has no certain answer."
+          },
+          {
+            "type": "example",
+            "title": "Choose a good place to split",
+            "body": "P is on an even floor of a ten-floor building: five cases.\nOnly one floor lies between Q and the fixed floor 4: two cases, 2 or 6.\nSplit on Q first. Fewer cases, less writing."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not stop at the first column that works. Finish the second one too, or you may answer something that is true in only one of them."
+          },
+          {
+            "type": "check",
+            "questionId": "puzzles-q-025"
+          }
+        ]
+      }
+    },
+    {
       "id": "puzzles-level-4",
       "topicId": "puzzles",
-      "order": 4,
+      "order": 7,
       "title": "Attributes and Cases",
       "description": "Floors with colours, and a building with two possible cases.",
       "type": "complex_practice",
@@ -377,7 +610,7 @@
     {
       "id": "puzzles-level-5",
       "topicId": "puzzles",
-      "order": 5,
+      "order": 8,
       "title": "Mixed Puzzle Practice",
       "description": "All puzzle types, shuffled.",
       "type": "mixed_practice",
@@ -501,6 +734,7 @@
         "a"
       ],
       "explanation": "Floor 5: Bala; floor 4: Deepa; floor 3: Anu; floor 2: Elango; floor 1: Chandra. Bala is on floor 5, so the person immediately below is on floor 4: Deepa.",
+      "examWay": "Bala is on 5, so you need floor 4. Deepa is immediately above Anu on 3, which is floor 4: Deepa.",
       "solutionSteps": [
         "Write Anu on floor 3 and Bala on floor 5.",
         "Deepa is immediately above Anu: floor 4.",
@@ -652,6 +886,7 @@
         "a"
       ],
       "explanation": "Ajay is on Wednesday. Two people between Ajay and Firoz puts Firoz on Saturday (three days earlier would be before Monday). Chitra comes after Firoz: Sunday. Bhanu is the day before Firoz: Friday. Of Monday, Tuesday and Thursday, only Monday–Tuesday are consecutive free days, so Dinesh is on Monday, Gita on Tuesday, and Ekta on Thursday. Monday Dinesh, Tuesday Gita, Wednesday Ajay, Thursday Ekta, Friday Bhanu, Saturday Firoz, Sunday Chitra.",
+      "examWay": "No clue names Ekta. The pair Dinesh and Gita needs two free days in a row, and Thursday stands alone between Ajay on Wednesday and Bhanu on Friday. So it is Ekta.",
       "solutionSteps": [
         "Ajay: Wednesday. Firoz is 3 days away: Saturday.",
         "Chitra after Firoz: Sunday. Bhanu just before Firoz: Friday.",
@@ -821,6 +1056,7 @@
         "a"
       ],
       "explanation": "Q is at the top (position 6) and S just below it (5). P and T have two boxes between them, so they are at 1 and 4 (the only such pair left). R is above T, so T cannot be at 4 (positions 5 and 6 are full): T is at 1 and P at 4. R and U fill 2 and 3, with U immediately above R. From the top: Q, S, P, U, R, T (T at the bottom).",
+      "examWay": "R is above T, and U is above R, so neither is at the bottom. If P were, T would be at 4 with only S and Q above it, and no place for R. So it is Box T.",
       "solutionSteps": [
         "Q at 6, S at 5.",
         "Two boxes between P and T: positions 1 and 4.",
@@ -1119,6 +1355,7 @@
         "a"
       ],
       "explanation": "Arjun is from Chennai. Chirag likes guava, so he is not from Kolkata (mango) or Delhi (banana): Chirag is from Mumbai. Bhumi and Dimple share Delhi and Kolkata. Dimple does not like banana, so she is not from Delhi: Dimple is from Kolkata (mango) and Bhumi from Delhi (banana). The only fruit left, apple, is Arjun’s. Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango.",
+      "examWay": "Delhi goes with banana. That cannot be Arjun (Chennai), Chirag (guava) or Dimple (no banana), so it is Bhumi. Mango goes with Kolkata, which is then Dimple.",
       "solutionSteps": [
         "Tick Arjun–Chennai and Chirag–guava; treat Kolkata–mango and Delhi–banana as blocks.",
         "Chirag’s guava rules out Kolkata and Delhi for him, so Chirag–Mumbai.",
@@ -1186,6 +1423,7 @@
         "a"
       ],
       "explanation": "Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango. With Chennai and Mumbai taken by Arjun and Chirag, Bhumi is from Delhi or Kolkata; Dimple cannot be from Delhi (she does not like banana), so Bhumi is.",
+      "examWay": "Delhi goes with banana. That cannot be Arjun (Chennai), Chirag (guava) or Dimple (no banana). So Bhumi is from Delhi.",
       "solutionSteps": [
         "Tick Arjun–Chennai and Chirag–guava; treat Kolkata–mango and Delhi–banana as blocks.",
         "Chirag’s guava rules out Kolkata and Delhi for him, so Chirag–Mumbai.",
@@ -1249,6 +1487,7 @@
         "a"
       ],
       "explanation": "Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango. Mango goes with Kolkata, banana with Delhi and guava with Chirag; Arjun is from Chennai, so the remaining fruit, apple, is his.",
+      "examWay": "Mango goes with Kolkata, banana with Delhi and guava with Chirag. Arjun is from Chennai, so only apple is left.",
       "solutionSteps": [
         "Tick Arjun–Chennai and Chirag–guava; treat Kolkata–mango and Delhi–banana as blocks.",
         "Chirag’s guava rules out Kolkata and Delhi for him, so Chirag–Mumbai.",
@@ -1311,13 +1550,13 @@
         "a",
         "c"
       ],
-      "explanation": "Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango. Dimple is from Kolkata, not Delhi, and Bhumi from Delhi, not Kolkata, so the second and fourth combinations are wrong.",
+      "explanation": "Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango. Dimple is from Kolkata, not Delhi, and Bhumi from Delhi, not Kolkata, so “Dimple – Delhi – mango” and “Bhumi – Kolkata – banana” are wrong.",
       "solutionSteps": [
         "Tick Arjun–Chennai and Chirag–guava; treat Kolkata–mango and Delhi–banana as blocks.",
         "Chirag’s guava rules out Kolkata and Delhi for him, so Chirag–Mumbai.",
         "Dimple is not banana, so not Delhi: Dimple–Kolkata–mango, Bhumi–Delhi–banana.",
         "Arjun gets the last fruit, apple.",
-        "Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango. Dimple is from Kolkata, not Delhi, and Bhumi from Delhi, not Kolkata, so the second and fourth combinations are wrong."
+        "Arjun: Chennai, apple. Bhumi: Delhi, banana. Chirag: Mumbai, guava. Dimple: Kolkata, mango. Dimple is from Kolkata, not Delhi, and Bhumi from Delhi, not Kolkata, so “Dimple – Delhi – mango” and “Bhumi – Kolkata – banana” are wrong."
       ],
       "formulaIds": [
         "pz-grid-f",
@@ -1442,6 +1681,7 @@
         "a"
       ],
       "explanation": "Floor 6 Manoj (yellow), 5 Nila (black), 4 Kavin (green), 3 Padma (red), 2 Latha (blue), 1 Om (white). Red, yellow, black and blue belong to Padma, Manoj, Nila and Latha. Om and Kavin share white and green, and Om does not like green.",
+      "examWay": "Yellow, black and blue are taken, and Om does not like green. The one who likes red is just below Kavin, but Om is three floors away. So it is white.",
       "solutionSteps": [
         "Manoj: floor 6. Kavin is on 2, 3 or 4 (someone below, Nila above).",
         "Try each case for Kavin with \"two people between Kavin and Om\"; only Kavin 4, Om 1 survives the other clues.",
@@ -1504,6 +1744,7 @@
         "a"
       ],
       "explanation": "Floor 6 Manoj (yellow), 5 Nila (black), 4 Kavin (green), 3 Padma (red), 2 Latha (blue), 1 Om (white). Om likes white, so the other free colour, green, is Kavin’s.",
+      "examWay": "Yellow, black and blue are taken. Om does not like green. Red is just below Kavin, so it is not Kavin or Om, who is three floors away: red is Padma. So green is Kavin.",
       "solutionSteps": [
         "Manoj: floor 6. Kavin is on 2, 3 or 4 (someone below, Nila above).",
         "Try each case for Kavin with \"two people between Kavin and Om\"; only Kavin 4, Om 1 survives the other clues.",
@@ -1611,6 +1852,7 @@
         "a"
       ],
       "explanation": "Tara is on floor 4 and Vani on 5. Uday has one person between him and Tara: floor 2 or 6. If Uday were on 2, floors 1, 3 and 6 would be left, and Rhea could not be immediately above Sahil. So Uday is on 6. Floors 1, 2 and 3 hold Rhea, Sahil and Wasim, with Rhea immediately above Sahil: two cases. Case 1: floor 1 Sahil, 2 Rhea, 3 Wasim. Case 2: floor 1 Wasim, 2 Sahil, 3 Rhea. In both: 4 Tara, 5 Vani, 6 Uday. Uday is on the top floor in both cases, so the answer is certain even though floors 1–3 are not.",
+      "examWay": "The top cannot be Tara, Vani (5), Wasim (below Tara) or Sahil (below Rhea). If Rhea were on 6, Sahil would need floor 5, which is Vani’s. So it is Uday.",
       "solutionSteps": [
         "Tara 4, Vani 5.",
         "Uday: floor 2 or 6. Floor 2 leaves no two adjacent floors for Rhea and Sahil, so Uday 6.",
@@ -1705,6 +1947,181 @@
       ],
       "tags": [],
       "estimatedSeconds": 150,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "puzzles-q-023",
+      "topicId": "puzzles",
+      "conceptId": "pz-schedule",
+      "levelId": "puzzles-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Who visits on Friday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Irfan"
+        },
+        {
+          "id": "b",
+          "text": "Harish"
+        },
+        {
+          "id": "c",
+          "text": "Lalita"
+        },
+        {
+          "id": "d",
+          "text": "Kirti"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "context": "Five people, Harish, Irfan, Janaki, Kirti and Lalita, visit a library on five consecutive days of one week, from Monday to Friday, one person a day.\n1. Janaki visits on Thursday.\n2. Only one person visits between Janaki and Harish.\n3. Kirti visits on the day immediately after Harish.\n4. Irfan visits on some day after Lalita.",
+      "explanation": "One person between means 2 steps. From Thursday that is Tuesday, because two days later is Saturday. So Harish is on Tuesday and Kirti on Wednesday. Monday and Friday are left, and Irfan comes after Lalita: Friday is Irfan’s. Harish comes from moving only 1 step from Thursday. Lalita comes from reading clue 4 backwards. Kirti comes from placing Kirti after Janaki instead of after Harish.",
+      "solutionSteps": [
+        "Janaki is on Thursday. Harish is 2 steps away: Tuesday.",
+        "Kirti is the day after Harish: Wednesday.",
+        "Monday and Friday are left. Irfan is after Lalita, so Irfan is on Friday."
+      ],
+      "formulaIds": [
+        "pz-days-f",
+        "pz-gap-f"
+      ],
+      "method": "Place the fixed day, then the gap, then fill what is left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two steps forward from Thursday is outside the week."
+        },
+        {
+          "level": 2,
+          "text": "Only Monday and Friday remain for Irfan and Lalita."
+        }
+      ],
+      "commonMistakes": [
+        "Moving one day for “one person between”, which puts Harish on Friday."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "puzzles-q-024",
+      "topicId": "puzzles",
+      "conceptId": "pz-box",
+      "levelId": "puzzles-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "How many boxes are kept between box G and box L?",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "context": "Five boxes, G, H, J, K and L, are stacked one above another. The bottom box is at position 1 and the top box at position 5.\n1. Box L is at position 1.\n2. Exactly two boxes are kept between box J and box K.\n3. Box K is kept somewhere above box J.\n4. Box G is kept immediately above box H.",
+      "explanation": "J and K are 3 steps apart, so they are at 1 and 4 or at 2 and 5. Position 1 is taken by L, so J is at 2 and K at 5. Positions 3 and 4 are left for the block: H at 3 and G at 4. Between G at 4 and L at 1 there are 4 − 1 − 1 = 2 boxes.",
+      "solutionSteps": [
+        "L is at 1.",
+        "J and K are 3 steps apart with K higher: J is at 2 and K at 5.",
+        "G is immediately above H: H is at 3 and G at 4.",
+        "4 − 1 − 1 = 2."
+      ],
+      "formulaIds": [
+        "pz-gap-f",
+        "pz-order-f"
+      ],
+      "method": "Place the widest gap, then the block, then count the boxes between.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Two boxes between means positions that differ by 3."
+        },
+        {
+          "level": 2,
+          "text": "G is the upper box of the pair."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the difference in positions, 3.",
+        "Putting H above G, which gives 1."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "puzzles-q-025",
+      "topicId": "puzzles",
+      "conceptId": "pz-cases",
+      "levelId": "puzzles-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which one of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tanvi lives on the top floor."
+        },
+        {
+          "id": "b",
+          "text": "Sanjay lives on the top floor."
+        },
+        {
+          "id": "c",
+          "text": "Tanvi lives on a floor below Rekha."
+        },
+        {
+          "id": "d",
+          "text": "Uma lives on a floor below Rekha."
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "context": "Five people, Pranav, Rekha, Sanjay, Tanvi and Uma, live on the five floors of a building, one on each floor. The lowest floor is floor 1 and the top floor is floor 5.\n1. Rekha lives on floor 3.\n2. Only one person lives between Rekha and Sanjay.\n3. Pranav lives immediately above Rekha.\n4. Tanvi lives on a floor somewhere above Uma.",
+      "explanation": "Rekha is on 3, Pranav on 4 and Sanjay on 1 or 5. If Sanjay is on 1, floors 2 and 5 are left, so Uma is on 2 and Tanvi on 5. If Sanjay is on 5, floors 1 and 2 are left, so Uma is on 1 and Tanvi on 2. Uma is below floor 3 in both cases. “Tanvi on the top floor” is true only in the first case. “Sanjay on the top floor” and “Tanvi below Rekha” are true only in the second.",
+      "solutionSteps": [
+        "Rekha is on 3 and Pranav on 4. Sanjay is on 1 or 5.",
+        "Sanjay on 1: Uma is on 2 and Tanvi on 5.",
+        "Sanjay on 5: Uma is on 1 and Tanvi on 2.",
+        "In both cases Uma is below floor 3."
+      ],
+      "formulaIds": [
+        "pz-cases-f",
+        "pz-gap-f"
+      ],
+      "method": "Write both cases in full, then compare them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Sanjay is two floors from Rekha. Up or down?"
+        },
+        {
+          "level": 2,
+          "text": "Test each statement in both cases."
+        }
+      ],
+      "commonMistakes": [
+        "Working out only the case with Sanjay on floor 1 and choosing Tanvi for the top."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 80,
       "source": "original",
       "version": 1,
       "active": true

@@ -111,6 +111,8 @@
       "explanation": "Most \"which is largest\" questions are decided by eye; arithmetic is only needed to separate close candidates.",
       "example": "Five subjects: the widest gap is visibly History; confirm 90 − 60 = 30 against the next widest.",
       "commonMistake": "Calculating every value when two are clearly in the lead.",
+      "useWhen": "The question asks for the largest, smallest or widest gap, and the picture is drawn to scale.",
+      "avoidWhen": "It asks for a percentage or a rate, such as the largest percentage growth. The tallest bar or widest gap may then be wrong, so divide.",
       "applicationPrompt": "Which year shows the largest gap between the bar and the line?",
       "tags": [
         "shortcut"
@@ -129,6 +131,8 @@
       "explanation": "Both amounts are the same total times their share.",
       "example": "Food 30% and education 15%: food is twice education, whatever the income.",
       "commonMistake": "Working out both amounts first.",
+      "useWhen": "Two items are shares of the same total and only their ratio, or one as a percentage of the other, is asked.",
+      "avoidWhen": "The shares are of different totals, or one item has changed in rupees. Work out the amounts first.",
       "applicationPrompt": "Rent is 25% and transport 10%. What is rent : transport?",
       "tags": [
         "shortcut"
@@ -285,9 +289,114 @@
       "xpReward": 45
     },
     {
-      "id": "di-mixed-radar-level-4",
+      "id": "di-mixed-radar-level-6",
       "topicId": "di-mixed-radar",
       "order": 4,
+      "title": "Several Steps, More Than One Source",
+      "description": "Turn shares into amounts, apply a change to the right one, and join a chart with a table.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "di-mixed-radar-level-3"
+      ],
+      "conceptIds": [
+        "dmr-two-charts"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A big rise in a small item",
+            "body": "You spend ₹1,000 a month, and 10% of it, ₹100, is on snacks. Snack prices rise by 50%. Does your spending rise by 50%?\n\nNo. Only the ₹100 grows, by ₹50. That is 5% of the whole ₹1,000. So before you use a percentage change, find the amount it acts on."
+          },
+          {
+            "type": "chart",
+            "title": "A pie to work from",
+            "chart": {
+              "type": "pie",
+              "caption": "Monthly costs of an office (₹80,000)",
+              "unit": "%",
+              "categories": [
+                "Salaries",
+                "Rent",
+                "Power",
+                "Travel",
+                "Other"
+              ],
+              "series": [
+                {
+                  "label": "Share of costs",
+                  "data": [
+                    50,
+                    20,
+                    10,
+                    5,
+                    15
+                  ]
+                }
+              ],
+              "ariaSummary": "Monthly costs of an office (₹80,000): Salaries 50%, Rent 20%, Power 10%, Travel 5%, Other 15%."
+            },
+            "body": "Turn the slices you need into rupees. Rent is 20% of ₹80,000, which is ₹16,000. Power is ₹8,000. If power costs rise by 25%, the extra is 25% of ₹8,000, or ₹2,000. It is not 25% of ₹80,000."
+          },
+          {
+            "type": "text",
+            "title": "Where does the extra come from?",
+            "body": "The question will tell you who pays the extra ₹2,000.\n\nIf the office spends more, the total becomes ₹82,000, and every share is now out of 82,000. If the extra is taken from “Other”, the total stays at ₹80,000 and Other falls from ₹12,000 to ₹10,000.\n\nThe pie is the same, but the answers differ."
+          },
+          {
+            "type": "example",
+            "title": "Rent rises by 15%, paid out of Other",
+            "body": "Rent: 20% of 80,000 = 16,000\nExtra: 0.15 × 16,000 = 2,400\nOther: 15% of 80,000 = 12,000\nOther after paying: 12,000 − 2,400 = ₹9,600\nCheck in shares: 15% of 20% is 3% of the whole. Other falls from 15% to 12%, and 12% of 80,000 is 9,600."
+          },
+          {
+            "type": "check",
+            "questionId": "di-mixed-radar-q-014"
+          },
+          {
+            "type": "table",
+            "title": "A second source splits one slice",
+            "table": {
+              "caption": "How the office’s travel money is spent",
+              "headers": [
+                "Mode",
+                "Share of travel money"
+              ],
+              "rows": [
+                [
+                  "Train",
+                  "40%"
+                ],
+                [
+                  "Bus",
+                  "35%"
+                ],
+                [
+                  "Taxi",
+                  "25%"
+                ]
+              ]
+            },
+            "body": "These shares are of Travel, not of all costs. The pie says Travel is 5% of ₹80,000, which is ₹4,000. So trains cost 40% of ₹4,000, or ₹1,600. One source gives the amount and the other one splits it."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "For every percentage, ask “per cent of what?”. The caption of the chart or table usually tells you. 40% of travel is only 2% of all the costs."
+          },
+          {
+            "type": "check",
+            "questionId": "di-mixed-radar-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "di-mixed-radar-level-4",
+      "topicId": "di-mixed-radar",
+      "order": 5,
       "title": "Multi-step Questions",
       "description": "Changes on top of a budget, growth over years, and proportions after filling blanks.",
       "type": "complex_practice",
@@ -315,7 +424,7 @@
     {
       "id": "di-mixed-radar-level-5",
       "topicId": "di-mixed-radar",
-      "order": 5,
+      "order": 6,
       "title": "Mixed Chart Practice",
       "description": "A mix from the whole topic, including fresh generated charts.",
       "type": "mixed_practice",
@@ -892,6 +1001,7 @@
         "unit": "%"
       },
       "explanation": "50 ÷ 55 × 100 = 90.91%.",
+      "examWay": "50/55 is 10/11, which is one eleventh (9.09%) short of the whole: 90.91%.",
       "solutionSteps": [
         "2022: production 55, sales 50.",
         "50 ÷ 55 × 100 = 90.91%."
@@ -1139,6 +1249,7 @@
         "tolerance": 0
       },
       "explanation": "Asha 375 ÷ 5 = 75; Ravi 360 ÷ 5 = 72. Difference: 3.",
+      "examWay": "Add the gaps, Asha minus Ravi: 15 − 15 − 10 + 30 − 5 = 15. Shared over 5 subjects: 3.",
       "solutionSteps": [
         "Asha: 375, average 75.",
         "Ravi: 360, average 72.",
@@ -1203,6 +1314,7 @@
         "unit": "₹"
       },
       "explanation": "Rent = 25% of ₹60,000 = ₹15,000; a 20% rise adds ₹3,000. Savings = 20% = ₹12,000, so ₹12,000 − ₹3,000 = ₹9,000.",
+      "examWay": "In shares of the income: 20% of 25 is 5, so savings fall from 20% to 15%. 15% of 60,000 is 9,000.",
       "solutionSteps": [
         "Rent: ₹15,000.",
         "Extra: ₹3,000.",
@@ -1281,6 +1393,7 @@
         "unit": "%"
       },
       "explanation": "(75 − 45) ÷ 45 × 100 = 66.67%.",
+      "examWay": "A rise of 30 on 45 is two thirds: 66.67%.",
       "solutionSteps": [
         "Sales 2020: 45; 2024: 75.",
         "Rise: 30.",
@@ -1377,6 +1490,7 @@
         "a"
       ],
       "explanation": "Girls ÷ total: VI 40/85 ≈ 47.1%, VII 38/80 = 47.5%, VIII 45/95 ≈ 47.4%, IX 42/90 ≈ 46.7%, X 44/84 ≈ 52.4%. Class X is highest.",
+      "examWay": "Only one class has more girls than boys, 44 against 40, so only there are girls over half. In all the others boys are ahead. The answer is X.",
       "solutionSteps": [
         "Fill the blanks.",
         "Compute girls ÷ total for each class.",
@@ -1398,6 +1512,183 @@
       ],
       "tags": [],
       "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-mixed-radar-q-014",
+      "topicId": "di-mixed-radar",
+      "conceptId": "dmr-two-charts",
+      "levelId": "di-mixed-radar-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Milk costs rise by 10% and vegetable costs fall by 20%. Everything else stays the same. What will the kitchen spend in a month now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹81,000"
+        },
+        {
+          "id": "b",
+          "text": "₹86,400"
+        },
+        {
+          "id": "c",
+          "text": "₹97,200"
+        },
+        {
+          "id": "d",
+          "text": "₹93,600"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "chart": {
+        "type": "pie",
+        "caption": "Monthly spending of a hostel kitchen (₹90,000)",
+        "unit": "%",
+        "categories": [
+          "Vegetables",
+          "Rice",
+          "Milk",
+          "Gas",
+          "Other"
+        ],
+        "series": [
+          {
+            "label": "Share of spending",
+            "data": [
+              30,
+              25,
+              20,
+              15,
+              10
+            ]
+          }
+        ],
+        "ariaSummary": "Monthly spending of a hostel kitchen (₹90,000): Vegetables 30%, Rice 25%, Milk 20%, Gas 15%, Other 10%."
+      },
+      "explanation": "Milk is ₹18,000 and rises by ₹1,800. Vegetables are ₹27,000 and fall by ₹5,400. The total drops by ₹3,600 to ₹86,400. ₹81,000 takes 20 − 10 = 10% off the whole amount. ₹97,200 adds both changes. ₹93,600 adds the ₹3,600 instead of taking it away.",
+      "examWay": "In shares of the whole: milk adds 10% of 20, which is 2%, and vegetables take off 20% of 30, which is 6%. The net is 4% off ₹90,000, or 3,600 less: ₹86,400.",
+      "solutionSteps": [
+        "Milk: 20% of 90,000 = 18,000, so the extra is 1,800.",
+        "Vegetables: 30% of 90,000 = 27,000, so the saving is 5,400.",
+        "Net change: 5,400 − 1,800 = 3,600 less.",
+        "New total: 90,000 − 3,600 = 86,400."
+      ],
+      "formulaIds": [
+        "dmr-steps-f"
+      ],
+      "method": "Turn each share into rupees, apply its own change, then combine.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the rupees spent on milk and on vegetables."
+        },
+        {
+          "level": 2,
+          "text": "One change adds money and the other saves money."
+        }
+      ],
+      "commonMistakes": [
+        "Combining +10% and −20% into −10% of the whole."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-mixed-radar-q-015",
+      "topicId": "di-mixed-radar",
+      "conceptId": "dmr-two-charts",
+      "levelId": "di-mixed-radar-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "The chart shows the students in three hostels, and the table shows what share of each hostel is vegetarian. How many vegetarian students are there in all three hostels together?",
+      "answer": {
+        "value": 292,
+        "tolerance": 0,
+        "unit": "students"
+      },
+      "table": {
+        "caption": "Share of vegetarian students",
+        "headers": [
+          "Hostel",
+          "Vegetarian"
+        ],
+        "rows": [
+          [
+            "A",
+            "35%"
+          ],
+          [
+            "B",
+            "40%"
+          ],
+          [
+            "C",
+            "55%"
+          ]
+        ]
+      },
+      "chart": {
+        "type": "bar",
+        "caption": "Students in three hostels",
+        "unit": "students",
+        "categories": [
+          "Hostel A",
+          "Hostel B",
+          "Hostel C"
+        ],
+        "series": [
+          {
+            "label": "Students",
+            "data": [
+              240,
+              300,
+              160
+            ],
+            "colorToken": "data"
+          }
+        ],
+        "ariaSummary": "Students in three hostels: Hostel A 240, Hostel B 300, Hostel C 160."
+      },
+      "explanation": "Each percentage belongs to its own hostel: 35% of 240 is 84, 40% of 300 is 120 and 55% of 160 is 88. Together that is 292.",
+      "solutionSteps": [
+        "Hostel A: 0.35 × 240 = 84.",
+        "Hostel B: 0.4 × 300 = 120.",
+        "Hostel C: 0.55 × 160 = 88.",
+        "84 + 120 + 88 = 292."
+      ],
+      "formulaIds": [
+        "dmr-steps-f"
+      ],
+      "method": "Take the size from the chart and the share from the table, one hostel at a time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Match each bar with its own row of the table."
+        },
+        {
+          "level": 2,
+          "text": "Work out three numbers, then add them."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 35, 40 and 55 and using it on all 700 students, which gives about 303."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
       "source": "original",
       "version": 1,
       "active": true

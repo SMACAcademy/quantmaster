@@ -156,6 +156,8 @@
       "explanation": "Pythagoras twice: across the floor, then up to the far corner.",
       "example": "12 × 4 × 3 box: √(144 + 16 + 9) = 13.",
       "commonMistake": "Using only the floor diagonal.",
+      "useWhen": "The longest rod, stick or straight line inside a box or room is asked.",
+      "avoidWhen": "The rod lies flat on the floor or on one wall. Then use only two sides: √(l² + b²).",
       "applicationPrompt": "Find the longest rod that fits in a 10 × 10 × 5 room.",
       "tags": [
         "shortcut"
@@ -174,6 +176,8 @@
       "explanation": "Area has two length dimensions and volume has three.",
       "example": "Double a sphere's radius: surface area × 4, volume × 8.",
       "commonMistake": "Doubling the volume when the radius doubles.",
+      "useWhen": "Every length changes in the same ratio, or two solids have the same shape, and areas or volumes are compared.",
+      "avoidWhen": "Only one length changes. If a cylinder’s radius is doubled but not its height, the volume is 4 times as big, not 8.",
       "applicationPrompt": "Two cubes have volumes in the ratio 27 : 64. Find the ratio of their surface areas.",
       "tags": [
         "shortcut"
@@ -192,6 +196,8 @@
       "explanation": "The curved part is half a sphere; the flat face is a circle.",
       "example": "r = 7: 3 × 22/7 × 49 = 462 cm².",
       "commonMistake": "Giving only the curved 2πr² when the solid has a flat face too.",
+      "useWhen": "The question says solid hemisphere, or asks for its total surface.",
+      "avoidWhen": "It is a bowl, a dome or a cap, or the flat face is joined to another solid. Then count only 2πr².",
       "applicationPrompt": "A hemispherical bowl of radius 14 cm is painted inside and out (ignore thickness). What area is painted?",
       "tags": [
         "shortcut"
@@ -261,6 +267,8 @@
       "explanation": "Joining the centre to the six corners cuts a regular hexagon into six equilateral triangles of side a, so each corner is exactly a from the centre.",
       "example": "Side 6 cm: area = 6 × 9√3 = 54√3 cm²; a hexagonal prism 10 cm high holds 540√3 cm³.",
       "commonMistake": "Using one triangle, (√3/4)a², for the whole hexagon.",
+      "useWhen": "The base is a regular hexagon and you need its area, or the distance from its centre to a corner.",
+      "avoidWhen": "You need the distance from the centre to the middle of a side, for a slant height. That is (√3/2)a, not a.",
       "applicationPrompt": "A hexagonal prism has base side 4 cm and height 5 cm. Find its volume.",
       "tags": [
         "shortcut"
@@ -279,6 +287,8 @@
       "explanation": "Both run down from the apex, but the slant height lands at the middle of a side and the edge at a corner, which is further from the centre, so the edge is always longer. A face is an isosceles triangle: its height (the slant height) comes from its edge and half the side by Pythagoras.",
       "example": "a = 12, h = 8: slant = √(64 + 36) = 10; edge = √(64 + 72) = √136 ≈ 11.66, which is also √(10² + 6²).",
       "commonMistake": "Using the lateral edge as the slant height in ½ × perimeter × slant.",
+      "useWhen": "A square pyramid question gives the slant height, the lateral edge or the height, and you need another of them.",
+      "avoidWhen": "The base is not a square. Then find the distance from its centre to a side or a corner first, and use Pythagoras.",
       "applicationPrompt": "A square pyramid has base side 10 cm and lateral edges 13 cm. Find its slant height.",
       "tags": [
         "shortcut"
@@ -297,6 +307,8 @@
       "explanation": "The small cone is similar to the whole one, with every length k times as long, so its volume is k³ times as much. The same holds for a pyramid.",
       "example": "k = 1/3 (cut two-thirds of the way up): the small cone holds 1/27 of the volume, the frustum 26/27. Three slices of equal height, from the top: 1 : 7 : 19.",
       "commonMistake": "Using k (the height ratio) or k² (the area ratio) in place of k³.",
+      "useWhen": "A cone or pyramid is cut parallel to its base and the question asks for a share or ratio of the volume.",
+      "avoidWhen": "Both radii and the height of a bucket are given. Then the frustum formula is direct. For surfaces use k², not k³.",
       "applicationPrompt": "A cone is cut halfway up its height, parallel to the base. What fraction of its volume is in the frustum?",
       "tags": [
         "shortcut"
@@ -431,9 +443,277 @@
       "xpReward": 25
     },
     {
-      "id": "mensuration-3d-level-2",
+      "id": "mensuration-3d-level-9",
       "topicId": "mensuration-3d",
       "order": 2,
+      "title": "Cylinders and Cones",
+      "description": "Stack coins to get the volume, unroll the side to get the surface, and see what a cone shares with both.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "mensuration-3d-level-1"
+      ],
+      "conceptIds": [
+        "td-cylinder",
+        "td-cone"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A stack of coins",
+            "body": "One coin covers 5 cm² of the table. Stack coins until the pile is 8 cm high. It fills 5 × 8 = 40 cm³.\n\nA cylinder is such a stack. The area of its base is πr², so its volume is πr² × h. It is the same idea as a box: area of the base × height."
+          },
+          {
+            "type": "figure",
+            "title": "Unroll the side",
+            "figure": {
+              "type": "diagram",
+              "caption": "The label of a tin, unrolled, with the two round ends",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 11,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 11,
+                  "y": 5,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": 5,
+                  "hidden": true
+                },
+                {
+                  "id": "T",
+                  "x": 5.5,
+                  "y": 6.75,
+                  "hidden": true
+                },
+                {
+                  "id": "U",
+                  "x": 5.5,
+                  "y": -1.75,
+                  "hidden": true
+                },
+                {
+                  "id": "V",
+                  "x": 7.25,
+                  "y": 6.75,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "circle",
+                  "center": "T",
+                  "radius": 1.75
+                },
+                {
+                  "type": "circle",
+                  "center": "U",
+                  "radius": 1.75
+                },
+                {
+                  "type": "segment",
+                  "from": "T",
+                  "to": "V",
+                  "style": "dashed",
+                  "label": "r",
+                  "labelOffset": [
+                    0,
+                    -10
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "C",
+                  "label": "width = once round the tin = 2πr",
+                  "labelOffset": [
+                    0,
+                    18
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "D",
+                  "label": "h",
+                  "labelOffset": [
+                    14,
+                    0
+                  ]
+                }
+              ],
+              "ariaSummary": "A cylinder opened out flat: a rectangle whose width is once round the tin, 2πr, and whose height is h, with a circle of radius r above it and another below it."
+            },
+            "body": "Peel the label off a tin and lay it flat. It is a rectangle. It went once round the tin, so its width is 2πr. Its height is h. So the curved surface is 2πrh. The two ends are circles of πr² each, and you add them only if they are there."
+          },
+          {
+            "type": "table",
+            "title": "Which faces are there?",
+            "table": {
+              "caption": "The same round shape, open or closed",
+              "headers": [
+                "Object",
+                "Ends",
+                "Surface"
+              ],
+              "rows": [
+                [
+                  "Pipe",
+                  "none",
+                  "2πrh"
+                ],
+                [
+                  "Glass or bucket",
+                  "one",
+                  "2πrh + πr²"
+                ],
+                [
+                  "Closed tin",
+                  "two",
+                  "2πrh + 2πr²"
+                ]
+              ]
+            },
+            "body": "Picture the object before choosing a formula. A water pipe has no ends. A glass has a bottom but no lid."
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-3d-q-016"
+          },
+          {
+            "type": "text",
+            "title": "Three cones fill one cylinder",
+            "body": "Take a paper cone and a tin with the same radius and the same height. Fill the cone with rice and empty it into the tin. The tin is full after exactly three cones. So a cone is one third of the cylinder round it: ⅓πr²h. The height here is the straight height up the middle."
+          },
+          {
+            "type": "figure",
+            "title": "Open the cone out",
+            "figure": {
+              "type": "diagram",
+              "caption": "The side of a cone, cut along the slant and laid flat. The curved edge is 2πr long",
+              "points": [
+                {
+                  "id": "O",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "P",
+                  "x": -5.196,
+                  "y": 3,
+                  "hidden": true
+                },
+                {
+                  "id": "Q",
+                  "x": 5.196,
+                  "y": 3,
+                  "hidden": true
+                },
+                {
+                  "id": "T",
+                  "x": -0.01,
+                  "y": 5,
+                  "hidden": true
+                },
+                {
+                  "id": "S",
+                  "x": 0.01,
+                  "y": 5,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "sector",
+                  "center": "O",
+                  "radius": 6,
+                  "startAngle": -60,
+                  "endAngle": 60,
+                  "fill": true
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "P",
+                  "label": "l",
+                  "labelOffset": [
+                    -8,
+                    14
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "Q",
+                  "label": "l",
+                  "labelOffset": [
+                    8,
+                    14
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "T",
+                  "to": "S",
+                  "label": "arc = 2πr",
+                  "labelOffset": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "ariaSummary": "A slice of a large circle. Its two straight edges are the slant height l, and its curved edge is labelled 2πr, once round the base of the cone."
+            },
+            "body": "Cut a paper cone along its slant and lay it flat. It is a slice of a circle of radius l, and its curved edge went once round the base, so it is 2πr long. Think of it as many thin triangles of height l: the area is ½ × 2πr × l = πrl. That is why the surface uses the slant l and not the height."
+          },
+          {
+            "type": "example",
+            "title": "A solid cone, r = 5 cm and h = 12 cm",
+            "body": "Volume = ⅓ × π × 25 × 12 = 100π cm³\nSlant² = 5² + 12² = 169, so l = 13 cm\nCurved surface = π × 5 × 13 = 65π cm²\nWith the round base: 65π + 25π = 90π cm²"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A tent, a cap and an ice-cream cone have no base. Add πr² only when the question says solid, closed or total surface."
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-3d-q-017"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mensuration-3d-level-2",
+      "topicId": "mensuration-3d",
+      "order": 3,
       "title": "Volume of Basic Solids",
       "description": "Volume of a cube, a cuboid, and a cylinder.",
       "type": "easy_practice",
@@ -462,9 +742,108 @@
       "xpReward": 35
     },
     {
+      "id": "mensuration-3d-level-10",
+      "topicId": "mensuration-3d",
+      "order": 4,
+      "title": "Spheres and Hemispheres",
+      "description": "Where the sphere formulas come from, and when the flat face of a hemisphere counts.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "mensuration-3d-level-2"
+      ],
+      "conceptIds": [
+        "td-sphere"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "table",
+            "title": "Cone, hemisphere, cylinder",
+            "table": {
+              "caption": "Three solids, each 3 cm in radius and 3 cm high",
+              "headers": [
+                "Solid",
+                "Volume",
+                "In cones"
+              ],
+              "rows": [
+                [
+                  "Cone",
+                  "9π cm³",
+                  "1"
+                ],
+                [
+                  "Hemisphere",
+                  "18π cm³",
+                  "2"
+                ],
+                [
+                  "Cylinder",
+                  "27π cm³",
+                  "3"
+                ]
+              ]
+            },
+            "body": "A hemisphere of radius 3 cm is also 3 cm high. Compare it with a cone and a cylinder of the same width and height. Fill each with water and the amounts are 1 : 2 : 3. The hemisphere is two thirds of the cylinder."
+          },
+          {
+            "type": "formula",
+            "title": "So for any radius r",
+            "body": "Cylinder of height r = πr² × r = πr³\nHemisphere = 2/3 of it = (2/3)πr³\nSphere = two hemispheres = (4/3)πr³",
+            "caption": "You can rebuild the sphere formula from the cylinder if you forget it."
+          },
+          {
+            "type": "text",
+            "title": "Orange peel and four circles",
+            "body": "Cut an orange in half and draw round the cut face four times. Now peel the orange and press the peel flat inside the circles. It fills all four. So the surface of a sphere is 4πr².\n\nIt fits with the volume. Think of the sphere as many thin pyramids with their tips at the centre. Each is ⅓ × base × r, so together they are ⅓ × 4πr² × r, which is (4/3)πr³ again."
+          },
+          {
+            "type": "figure",
+            "title": "A hemisphere has two kinds of surface",
+            "figure": {
+              "type": "solid",
+              "caption": "A solid hemisphere standing on its flat face",
+              "parts": [
+                {
+                  "shape": "hemisphere",
+                  "r": 5,
+                  "labels": {
+                    "r": "r"
+                  }
+                }
+              ],
+              "ariaSummary": "A hemisphere resting on its flat circular face, with the radius r marked on that face."
+            },
+            "body": "The dome is half of the sphere: 2πr². The flat face is a circle: πr². A solid half has both, 3πr². An empty bowl or a dome on a building has only the curved part, 2πr² on each side."
+          },
+          {
+            "type": "example",
+            "title": "A ball of radius 10.5 cm",
+            "body": "Surface = 4 × 22/7 × 10.5 × 10.5 = 1,386 cm²\nVolume = ⅓ × surface × r = 1,386 × 3.5 = 4,851 cm³\nCut in half, each solid piece has a dome of 693 cm² and a flat face of 346.5 cm²\nTotal for one half = 693 + 346.5 = 1,039.5 cm²"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Half a ball has half the volume, but more than half the surface, because the cut makes a new flat face."
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-3d-q-018"
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-3d-q-019"
+          }
+        ]
+      }
+    },
+    {
       "id": "mensuration-3d-level-3",
       "topicId": "mensuration-3d",
-      "order": 3,
+      "order": 5,
       "title": "Surface Area of Basic Solids",
       "description": "Surface area of a cube, a cuboid, a cylinder, and the volume of a sphere.",
       "type": "medium_practice",
@@ -495,7 +874,7 @@
     {
       "id": "mensuration-3d-level-4",
       "topicId": "mensuration-3d",
-      "order": 4,
+      "order": 6,
       "title": "Cones and Hemispheres",
       "description": "Finding a cone's slant height before its surface area, and a hemisphere's total surface area.",
       "type": "complex_practice",
@@ -522,7 +901,7 @@
     {
       "id": "mensuration-3d-level-5",
       "topicId": "mensuration-3d",
-      "order": 5,
+      "order": 7,
       "title": "Mixed 3D Mensuration Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -561,7 +940,7 @@
     {
       "id": "mensuration-3d-level-6",
       "topicId": "mensuration-3d",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Prisms, Pyramids and Frustums",
       "description": "Right prisms, pyramids (slant height versus lateral edge) and frustums of cones and pyramids, including a cone with its top sliced off.",
       "type": "concept",
@@ -730,7 +1109,7 @@
     {
       "id": "mensuration-3d-level-7",
       "topicId": "mensuration-3d",
-      "order": 7,
+      "order": 9,
       "title": "Practice: Prisms, Pyramids and Frustums",
       "description": "Surface areas and volumes of prisms and pyramids, the capacity of a tub and the metal in a bucket.",
       "type": "complex_practice",
@@ -761,7 +1140,7 @@
     {
       "id": "mensuration-3d-level-8",
       "topicId": "mensuration-3d",
-      "order": 8,
+      "order": 10,
       "title": "Challenge: Prisms, Pyramids and Frustums",
       "description": "Cutting cones, lateral edges, hexagonal bases and pyramid frustums.",
       "type": "challenge",
@@ -1215,6 +1594,7 @@
         "unit": "cm²"
       },
       "explanation": "Slant height = √(r² + h²) = √(7² + 24²) = √(49 + 576) = √625 = 25 cm. Total surface area = πr(l + r) = 22/7 × 7 × (25 + 7) = 22 × 32 = 704 cm².",
+      "examWay": "7-24-25 gives the slant at sight. Total = πr(l + r) = 22 × 32 = 704.",
       "solutionSteps": [
         "7² + 24² = 49 + 576 = 625.",
         "√625 = 25.",
@@ -1270,6 +1650,7 @@
         "unit": "cm²"
       },
       "explanation": "Total surface area of a hemisphere = 3πr² = 3 × 22/7 × 21² = 3 × 22/7 × 441 = 3 × 22 × 63 = 4158 cm².",
+      "examWay": "Radius 7 gives a circle of 154. Radius 21 is 3 times as long, so its circle is 9 × 154 = 1386. Three circles: 4158.",
       "solutionSteps": [
         "21² = 441.",
         "441 ÷ 7 = 63.",
@@ -1327,6 +1708,7 @@
         "unit": "cm³"
       },
       "explanation": "Volume = ⅓πr²h = ⅓ × 22/7 × 3 × 3 × 7 = 66 cm³.",
+      "examWay": "Cancel first: a third of 9 is 3, and the 7 cancels with 22/7. Then 22 × 3 = 66.",
       "solutionSteps": [
         "r² = 3 × 3 = 9.",
         "πr²h = 22/7 × 9 × 7 = 198.",
@@ -1460,6 +1842,7 @@
         "b"
       ],
       "explanation": "The longest rod runs along the space diagonal, from one corner to the opposite corner: √(l² + b² + h²) = √(144 + 16 + 9) = √169 = 13 cm.",
+      "examWay": "Two known triangles: 3 and 4 give 5, then 5 and 12 give 13. The rod is 13 cm.",
       "solutionSteps": [
         "l² + b² + h² = 144 + 16 + 9 = 169.",
         "Diagonal = √169 = 13 cm."
@@ -1517,6 +1900,7 @@
         "c"
       ],
       "explanation": "Surface area = 4πr², so it grows with the square of the radius. The new radius is 1.5r, so the area becomes 1.5² = 2.25 times the original: an increase of (2.25 − 1) × 100% = 125%.",
+      "examWay": "Two rises of 50%, one after the other: 50 + 50 + 50 × 50/100 = 125%.",
       "solutionSteps": [
         "Surface area = 4πr², so it is proportional to r².",
         "Scale factor = 1.5² = 2.25.",
@@ -1667,6 +2051,7 @@
         "b"
       ],
       "explanation": "The slant height runs from the apex down the middle of a face to the middle of a base edge. That point is 6 cm (half the side) from the centre of the base, and the apex is 8 cm straight above the centre, so the slant height = √(8² + 6²) = √100 = 10 cm. The lateral edge goes to a corner instead, half a diagonal (6√2 cm) from the centre, and is longer: √136 = 2√34 cm.",
+      "examWay": "Half the side is 6 and the height is 8. 6-8-10 gives 10 cm.",
       "solutionSteps": [
         "Centre of the base to the middle of a side = 12 ÷ 2 = 6 cm.",
         "The height, that 6 cm and the slant height form a right triangle.",
@@ -2066,6 +2451,7 @@
         "b"
       ],
       "explanation": "A square with diagonal d has side d ÷ √2 = 24 m, so the base area is 24² = 576 m² (or d²/2 = 1152 ÷ 2). The pyramid holds a third of the prism on that base: ⅓ × 576 × 6 = 1152 m³.",
+      "examWay": "A square is half its diagonal squared: 1152 ÷ 2 = 576. A third of the height is 2, so 576 × 2 = 1152 m³.",
       "solutionSteps": [
         "Side = 24√2 ÷ √2 = 24 m, so the base area = 576 m².",
         "Volume = ⅓ × base area × height = ⅓ × 576 × 6 = 1152 m³."
@@ -2133,6 +2519,7 @@
         "unit": "litres"
       },
       "explanation": "Volume of a frustum = (πh/3)(R² + Rr + r²) = (22/7) × (45/3) × (28² + 28 × 7 + 7²) = (22/7) × 15 × (784 + 196 + 49) = (22/7) × 15 × 1029 = 22 × 15 × 147 = 48 510 cm³. Dividing by 1000 gives 48.51 litres.",
+      "examWay": "Take out 7²: 28² + 28 × 7 + 7² = 49 × (16 + 4 + 1) = 49 × 21. Then 22/7 × 49 = 154, and 154 × 21 × 15 = 48,510 cm³ = 48.51 litres.",
       "solutionSteps": [
         "R² + Rr + r² = 784 + 196 + 49 = 1029.",
         "Volume = (22/7) × (45/3) × 1029 = 22 × 15 × 147 = 48 510 cm³.",
@@ -2217,6 +2604,7 @@
         "c"
       ],
       "explanation": "The slant height is √(24² + (14 − 7)²) = √(576 + 49) = √625 = 25 cm. Curved surface = πl(R + r) = (22/7) × 25 × 21 = 1650 cm². The bucket is open at the top, so only the bottom circle is added: (22/7) × 7² = 154 cm². Metal sheet = 1650 + 154 = 1804 cm².",
+      "examWay": "7-24-25 gives the slant, 25. Put π outside: 25 × 21 + 49 = 574, and 22/7 × 574 = 22 × 82 = 1804 cm².",
       "solutionSteps": [
         "Slant height = √(24² + 7²) = 25 cm.",
         "Curved surface = (22/7) × 25 × (14 + 7) = 1650 cm².",
@@ -2356,6 +2744,7 @@
         "b"
       ],
       "explanation": "The small cone on top is 27 − 18 = 9 cm tall, a third of the whole height, so it is similar with ratio 1/3: its radius is 7 cm and it holds (1/3)³ = 1/27 of the volume. Whole cone = ⅓ × 22/7 × 21² × 27 = 12 474 cm³; small cone = 12 474 ÷ 27 = 462 cm³; frustum = 12 474 − 462 = 12 012 cm³. The frustum formula agrees: (22/7) × (18/3) × (21² + 21 × 7 + 7²) = (22/7) × 6 × 637 = 12 012 cm³.",
+      "examWay": "The small cone is 1/27 of the whole, so the frustum is 26 small cones. Small cone = ⅓ × 154 × 9 = 462, and 26 × 462 = 12012 cm³.",
       "solutionSteps": [
         "Small cone: height 27 − 18 = 9 cm, a third of 27, so its radius is 21 ÷ 3 = 7 cm.",
         "Whole cone = ⅓ × 22/7 × 441 × 27 = 12 474 cm³.",
@@ -2511,6 +2900,7 @@
         "unit": "cm²"
       },
       "explanation": "Each face is an isosceles triangle with sides 13, 13 and 10. Its height, the slant height of the pyramid, drops to the middle of the 10 cm side: √(13² − 5²) = √144 = 12 cm. Lateral surface = ½ × perimeter × slant height = ½ × 40 × 12 = 240 cm². Adding the square base, 100 cm², gives 340 cm².",
+      "examWay": "Each face is two 5-12-13 triangles, 60 cm². Four faces and the base: 240 + 100 = 340.",
       "solutionSteps": [
         "Each face has sides 13, 13 and 10; its height = √(13² − 5²) = 12 cm, the slant height.",
         "Lateral surface = ½ × 40 × 12 = 240 cm².",
@@ -2597,6 +2987,7 @@
         "b"
       ],
       "explanation": "For a frustum with end areas A₁ and A₂, V = (h/3)(A₁ + A₂ + √(A₁A₂)) = (9/3)(144 + 36 + √(144 × 36)) = 3 × (144 + 36 + 72) = 3 × 252 = 756 cm³. Check: the side halves over 9 cm, so the whole pyramid would be 18 cm tall, and ⅓ × 144 × 18 − ⅓ × 36 × 9 = 864 − 108 = 756 cm³.",
+      "examWay": "The side halves, so the top cut off is 1/8 of a pyramid 18 cm tall. The whole is ⅓ × 144 × 18 = 864, and 7/8 of 864 is 756 cm³.",
       "solutionSteps": [
         "A₁ = 12² = 144, A₂ = 6² = 36, √(A₁A₂) = √5184 = 72.",
         "V = (9/3)(144 + 36 + 72) = 3 × 252 = 756 cm³.",
@@ -2696,6 +3087,7 @@
         "c"
       ],
       "explanation": "Measured from the apex, the cuts make similar cones of heights h, 2h and 3h, whose volumes are in the ratio 1³ : 2³ : 3³ = 1 : 8 : 27. Each piece is the difference between neighbouring cones: top 1, middle 8 − 1 = 7, bottom 27 − 8 = 19. So the ratio is 1 : 7 : 19.",
+      "examWay": "The cones from the tip are 1, 8 and 27, so the bottom piece is 27 − 8 = 19. Only 1 : 7 : 19 ends in 19.",
       "solutionSteps": [
         "Cones from the apex have heights h, 2h, 3h, so volumes 1 : 8 : 27.",
         "Top piece = 1; middle = 8 − 1 = 7; bottom = 27 − 8 = 19.",
@@ -2727,6 +3119,234 @@
         "advanced"
       ],
       "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-3d-q-016",
+      "topicId": "mensuration-3d",
+      "conceptId": "td-cylinder",
+      "levelId": "mensuration-3d-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A drum is a cylinder of radius 14 cm and height 30 cm, open at the top. How much metal sheet does it need? (Use π = 22/7.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,640 cm²"
+        },
+        {
+          "id": "b",
+          "text": "3,872 cm²"
+        },
+        {
+          "id": "c",
+          "text": "3,256 cm²"
+        },
+        {
+          "id": "d",
+          "text": "18,480 cm²"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The curved side is 2 × 22/7 × 14 × 30 = 2,640 cm² and the bottom is 22/7 × 14 × 14 = 616 cm². Together they are 3,256 cm². 2,640 cm² forgets the bottom. 3,872 cm² adds a lid that is not there. 18,480 is the volume, 616 × 30.",
+      "examWay": "2πrh + πr² = πr(2h + r) = 44 × (60 + 14) = 44 × 74 = 3,256 cm².",
+      "solutionSteps": [
+        "Curved side = 2 × 22/7 × 14 × 30 = 2,640 cm².",
+        "Bottom = 22/7 × 14 × 14 = 616 cm².",
+        "Open top, so one circle only: 2,640 + 616 = 3,256 cm²."
+      ],
+      "formulaIds": [
+        "td-cylinder-f"
+      ],
+      "method": "Curved surface plus one circle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many of the two round ends does an open drum have?"
+        },
+        {
+          "level": 2,
+          "text": "Find 2πrh, then add πr² once."
+        }
+      ],
+      "commonMistakes": [
+        "Adding two circles for a drum that has no lid."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-3d-q-017",
+      "topicId": "mensuration-3d",
+      "conceptId": "td-cone",
+      "levelId": "mensuration-3d-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A conical tent has a base radius of 8 m and is 6 m high. How much canvas covers its sides? (Use π = 3.14. The floor is not covered.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "150.72 m²"
+        },
+        {
+          "id": "b",
+          "text": "452.16 m²"
+        },
+        {
+          "id": "c",
+          "text": "401.92 m²"
+        },
+        {
+          "id": "d",
+          "text": "251.2 m²"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The slant height is √(8² + 6²) = 10 m, so the canvas is 3.14 × 8 × 10 = 251.2 m². 150.72 m² uses the height 6 in place of the slant. 452.16 m² adds the floor. 401.92 is the volume, ⅓ × 3.14 × 64 × 6.",
+      "examWay": "6-8-10 gives the slant at sight. 8 × 10 = 80, and 80 × 3.14 = 251.2 m².",
+      "solutionSteps": [
+        "Slant² = 8² + 6² = 100, so the slant is 10 m.",
+        "Canvas = πrl = 3.14 × 8 × 10 = 251.2 m²."
+      ],
+      "formulaIds": [
+        "td-cone-f"
+      ],
+      "method": "Find the slant height, then πrl.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The canvas lies along the slant. How long is the slant?"
+        },
+        {
+          "level": 2,
+          "text": "6, 8 and 10 make a right triangle."
+        }
+      ],
+      "commonMistakes": [
+        "Using the height 6 m as the slant.",
+        "Adding the circular floor."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-3d-q-018",
+      "topicId": "mensuration-3d",
+      "conceptId": "td-sphere",
+      "levelId": "mensuration-3d-level-10",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The surface area of a sphere is 144π cm². What is its volume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "288π cm³"
+        },
+        {
+          "id": "b",
+          "text": "864π cm³"
+        },
+        {
+          "id": "c",
+          "text": "2,304π cm³"
+        },
+        {
+          "id": "d",
+          "text": "144π cm³"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "4πr² = 144π gives r² = 36 and r = 6 cm. The volume is (4/3) × π × 216 = 288π cm³. 864π is 144π × 6, which forgets the third. 2,304π uses the diameter, 12, as the radius. 144π is the volume of half the sphere.",
+      "examWay": "Volume = surface × r ÷ 3. With r = 6, that is 144π × 2 = 288π cm³.",
+      "solutionSteps": [
+        "4πr² = 144π, so r² = 36 and r = 6 cm.",
+        "Volume = (4/3) × π × 6 × 6 × 6 = 288π cm³."
+      ],
+      "formulaIds": [
+        "td-sphere-f"
+      ],
+      "method": "Get the radius from the surface area, then the volume.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Divide 144π by 4π to get r²."
+        },
+        {
+          "level": 2,
+          "text": "r is 6 cm."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying the surface by r without dividing by 3."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-3d-q-019",
+      "topicId": "mensuration-3d",
+      "conceptId": "td-sphere",
+      "levelId": "mensuration-3d-level-10",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "The outside of a dome is to be painted. The dome is a hemisphere of radius 5 m and painting costs ₹20 per m². What is the cost, in rupees? (Use π = 3.14.)",
+      "answer": {
+        "value": 3140,
+        "tolerance": 0
+      },
+      "explanation": "Only the curved outside is painted: 2 × 3.14 × 25 = 157 m². The cost is 157 × 20 = ₹3,140. Using 3πr² would add the floor under the dome and give ₹4,710.",
+      "solutionSteps": [
+        "Curved surface = 2πr² = 2 × 3.14 × 25 = 157 m².",
+        "Cost = 157 × 20 = ₹3,140."
+      ],
+      "formulaIds": [
+        "td-sphere-f"
+      ],
+      "method": "Curved surface of a hemisphere, then × the rate.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does the painter paint the floor under the dome?"
+        },
+        {
+          "level": 2,
+          "text": "The curved part is 2πr²."
+        }
+      ],
+      "commonMistakes": [
+        "Using 3πr², which includes a flat face that is not there."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

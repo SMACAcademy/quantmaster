@@ -146,7 +146,7 @@ Diagram figures: a `segment` shape may carry a `label` (for example "30 m" or "?
 
 Charts: `type` is `bar`, `line`, `pie`, `combo` (each series has `kind: "bar"` or `"line"`, sharing one axis; at least one of each) or `radar` (one spoke per category, at least 3).
 
-Lesson block types: `text` (title, body), `formula` (title, body, caption), `example` (title, body), `callout` (tone: `info`, `tip`, `warning` or `success`; body; warnings are shown as "Watch out"), `check` (questionId — an inline question), `simulation` (simulationId — an interactive simulation from `src/simulations/`). A `text` block may add `topicLink` (a topic id) to show a button that opens that topic.
+Lesson block types: `text` (title, body), `formula` (title, body, caption), `example` (title, body), `callout` (tone: `info`, `tip`, `warning` or `success`; body; warnings are shown as "Watch out"), `check` (questionId — an inline question), `simulation` (simulationId — an interactive simulation from `src/simulations/`), and `figure`, `table` or `chart` (title; a `figure`, `table` or `chart` in the same shape as a question's; body, which must explain it). A `text` block may add `topicLink` (a topic id) to show a button that opens that topic.
 
 Levels unlock when all `prerequisiteLevelIds` are completed. Any level can be replayed.
 

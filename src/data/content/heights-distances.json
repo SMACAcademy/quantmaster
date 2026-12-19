@@ -128,6 +128,8 @@
       "explanation": "With these two angles the walk is exactly twice the remaining distance.",
       "example": "d = 40 m: height 20√3 ≈ 34.64 m, and you are 20 m from the foot.",
       "commonMistake": "Using this for other pairs of angles.",
+      "useWhen": "You move straight towards an object and the angle goes from 30° to 60°, or two objects on one side are seen at 30° and 60°.",
+      "avoidWhen": "The angles are another pair, such as 45° and 60°, or the two points are on opposite sides. Then write both distances in terms of h.",
       "applicationPrompt": "Over a 60 m walk the elevation goes from 30° to 60°. How far is the tower now?",
       "tags": [
         "shortcut"
@@ -146,6 +148,8 @@
       "explanation": "tan 45° = 1, so the two legs are equal.",
       "example": "A kite string at 45° to the ground, 50 m from the point below the kite: the kite is 50 m up.",
       "commonMistake": "Applying it to the line of sight, which is √2 times longer.",
+      "useWhen": "One angle is 45°. Replace the ground distance by the height at once, even in a two-angle question.",
+      "avoidWhen": "The length given is the sloping side, such as a string or a ladder. At 45° the height is that length ÷ √2.",
       "applicationPrompt": "From 75 m away the top of a building is at 45°. How tall is it?",
       "tags": [
         "shortcut"
@@ -243,9 +247,178 @@
       "xpReward": 25
     },
     {
-      "id": "heights-distances-level-2",
+      "id": "heights-distances-level-6",
       "topicId": "heights-distances",
       "order": 2,
+      "title": "Shadows and Ladders",
+      "description": "A shadow is the ground side of a triangle, and a ladder is the sloping side. That decides the ratio.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "heights-distances-level-1"
+      ],
+      "conceptIds": [
+        "hd-shadow"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Measure a tree with a stick",
+            "body": "In the morning you hold a 2 m stick upright. Its shadow is 3 m. At the same moment a tree’s shadow is 12 m. The sun is so far away that its rays come down at the same slope everywhere, so both make triangles of the same shape.\n\nThe tree’s shadow is 4 times the stick’s, so the tree is 4 times as tall: 8 m. No angle was needed."
+          },
+          {
+            "type": "table",
+            "title": "The sun climbs, the shadow shrinks",
+            "table": {
+              "caption": "Shadow of a 10 m pole",
+              "headers": [
+                "Sun’s altitude",
+                "Shadow",
+                "About"
+              ],
+              "rows": [
+                [
+                  "30°",
+                  "10√3 m",
+                  "17.3 m"
+                ],
+                [
+                  "45°",
+                  "10 m",
+                  "10 m"
+                ],
+                [
+                  "60°",
+                  "10/√3 m",
+                  "5.8 m"
+                ]
+              ]
+            },
+            "body": "The sun’s altitude is its angle above the ground. The pole is the opposite side and the shadow is the adjacent side, so tan (altitude) = height ÷ shadow. A low sun gives a long shadow. At 45° the shadow is as long as the pole."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Use this to check an answer. If the shadow is longer than the object, the sun is below 45°. If it is shorter, the sun is above 45°."
+          },
+          {
+            "type": "check",
+            "questionId": "heights-distances-q-014"
+          },
+          {
+            "type": "figure",
+            "title": "A ladder is the sloping side",
+            "figure": {
+              "type": "diagram",
+              "caption": "An 8 m ladder against a wall, at 60° to the ground",
+              "points": [
+                {
+                  "id": "F",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "W",
+                  "x": 4,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "T",
+                  "x": 4,
+                  "y": 6.928,
+                  "hidden": true
+                },
+                {
+                  "id": "Z",
+                  "x": 4,
+                  "y": 8,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "segment",
+                  "from": "F",
+                  "to": "W",
+                  "label": "4 m",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "W",
+                  "to": "Z"
+                },
+                {
+                  "type": "segment",
+                  "from": "W",
+                  "to": "T",
+                  "label": "4√3 m",
+                  "labelOffset": [
+                    30,
+                    0
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "F",
+                  "to": "T",
+                  "label": "8 m",
+                  "labelOffset": [
+                    -20,
+                    -8
+                  ]
+                }
+              ],
+              "angles": [
+                {
+                  "at": "F",
+                  "from": "W",
+                  "to": "T",
+                  "label": "60°",
+                  "radius": 24,
+                  "labelRadius": 40
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "W",
+                  "from": "F",
+                  "to": "T"
+                }
+              ],
+              "ariaSummary": "A ladder 8 m long leans on a wall. It makes 60° with the ground. Its foot is 4 m from the wall and its top is 4√3 m up the wall."
+            },
+            "body": "The ladder, the wall and the ground make a right triangle, and the ladder is the hypotenuse. The height on the wall is 8 × sin 60° = 4√3 m, about 6.9 m. The foot is 8 × cos 60° = 4 m from the wall. Both are shorter than the ladder, as they must be."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Tan joins the two short sides only. If the question gives the length of a ladder, a string or a wire, that is the sloping side, so use sin for the height and cos for the ground."
+          },
+          {
+            "type": "example",
+            "title": "A broken tree",
+            "body": "A storm breaks a tree 5 m above the ground. The top part stays joined and its tip touches the ground at 30°. How tall was the tree?\nThe broken part is the sloping side: 5 ÷ sin 30° = 10 m\nThe tree was the standing part plus the broken part: 5 + 10 = 15 m"
+          },
+          {
+            "type": "check",
+            "questionId": "heights-distances-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heights-distances-level-2",
+      "topicId": "heights-distances",
+      "order": 3,
       "title": "One Triangle",
       "description": "Towers, ladders and shadows with one angle.",
       "type": "easy_practice",
@@ -273,9 +446,226 @@
       "xpReward": 35
     },
     {
+      "id": "heights-distances-level-7",
+      "topicId": "heights-distances",
+      "order": 4,
+      "title": "Two Sightings",
+      "description": "Write each distance as a multiple of the height, then add, subtract or compare.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "heights-distances-level-2"
+      ],
+      "conceptIds": [
+        "hd-two-angles"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "table",
+            "title": "One height, three distances",
+            "table": {
+              "caption": "How far away you are when a tower of height h is seen at each angle",
+              "headers": [
+                "Angle",
+                "Distance",
+                "About"
+              ],
+              "rows": [
+                [
+                  "30°",
+                  "h√3",
+                  "1.73h"
+                ],
+                [
+                  "45°",
+                  "h",
+                  "1h"
+                ],
+                [
+                  "60°",
+                  "h/√3",
+                  "0.58h"
+                ]
+              ]
+            },
+            "body": "One sighting gives one triangle, and you need a side to solve it. With two sightings you may not know the height or either distance. But each angle turns the distance into a multiple of h. Then the one length you are given settles h."
+          },
+          {
+            "type": "example",
+            "title": "Same side: subtract",
+            "body": "You walk 22 m straight towards a tower and the angle goes from 30° to 45°.\nAt first you were h√3 away, and now you are h away.\nThe walk is the difference: h√3 − h = 22\nh = 22 ÷ (√3 − 1) = 11(√3 + 1), about 30 m"
+          },
+          {
+            "type": "example",
+            "title": "Opposite sides: add",
+            "body": "Two friends stand 100 m apart with the tower between them. They see its top at 30° and 60°.\nThe two distances make up the 100 m: h√3 + h/√3 = 100\nThat is 4h/√3 = 100\nh = 25√3, about 43.3 m"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Look for the words “on the same side” or “on opposite sides” before you write the equation. The wrong sign gives a tidy answer, and it is usually one of the options."
+          },
+          {
+            "type": "check",
+            "questionId": "heights-distances-q-016"
+          },
+          {
+            "type": "figure",
+            "title": "Why 30° to 60° is so neat",
+            "figure": {
+              "type": "diagram",
+              "caption": "From A the top T is at 30°. After 12 m, at B, it is at 60°",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    -12,
+                    16
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 12,
+                  "y": 0,
+                  "labelOffset": [
+                    -4,
+                    18
+                  ]
+                },
+                {
+                  "id": "F",
+                  "x": 18,
+                  "y": 0,
+                  "labelOffset": [
+                    2,
+                    18
+                  ]
+                },
+                {
+                  "id": "T",
+                  "x": 18,
+                  "y": 10.392,
+                  "labelOffset": [
+                    -4,
+                    -8
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "F"
+                },
+                {
+                  "type": "segment",
+                  "from": "F",
+                  "to": "T"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "T",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "T",
+                  "style": "dashed",
+                  "label": "12 m",
+                  "labelOffset": [
+                    -22,
+                    -4
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "12 m",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "F",
+                  "label": "6 m",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                }
+              ],
+              "angles": [
+                {
+                  "at": "A",
+                  "from": "F",
+                  "to": "T",
+                  "label": "30°",
+                  "radius": 30,
+                  "labelRadius": 46
+                },
+                {
+                  "at": "B",
+                  "from": "F",
+                  "to": "T",
+                  "label": "60°",
+                  "radius": 18,
+                  "labelRadius": 32
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "F",
+                  "from": "A",
+                  "to": "T"
+                }
+              ],
+              "ticks": [
+                {
+                  "on": [
+                    "A",
+                    "B"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "B",
+                    "T"
+                  ],
+                  "count": 1
+                }
+              ],
+              "ariaSummary": "Points A, B and F on level ground, with AB 12 m and BF 6 m. T is straight above F. The angle at A is 30° and at B it is 60°. AB and BT are marked as equal, 12 m each."
+            },
+            "body": "In triangle ABT, the angle at A is 30° and the angle between the two lines of sight at T is 60° − 30° = 30°. Two equal angles mean two equal sides, so BT is 12 m, the same as the walk. Now triangle BFT is a single right triangle with a sloping side of 12: BF = 12 × cos 60° = 6 m and FT = 12 × sin 60° = 6√3 m. So the distance left is always half the walk."
+          },
+          {
+            "type": "check",
+            "questionId": "heights-distances-q-017"
+          },
+          {
+            "type": "text",
+            "title": "One place, two heights",
+            "body": "Sometimes you stand still and look at two things, one above the other. From 30 m away, the bottom of a signboard on a roof is at 45° and its top is at 60°.\n\nNow the distance is shared. The bottom is 30 m up and the top is 30√3, about 52 m up. The board is the difference, 30(√3 − 1), about 22 m tall. You cannot use 60° − 45° = 15° for the board: angles do not subtract like lengths."
+          }
+        ]
+      }
+    },
+    {
       "id": "heights-distances-level-3",
       "topicId": "heights-distances",
-      "order": 3,
+      "order": 5,
       "title": "Depression and Two Sightings",
       "description": "Looking down from a height, and two angles from two places.",
       "type": "medium_practice",
@@ -305,7 +695,7 @@
     {
       "id": "heights-distances-level-4",
       "topicId": "heights-distances",
-      "order": 4,
+      "order": 6,
       "title": "Two Towers, Two Ships",
       "description": "Problems where the triangle is not standing on the ground.",
       "type": "complex_practice",
@@ -332,7 +722,7 @@
     {
       "id": "heights-distances-level-5",
       "topicId": "heights-distances",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Heights and Distances Practice",
       "description": "A mix from the whole topic, including fresh generated questions.",
       "type": "mixed_practice",
@@ -700,6 +1090,7 @@
         "a"
       ],
       "explanation": "The ladder is the hypotenuse, so height = 10 × sin 60° = 10 × √3/2 = 5√3 m.",
+      "examWay": "At 60° a ladder reaches about 0.87 of its length, 8.7 m. The options are about 8.7, 5, 17.3 and 5.8, so it is 5√3 m.",
       "solutionSteps": [
         "Height = 10 × sin 60°.",
         "= 10 × √3/2 = 5√3 m."
@@ -870,6 +1261,7 @@
         "unit": "m"
       },
       "explanation": "The car sees the top at 30°, so tan 30° = 60 ÷ distance and distance = 60√3 ≈ 103.92 m.",
+      "examWay": "At 30° the distance is √3 times the height: 60 × 1.732 = 103.92.",
       "solutionSteps": [
         "Angle of elevation from the car = 30°.",
         "Distance = 60 ÷ tan 30° = 60√3.",
@@ -1031,6 +1423,7 @@
         "a"
       ],
       "explanation": "h cot 30° − h cot 60° = 40, so h(√3 − 1/√3) = 40, h × 2/√3 = 40 and h = 20√3 m. The 30°-then-60° shortcut gives the same: (√3/2) × 40.",
+      "examWay": "From 30° to 60° the height is √3/2 of the walk: 40 × √3/2 = 20√3 m.",
       "solutionSteps": [
         "h√3 − h/√3 = 40.",
         "h × 2/√3 = 40.",
@@ -1125,6 +1518,7 @@
         "a"
       ],
       "explanation": "Let the building be h and the distance x. From 45°: h = x. From 60°: h + 10 = x√3. So x√3 − x = 10, x = 10 ÷ (√3 − 1) = 5(√3 + 1) ≈ 13.66 m, and h = x.",
+      "examWay": "At 45° the building is as tall as you are far, and at 60° the top is 1.73 times that. So 0.73 of it is 10 m, about 13.7 m. Only 5(√3 + 1) m is close.",
       "solutionSteps": [
         "h = x (45°).",
         "h + 10 = x√3 (60°).",
@@ -1264,6 +1658,7 @@
         "a"
       ],
       "explanation": "The nearer ship (45°) is 75 m away; the farther (30°) is 75√3 m away. The gap is 75√3 − 75 = 75(√3 − 1) ≈ 54.9 m.",
+      "examWay": "The ships are 1 and 1.73 heights away, so the gap is 0.73 × 75, about 55 m. Only 75(√3 − 1) m is near that.",
       "solutionSteps": [
         "Nearer ship: 75 ÷ tan 45° = 75 m.",
         "Farther ship: 75 ÷ tan 30° = 75√3 m.",
@@ -1324,6 +1719,255 @@
       ],
       "tags": [],
       "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "heights-distances-q-014",
+      "topicId": "heights-distances",
+      "conceptId": "hd-shadow",
+      "levelId": "heights-distances-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A person 1.8 m tall has a shadow of 1.2 m. At the same time a lamp post has a shadow of 5 m. How tall is the lamp post?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.6 m"
+        },
+        {
+          "id": "b",
+          "text": "7.5 m"
+        },
+        {
+          "id": "c",
+          "text": "9 m"
+        },
+        {
+          "id": "d",
+          "text": "3.33 m"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The height is 1.8 ÷ 1.2 = 1.5 times the shadow for both, so the post is 5 × 1.5 = 7.5 m. 5.6 m adds the person’s difference of 0.6 m instead of using the ratio. 9 m is 5 × 1.8 and forgets to divide by 1.2. 3.33 m turns the ratio upside down.",
+      "solutionSteps": [
+        "Height ÷ shadow = 1.8 ÷ 1.2 = 1.5.",
+        "Lamp post = 5 × 1.5 = 7.5 m."
+      ],
+      "formulaIds": [
+        "hd-ladder-f"
+      ],
+      "method": "Height ÷ shadow is the same for both at the same time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is the person taller or shorter than their shadow?"
+        },
+        {
+          "level": 2,
+          "text": "How many times the shadow is the height?"
+        }
+      ],
+      "commonMistakes": [
+        "Adding the same difference instead of multiplying by the same ratio."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "heights-distances-q-015",
+      "topicId": "heights-distances",
+      "conceptId": "hd-shadow",
+      "levelId": "heights-distances-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The foot of a ladder is 6 m from a wall, and the ladder makes 60° with the ground. How long is the ladder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 m"
+        },
+        {
+          "id": "b",
+          "text": "6√3 m"
+        },
+        {
+          "id": "c",
+          "text": "12 m"
+        },
+        {
+          "id": "d",
+          "text": "4√3 m"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The 6 m is next to the angle and the ladder is the hypotenuse: cos 60° = 6 ÷ ladder, so the ladder is 6 ÷ ½ = 12 m. 3 m multiplies by cos 60° and is shorter than the gap. 6√3 m is the height it reaches, 6 tan 60°. 4√3 m uses sin 60° in place of cos 60°.",
+      "examWay": "At 60° the foot is half the ladder’s length away. Twice 6 is 12 m.",
+      "solutionSteps": [
+        "cos 60° = 6 ÷ ladder.",
+        "Ladder = 6 ÷ ½ = 12 m."
+      ],
+      "formulaIds": [
+        "hd-ladder-f"
+      ],
+      "method": "The ground is adjacent and the ladder is the hypotenuse, so use cos.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which side of the triangle is the ladder?"
+        },
+        {
+          "level": 2,
+          "text": "cos 60° is ½."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying by cos 60° instead of dividing.",
+        "Using tan, which gives the height on the wall."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "heights-distances-q-016",
+      "topicId": "heights-distances",
+      "conceptId": "hd-two-angles",
+      "levelId": "heights-distances-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Two points on level ground are 60 m apart, on opposite sides of a tower and in line with its foot. The top of the tower is at 45° from one and at 30° from the other. How tall is the tower?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30(√3 − 1) m"
+        },
+        {
+          "id": "b",
+          "text": "30(√3 + 1) m"
+        },
+        {
+          "id": "c",
+          "text": "30 m"
+        },
+        {
+          "id": "d",
+          "text": "20√3 m"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The distances are h and h√3, and they add to 60. So h = 60 ÷ (√3 + 1) = 30(√3 − 1) m, about 22 m. 30(√3 + 1) m subtracts the distances, as if both points were on the same side. 30 m puts the tower halfway, which needs equal angles. 20√3 m takes 60 m as the distance from the 30° point alone.",
+      "examWay": "The distances are h and 1.73h, so 2.73h = 60 and h is about 22. The options are about 22, 82, 30 and 35, so it is 30(√3 − 1) m.",
+      "solutionSteps": [
+        "From 45° the distance is h. From 30° it is h√3.",
+        "h + h√3 = 60.",
+        "h = 60 ÷ (√3 + 1) = 60(√3 − 1) ÷ 2.",
+        "h = 30(√3 − 1) m, about 22 m."
+      ],
+      "formulaIds": [
+        "hd-two-angles-f",
+        "hd-values-f"
+      ],
+      "method": "Write both distances as multiples of h and add them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is the tower between the two points?"
+        },
+        {
+          "level": 2,
+          "text": "h + h√3 = 60."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting the distances when the points are on opposite sides."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "heights-distances-q-017",
+      "topicId": "heights-distances",
+      "conceptId": "hd-two-angles",
+      "levelId": "heights-distances-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A car comes straight towards a tower at a steady speed. From the top, its angle of depression changes from 30° to 60° in 14 minutes. How many more minutes will it take to reach the foot of the tower?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14 minutes"
+        },
+        {
+          "id": "b",
+          "text": "28 minutes"
+        },
+        {
+          "id": "c",
+          "text": "21 minutes"
+        },
+        {
+          "id": "d",
+          "text": "7 minutes"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The distances are h√3 and h/√3, which is 3 parts and 1 part. The car has covered 2 parts in 14 minutes, so the last part takes 7 minutes. 14 minutes assumes the next 30° takes as long as the last 30°. 28 minutes doubles instead of halving. 21 minutes is the whole trip from the first sighting.",
+      "examWay": "From 30° to 60°, the distance left is half of what was covered. Half of 14 is 7 minutes.",
+      "solutionSteps": [
+        "Distance at 30° = h√3. Distance at 60° = h/√3.",
+        "h√3 is 3 times h/√3, so call them 3 parts and 1 part.",
+        "2 parts took 14 minutes, so 1 part takes 7 minutes."
+      ],
+      "formulaIds": [
+        "hd-sc-30-60",
+        "hd-two-angles-f"
+      ],
+      "method": "Compare the distance covered with the distance left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write both distances in terms of the height."
+        },
+        {
+          "level": 2,
+          "text": "How many times h/√3 is h√3?"
+        }
+      ],
+      "commonMistakes": [
+        "Thinking that equal changes of angle mean equal distances."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

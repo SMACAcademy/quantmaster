@@ -193,6 +193,8 @@
       "explanation": "a sin θ + b cos θ can be rewritten as √(a² + b²) × sin(θ + α), and a sine never goes beyond ±1.",
       "example": "3 sin θ + 4 cos θ is at most √(9 + 16) = 5.",
       "commonMistake": "Answering a + b = 7, which the expression never reaches.",
+      "useWhen": "Sin θ and cos θ of the same angle are added or subtracted, each to the power 1, and the largest or smallest value is asked.",
+      "avoidWhen": "The terms are squared, as in 5 sin²θ + 2 cos²θ. That runs between 2 and 5, and the root formula is wrong.",
       "applicationPrompt": "Find the maximum of 5 sin θ + 12 cos θ.",
       "tags": [
         "shortcut"
@@ -211,6 +213,8 @@
       "explanation": "Factorise sec²θ − tan²θ = 1 as (sec θ + tan θ)(sec θ − tan θ) = 1.",
       "example": "sec θ + tan θ = 2 gives sec θ − tan θ = 1/2, so sec θ = 5/4 and tan θ = 3/4.",
       "commonMistake": "Trying to find θ first.",
+      "useWhen": "Sec θ + tan θ or sec θ − tan θ is given and you need the other one, or sec θ, tan θ or sin θ.",
+      "avoidWhen": "Sec θ is paired with cosec θ, or tan θ with cot θ. The squares of those pairs do not differ by 1.",
       "applicationPrompt": "If sec θ + tan θ = 3, find tan θ.",
       "tags": [
         "shortcut"
@@ -293,6 +297,8 @@
       "explanation": "Each comes from 45° ± 30°. A quick check: tan 15° must be less than 1, so it is 2 − √3 ≈ 0.27; and tan 15° × tan 75° = 1 because the angles are complementary.",
       "example": "tan 15° + tan 75° = (2 − √3) + (2 + √3) = 4, and tan 75° − tan 15° = 2√3.",
       "commonMistake": "Swapping 2 − √3 and 2 + √3: tan 75° is the big one, about 3.73.",
+      "useWhen": "The angle is 15° or 75°, or a question adds or multiplies the ratios of both.",
+      "avoidWhen": "Sin 15° × cos 15° is asked: half of sin 30° gives 1/4 at once. For 105° and other angles, split them into standard angles.",
       "applicationPrompt": "Find tan 15° + cot 15°.",
       "tags": [
         "advanced",
@@ -312,6 +318,8 @@
       "explanation": "cosec²θ − cot²θ = 1 factorises as (cosec θ + cot θ)(cosec θ − cot θ) = 1, so the two are reciprocals. Adding and subtracting them gives cosec θ and cot θ, and from those every other ratio.",
       "example": "cosec θ + cot θ = 3: cosec θ − cot θ = 1/3, so cosec θ = 5/3, cot θ = 4/3, and cos θ = cot θ ÷ cosec θ = 4/5.",
       "commonMistake": "Mixing it up with sec θ + tan θ: here k = (hypotenuse + adjacent) ÷ opposite.",
+      "useWhen": "Cosec θ + cot θ or cosec θ − cot θ is given and any other ratio is asked.",
+      "avoidWhen": "The pair is sec θ and tan θ: use their own rule. Mixing the two rules swaps sin θ and cos θ in the answer.",
       "applicationPrompt": "If cosec θ + cot θ = 5, find sin θ.",
       "tags": [
         "advanced",
@@ -331,6 +339,8 @@
       "explanation": "tan(90° − θ) = cot θ, so each pair multiplies to 1 and tan 45° = 1 is left. sin²(90° − θ) = cos²θ, so each pair adds to 1: 44 pairs, plus sin²45° = 1/2.",
       "example": "sin²5° + sin²10° + … + sin²85°: 17 terms make 8 pairs and sin²45°, so the sum is 8½.",
       "commonMistake": "Forgetting the unpaired middle term sin²45° = 1/2, or counting it as 1.",
+      "useWhen": "A long product of tangents, or a long sum of sin² or cos², has equally spaced angles that pair up to 90°.",
+      "avoidWhen": "The sines are not squared, as in sin 1° + sin 2° + … . Or a term has no partner, like sin²90°: add it separately.",
       "applicationPrompt": "Find cos²1° + cos²2° + … + cos²89°.",
       "tags": [
         "advanced",
@@ -350,6 +360,8 @@
       "explanation": "sin θ + cos θ = √2 sin(θ + 45°) reaches √2 only at θ = 45°; tan θ + cot θ = 2 gives (tan θ − 1)² = 0. In a quadratic, treat the ratio as x, factorise, and throw out roots the ratio cannot take for an acute angle (sin θ and cos θ lie strictly between 0 and 1, tan θ is positive).",
       "example": "2 sin²θ − 3 sin θ + 1 = 0 ⇒ (2 sin θ − 1)(sin θ − 1) = 0 ⇒ sin θ = 1/2 or 1. sin θ = 1 means θ = 90°, not acute, so θ = 30°.",
       "commonMistake": "Keeping a root the ratio cannot take, such as sin θ = 1 (θ = 90°, not acute) or cos θ = 2.",
+      "useWhen": "θ is acute and the answer should be a standard angle. With options, putting each angle in is often faster still.",
+      "avoidWhen": "θ can be any angle up to 360°. Then there can be more solutions, and the roots you threw away may count.",
       "applicationPrompt": "Solve tan θ + cot θ = 2 for acute θ.",
       "tags": [
         "advanced",
@@ -455,9 +467,182 @@
       "xpReward": 25
     },
     {
-      "id": "trigonometry-level-2",
+      "id": "trigonometry-level-9",
       "topicId": "trigonometry",
       "order": 2,
+      "title": "The Other Corner, and Ratios Upside Down",
+      "description": "Why sin of one angle is cos of the other, and what cosec, sec and cot are for.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "trigonometry-level-1"
+      ],
+      "conceptIds": [
+        "trig-complementary"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "figure",
+            "title": "Two people look at one triangle",
+            "figure": {
+              "type": "diagram",
+              "caption": "A right triangle with sides 8, 15 and 17, seen from its two sharp corners",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 15,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 15,
+                  "y": 8,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "15",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "C",
+                  "label": "8",
+                  "labelOffset": [
+                    12,
+                    0
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "C",
+                  "label": "17",
+                  "labelOffset": [
+                    -10,
+                    -14
+                  ]
+                }
+              ],
+              "angles": [
+                {
+                  "at": "A",
+                  "from": "B",
+                  "to": "C",
+                  "label": "θ",
+                  "radius": 30
+                },
+                {
+                  "at": "C",
+                  "from": "A",
+                  "to": "B",
+                  "label": "90° − θ",
+                  "radius": 20,
+                  "labelRadius": 46
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "B",
+                  "from": "A",
+                  "to": "C"
+                }
+              ],
+              "ariaSummary": "A right triangle with short sides 15 and 8 and hypotenuse 17. The angle at the left corner is θ and the angle at the top corner is 90° − θ."
+            },
+            "body": "The three angles make 180° and one is 90°, so the two sharp angles share the other 90°. If one is θ, the other is 90° − θ. From the corner θ, the side 8 is opposite. From the top corner, the same side is adjacent. So sin θ = 8/17, and cos (90° − θ) is also 8/17."
+          },
+          {
+            "type": "text",
+            "title": "That is what “co” means",
+            "body": "Two angles that add to 90° are called complementary. Cosine is short for “the sine of the complement”. So sin 20° = cos 70°, and cos 20° = sin 70°.\n\nThe same swap works for the other pairs. In the picture, tan θ = 8/15. From the top corner, opposite and adjacent change places and the tangent is 15/8."
+          },
+          {
+            "type": "table",
+            "title": "Three ratios turned over",
+            "table": {
+              "caption": "The same triangle, with θ opposite the side of 8",
+              "headers": [
+                "Ratio",
+                "Turned over",
+                "Its name"
+              ],
+              "rows": [
+                [
+                  "sin θ = 8/17",
+                  "17/8",
+                  "cosec θ"
+                ],
+                [
+                  "cos θ = 15/17",
+                  "17/15",
+                  "sec θ"
+                ],
+                [
+                  "tan θ = 8/15",
+                  "15/8",
+                  "cot θ"
+                ]
+              ]
+            },
+            "body": "Cosec, sec and cot are reciprocals: 1 divided by sin, cos and tan. So each ratio × its partner is 1. And look at cot θ: it is 15/8, the tangent from the other corner. That is why tan (90° − θ) = cot θ."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The names cross over. Sec goes with cos, and cosec goes with sin. In each pair, exactly one name begins with “co”."
+          },
+          {
+            "type": "check",
+            "questionId": "trigonometry-q-016"
+          },
+          {
+            "type": "example",
+            "title": "Find the 90° pair",
+            "body": "Find cos 72° ÷ sin 18° + tan 12° × tan 78°.\n72 + 18 = 90, so cos 72° = sin 18° and the division gives 1\n12 + 78 = 90, so tan 78° = cot 12° = 1 ÷ tan 12° and the product is 1\nAnswer: 1 + 1 = 2"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "When a question uses odd angles such as 18° or 72°, nobody expects you to know their values. Add the angles in pairs and look for 90°."
+          },
+          {
+            "type": "check",
+            "questionId": "trigonometry-q-017"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trigonometry-level-2",
+      "topicId": "trigonometry",
+      "order": 3,
       "title": "Ratios and Standard Values",
       "description": "Read ratios off a triangle and use the standard-angle table.",
       "type": "easy_practice",
@@ -486,9 +671,144 @@
       "xpReward": 35
     },
     {
+      "id": "trigonometry-level-10",
+      "topicId": "trigonometry",
+      "order": 4,
+      "title": "One Ratio Gives You All Six",
+      "description": "Draw the triangle a ratio describes, finish it with Pythagoras, and read off the rest.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "trigonometry-level-2"
+      ],
+      "conceptIds": [
+        "trig-one-ratio"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "figure",
+            "title": "A ramp that rises 7 for every 24",
+            "figure": {
+              "type": "diagram",
+              "caption": "tan θ = 7/24 drawn as a right triangle",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 24,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 24,
+                  "y": 7,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "24",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "C",
+                  "label": "7",
+                  "labelOffset": [
+                    12,
+                    0
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "C",
+                  "label": "25",
+                  "labelOffset": [
+                    -6,
+                    -14
+                  ]
+                }
+              ],
+              "angles": [
+                {
+                  "at": "A",
+                  "from": "B",
+                  "to": "C",
+                  "label": "θ",
+                  "radius": 44
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "B",
+                  "from": "A",
+                  "to": "C"
+                }
+              ],
+              "ariaSummary": "A long low right triangle: base 24, upright side 7, sloping side 25, with the angle θ at the left end of the base."
+            },
+            "body": "A ramp goes up 7 cm for every 24 cm along the ground. So tan θ = 7/24. By Pythagoras, 7² + 24² = 625 = 25², so its slope is 25. Now every ratio can be read: sin θ = 7/25 and cos θ = 24/25. You never needed the angle itself."
+          },
+          {
+            "type": "text",
+            "title": "Why any size will do",
+            "body": "A ramp of 14 and 48 has slope 50, and its sine is 14/50, which is 7/25 again. Making the triangle bigger multiplies every side by the same number, and the ratios do not change. So take the two numbers in the ratio as the sides."
+          },
+          {
+            "type": "example",
+            "title": "When the third side is a root",
+            "body": "cos θ = 2/3 and θ is acute. Find tan θ.\nAdjacent = 2, hypotenuse = 3\nOpposite² = 3² − 2² = 5, so the opposite side is √5\ntan θ = √5/2"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Know which two sides you have. Tan and cot give the two short sides, so add the squares. Sin, cos, sec and cosec include the hypotenuse, so subtract."
+          },
+          {
+            "type": "check",
+            "questionId": "trigonometry-q-018"
+          },
+          {
+            "type": "text",
+            "title": "A quick way with sin and cos mixed",
+            "body": "If tan θ = 3, what is (2 sin θ + cos θ) ÷ (sin θ − cos θ)?\n\nDivide every term by cos θ. Each sin θ becomes tan θ and each cos θ becomes 1. So it is (2 × 3 + 1) ÷ (3 − 1) = 7 ÷ 2 = 3.5. The value stays the same because top and bottom were divided by the same thing.\n\nThis needs one sin or one cos in every term. If a term is a plain number, as in sin θ + 1, draw the triangle instead."
+          },
+          {
+            "type": "check",
+            "questionId": "trigonometry-q-019"
+          }
+        ]
+      }
+    },
+    {
       "id": "trigonometry-level-3",
       "topicId": "trigonometry",
-      "order": 3,
+      "order": 5,
       "title": "Complementary Angles and One-Ratio Problems",
       "description": "Pair angles that add to 90°, and build a triangle from a single ratio.",
       "type": "medium_practice",
@@ -518,7 +838,7 @@
     {
       "id": "trigonometry-level-4",
       "topicId": "trigonometry",
-      "order": 4,
+      "order": 6,
       "title": "Identities in Action",
       "description": "sec θ + tan θ, largest values, and expressions built from one ratio.",
       "type": "complex_practice",
@@ -545,7 +865,7 @@
     {
       "id": "trigonometry-level-5",
       "topicId": "trigonometry",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Trigonometry Practice",
       "description": "A mix from the whole topic, including fresh generated questions.",
       "type": "mixed_practice",
@@ -587,7 +907,7 @@
     {
       "id": "trigonometry-level-6",
       "topicId": "trigonometry",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Radians, Compound Angles and Greatest Values",
       "description": "Radian measure and arcs, the 15° and 75° values, identity tricks, greatest and least values, and simple equations.",
       "type": "concept",
@@ -695,7 +1015,7 @@
     {
       "id": "trigonometry-level-7",
       "topicId": "trigonometry",
-      "order": 7,
+      "order": 9,
       "title": "Practice: Radians, Identities and Equations",
       "description": "Arcs and angles in radians, the 15° values, complementary chains, least values and a quadratic in cos θ.",
       "type": "complex_practice",
@@ -727,7 +1047,7 @@
     {
       "id": "trigonometry-level-8",
       "topicId": "trigonometry",
-      "order": 8,
+      "order": 10,
       "title": "Challenge: Trigonometry Extension",
       "description": "cosec θ + cot θ, ranges, sin 3θ = cos(θ − 6°), tan θ + cot θ = 2, and a train turning on a curve.",
       "type": "challenge",
@@ -1008,6 +1328,7 @@
         "a"
       ],
       "explanation": "sin²θ + cos²θ = 1 is Pythagoras in a triangle with hypotenuse 1. The others fail: at θ = 30°, sin θ + cos θ ≈ 1.37, and tan²θ − sec²θ is always −1.",
+      "examWay": "Try 45°. sin 45° + cos 45° is about 1.41, tan² − sec² is 1 − 2 = −1, and sec² + tan² is 2 + 1 = 3. Only sin²θ + cos²θ = 1 is left.",
       "solutionSteps": [
         "Test θ = 30°: sin²30° + cos²30° = 1/4 + 3/4 = 1.",
         "sin 30° + cos 30° ≈ 1.37, not 1."
@@ -1440,6 +1761,7 @@
         "tolerance": 0.01
       },
       "explanation": "sec²θ − tan²θ = 1, so sec θ − tan θ = 1/3. Subtracting from sec θ + tan θ = 3 gives 2 tan θ = 8/3, so tan θ = 4/3 ≈ 1.33.",
+      "examWay": "Half of (k − 1/k) is tan θ: (3 − 1/3) ÷ 2 = 4/3, which is 1.33.",
       "solutionSteps": [
         "(sec θ + tan θ)(sec θ − tan θ) = 1, so sec θ − tan θ = 1/3.",
         "2 tan θ = 3 − 1/3 = 8/3.",
@@ -1483,6 +1805,7 @@
         "tolerance": 0
       },
       "explanation": "a sin θ + b cos θ is at most √(a² + b²) = √(25 + 144) = 13.",
+      "examWay": "5 and 12 go with 13, so the largest value is 13.",
       "solutionSteps": [
         "Maximum = √(a² + b²).",
         "√(5² + 12²) = √169 = 13."
@@ -1591,6 +1914,7 @@
         "tolerance": 0
       },
       "explanation": "cos θ = 4/5, so sin θ = 3/5. Then (3/5 + 4/5) ÷ (4/5 − 3/5) = (7/5) ÷ (1/5) = 7.",
+      "examWay": "Divide every term by cos θ, with tan θ = 3/4: (3/4 + 1) ÷ (1 − 3/4) = (7/4) ÷ (1/4) = 7.",
       "solutionSteps": [
         "cos θ = 4/5, so sin θ = 3/5.",
         "Top: 7/5. Bottom: 1/5.",
@@ -1651,6 +1975,7 @@
         "a"
       ],
       "explanation": "π radians = 180°, so multiply by π/180: 210 × π/180 = (210/180)π = 7π/6. Check: 210° is a little more than 180°, and 7π/6 is a little more than π.",
+      "examWay": "30° is π/6, and 210° is seven 30s: 7π/6.",
       "solutionSteps": [
         "Radians = degrees × π/180.",
         "210/180 = 7/6 in lowest terms.",
@@ -1717,6 +2042,7 @@
         "a"
       ],
       "explanation": "75° = 45° + 30°, so tan 75° = (tan 45° + tan 30°) ÷ (1 − tan 45° tan 30°) = (1 + 1/√3) ÷ (1 − 1/√3) = (√3 + 1)/(√3 − 1). Multiplying top and bottom by √3 + 1 gives (√3 + 1)²/2 = (4 + 2√3)/2 = 2 + √3 ≈ 3.73. It must be more than tan 60° = √3 ≈ 1.73, which rules out 2 − √3.",
+      "examWay": "75° is more than 60°, so tan 75° is more than 1.73. The options are about 3.73, 0.27, 1.58 and 0.97. Only 2 + √3 is big enough.",
       "solutionSteps": [
         "tan(45° + 30°) = (1 + 1/√3) ÷ (1 − 1/√3).",
         "= (√3 + 1)/(√3 − 1) = (√3 + 1)²/2.",
@@ -1828,6 +2154,7 @@
         "unit": "cm"
       },
       "explanation": "The minute hand turns 360° in 60 minutes, which is 6° a minute, so in 20 minutes it turns 120° = 120 × π/180 = 2π/3 radians. The tip travels an arc l = rθ = 21 × 2π/3 = 14π = 14 × 22/7 = 44 cm.",
+      "examWay": "20 minutes is a third of a full round. The full round is 2 × 22/7 × 21 = 132 cm, and a third of it is 44.",
       "solutionSteps": [
         "20 minutes × 6° = 120°.",
         "120° = 2π/3 radians.",
@@ -1959,6 +2286,7 @@
         "a"
       ],
       "explanation": "cos 15° = (√3 + 1)/(2√2) and sin 15° = (√3 − 1)/(2√2). Their difference is [(√3 + 1) − (√3 − 1)]/(2√2) = 2/(2√2) = 1/√2. (Another route: cos 15° − sin 15° = √2 cos(15° + 45°) = √2 cos 60° = √2/2 = 1/√2.)",
+      "examWay": "Square it: 1 − 2 sin 15° cos 15° = 1 − sin 30° = 1/2. Cos 15° is the larger, so the value is positive: 1/√2.",
       "solutionSteps": [
         "cos 15° = (√3 + 1)/(2√2) and sin 15° = (√3 − 1)/(2√2).",
         "Their difference is 2/(2√2).",
@@ -2009,6 +2337,7 @@
         "tolerance": 0
       },
       "explanation": "From 5° to 85° there are 17 terms. Pair 5° with 85°, 10° with 80°, …, 40° with 50°: since sin 85° = cos 5°, each pair is sin²x + cos²x = 1, giving 8. The middle term sin²45° = 1/2 has no partner, and sin²90° = 1. Total: 8 + 1/2 + 1 = 9.5.",
+      "examWay": "Terms that pair up average 1/2 each. The 17 terms from 5° to 85° give 8.5, and sin²90° adds 1: 9.5.",
       "solutionSteps": [
         "17 terms from 5° to 85°, plus sin²90°.",
         "8 pairs (x, 90° − x), each adding to 1: 8.",
@@ -2076,6 +2405,7 @@
         "a"
       ],
       "explanation": "tan²θ × cot²θ = 1, so the two terms multiply to 9 × 4 = 36, a constant. Two positive numbers with a fixed product have their least sum when they are equal (AM ≥ GM), so the sum is at least 2√36 = 12. It is reached when 9 tan²θ = 4 cot²θ, that is tan²θ = 2/3.",
+      "examWay": "Take the square roots of 9 and 4 and double their product: 2 × 3 × 2 = 12.",
       "solutionSteps": [
         "9 tan²θ × 4 cot²θ = 36.",
         "AM ≥ GM: the sum is at least 2√36 = 12.",
@@ -2142,6 +2472,7 @@
         "a"
       ],
       "explanation": "Write sin²θ = 1 − cos²θ: 2 − 2 cos²θ + 3 cos θ − 3 = 0, so 2 cos²θ − 3 cos θ + 1 = 0, which factorises as (2 cos θ − 1)(cos θ − 1) = 0. cos θ = 1 gives θ = 0°, which is not acute, so cos θ = 1/2 and θ = 60°.",
+      "examWay": "Put the options in. At 60°: 2 × 3/4 + 3 × 1/2 − 3 = 0, so it fits. 0° also fits but is not acute. The answer is 60°.",
       "solutionSteps": [
         "sin²θ = 1 − cos²θ turns the equation into 2 cos²θ − 3 cos θ + 1 = 0.",
         "(2 cos θ − 1)(cos θ − 1) = 0, so cos θ = 1/2 or 1.",
@@ -2209,6 +2540,7 @@
         "a"
       ],
       "explanation": "cosec²θ − cot²θ = 1 factorises as (cosec θ + cot θ)(cosec θ − cot θ) = 1, so cosec θ − cot θ = 1/5. Adding the two: 2 cosec θ = 26/5, so cosec θ = 13/5. Subtracting: 2 cot θ = 24/5, so cot θ = 12/5. Then cos θ = cot θ ÷ cosec θ = 12/13.",
+      "examWay": "With k = 5, cos θ = (k² − 1) ÷ (k² + 1) = 24/26 = 12/13.",
       "solutionSteps": [
         "cosec θ − cot θ = 1/5.",
         "cosec θ = 13/5 and cot θ = 12/5.",
@@ -2276,6 +2608,7 @@
         "b"
       ],
       "explanation": "I is false: the greatest value is √(9 + 16) = 5, not 3 + 4. II is true: 5 sin²θ + 2 cos²θ = 2 + 3 sin²θ, which runs from 2 (at θ = 0°) to 5 (at θ = 90°). III is true: sin²θ × cosec²θ = 1, so by AM ≥ GM the sum is at least 2, reached at θ = 90° where both are 1.",
+      "examWay": "3, 4, 5: the greatest value is 5, so I is false. That removes every option with I in it and leaves II and III only.",
       "solutionSteps": [
         "I: the greatest value is √(3² + 4²) = 5, so I is false.",
         "II: 2 + 3 sin²θ runs from 2 to 5, so II is true.",
@@ -2394,6 +2727,7 @@
         "a"
       ],
       "explanation": "tan θ + 1/tan θ = 2 gives tan²θ − 2 tan θ + 1 = 0, that is (tan θ − 1)² = 0, so tan θ = 1 (θ = 45°) and cot θ = 1. Then tan¹⁰θ + cot¹⁰θ = 1 + 1 = 2. In fact tanⁿθ + cotⁿθ = 2 for every power n.",
+      "examWay": "θ = 45° fits at once, since 1 + 1 = 2. Any power of 1 is 1, so the answer is 1 + 1 = 2.",
       "solutionSteps": [
         "Multiply tan θ + 1/tan θ = 2 by tan θ: tan²θ − 2 tan θ + 1 = 0.",
         "(tan θ − 1)² = 0, so tan θ = cot θ = 1.",
@@ -2460,6 +2794,7 @@
         "a"
       ],
       "explanation": "Move cos θ across: sin θ = √2 cos θ − cos θ = (√2 − 1) cos θ, so tan θ = √2 − 1. Then cot θ = 1/(√2 − 1) = (√2 + 1)/[(√2 − 1)(√2 + 1)] = (√2 + 1)/1 = √2 + 1 ≈ 2.414. (θ is 22.5°.)",
+      "examWay": "sin θ = 0.414 cos θ, so cot θ = 1 ÷ 0.414, about 2.41. Only √2 + 1 is that large.",
       "solutionSteps": [
         "sin θ = (√2 − 1) cos θ.",
         "tan θ = √2 − 1.",
@@ -2542,6 +2877,216 @@
         "advanced"
       ],
       "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "trigonometry-q-016",
+      "topicId": "trigonometry",
+      "conceptId": "trig-complementary",
+      "levelId": "trigonometry-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "If cosec θ = 2.5, what is sin θ, as a decimal?",
+      "answer": {
+        "value": 0.4,
+        "tolerance": 0
+      },
+      "explanation": "Cosec is sin turned over, so sin θ = 1 ÷ 2.5 = 0.4. A sine is never more than 1, so 2.5 could not be the sine.",
+      "solutionSteps": [
+        "cosec θ = 1 ÷ sin θ, so sin θ = 1 ÷ cosec θ.",
+        "sin θ = 1 ÷ 2.5 = 0.4."
+      ],
+      "formulaIds": [
+        "trig-reciprocal-f"
+      ],
+      "method": "Take the reciprocal.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which ratio is cosec the reciprocal of?"
+        },
+        {
+          "level": 2,
+          "text": "2.5 is 5/2. Turn it over."
+        }
+      ],
+      "commonMistakes": [
+        "Pairing cosec with cos, so that the value found is called cos θ."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "trigonometry-q-017",
+      "topicId": "trigonometry",
+      "conceptId": "trig-complementary",
+      "levelId": "trigonometry-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which of these is equal to tan 37°?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tan 53°"
+        },
+        {
+          "id": "b",
+          "text": "cot 53°"
+        },
+        {
+          "id": "c",
+          "text": "cot 37°"
+        },
+        {
+          "id": "d",
+          "text": "sec 53°"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "37 + 53 = 90, so tan 37° = cot 53°. Tan 53° changes the angle but not the ratio. Cot 37° changes the ratio but not the angle. Sec 53° pairs tan with the wrong name: sec pairs with cosec.",
+      "solutionSteps": [
+        "90° − 37° = 53°.",
+        "tan θ = cot (90° − θ), so tan 37° = cot 53°."
+      ],
+      "formulaIds": [
+        "trig-complementary-f"
+      ],
+      "method": "Change the angle to its complement and the ratio to its co-ratio, both together.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What must be added to 37° to make 90°?"
+        },
+        {
+          "level": 2,
+          "text": "Both the angle and the name change."
+        }
+      ],
+      "commonMistakes": [
+        "Changing only the angle, or only the ratio."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "trigonometry-q-018",
+      "topicId": "trigonometry",
+      "conceptId": "trig-one-ratio",
+      "levelId": "trigonometry-level-10",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "If sin θ = 20/29 and θ is acute, what is cot θ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20/21"
+        },
+        {
+          "id": "b",
+          "text": "9/20"
+        },
+        {
+          "id": "c",
+          "text": "29/21"
+        },
+        {
+          "id": "d",
+          "text": "21/20"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Opposite 20 and hypotenuse 29 leave √(841 − 400) = √441 = 21 for the adjacent side. Cot θ is adjacent ÷ opposite, 21/20. 20/21 is tan θ. 29/21 is sec θ. 9/20 takes the third side as 29 − 20 = 9, without squares.",
+      "solutionSteps": [
+        "Opposite = 20, hypotenuse = 29.",
+        "Adjacent² = 29² − 20² = 441, so the adjacent side is 21.",
+        "cot θ = adjacent ÷ opposite = 21/20."
+      ],
+      "formulaIds": [
+        "trig-one-ratio-f",
+        "trig-reciprocal-f"
+      ],
+      "method": "Finish the triangle, then read the ratio.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which two sides does a sine give you?"
+        },
+        {
+          "level": 2,
+          "text": "The third side is 21."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting the sides instead of their squares.",
+        "Giving tan θ in place of cot θ."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "trigonometry-q-019",
+      "topicId": "trigonometry",
+      "conceptId": "trig-one-ratio",
+      "levelId": "trigonometry-level-10",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "If tan θ = 4, what is (3 sin θ + 2 cos θ) ÷ (sin θ + 3 cos θ)?",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "explanation": "Divide every term by cos θ. The top becomes 3 × 4 + 2 = 14 and the bottom becomes 4 + 3 = 7, so the value is 14 ÷ 7 = 2.",
+      "solutionSteps": [
+        "Divide top and bottom by cos θ: (3 tan θ + 2) ÷ (tan θ + 3).",
+        "Top: 3 × 4 + 2 = 14. Bottom: 4 + 3 = 7.",
+        "14 ÷ 7 = 2."
+      ],
+      "formulaIds": [
+        "trig-one-ratio-f"
+      ],
+      "method": "Divide each term by cos θ so that only tan θ is left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Every term has one sin θ or one cos θ."
+        },
+        {
+          "level": 2,
+          "text": "After dividing by cos θ, put 4 in place of tan θ."
+        }
+      ],
+      "commonMistakes": [
+        "Cancelling the sines and cosines separately to get 3 + 2/3."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

@@ -203,6 +203,8 @@
       "explanation": "A decisive match gives 3 points, a draw 2: each draw is one point short of 3m.",
       "example": "15 matches, total 41: 45 − 41 = 4 draws.",
       "commonMistake": "Using 2m − T (the 2-1-0 total, which never changes).",
+      "useWhen": "A win earns 3 and a draw 1 each, and you know the number of matches and the sum of the points table.",
+      "avoidWhen": "A win earns 2 and a draw 1 each. The total is then 2 × matches, however many draws there were.",
       "applicationPrompt": "21 matches, total 58. How many draws?",
       "tags": [
         "shortcut"
@@ -221,6 +223,8 @@
       "explanation": "These teams leave no choice, so their matches are fixed and every other team’s total shrinks.",
       "example": "Assam 7, Bihar 5, Goa 4, Kerala 0: Kerala lost all three, so Bihar’s two draws were with Assam and Goa.",
       "commonMistake": "Trying cases before placing the forced results.",
+      "useWhen": "A points table is given and a team has 0, full points, or a total that splits into wins and draws in only one way.",
+      "avoidWhen": "Every total can split in two or more ways. Find the number of draws from the sum of the table first.",
       "applicationPrompt": "In a four-team 3-1-0 table a team has 9 points. What do you know at once?",
       "tags": [
         "shortcut"
@@ -239,6 +243,8 @@
       "explanation": "Counting the routes through one point is easy (multiply two smaller counts); everything else avoids it.",
       "example": "4 east, 3 north, closed at (2, 1): 35 − 3 × 6 = 17.",
       "commonMistake": "Answering the routes through the junction.",
+      "useWhen": "One junction on a street grid is closed, and every step goes towards the goal, such as east or north.",
+      "avoidWhen": "Two or more junctions are closed. One subtraction is not enough: add the routes in, point by point.",
       "applicationPrompt": "3 east, 3 north, closed at (1, 1). How many routes avoid it?",
       "tags": [
         "shortcut"
@@ -257,6 +263,8 @@
       "explanation": "Write the count at each junction, starting with 1 at the start; a closed junction gets 0.",
       "example": "One-way: P→Q, P→R, Q→R, Q→S, R→S, R→T, S→T. From T back: S 1, R 2, Q 3, P 5.",
       "commonMistake": "Counting roads instead of routes.",
+      "useWhen": "The roads are one-way or a grid has gaps in it, and you need the number of routes.",
+      "avoidWhen": "It is a full grid with nothing closed (use the formula), or the shortest length is asked (keep the smaller distance).",
       "applicationPrompt": "Grid 2 east, 2 north with the centre closed. How many routes?",
       "tags": [
         "shortcut"
@@ -619,6 +627,7 @@
         "tolerance": 0
       },
       "explanation": "A single round robin of 6 teams has 6C2 = 15 matches; playing home and away doubles it to 30.",
+      "examWay": "Count home matches: each of the 6 teams hosts the 5 others, and every match has one host. 6 × 5 = 30.",
       "solutionSteps": [
         "Single round robin: 6 × 5 ÷ 2 = 15.",
         "Home and away: 15 × 2 = 30."
@@ -824,6 +833,7 @@
         "a"
       ],
       "explanation": "There are 15 matches, and at most 3 fit in a day (6 teams, two to a match), so at least 15 ÷ 3 = 5 days are needed. The circle method (fix one team, rotate the others one place a day) fits them into exactly 5.",
+      "examWay": "Each team has 5 others to play, one a day, so it needs at least 5 days. With an even number of teams nobody has to rest, so that is enough: 5.",
       "solutionSteps": [
         "Matches: 6C2 = 15.",
         "Most matches in a day: 6 ÷ 2 = 3.",
@@ -971,6 +981,7 @@
         "tolerance": 0
       },
       "explanation": "To miss the top 4, a team needs 4 others level with or above it, so make 5 teams strong. Each beats the sixth team (1 win) and they share their 10 matches among themselves evenly, 2 wins each: 3 wins, 6 points, for all five, and one of them is 5th on the tie-break. 8 points (4 wins) for five teams would need 20 wins, but only 15 matches are played.",
+      "examWay": "Make 5 teams level. Each beats the weak sixth team, and from its 4 other matches the average is 2 wins. All five can have 1 + 2 = 3 wins but not more: 3 × 2 = 6 points.",
       "solutionSteps": [
         "A team misses out if 4 others finish level or above: look at 5 strong teams.",
         "Each beats the weakest team: 1 win; among themselves 10 matches, 2 wins each.",
@@ -1015,6 +1026,7 @@
         "tolerance": 0
       },
       "explanation": "First, 6 points can miss out: four teams can each beat the other two (2 wins) and split their own 6 matches 2, 2, 1, 1, so two of them have 3 wins (6 points) and one of those is 4th on the tie-break. With 8 points (4 wins), three other teams would also need 4 wins: 16 wins, but there are only 15 matches. So 8 is always enough.",
+      "examWay": "Four strong teams each beat the other 2, then share 6 matches, 1.5 wins each on average. So the 4th has at most 3 wins, 6 points. One more win is safe: 8.",
       "solutionSteps": [
         "Four strong teams beat the other two: 2 wins each.",
         "Their 6 matches split 2, 2, 1, 1: the last two have 3 wins = 6 points, and one can be 4th.",
@@ -1107,6 +1119,7 @@
         "c"
       ],
       "explanation": "The table adds up to 16; six matches with no draws would give 18, so there were 2 draws. Kerala, on 0, lost all three. Assam’s 7 can only be 2 wins and a draw, Bihar’s 5 only 1 win and 2 draws, Goa’s 4 only 1 win and 1 draw. Bihar’s two draws cannot be against Kerala, so they were against Assam and Goa: Bihar and Goa drew.",
+      "examWay": "Bihar’s row is enough: 5 points from 3 matches is 1 win and 2 draws. Kerala, on 0, lost every match, so Bihar’s win was over Kerala. The match was drawn.",
       "solutionSteps": [
         "Draws: 18 − 16 = 2.",
         "Kerala lost all three.",
@@ -1379,6 +1392,7 @@
         "tolerance": 0
       },
       "explanation": "A team misses the final if 2 others finish level with or above it, so make 3 teams strong. Each beats the other two teams (6 points) and they beat each other in a circle (A beats B, B beats C, C beats A), 3 more each: 9 points for all three, and one is 3rd. They cannot all reach 10: their 3 matches among themselves give at most 9 points in all, so the three totals add up to at most 18 + 9 = 27.",
+      "examWay": "Three strong teams each take 6 points from the two weak ones. Their own 3 matches give at most 9 points, 3 each on average: 6 + 3 = 9.",
       "solutionSteps": [
         "Three strong teams beat the other two: 6 points each.",
         "A circle of wins among the three: 3 more each, 9 points.",
@@ -1675,6 +1689,7 @@
         "tolerance": 0
       },
       "explanation": "There are 2 × 9C2 = 72 matches. With 9 teams at most 4 matches fit in a day (one team always rests), so at least 72 ÷ 4 = 18 days are needed. Each round robin fits in 9 days by the circle method, so 18 days is enough.",
+      "examWay": "With 9 teams one must rest each day, so a single round takes 9 days, not 8. Everyone meets twice: 2 × 9 = 18.",
       "solutionSteps": [
         "Matches: 2 × 36 = 72.",
         "Most matches in a day: ⌊9/2⌋ = 4.",

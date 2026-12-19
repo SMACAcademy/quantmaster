@@ -101,6 +101,8 @@
       "explanation": "One multiplication answers a yes/no question; the exact percentage is not needed.",
       "example": "Did sales rise by more than 20% from 340 to 420? 340 × 1.2 = 408 < 420, so yes.",
       "commonMistake": "Working out the exact percentage for every bar.",
+      "useWhen": "The question is yes or no: “did it grow by more than 20%?”, or “in how many years did it rise by over 15%?”",
+      "avoidWhen": "The exact growth is asked, or you must rank several growths. Then divide each rise by its earlier value.",
       "applicationPrompt": "In which years did production rise by more than 15% if it went 260 → 300 → 340?",
       "tags": [
         "shortcut"
@@ -185,9 +187,88 @@
       "xpReward": 25
     },
     {
-      "id": "di-bar-graphs-level-2",
+      "id": "di-bar-graphs-level-6",
       "topicId": "di-bar-graphs",
       "order": 2,
+      "title": "Comparing Two Bars",
+      "description": "Gap or ratio, and how to compare two totals without adding up either one.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "di-bar-graphs-level-1"
+      ],
+      "conceptIds": [
+        "bg-compare"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two ways to compare",
+            "body": "One bar is 30 and another is 20. You can subtract: the first is 10 more. Or you can divide: the ratio is 30 : 20 = 3 : 2, so the first is one and a half times the second.\n\nThe two ways can disagree. 12 against 4 is a gap of only 8, but three times as much. 60 against 45 is a bigger gap, 15, but a much smaller ratio. “By how much” asks for the gap. “How many times” and “ratio” ask you to divide."
+          },
+          {
+            "type": "chart",
+            "title": "Walk along the gaps",
+            "chart": {
+              "type": "bar",
+              "caption": "Saplings planted by two schools",
+              "unit": "saplings",
+              "categories": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu"
+              ],
+              "series": [
+                {
+                  "label": "Pine School",
+                  "data": [
+                    30,
+                    45,
+                    40,
+                    60
+                  ],
+                  "colorToken": "data"
+                },
+                {
+                  "label": "Palm School",
+                  "data": [
+                    20,
+                    40,
+                    45,
+                    30
+                  ],
+                  "colorToken": "algebra"
+                }
+              ],
+              "ariaSummary": "Saplings planted by two schools. Pine School: Mon 30, Tue 45, Wed 40, Thu 60. Palm School: Mon 20, Tue 40, Wed 45, Thu 30."
+            },
+            "body": "Read each day as a pair. Pine is ahead by 10 on Monday and 5 on Tuesday, behind by 5 on Wednesday, and ahead by 30 on Thursday. The bars are furthest apart on Thursday, where Pine planted twice as many as Palm."
+          },
+          {
+            "type": "example",
+            "title": "Who planted more over the four days?",
+            "body": "Gaps, Pine minus Palm: +10, +5, −5, +30\nAdd them: 10 + 5 − 5 + 30 = 40\nPine planted 40 more.\nCheck with totals: 175 − 135 = 40\nIt works because each day’s gap is one small piece of the difference between the totals."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Some charts start the axis at 50 instead of 0. A bar that looks twice as tall is then not twice as large. Compare the numbers, never only the heights."
+          },
+          {
+            "type": "check",
+            "questionId": "di-bar-graphs-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "di-bar-graphs-level-2",
+      "topicId": "di-bar-graphs",
+      "order": 3,
       "title": "Direct Reading",
       "description": "Reading individual bars and simple totals.",
       "type": "easy_practice",
@@ -214,9 +295,100 @@
       "xpReward": 35
     },
     {
+      "id": "di-bar-graphs-level-7",
+      "topicId": "di-bar-graphs",
+      "order": 4,
+      "title": "Share of a Group, Growth of a Colour",
+      "description": "For a share, add the bars standing together. For growth, follow one colour across the chart.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "di-bar-graphs-level-2"
+      ],
+      "conceptIds": [
+        "bg-share",
+        "bg-growth"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "chart",
+            "title": "Two directions on one chart",
+            "chart": {
+              "type": "bar",
+              "caption": "Tickets sold at three counters",
+              "unit": "tickets",
+              "categories": [
+                "Saturday",
+                "Sunday"
+              ],
+              "series": [
+                {
+                  "label": "Counter 1",
+                  "data": [
+                    30,
+                    45
+                  ],
+                  "colorToken": "data"
+                },
+                {
+                  "label": "Counter 2",
+                  "data": [
+                    50,
+                    60
+                  ],
+                  "colorToken": "algebra"
+                },
+                {
+                  "label": "Counter 3",
+                  "data": [
+                    20,
+                    45
+                  ],
+                  "colorToken": "geometry"
+                }
+              ],
+              "ariaSummary": "Tickets sold at three counters. Counter 1: Saturday 30, Sunday 45. Counter 2: Saturday 50, Sunday 60. Counter 3: Saturday 20, Sunday 45."
+            },
+            "body": "Look at Saturday’s three bars: 30, 50 and 20 make 100. Counter 1 sold 30 of those 100, a share of 30%. Now follow one colour. Counter 1 goes from 30 to 45, which is 15 more on 30: growth of 50%. Share looks inside one group. Growth looks along one colour."
+          },
+          {
+            "type": "text",
+            "title": "A taller bar, the same share",
+            "body": "On Sunday Counter 1 sold 45 tickets, half as many again. Did its share go up? Sunday’s total is 45 + 60 + 45 = 150, and 45 ÷ 150 is still 30%.\n\nThe bar grew by 50%, but so did the total, so the share did not move. A share rises only when a bar grows faster than its group. Counter 3 did that: it went from 20% to 30%."
+          },
+          {
+            "type": "example",
+            "title": "Which whole?",
+            "body": "What share of Sunday’s tickets did Counter 2 sell?\nThe whole is Sunday: 150\n60 ÷ 150 = 40%\nWhat share of Counter 2’s tickets were sold on Sunday?\nNow the whole is Counter 2 on both days: 50 + 60 = 110\n60 ÷ 110 is about 54.5%\nThe same bar, two different wholes."
+          },
+          {
+            "type": "check",
+            "questionId": "di-bar-graphs-q-015"
+          },
+          {
+            "type": "text",
+            "title": "Growth can pass 100%",
+            "body": "Counter 3 went from 20 to 45, a rise of 25. Divide by the earlier bar: 25 ÷ 20 = 125%. This is not a mistake. The rise alone is bigger than the bar it started from."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Doubling is growth of 100%, not 200%. 45 is 225% of 20, but the growth is 125%, because the first 100% was already there."
+          },
+          {
+            "type": "check",
+            "questionId": "di-bar-graphs-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "di-bar-graphs-level-3",
       "topicId": "di-bar-graphs",
-      "order": 3,
+      "order": 5,
       "title": "Shares, Growth and Ratios",
       "description": "Percentage share, growth between bars, and simple ratios.",
       "type": "medium_practice",
@@ -247,7 +419,7 @@
     {
       "id": "di-bar-graphs-level-4",
       "topicId": "di-bar-graphs",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Bar Chart Questions",
       "description": "Scanning across months and computing averages.",
       "type": "complex_practice",
@@ -274,7 +446,7 @@
     {
       "id": "di-bar-graphs-level-5",
       "topicId": "di-bar-graphs",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Bar Graphs Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -472,6 +644,7 @@
         "a"
       ],
       "explanation": "Totals: Store A = 40+55+50+65+70 = 280, Store B = 35+40+45+50+60 = 230, Store C = 25+30+35+30+40 = 160. Store A has the highest total.",
+      "examWay": "In every month the tallest bar is Store A’s, so its total must be the largest: Store A.",
       "solutionSteps": [
         "Store A total: 280.",
         "Store B total: 230.",
@@ -1031,6 +1204,7 @@
         "c"
       ],
       "explanation": "Differences (B−C): Jan 10, Feb 10, Mar 10, Apr 20, May 20. The difference first exceeds 15 in April.",
+      "examWay": "Up to March both stores rise by 5 each month, so the gap stays at 10. It changes first when Store C drops, in Apr: 50 − 30 = 20.",
       "solutionSteps": [
         "Jan: 35−25=10. Feb: 40−30=10. Mar: 45−35=10.",
         "Apr: 50−30=20 — first time over 15."
@@ -1059,7 +1233,7 @@
     {
       "id": "di-bar-graphs-q-009",
       "topicId": "di-bar-graphs",
-      "conceptId": "bg-share",
+      "conceptId": "bg-reading",
       "levelId": "di-bar-graphs-level-4",
       "difficulty": "medium",
       "learningStage": "challenge",
@@ -1118,6 +1292,7 @@
         "tolerance": 0
       },
       "explanation": "Store B total = 35+40+45+50+60 = 230. Average = 230 ÷ 5 = 46.",
+      "examWay": "Measure from 45: −10, −5, 0, +5 and +15 make +5. Shared over five months that is 1 each: 46.",
       "solutionSteps": [
         "Store B total: 230.",
         "230 ÷ 5 = 46."
@@ -1212,6 +1387,7 @@
         "d"
       ],
       "explanation": "Gaps (Dealer P − Dealer Q): 2019 20, 2020 25, 2021 15, 2022 35, 2023 65. The largest gap, 65 cars, is in 2023.",
+      "examWay": "Compare the picture first: the bars are far apart only at the right. The last gap is 215 − 150 = 65 and the one before it is 35, so 2023.",
       "solutionSteps": [
         "Subtract Dealer Q's bar from Dealer P's for each year.",
         "Gaps: 20, 25, 15, 35, 65.",
@@ -1306,6 +1482,7 @@
         "a"
       ],
       "explanation": "Dealer Q's growth over the previous year: 2020: 25 ÷ 100 × 100 = 25%; 2021: a fall of 5; 2022: 25 ÷ 120 × 100 ≈ 20.8%; 2023: 5 ÷ 145 × 100 ≈ 3.4%. The highest is 2020. 2020 and 2022 both rise by 25 cars, but 2020 starts from the smaller base (100).",
+      "examWay": "2021 is a fall and 2023 adds only 5. The other two both add 25 cars, and the same rise on the smaller start is the bigger percentage: 2020.",
       "solutionSteps": [
         "Growth % = rise ÷ previous year × 100.",
         "2020: 25 ÷ 100 × 100 = 25%; 2021: a fall of 5.",
@@ -1407,6 +1584,7 @@
         "b"
       ],
       "explanation": "Combined 2022 sales = 180 + 145 = 325. Dealer P's share = 180 ÷ 325 × 100 ≈ 55.4%, so the nearest option is 55%.",
+      "examWay": "Half of 325 is 162.5. 180 is 17.5 more, and 5% of 325 is about 16. So it is just over 55%.",
       "solutionSteps": [
         "2022: Dealer P 180, Dealer Q 145.",
         "Combined: 180 + 145 = 325.",
@@ -1489,6 +1667,7 @@
         "unit": "%"
       },
       "explanation": "Dealer P's total = 120 + 150 + 135 + 180 + 215 = 800. Dealer Q's total = 100 + 125 + 120 + 145 + 150 = 640. Dealer P exceeds Dealer Q by (800 − 640) ÷ 640 × 100 = 25%.",
+      "examWay": "Add the yearly gaps: 20 + 25 + 15 + 35 + 65 = 160. Dealer Q’s total is 640, and 160 is a quarter of it: 25%.",
       "solutionSteps": [
         "Dealer P's total: 120 + 150 + 135 + 180 + 215 = 800.",
         "Dealer Q's total: 100 + 125 + 120 + 145 + 150 = 640.",
@@ -1518,6 +1697,280 @@
         "trap"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-bar-graphs-q-014",
+      "topicId": "di-bar-graphs",
+      "conceptId": "bg-compare",
+      "levelId": "di-bar-graphs-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Over the four days, how many more cups did Stall R sell than Stall S?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25"
+        },
+        {
+          "id": "b",
+          "text": "30"
+        },
+        {
+          "id": "c",
+          "text": "35"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "chart": {
+        "type": "bar",
+        "caption": "Cups of tea sold at two stalls",
+        "unit": "cups",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu"
+        ],
+        "series": [
+          {
+            "label": "Stall R",
+            "data": [
+              45,
+              60,
+              52,
+              70
+            ],
+            "colorToken": "data"
+          },
+          {
+            "label": "Stall S",
+            "data": [
+              50,
+              48,
+              40,
+              64
+            ],
+            "colorToken": "algebra"
+          }
+        ],
+        "ariaSummary": "Cups of tea sold at two stalls. Stall R: Mon 45, Tue 60, Wed 52, Thu 70. Stall S: Mon 50, Tue 48, Wed 40, Thu 64."
+      },
+      "explanation": "R sold 227 cups and S sold 202, a difference of 25. 35 adds Monday’s gap of 5 although S was ahead that day. 30 leaves Monday out. 12 is the largest gap on a single day.",
+      "examWay": "Add the daily gaps: −5 + 12 + 12 + 6 = 25.",
+      "solutionSteps": [
+        "Stall R: 45 + 60 + 52 + 70 = 227.",
+        "Stall S: 50 + 48 + 40 + 64 = 202.",
+        "227 − 202 = 25."
+      ],
+      "formulaIds": [
+        "bg-read-f"
+      ],
+      "method": "Compare the totals, or add the daily gaps with their signs.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the gap between the two bars for each day."
+        },
+        {
+          "level": 2,
+          "text": "On Monday Stall S is ahead, so that gap counts as −5."
+        }
+      ],
+      "commonMistakes": [
+        "Adding every gap as if the same stall were always ahead."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-bar-graphs-q-015",
+      "topicId": "di-bar-graphs",
+      "conceptId": "bg-share",
+      "levelId": "di-bar-graphs-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What percentage of the loans given in Q3 came from the North branch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40%"
+        },
+        {
+          "id": "b",
+          "text": "80%"
+        },
+        {
+          "id": "c",
+          "text": "11.25%"
+        },
+        {
+          "id": "d",
+          "text": "30%"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "chart": {
+        "type": "bar",
+        "caption": "Loans given by three branches (₹ crore)",
+        "unit": "₹ crore",
+        "categories": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ],
+        "series": [
+          {
+            "label": "North",
+            "data": [
+              24,
+              30,
+              36
+            ],
+            "colorToken": "data"
+          },
+          {
+            "label": "South",
+            "data": [
+              36,
+              40,
+              45
+            ],
+            "colorToken": "algebra"
+          },
+          {
+            "label": "East",
+            "data": [
+              20,
+              50,
+              39
+            ],
+            "colorToken": "geometry"
+          }
+        ],
+        "ariaSummary": "Loans given by three branches (₹ crore). North: Q1 24, Q2 30, Q3 36. South: Q1 36, Q2 40, Q3 45. East: Q1 20, Q2 50, Q3 39."
+      },
+      "explanation": "The whole is Q3: 36 + 45 + 39 = 120. North gave 36 of it, which is 30%. 40% divides by North’s own total for the three quarters (90). 11.25% divides by all nine bars (320). 80% compares North with South only (36 ÷ 45).",
+      "solutionSteps": [
+        "Q3 total: 36 + 45 + 39 = 120.",
+        "North in Q3: 36.",
+        "36 ÷ 120 × 100 = 30%."
+      ],
+      "formulaIds": [
+        "bg-share-f"
+      ],
+      "method": "Add the bars of that quarter, then divide.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which bars make up “the loans given in Q3”?"
+        },
+        {
+          "level": 2,
+          "text": "Add the three Q3 bars to get the whole."
+        }
+      ],
+      "commonMistakes": [
+        "Using North’s total over all quarters as the whole."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-bar-graphs-q-016",
+      "topicId": "di-bar-graphs",
+      "conceptId": "bg-growth",
+      "levelId": "di-bar-graphs-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "By what percentage did the passengers on Route 9 grow from 2022 to 2023?",
+      "answer": {
+        "value": 20,
+        "tolerance": 0,
+        "unit": "%"
+      },
+      "chart": {
+        "type": "bar",
+        "caption": "Passengers on two bus routes (hundred)",
+        "unit": "hundred",
+        "categories": [
+          "2021",
+          "2022",
+          "2023"
+        ],
+        "series": [
+          {
+            "label": "Route 7",
+            "data": [
+              48,
+              60,
+              75
+            ],
+            "colorToken": "data"
+          },
+          {
+            "label": "Route 9",
+            "data": [
+              50,
+              45,
+              54
+            ],
+            "colorToken": "algebra"
+          }
+        ],
+        "ariaSummary": "Passengers on two bus routes (hundred). Route 7: 2021 48, 2022 60, 2023 75. Route 9: 2021 50, 2022 45, 2023 54."
+      },
+      "explanation": "Route 9 goes from 45 to 54, a rise of 9. The earlier bar is 45, so the growth is 9 ÷ 45 = 20%.",
+      "solutionSteps": [
+        "Route 9: 45 in 2022 and 54 in 2023.",
+        "Rise: 54 − 45 = 9.",
+        "9 ÷ 45 × 100 = 20%."
+      ],
+      "formulaIds": [
+        "bg-growth-f"
+      ],
+      "method": "Rise ÷ earlier bar × 100.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Match the colour of Route 9 first."
+        },
+        {
+          "level": 2,
+          "text": "The base is the 2022 bar."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing by 54, the later bar, which gives about 16.7%.",
+        "Reading Route 7, which grew by 25%."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
       "source": "original",
       "version": 1,
       "active": true

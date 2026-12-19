@@ -135,6 +135,8 @@
       "explanation": "Area is length × width, so the two percentage changes combine.",
       "example": "Each side up 10%: area up 21%. Each side down 10%: area down 19%.",
       "commonMistake": "Saying the area also rises by 10%, or by 20%.",
+      "useWhen": "Every length changes by the same percentage and the new area is asked: a square, a circle’s radius, a map made 20% bigger.",
+      "avoidWhen": "Length and breadth change by different amounts. Then use a + b + ab/100, with a minus sign for a fall.",
       "applicationPrompt": "The radius of a circle rises by 20%. By what percentage does its area rise?",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "It needs no height. The 13-14-15 triangle (area 84) is a favourite.",
       "example": "13, 14, 15: s = 21, area = √(21 × 8 × 7 × 6) = √7,056 = 84.",
       "commonMistake": "Using the perimeter instead of half of it.",
+      "useWhen": "All three sides of a triangle are given and no height or angle is.",
+      "avoidWhen": "The triangle is right-angled or has two equal sides. Then the height is quicker to find: 10, 10, 12 has height 8.",
       "applicationPrompt": "Find the area of a triangle with sides 5, 5 and 6.",
       "tags": [
         "shortcut"
@@ -171,6 +175,8 @@
       "explanation": "For a fixed sum of two sides, their product is largest when they are equal.",
       "example": "Perimeter 40: a 10 × 10 square gives 100, a 12 × 8 rectangle only 96.",
       "commonMistake": "Assuming every rectangle with the same perimeter has the same area.",
+      "useWhen": "A fixed length of wire or fence goes round all four sides and the largest area is asked.",
+      "avoidWhen": "One side needs no fence, such as a wall or river. Then half of the fence goes along the wall and a quarter on each side.",
       "applicationPrompt": "What is the largest rectangular area 60 m of fencing can enclose?",
       "tags": [
         "shortcut"
@@ -259,9 +265,474 @@
       "xpReward": 25
     },
     {
-      "id": "perimeter-area-level-2",
+      "id": "perimeter-area-level-6",
       "topicId": "perimeter-area",
       "order": 2,
+      "title": "Parallelograms, Trapeziums and Rhombuses",
+      "description": "Cut, copy or box in a slanted shape, and its area comes from a rectangle you already know.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "perimeter-area-level-1"
+      ],
+      "conceptIds": [
+        "pa-parallelogram-trapezium",
+        "pa-rhombus"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A leaning stack",
+            "body": "Stack some cards into a neat rectangle. Now push the stack sideways so that it leans. The front becomes a parallelogram. No card was added or taken away, so the area is the same as before.\n\nThe rectangle was base × height, so the parallelogram is too. The height is how high the stack stands, not how long its leaning side is."
+          },
+          {
+            "type": "figure",
+            "title": "Cut one corner and slide it across",
+            "figure": {
+              "type": "diagram",
+              "caption": "A parallelogram with base 9 cm, slanting side 5 cm and height 4 cm",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 9,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 12,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 3,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "H",
+                  "x": 3,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "K",
+                  "x": 12,
+                  "y": 0,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "9 cm",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "D",
+                  "label": "5 cm",
+                  "labelOffset": [
+                    -20,
+                    -10
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "H",
+                  "style": "dashed",
+                  "label": "4 cm",
+                  "labelOffset": [
+                    24,
+                    0
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "K",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "K",
+                  "to": "C",
+                  "style": "dashed"
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "A",
+                        "H",
+                        "D"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "H",
+                  "from": "B",
+                  "to": "D"
+                },
+                {
+                  "at": "K",
+                  "from": "B",
+                  "to": "C"
+                }
+              ],
+              "ariaSummary": "A parallelogram with base 9 cm, slanting side 5 cm and a dashed height of 4 cm. The right triangle at its left end is shaded, and dashed lines show the same triangle moved to the right end, which makes a rectangle 9 cm by 4 cm."
+            },
+            "body": "Cut off the shaded triangle and move it into the dashed space on the right. The shape is now a rectangle 9 cm long and 4 cm high, so the area is 9 × 4 = 36 cm². The 5 cm side is not used for the area. It is used for the perimeter: 2 × (9 + 5) = 28 cm."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Questions often give both the slanting side and the height. Area needs the height, which meets the base at a right angle. Perimeter needs the slanting side."
+          },
+          {
+            "type": "figure",
+            "title": "Two trapeziums make a parallelogram",
+            "figure": {
+              "type": "diagram",
+              "caption": "A trapezium with parallel sides 9 cm and 5 cm, and an upside-down copy of it (shaded)",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 9,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 7,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 2,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "E",
+                  "x": 14,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "F",
+                  "x": 16,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "X",
+                  "x": 2,
+                  "y": 0,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "polygon",
+                  "points": [
+                    "B",
+                    "E",
+                    "F",
+                    "C"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "9 cm",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "C",
+                  "label": "5 cm",
+                  "labelOffset": [
+                    0,
+                    -14
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "E",
+                  "label": "5 cm",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "C",
+                  "to": "F",
+                  "label": "9 cm",
+                  "labelOffset": [
+                    0,
+                    -14
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "X",
+                  "style": "dashed",
+                  "label": "4 cm",
+                  "labelOffset": [
+                    24,
+                    0
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "B",
+                        "E",
+                        "F",
+                        "C"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "X",
+                  "from": "B",
+                  "to": "D"
+                }
+              ],
+              "ariaSummary": "A trapezium with a 9 cm base, a 5 cm top and a dashed height of 4 cm. A shaded copy of it, turned upside down, is joined to its right side. Together they make a parallelogram with a base of 9 + 5 cm."
+            },
+            "body": "A trapezium has one pair of parallel sides. Turn a copy upside down and join it on. The two together make a parallelogram with base 9 + 5 = 14 cm and height 4 cm, so its area is 14 × 4 = 56 cm². One trapezium is half of that: 28 cm²."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Half the sum of two numbers is their average. So the area of a trapezium is the average of its parallel sides × the height. Above, the average of 9 and 5 is 7, and 7 × 4 = 28."
+          },
+          {
+            "type": "check",
+            "questionId": "perimeter-area-q-014"
+          },
+          {
+            "type": "figure",
+            "title": "A rhombus fills half its box",
+            "figure": {
+              "type": "diagram",
+              "caption": "A rhombus with diagonals 8 cm and 6 cm inside an 8 cm by 6 cm box",
+              "points": [
+                {
+                  "id": "P",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "Q",
+                  "x": 8,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "S",
+                  "x": 8,
+                  "y": 6,
+                  "hidden": true
+                },
+                {
+                  "id": "T",
+                  "x": 0,
+                  "y": 6,
+                  "hidden": true
+                },
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 3,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 4,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 8,
+                  "y": 3,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 4,
+                  "y": 6,
+                  "hidden": true
+                },
+                {
+                  "id": "O",
+                  "x": 4,
+                  "y": 3,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "P",
+                    "Q",
+                    "S",
+                    "T"
+                  ],
+                  "style": "dashed"
+                },
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "C",
+                  "style": "dashed",
+                  "label": "8 cm",
+                  "labelOffset": [
+                    40,
+                    12
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "D",
+                  "style": "dashed",
+                  "label": "6 cm",
+                  "labelOffset": [
+                    -22,
+                    -34
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "P",
+                        "Q",
+                        "S",
+                        "T"
+                      ]
+                    },
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "O",
+                  "from": "C",
+                  "to": "D"
+                }
+              ],
+              "ariaSummary": "A rhombus drawn inside a dashed rectangle 8 cm by 6 cm, touching the middle of each side. Its diagonals, 8 cm and 6 cm, cross at right angles and cut the rectangle into eight equal right triangles. The four outside the rhombus are shaded."
+            },
+            "body": "The diagonals of a rhombus cross at right angles. Draw a box round it: the box is as wide as one diagonal and as high as the other. The box holds eight equal triangles. Four are shaded, outside the rhombus, and four are inside it. So the rhombus is half of 8 × 6, which is 24 cm²."
+          },
+          {
+            "type": "example",
+            "title": "Area and side from the diagonals",
+            "body": "A rhombus has diagonals 30 cm and 16 cm.\nArea = ½ × 30 × 16 = 240 cm²\nThe diagonals cut each other in half, so each corner triangle has legs 15 and 8\nSide² = 15² + 8² = 289, so the side is 17 cm\nPerimeter = 4 × 17 = 68 cm"
+          },
+          {
+            "type": "check",
+            "questionId": "perimeter-area-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "perimeter-area-level-2",
+      "topicId": "perimeter-area",
+      "order": 3,
       "title": "Direct Perimeter and Area",
       "description": "Rectangle perimeter, square area, and triangle area.",
       "type": "easy_practice",
@@ -290,9 +761,276 @@
       "xpReward": 35
     },
     {
+      "id": "perimeter-area-level-7",
+      "topicId": "perimeter-area",
+      "order": 4,
+      "title": "Circles: Around and Inside",
+      "description": "Where 2πr and πr² come from, and how to go from one to the other.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "perimeter-area-level-2"
+      ],
+      "conceptIds": [
+        "pa-circle"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Wrap a thread round a bangle",
+            "body": "Take a bangle 6 cm wide and wrap a thread once round it. The thread is about 19 cm long, a little more than three times the width. Try a plate 20 cm wide: the thread is about 63 cm, again a little more than three times.\n\nThis number is the same for every circle. It is called π, about 3.14 or 22/7. So the distance round a circle is π × diameter. The diameter is two radii, which gives 2πr."
+          },
+          {
+            "type": "figure",
+            "title": "Why the area is πr²",
+            "figure": {
+              "type": "diagram",
+              "caption": "A circle cut into 12 slices, laid out pointing up and down in turn",
+              "points": [
+                {
+                  "id": "t0",
+                  "x": 0,
+                  "y": 3.864,
+                  "hidden": true
+                },
+                {
+                  "id": "b0",
+                  "x": 1.035,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "t1",
+                  "x": 2.071,
+                  "y": 3.864,
+                  "hidden": true
+                },
+                {
+                  "id": "b1",
+                  "x": 3.106,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "t2",
+                  "x": 4.141,
+                  "y": 3.864,
+                  "hidden": true
+                },
+                {
+                  "id": "b2",
+                  "x": 5.176,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "t3",
+                  "x": 6.212,
+                  "y": 3.864,
+                  "hidden": true
+                },
+                {
+                  "id": "b3",
+                  "x": 7.247,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "t4",
+                  "x": 8.282,
+                  "y": 3.864,
+                  "hidden": true
+                },
+                {
+                  "id": "b4",
+                  "x": 9.317,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "t5",
+                  "x": 10.353,
+                  "y": 3.864,
+                  "hidden": true
+                },
+                {
+                  "id": "b5",
+                  "x": 11.388,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "L",
+                  "x": -1.035,
+                  "y": -0.8,
+                  "hidden": true
+                },
+                {
+                  "id": "E",
+                  "x": 11.388,
+                  "y": -0.8,
+                  "hidden": true
+                },
+                {
+                  "id": "U",
+                  "x": 12.923,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "V",
+                  "x": 12.923,
+                  "y": 3.864,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "sector",
+                  "center": "t0",
+                  "radius": 4,
+                  "startAngle": 165,
+                  "endAngle": 195,
+                  "fill": true
+                },
+                {
+                  "type": "sector",
+                  "center": "b0",
+                  "radius": 4,
+                  "startAngle": -15,
+                  "endAngle": 15
+                },
+                {
+                  "type": "sector",
+                  "center": "t1",
+                  "radius": 4,
+                  "startAngle": 165,
+                  "endAngle": 195,
+                  "fill": true
+                },
+                {
+                  "type": "sector",
+                  "center": "b1",
+                  "radius": 4,
+                  "startAngle": -15,
+                  "endAngle": 15
+                },
+                {
+                  "type": "sector",
+                  "center": "t2",
+                  "radius": 4,
+                  "startAngle": 165,
+                  "endAngle": 195,
+                  "fill": true
+                },
+                {
+                  "type": "sector",
+                  "center": "b2",
+                  "radius": 4,
+                  "startAngle": -15,
+                  "endAngle": 15
+                },
+                {
+                  "type": "sector",
+                  "center": "t3",
+                  "radius": 4,
+                  "startAngle": 165,
+                  "endAngle": 195,
+                  "fill": true
+                },
+                {
+                  "type": "sector",
+                  "center": "b3",
+                  "radius": 4,
+                  "startAngle": -15,
+                  "endAngle": 15
+                },
+                {
+                  "type": "sector",
+                  "center": "t4",
+                  "radius": 4,
+                  "startAngle": 165,
+                  "endAngle": 195,
+                  "fill": true
+                },
+                {
+                  "type": "sector",
+                  "center": "b4",
+                  "radius": 4,
+                  "startAngle": -15,
+                  "endAngle": 15
+                },
+                {
+                  "type": "sector",
+                  "center": "t5",
+                  "radius": 4,
+                  "startAngle": 165,
+                  "endAngle": 195,
+                  "fill": true
+                },
+                {
+                  "type": "sector",
+                  "center": "b5",
+                  "radius": 4,
+                  "startAngle": -15,
+                  "endAngle": 15
+                },
+                {
+                  "type": "segment",
+                  "from": "L",
+                  "to": "E",
+                  "style": "dashed",
+                  "label": "half the way round: πr",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "U",
+                  "to": "V",
+                  "style": "dashed",
+                  "label": "r",
+                  "labelOffset": [
+                    10,
+                    0
+                  ]
+                }
+              ],
+              "ariaSummary": "Twelve equal slices of a circle placed side by side, pointing up and down in turn. They make a shape that is nearly a rectangle. Its width is labelled half the way round, πr, and its height is labelled r."
+            },
+            "body": "Cut a circle into slices, like a pizza, and lay them in a row pointing up and down in turn. The shape is nearly a rectangle. Thinner slices make it closer still. Its height is r. Half of the crust is on the top and half on the bottom, so its width is half of 2πr, which is πr. The area is πr × r = πr²."
+          },
+          {
+            "type": "example",
+            "title": "A wheel of radius 35 cm",
+            "body": "Once round: 2 × 22/7 × 35 = 220 cm\nOne turn moves the wheel forward by 220 cm\n100 turns move it 22,000 cm, which is 220 m\nArea of the wheel: 22/7 × 35 × 35 = 3,850 cm²"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Check whether the question gives the radius or the diameter. Using the diameter as r doubles the circumference, but it makes the area 4 times too big, because r is squared."
+          },
+          {
+            "type": "text",
+            "title": "From one to the other",
+            "body": "If you know the circumference, go back to the radius first. For a circle 22 cm round, 2 × 22/7 × r = 22, so r = 3.5 cm and the area is 22/7 × 3.5 × 3.5 = 38.5 cm².\n\nWhen π is 22/7, learn one circle by heart: radius 7 has circumference 44 and area 154. Any circle whose radius is a multiple of 7 follows from it. With 3 times the radius, the circumference is 3 times as long and the area is 9 times as big."
+          },
+          {
+            "type": "check",
+            "questionId": "perimeter-area-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "perimeter-area-level-3",
       "topicId": "perimeter-area",
-      "order": 3,
+      "order": 5,
       "title": "More Shapes, Same Ideas",
       "description": "Working backwards for a rectangle, triangle perimeter, trapezium area, and circle circumference.",
       "type": "medium_practice",
@@ -323,7 +1061,7 @@
     {
       "id": "perimeter-area-level-4",
       "topicId": "perimeter-area",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Perimeter and Area Problems",
       "description": "Finding a circle's area from its diameter, and a rhombus's area from its diagonals.",
       "type": "complex_practice",
@@ -350,7 +1088,7 @@
     {
       "id": "perimeter-area-level-5",
       "topicId": "perimeter-area",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Perimeter and Area Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -991,6 +1729,7 @@
         "unit": "cm²"
       },
       "explanation": "Area = ½ × (a + b) × height = ½ × (10 + 14) × 6 = ½ × 24 × 6 = 72 cm².",
+      "examWay": "The average of 10 and 14 is 12, and 12 × 6 = 72.",
       "solutionSteps": [
         "10 + 14 = 24.",
         "24 × 6 = 144.",
@@ -1071,6 +1810,7 @@
         "unit": "cm"
       },
       "explanation": "Circumference = 2πr = 2 × 22/7 × 7 = 44 cm.",
+      "examWay": "2πr is π × diameter, and the diameter is 14: 22/7 × 14 = 44.",
       "solutionSteps": [
         "2 × 22/7 = 44/7.",
         "44/7 × 7 = 44."
@@ -1150,6 +1890,7 @@
         "unit": "cm²"
       },
       "explanation": "Radius = 28 ÷ 2 = 14 cm. Area = πr² = 22/7 × 14 × 14 = 22 × 28 = 616 cm².",
+      "examWay": "Radius 7 has area 154. Radius 14 is twice as long, so the area is 4 × 154 = 616.",
       "solutionSteps": [
         "28 ÷ 2 = 14.",
         "22/7 × 14 × 14 = 22 × 2 × 14 = 616."
@@ -1270,6 +2011,7 @@
         "unit": "cm²"
       },
       "explanation": "Area = ½ × d₁ × d₂ = ½ × 12 × 16 = ½ × 192 = 96 cm².",
+      "examWay": "Halve one diagonal first: 6 × 16 = 96.",
       "solutionSteps": [
         "12 × 16 = 192.",
         "192 ÷ 2 = 96."
@@ -1678,6 +2420,7 @@
         "unit": "cm²"
       },
       "explanation": "No height is given, so use Heron's formula. s = (13 + 14 + 15) ÷ 2 = 21. Area = √(21 × 8 × 7 × 6) = √7056 = 84 cm².",
+      "examWay": "The height onto the side of 14 is 12: it cuts the triangle into 5-12-13 and 9-12-15. Area = 7 × 12 = 84.",
       "solutionSteps": [
         "s = (13 + 14 + 15) ÷ 2 = 21.",
         "s − a = 8, s − b = 7, s − c = 6.",
@@ -1863,6 +2606,7 @@
         "b"
       ],
       "explanation": "The diagonals of a rhombus bisect each other at right angles. Half of the known diagonal is 12 cm, so half of the other = √(13² − 12²) = √25 = 5 cm, and the other diagonal is 10 cm. Area = ½ × 24 × 10 = 120 cm².",
+      "examWay": "The diagonals cut the rhombus into four 5-12-13 triangles of 30 cm² each: 4 × 30 = 120 cm².",
       "solutionSteps": [
         "Half of AC = 24 ÷ 2 = 12 cm.",
         "Half of BD = √(13² − 12²) = √25 = 5 cm.",
@@ -1891,6 +2635,194 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "perimeter-area-q-014",
+      "topicId": "perimeter-area",
+      "conceptId": "pa-parallelogram-trapezium",
+      "levelId": "perimeter-area-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A field is a trapezium. Its parallel sides are 22 m and 38 m, and the distance between them is 15 m. What is its area?",
+      "options": [
+        {
+          "id": "a",
+          "text": "900 m²"
+        },
+        {
+          "id": "b",
+          "text": "330 m²"
+        },
+        {
+          "id": "c",
+          "text": "450 m²"
+        },
+        {
+          "id": "d",
+          "text": "570 m²"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Add the parallel sides, multiply by the distance between them, and halve: ½ × 60 × 15 = 450 m². 900 m² forgets the half. 330 m² uses only the 22 m side, and 570 m² uses only the 38 m side.",
+      "examWay": "The average of 22 and 38 is 30, and 30 × 15 = 450 m².",
+      "solutionSteps": [
+        "Sum of the parallel sides = 22 + 38 = 60 m.",
+        "60 × 15 = 900.",
+        "Area = 900 ÷ 2 = 450 m²."
+      ],
+      "formulaIds": [
+        "pa-trapezium-f"
+      ],
+      "method": "Average the parallel sides, then multiply by the distance between them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which number is halfway between 22 and 38?"
+        },
+        {
+          "level": 2,
+          "text": "The area is that average width × 15."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to halve after adding the parallel sides.",
+        "Using only one of the parallel sides."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "perimeter-area-q-015",
+      "topicId": "perimeter-area",
+      "conceptId": "pa-rhombus",
+      "levelId": "perimeter-area-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The area of a rhombus is 84 cm² and one of its diagonals is 14 cm. How long is the other diagonal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 cm"
+        },
+        {
+          "id": "b",
+          "text": "6 cm"
+        },
+        {
+          "id": "c",
+          "text": "24 cm"
+        },
+        {
+          "id": "d",
+          "text": "3 cm"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The box round the rhombus has twice its area, 168 cm², and one side of the box is 14 cm. The other is 168 ÷ 14 = 12 cm. 6 cm divides 84 by 14 and forgets the half in the formula. 24 cm doubles twice. 3 cm halves where it should double.",
+      "examWay": "Half of 14 is 7, and 84 ÷ 7 = 12 cm.",
+      "solutionSteps": [
+        "½ × 14 × d = 84.",
+        "7 × d = 84.",
+        "d = 84 ÷ 7 = 12 cm."
+      ],
+      "formulaIds": [
+        "pa-rhombus-f"
+      ],
+      "method": "Put the known diagonal into ½ × d₁ × d₂ and solve for the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the area as ½ × 14 × d."
+        },
+        {
+          "level": 2,
+          "text": "Half of 14 is 7, so 7 × d = 84."
+        }
+      ],
+      "commonMistakes": [
+        "Working out 84 ÷ 14 = 6, which forgets the ½."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "perimeter-area-q-016",
+      "topicId": "perimeter-area",
+      "conceptId": "pa-circle",
+      "levelId": "perimeter-area-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The circumference of a circular garden is 132 m. What is its area? (Use π = 22/7.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "5,544 m²"
+        },
+        {
+          "id": "b",
+          "text": "1,386 m²"
+        },
+        {
+          "id": "c",
+          "text": "2,772 m²"
+        },
+        {
+          "id": "d",
+          "text": "66 m²"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "2 × 22/7 × r = 132 gives r = 21 m, so the area is 22/7 × 21 × 21 = 1,386 m². 5,544 m² uses the diameter, 42, as the radius. 2,772 m² is 132 × 21, which uses the whole circumference instead of half. 66 is only half the circumference, πr, with one r missing.",
+      "examWay": "Radius 7 has circumference 44 and area 154. Here 132 = 3 × 44, so the area is 9 × 154 = 1,386 m².",
+      "solutionSteps": [
+        "2 × 22/7 × r = 132.",
+        "r = 132 × 7 ÷ 44 = 21 m.",
+        "Area = 22/7 × 21 × 21 = 1,386 m²."
+      ],
+      "formulaIds": [
+        "pa-circle-f"
+      ],
+      "method": "Find the radius from the circumference, then use πr².",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find r first: 44/7 × r = 132."
+        },
+        {
+          "level": 2,
+          "text": "The radius is 21 m."
+        }
+      ],
+      "commonMistakes": [
+        "Using 42, the diameter, in πr².",
+        "Multiplying the whole circumference by r, without halving."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

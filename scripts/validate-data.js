@@ -234,6 +234,11 @@ for (const { item: level, file } of levels) {
         else checkFigure(block.figure, `${where} lesson figure`);
         if (!block.body) error(where, 'lesson figure block needs body text explaining the picture');
       }
+      if (block.type === 'table' || block.type === 'chart') {
+        if (!block[block.type]) error(where, `lesson ${block.type} block has no ${block.type}`);
+        else checkSupportingData({ [block.type]: block[block.type] }, `${where} lesson ${block.type}`);
+        if (!block.body) error(where, `lesson ${block.type} block needs body text explaining it`);
+      }
     }
   } else if (level.type === 'formula_revision') {
     if (!level.formulaIds?.length) warn(where, 'formula revision level lists no formulaIds');

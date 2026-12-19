@@ -131,6 +131,8 @@
       "explanation": "When a + b is more than n the two counts overlap, so B is to the left of A.",
       "example": "n = 25, a = 15, b = 18: 15 + 18 − 25 − 2 = 6.",
       "commonMistake": "Using n − a − b when the counts overlap (a negative answer is the clue).",
+      "useWhen": "Two people are counted from opposite ends of a row of known size, and you need the number between them.",
+      "avoidWhen": "Both are counted from the same end. Then subtract the two positions and take away 1.",
       "applicationPrompt": "n = 30, a = 20, b = 14. How many between?",
       "tags": [
         "shortcut"
@@ -149,6 +151,8 @@
       "explanation": "If B can stand ahead of A, the two counts overlap and the queue is shorter.",
       "example": "a = 9, b = 8, k = 4: 21 or 9 + 8 − 4 − 2 = 11. Smallest 11.",
       "commonMistake": "Taking only the case where A is ahead.",
+      "useWhen": "You know one place from the front, one from the back and the number between, and the smallest queue is asked.",
+      "avoidWhen": "k is more than a − 2 or b − 2. The overlapping order cannot exist then, and the only total is a + k + b.",
       "applicationPrompt": "a = 6, b = 10, k = 3. What are the two possible totals?",
       "tags": [
         "shortcut"
@@ -438,6 +442,7 @@
         "tolerance": 0
       },
       "explanation": "45 − 12 = 33 students are below him, so he is 34th from the bottom (45 − 12 + 1).",
+      "examWay": "The rank from the top and the rank from the bottom always add to one more than the class: 46 − 12 = 34.",
       "solutionSteps": [
         "Students below Arjun: 45 − 12 = 33.",
         "Rank from the bottom: 33 + 1 = 34."
@@ -554,6 +559,7 @@
         "c"
       ],
       "explanation": "Chain the statements, tallest first: Chitra > Anu > Bala > Deepa. The shortest is Deepa.",
+      "examWay": "The shortest person is never the taller one in any statement. Anu, Chitra and Bala each are, once or more. Only one is left: Deepa.",
       "solutionSteps": [
         "Chitra > Anu; Anu > Bala; Bala > Deepa.",
         "Chitra > Anu > Bala > Deepa."
@@ -736,6 +742,7 @@
         "tolerance": 0
       },
       "explanation": "Sameer from the left: 40 − 16 + 1 = 25. Between 11th and 25th: 25 − 11 − 1 = 13.",
+      "examWay": "11 + 16 = 27 is less than 40, so the two counts do not overlap. Everyone else is between them: 40 − 27 = 13.",
       "solutionSteps": [
         "Sameer: 25th from the left.",
         "Between: 25 − 11 − 1 = 13."
@@ -779,6 +786,7 @@
         "tolerance": 0
       },
       "explanation": "Uday from the left: 25 − 18 + 1 = 8. So Uday is to Tara’s left: between 8th and 15th there are 15 − 8 − 1 = 6.",
+      "examWay": "15 + 18 = 33 is more than 25, so the counts overlap. Take away the row and the two people: 33 − 25 − 2 = 6.",
       "solutionSteps": [
         "Uday: 8th from the left.",
         "Between 8 and 15: 6."
@@ -866,6 +874,7 @@
         "tolerance": 0
       },
       "explanation": "Gita moves to Hari’s place. Hari is 12th from the right, that is 30 − 12 + 1 = 19th from the left. So Gita becomes 19th from the left.",
+      "examWay": "Gita takes Hari’s place. Places from the two ends add to 31, so 31 − 12 = 19.",
       "solutionSteps": [
         "Gita takes Hari’s seat.",
         "Hari’s seat from the left: 30 − 12 + 1 = 19."
@@ -1049,6 +1058,7 @@
         "tolerance": 0
       },
       "explanation": "If Jaya is ahead of Kunal: 9 + 4 + 8 = 21. If Kunal is ahead of Jaya, Kunal is 4th from the front (9 − 4 − 1), and the queue has 4 + 8 − 1 = 11. The smallest is 11.",
+      "examWay": "The queue is smallest when the two counts overlap: 9 + 8 − 4 − 2 = 11.",
       "solutionSteps": [
         "Jaya ahead: 9 + 4 + 8 = 21.",
         "Kunal ahead: Kunal 4th from the front; total 4 + 8 − 1 = 11.",
@@ -1114,6 +1124,7 @@
         "d"
       ],
       "explanation": "Arun ahead of Bina: 6 + 3 + 10 = 19. Bina ahead of Arun: Bina is 6 − 3 − 1 = 2nd from the front, so the queue has 2 + 10 − 1 = 11. Both are possible.",
+      "examWay": "No overlap: 6 + 3 + 10 = 19. Overlap: 6 + 10 − 3 − 2 = 11. There is no other order, so only 11 and 19.",
       "solutionSteps": [
         "Arun ahead: 19.",
         "Bina ahead: Bina 2nd from the front; 2 + 10 − 1 = 11."
@@ -1157,6 +1168,7 @@
         "tolerance": 0
       },
       "explanation": "P’s new place is Q’s old place: 21st from the left and 8th from the right, so the row has 21 + 8 − 1 = 28 people. Q moves to P’s old place, 14th from the left, which is 28 − 14 + 1 = 15th from the right.",
+      "examWay": "P moves 21 − 14 = 7 places to the right, so Q moves 7 places to the left. From the right, Q goes from 8 to 8 + 7 = 15.",
       "solutionSteps": [
         "Total: 21 + 8 − 1 = 28.",
         "Q takes P’s old place, 14th from the left.",
@@ -1218,6 +1230,7 @@
         "c"
       ],
       "explanation": "Esha is at the top. Arjun > Charu and Arjun > Bhanu; Charu > Dev > Bhanu. Order: Esha > Arjun > Charu > Dev > Bhanu. The least is Bhanu.",
+      "examWay": "The one who earns the least is never named as earning more than someone. Arjun, Charu, Dev and Esha all are. Only one is left: Bhanu.",
       "solutionSteps": [
         "Charu > Dev > Bhanu.",
         "Arjun above Charu; Esha above everyone.",
