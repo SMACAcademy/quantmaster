@@ -231,6 +231,8 @@
       "explanation": "Whole people are easier to check than products of fractions, and the false alarms from the big group cannot be forgotten.",
       "example": "1 in 50 carriers, 9/10 detected, 1/10 false positives: of 500, 9 true and 49 false positives, so 9/58.",
       "commonMistake": "Choosing a population that splits into fractions of people, then rounding.",
+      "useWhen": "Rates are given as percentages or “1 in 50”, and you are asked which group a positive or faulty case came from.",
+      "avoidWhen": "There are two causes and several clues, one after another. Odds are then quicker: multiply the ratios.",
       "applicationPrompt": "2% have it, the test finds 95% and wrongly flags 5% of the rest. Of 10,000 people, how many positives are real?",
       "tags": [],
       "difficulty": "easy",
@@ -247,6 +249,8 @@
       "explanation": "Each independent piece of evidence multiplies the odds by its ratio, so two positive tests or two agreeing witnesses just multiply twice.",
       "example": "Coin 1 : 1; witnesses 3/4 and 4/5 both say heads: odds = 1 × 3 × 4 = 12 : 1, so 12/13.",
       "commonMistake": "Adding the ratios instead of multiplying them.",
+      "useWhen": "There are two possibilities and one or more independent clues, such as two tests or two witnesses.",
+      "avoidWhen": "There are three or more causes, such as three machines, or the clues affect each other. Draw the tree instead.",
       "applicationPrompt": "Odds 1 : 9 before, a test with ratio (4/5) ÷ (1/10) = 8. What is the probability after one positive?",
       "tags": [],
       "difficulty": "medium",
@@ -732,6 +736,7 @@
         "c"
       ],
       "explanation": "Independent means P(A and B) = P(A) × P(B) = 1/12, so P(A or B) = 1/3 + 1/4 − 1/12 = 4/12 + 3/12 − 1/12 = 6/12 = 1/2. Check with the complement: P(neither) = 2/3 × 3/4 = 1/2, so P(at least one) = 1/2. 7/12 adds the two as if they were mutually exclusive and counts \"both\" twice; 1/12 is P(A and B); 11/12 is 1 − P(A and B), the chance that they do not both happen.",
+      "examWay": "Neither happens with chance 2/3 × 3/4 = 1/2. So at least one happens with chance 1 − 1/2 = 1/2.",
       "solutionSteps": [
         "P(A and B) = 1/3 × 1/4 = 1/12, as A and B are independent.",
         "P(A or B) = 1/3 + 1/4 − 1/12.",
@@ -853,6 +858,7 @@
         "a"
       ],
       "explanation": "E = Σ prize × probability = 18 × 1/6 + 6 × 2/6 + 0 × 3/6 = 3 + 2 + 0 = ₹5. Face by face: (0 + 0 + 0 + 6 + 6 + 18) ÷ 6 = 30 ÷ 6 = ₹5. ₹8 averages the three prize amounts, (18 + 6 + 0) ÷ 3, as if they were equally likely; ₹4 gives the ₹6 prize to one face instead of two; ₹12 averages the two prizes and ignores how likely they are.",
+      "examWay": "Add the six faces and divide by 6: (18 + 6 + 6) ÷ 6 = ₹5.",
       "solutionSteps": [
         "P(6) = 1/6, P(4 or 5) = 2/6, P(1, 2 or 3) = 3/6.",
         "E = 18 × 1/6 + 6 × 2/6 + 0 × 3/6.",
@@ -1135,6 +1141,7 @@
         "c"
       ],
       "explanation": "Imagine 500 people: 10 carriers, of whom 9 test positive, and 490 non-carriers, of whom 49 test positive. Of the 9 + 49 = 58 positives, 9 are carriers: P(carrier | positive) = 9/58, about 16%. By Bayes: (1/50 × 9/10) ÷ (1/50 × 9/10 + 49/50 × 1/10) = (9/500) ÷ (58/500) = 9/58. 9/10 is the detection rate, P(positive | carrier), the reverse condition; 1/50 is the chance before the test; 29/250 = 58/500 is P(positive) itself.",
+      "examWay": "Take 500 people. 10 are carriers and 9 of them test positive. Of the other 490, 49 test positive. So 9 out of 58: 9/58.",
       "solutionSteps": [
         "P(carrier and positive) = 1/50 × 9/10 = 9/500.",
         "P(non-carrier and positive) = 49/50 × 1/10 = 49/500.",
@@ -1197,6 +1204,7 @@
         "a"
       ],
       "explanation": "He says \"six\" in two ways: it is a six and he tells the truth, 1/6 × 4/5 = 4/30, or it is not a six and he lies, 5/6 × 1/5 = 5/30. P(six | he says six) = 4/30 ÷ (4/30 + 5/30) = 4/9. 4/5 is how often he tells the truth, not how often a \"six\" report is right; 3/10 = 9/30 is the chance that he says \"six\" at all; 1/6 ignores his report.",
+      "examWay": "Take 30 rolls. 5 are sixes, and 4 of those are reported as six. 25 are not, and 5 of those are wrongly reported as six. So 4 of the 9 reports are true: 4/9.",
       "solutionSteps": [
         "Six and truth: 1/6 × 4/5 = 4/30.",
         "Not six and a lie: 5/6 × 1/5 = 5/30.",
@@ -1258,6 +1266,7 @@
         "d"
       ],
       "explanation": "The outcomes HH, HT, TH and TT are equally likely. Expected prize = 48 × 1/4 + 12 × 2/4 + 0 × 1/4 = 12 + 6 = ₹18, and a fair game charges the expected prize, so the fee is ₹18. ₹20 averages the three prizes, (48 + 12 + 0) ÷ 3, but \"exactly one head\" is twice as likely as either of the others; ₹15 gives \"exactly one head\" a chance of 1/4 instead of 2/4 (it happens as HT or TH); ₹30 averages the two prizes and ignores the chances.",
+      "examWay": "List the four equal results: 48 + 12 + 12 + 0 = 72. A quarter of that is ₹18.",
       "solutionSteps": [
         "P(two heads) = 1/4, P(exactly one head) = 2/4, P(no heads) = 1/4.",
         "Expected prize = 48 × 1/4 + 12 × 2/4 = 12 + 6 = ₹18.",
@@ -1556,6 +1565,7 @@
         "b"
       ],
       "explanation": "The red paths: X, 1/6 × 2/5 = 1/15; Y, 1/3 × 4/5 = 4/15; Z, 1/2 × 1/2 = 1/4. P(red) = 4/60 + 16/60 + 15/60 = 35/60 = 7/12, and P(Y | red) = (16/60) ÷ (35/60) = 16/35. 4/15 is P(Y and red), not divided by P(red); 4/9 counts red balls only (4 of the 2 + 4 + 3 = 9 red), ignoring the die and the urn sizes; 7/12 is P(red) itself.",
+      "examWay": "Take 60 tries: 10 use X and give 4 red, 20 use Y and give 16, 30 use Z and give 15. Y’s share of the red is 16/35.",
       "solutionSteps": [
         "P(X) = 1/6, P(Y) = 2/6 = 1/3, P(Z) = 3/6 = 1/2.",
         "Red paths: 1/6 × 2/5 = 4/60, 1/3 × 4/5 = 16/60, 1/2 × 1/2 = 15/60.",
@@ -1618,6 +1628,7 @@
         "c"
       ],
       "explanation": "Has the disease and two positives: 1/10 × 4/5 × 4/5 = 64/1000. Does not, and two false positives: 9/10 × 1/10 × 1/10 = 9/1000. P(disease | two positives) = 64 ÷ (64 + 9) = 64/73. 8/17 is the answer after one positive, 8/100 ÷ (8/100 + 9/100), so the second test has been ignored; 16/25 is P(two positives | disease), the reverse condition; 8/125 = 64/1000 is P(disease and two positives), not divided by P(two positives).",
+      "examWay": "Use odds. They start at 1 : 9, and each positive multiplies them by 4/5 ÷ 1/10 = 8. After two: 64 : 9, so 64/73.",
       "solutionSteps": [
         "Disease path: 1/10 × 4/5 × 4/5 = 64/1000.",
         "No-disease path: 9/10 × 1/10 × 1/10 = 9/1000.",
@@ -1742,6 +1753,7 @@
         "a"
       ],
       "explanation": "Use one indicator per face: face k appears at least once with probability 1 − (5/6)³ = 1 − 125/216 = 91/216. There are six faces, so by linearity the expected number of different faces is 6 × 91/216 = 91/36, about 2.53. Check by cases: all three the same has chance 6/216, exactly two different faces 90/216, three different 120/216, and (1 × 6 + 2 × 90 + 3 × 120) ÷ 216 = 546/216 = 91/36. 3 assumes the faces never repeat; 91/216 is the chance for one particular face, not multiplied by 6; 5/3 = 3 × 5/9 multiplies the number of rolls by the chance that all three differ.",
+      "examWay": "Faces can repeat, so it is below 3. Rolls with three different faces alone add 3 × 120/216 = 5/3, and the rest add more. Only 91/36, about 2.5, fits.",
       "solutionSteps": [
         "P(face k never appears) = (5/6)³ = 125/216.",
         "P(face k appears) = 91/216.",
@@ -1803,6 +1815,7 @@
         "b"
       ],
       "explanation": "Split the wait into stages. The first packet always gives a new sticker: 1 packet. After that a new sticker comes with probability 2/3, so the expected wait is 3/2 packets. For the last sticker the chance is 1/3, so the expected wait is 3 packets. By linearity the total is 1 + 3/2 + 3 = 11/2 = 5.5 packets. 3 assumes every packet brings a new sticker; 9 waits 3 packets for each sticker, using the last stage's chance throughout; 6 = 1 + 2 + 3 waits k packets for the k-th sticker instead of 3/(4 − k).",
+      "examWay": "With 3 stickers the waits are 3/3, 3/2 and 3/1: 3 × (1 + 1/2 + 1/3) = 11/2.",
       "solutionSteps": [
         "Stage 1: a new sticker with chance 1, wait 1.",
         "Stage 2: chance 2/3, expected wait 3/2.",
@@ -1865,6 +1878,7 @@
         "d"
       ],
       "explanation": "Heads, and both tell the truth: 1/2 × 3/4 × 4/5 = 12/40. Tails, and both lie (each then says heads): 1/2 × 1/4 × 1/5 = 1/40. P(heads | both say heads) = 12 ÷ (12 + 1) = 12/13. 3/5 = 3/4 × 4/5 is the chance both tell the truth, which ignores that two lies can also agree; 13/20 = 12/20 + 1/20 is the chance that they agree at all; 19/20 = 1 − 1/4 × 1/5 is the chance that at least one tells the truth.",
+      "examWay": "Use odds. They start at 1 : 1. Asha multiplies them by 3 and Binu by 4, giving 12 : 1. So 12/13.",
       "solutionSteps": [
         "Heads and both truthful: 1/2 × 3/4 × 4/5 = 12/40.",
         "Tails and both lying: 1/2 × 1/4 × 1/5 = 1/40.",

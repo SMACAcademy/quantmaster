@@ -135,6 +135,8 @@
       "explanation": "Each person in all three sets is counted in every pair overlap, three times in all.",
       "example": "Pairs 20, 15 and 10, all three 5: exactly two = 45 − 15 = 30.",
       "commonMistake": "Subtracting the triple overlap only once.",
+      "useWhen": "You have the three pair overlaps, each including the all-three group, and need “exactly two”.",
+      "avoidWhen": "The pair numbers already say “only A and B” or “exactly two”. Then add them and take nothing off.",
       "applicationPrompt": "Pairs of 12, 9 and 7 and 3 in all three: how many are in exactly two?",
       "tags": [
         "shortcut"
@@ -222,9 +224,110 @@
       "xpReward": 25
     },
     {
-      "id": "venn-diagrams-level-2",
+      "id": "venn-diagrams-level-6",
       "topicId": "venn-diagrams",
       "order": 2,
+      "title": "Words Into Regions, Then Subtract",
+      "description": "Match each phrase to its part of the picture, and find the part that is missing.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "venn-diagrams-level-1"
+      ],
+      "conceptIds": [
+        "vd-two-solve",
+        "vd-word"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "figure",
+            "title": "Everyone stands in one place",
+            "figure": {
+              "type": "venn",
+              "caption": "Twelve people at a stall",
+              "sets": [
+                "Tea",
+                "Coffee"
+              ],
+              "universe": "12 people",
+              "regions": {
+                "a": 4,
+                "b": 3,
+                "ab": 2,
+                "none": 3
+              },
+              "ariaSummary": "Two overlapping circles among 12 people: only tea 4, only coffee 3, both 2, neither 3."
+            },
+            "body": "Draw two overlapping rings on the floor and ask 12 people to stand where they belong. 4 stand in tea only, 3 in coffee only and 2 in the middle.\n\nThat is 9 people. Nobody can stand in two places, and nobody goes missing, so the other 3 must be outside both rings. Any one of the four numbers can be found like this if you know the other three and the total."
+          },
+          {
+            "type": "table",
+            "title": "What each phrase points to",
+            "table": {
+              "caption": "The same stall, in words",
+              "headers": [
+                "Phrase",
+                "Parts to add",
+                "People"
+              ],
+              "rows": [
+                [
+                  "Drinks tea",
+                  "Only tea + both",
+                  "6"
+                ],
+                [
+                  "Drinks exactly one",
+                  "Only tea + only coffee",
+                  "7"
+                ],
+                [
+                  "Drinks at least one",
+                  "Only tea + only coffee + both",
+                  "9"
+                ],
+                [
+                  "Drinks at most one",
+                  "Only tea + only coffee + neither",
+                  "10"
+                ],
+                [
+                  "Does not drink coffee",
+                  "Only tea + neither",
+                  "7"
+                ]
+              ]
+            },
+            "body": "“Drinks tea” does not say “only”, so the 2 in the middle belong to it. “At most one” allows none at all, so it takes in the 3 outside. The one part it leaves out is the middle."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "If a question says “28 read the Hindi paper”, do not write 28 in the “only Hindi” part. It is the whole circle. Fill in “both” first, then subtract it to get the “only” part."
+          },
+          {
+            "type": "check",
+            "questionId": "venn-diagrams-q-014"
+          },
+          {
+            "type": "example",
+            "title": "When two parts are linked",
+            "body": "40 people. Those who drink only tea are twice those who drink both. Those who drink only coffee are 5 more than both. 3 drink neither.\nCall both x. Then only tea is 2x and only coffee is x + 5.\nAll four parts: 2x + (x + 5) + x + 3 = 40\n4x + 8 = 40, so x = 8\nCheck: 16 + 13 + 8 + 3 = 40"
+          },
+          {
+            "type": "check",
+            "questionId": "venn-diagrams-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "venn-diagrams-level-2",
+      "topicId": "venn-diagrams",
+      "order": 3,
       "title": "Reading Two-Set Diagrams",
       "description": "Finding a region directly from the total and the overlap.",
       "type": "easy_practice",
@@ -252,9 +355,80 @@
       "xpReward": 35
     },
     {
+      "id": "venn-diagrams-level-7",
+      "topicId": "venn-diagrams",
+      "order": 4,
+      "title": "Three Circles, From the Middle Out",
+      "description": "Where the eight parts come from, and the order in which to fill them.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "venn-diagrams-level-2"
+      ],
+      "conceptIds": [
+        "vd-three-regions"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Three yes-or-no questions",
+            "body": "Ask each person: do you like cricket? Football? Hockey? Someone who answers yes, no, yes likes cricket and hockey but not football.\n\nEach different set of answers is one part of the picture. With two circles there were four parts. A third question splits each of them in two, so there are eight."
+          },
+          {
+            "type": "text",
+            "title": "Why you start in the middle",
+            "body": "A survey says “12 like cricket and football”. Some of those 12 may like hockey too, and the survey did not say they do not. So the 12 are spread over two parts: the middle, and “cricket and football only”.\n\nYou cannot split the 12 until you know the middle. That is why you fill in “all three” first, then the pairs, then the singles, and the outside last."
+          },
+          {
+            "type": "example",
+            "title": "Filling the picture",
+            "body": "60 people. Cricket 30, football 26, hockey 20.\nCricket and football 12, football and hockey 9, cricket and hockey 8, all three 5.\nMiddle: 5\nPairs only: 12 − 5 = 7, 9 − 5 = 4, 8 − 5 = 3\nOnly cricket: 30 − 7 − 3 − 5 = 15\nOnly football: 26 − 7 − 4 − 5 = 10\nOnly hockey: 20 − 4 − 3 − 5 = 8\nInside: 15 + 10 + 8 + 7 + 4 + 3 + 5 = 52\nOutside: 60 − 52 = 8"
+          },
+          {
+            "type": "figure",
+            "title": "The finished picture",
+            "figure": {
+              "type": "venn",
+              "caption": "The survey of 60 people",
+              "sets": [
+                "Cricket",
+                "Football",
+                "Hockey"
+              ],
+              "universe": "60 people",
+              "regions": {
+                "a": 15,
+                "b": 10,
+                "c": 8,
+                "ab": 7,
+                "bc": 4,
+                "ac": 3,
+                "abc": 5,
+                "none": 8
+              },
+              "ariaSummary": "Three overlapping circles among 60 people: only cricket 15, only football 10, only hockey 8, cricket and football only 7, football and hockey only 4, cricket and hockey only 3, all three 5, none 8."
+            },
+            "body": "Now any question is a matter of adding parts. Exactly two sports: 7 + 4 + 3 = 14. Exactly one: 15 + 10 + 8 = 33. Cricket but not hockey: 15 + 7 = 22.\n\nTest a circle to be sure: cricket is 15 + 7 + 3 + 5 = 30, as the survey said."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "“Cricket and football” is 12. “Cricket and football only” is 7. The single word “only” decides whether the middle part is included."
+          },
+          {
+            "type": "check",
+            "questionId": "venn-diagrams-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "venn-diagrams-level-3",
       "topicId": "venn-diagrams",
-      "order": 3,
+      "order": 5,
       "title": "Word Problems and Missing Regions",
       "description": "Survey-style word problems, and solving for a missing region.",
       "type": "medium_practice",
@@ -285,7 +459,7 @@
     {
       "id": "venn-diagrams-level-4",
       "topicId": "venn-diagrams",
-      "order": 4,
+      "order": 6,
       "title": "Three-Set Diagrams",
       "description": "Working with all eight regions of a three-set Venn diagram.",
       "type": "complex_practice",
@@ -312,7 +486,7 @@
     {
       "id": "venn-diagrams-level-5",
       "topicId": "venn-diagrams",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Venn Diagrams Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -765,6 +939,7 @@
         "tolerance": 0
       },
       "explanation": "Three circles create 3 \"only\" regions, 3 \"exactly two\" regions, 1 \"all three\" region, and 1 \"none\" region: 3+3+1+1 = 8.",
+      "examWay": "Each person is inside or outside each of the three circles: 2 × 2 × 2 = 8.",
       "solutionSteps": [
         "3 only-regions + 3 pairwise-only regions + 1 all-three + 1 none.",
         "= 8."
@@ -825,6 +1000,7 @@
         "tolerance": 0
       },
       "explanation": "Sum of the seven known regions: 30+25+20+8+5+4+3 = 95. None = 100 − 95 = 5.",
+      "examWay": "Add in round groups: 30 + 20 = 50, 25 + 5 = 30, 8 + 4 + 3 = 15. That is 95, so 5 are in none.",
       "solutionSteps": [
         "30+25+20+8+5+4+3 = 95.",
         "100 − 95 = 5."
@@ -904,6 +1080,7 @@
         "tolerance": 0
       },
       "explanation": "Sum of known regions: 15+12+10+18+5 = 60. None = 70 − 60 = 10.",
+      "examWay": "Add in round groups: 15 + 5 = 20, 12 + 18 = 30, and 10 more. That is 60, so 10 are in none.",
       "solutionSteps": [
         "15+12+10+18+5 = 60.",
         "70 − 60 = 10."
@@ -925,6 +1102,210 @@
         "multi-step"
       ],
       "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "venn-diagrams-q-014",
+      "topicId": "venn-diagrams",
+      "conceptId": "vd-two-solve",
+      "levelId": "venn-diagrams-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In a block of 64 flats, 22 have only a car, 19 have both a car and a scooter, and 8 have neither. How many flats have only a scooter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "34"
+        },
+        {
+          "id": "c",
+          "text": "23"
+        },
+        {
+          "id": "d",
+          "text": "42"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "figure": {
+        "type": "venn",
+        "caption": "The block of 64 flats",
+        "sets": [
+          "Car",
+          "Scooter"
+        ],
+        "universe": "64 flats",
+        "regions": {
+          "a": 22,
+          "b": "?",
+          "ab": 19,
+          "none": 8
+        },
+        "ariaSummary": "Two overlapping circles, Car and Scooter, among 64 flats: only car is 22, both is 19, neither is 8, and only scooter is unknown."
+      },
+      "explanation": "The four parts add up to 64. The three known parts make 22 + 19 + 8 = 49, so 64 − 49 = 15 have only a scooter. 34 is every flat with a scooter, 15 + 19. 23 forgets the 8 with neither. 42 takes away only the 22.",
+      "solutionSteps": [
+        "Known parts: 22 + 19 + 8 = 49.",
+        "Only a scooter: 64 − 49 = 15."
+      ],
+      "formulaIds": [
+        "vd-total-f"
+      ],
+      "method": "Subtract the three known parts from the total.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Every flat is in exactly one of the four parts."
+        },
+        {
+          "level": 2,
+          "text": "Add the three parts you know."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving out the flats that have neither.",
+        "Giving every flat with a scooter instead of only a scooter."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "venn-diagrams-q-015",
+      "topicId": "venn-diagrams",
+      "conceptId": "vd-word",
+      "levelId": "venn-diagrams-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A club has 45 members. 26 play chess, 21 play carrom, and 9 play both. How many play exactly one of the two games?",
+      "options": [
+        {
+          "id": "a",
+          "text": "38"
+        },
+        {
+          "id": "b",
+          "text": "29"
+        },
+        {
+          "id": "c",
+          "text": "47"
+        },
+        {
+          "id": "d",
+          "text": "36"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Only chess is 26 − 9 = 17 and only carrom is 21 − 9 = 12, so 17 + 12 = 29 play exactly one. 38 is “at least one”, which keeps the 9 who play both. 47 adds the two circles and counts those 9 twice. 36 is 45 − 9, “at most one”, which also takes in members who play neither.",
+      "examWay": "Those who play both are in each circle and belong in neither “only” part, so take 9 off twice: 26 + 21 − 18 = 29.",
+      "solutionSteps": [
+        "Only chess: 26 − 9 = 17.",
+        "Only carrom: 21 − 9 = 12.",
+        "Exactly one: 17 + 12 = 29."
+      ],
+      "formulaIds": [
+        "vd-word-f",
+        "vd-regions-f"
+      ],
+      "method": "Find each “only” part, then add them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Do the 26 chess players include those who play both?"
+        },
+        {
+          "level": 2,
+          "text": "Exactly one means only chess or only carrom."
+        }
+      ],
+      "commonMistakes": [
+        "Answering for “at least one”."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "venn-diagrams-q-016",
+      "topicId": "venn-diagrams",
+      "conceptId": "vd-three-regions",
+      "levelId": "venn-diagrams-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Of 75 viewers, 34 watch news, 30 watch films and 28 watch cricket. 13 watch news and films, 11 watch films and cricket, 12 watch news and cricket, and 6 watch all three. How many watch only cricket?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "17"
+        },
+        {
+          "id": "c",
+          "text": "22"
+        },
+        {
+          "id": "d",
+          "text": "11"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Films and cricket only is 11 − 6 = 5. News and cricket only is 12 − 6 = 6. The cricket circle then loses 5, 6 and the middle 6: 28 − 17 = 11. 5 is 28 − 11 − 12, which takes off the 6 in the middle twice. 17 is 28 − 5 − 6, which forgets to take off the middle. 22 takes off only the middle.",
+      "examWay": "Take both pairs off the circle and put back the middle, which went twice: 28 − 11 − 12 + 6 = 11.",
+      "solutionSteps": [
+        "All three: 6.",
+        "Films and cricket only: 11 − 6 = 5.",
+        "News and cricket only: 12 − 6 = 6.",
+        "Only cricket: 28 − 5 − 6 − 6 = 11."
+      ],
+      "formulaIds": [
+        "vd-three-regions-f",
+        "vd-only-total-f"
+      ],
+      "method": "Fill the middle first, then the pairs, then the single part.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The 11 who watch films and cricket include the 6 who watch all three."
+        },
+        {
+          "level": 2,
+          "text": "Which three parts of the cricket circle must go?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking 11 and 12 off 28 and stopping there."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
       "source": "original",
       "version": 1,
       "active": true

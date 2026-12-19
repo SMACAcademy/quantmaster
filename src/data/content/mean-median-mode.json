@@ -135,6 +135,8 @@
       "explanation": "An empirical rule that exam questions often use directly.",
       "example": "Mean 40, median 38: mode ≈ 114 − 80 = 34.",
       "commonMistake": "Swapping the 3 and the 2.",
+      "useWhen": "The question gives two of mean, median and mode, and says “moderately skewed” or “empirical relation”.",
+      "avoidWhen": "The actual values or a frequency table are given. Then count to find the true mode; this rule is only an estimate.",
       "applicationPrompt": "Mode 24 and mean 30: estimate the median.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "Every average moves along with the data.",
       "example": "Marks with mean 60 are scaled by 1.5: the new mean is 90. Add 5 to each: mean 65.",
       "commonMistake": "Recalculating from scratch.",
+      "useWhen": "Every single value gets the same change: 5 added to all, or all made 10% bigger.",
+      "avoidWhen": "Only some values change, or one is added or removed. Use the total to find the new mean, and sort again to find the new median.",
       "applicationPrompt": "The median weight is 50 kg. Each person gains 2 kg. What is the new median?",
       "tags": [
         "shortcut"
@@ -240,9 +244,94 @@
       "xpReward": 25
     },
     {
-      "id": "mean-median-mode-level-2",
+      "id": "mean-median-mode-level-6",
       "topicId": "mean-median-mode",
       "order": 2,
+      "title": "The Mode: What Comes Up Most",
+      "description": "Read the mode from a list or a table, and see how it is tied to the mean and the median.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "mean-median-mode-level-1"
+      ],
+      "conceptIds": [
+        "mmm-mode"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Which size should the shop order?",
+            "body": "A shop sells kurtas. This week people bought sizes 38, 40, 40, 42, 40, 44, 42, 40. Which size should the owner stock the most?\n\nThe mean is 40.75, but nobody wears size 40.75. The useful answer is the size people ask for most often. That is 40, bought four times. The value that appears most often is the mode."
+          },
+          {
+            "type": "table",
+            "title": "In a table, look for the biggest count",
+            "table": {
+              "caption": "Lunch boxes sold in one day",
+              "headers": [
+                "Price (₹)",
+                "Boxes sold"
+              ],
+              "rows": [
+                [
+                  "50",
+                  "12"
+                ],
+                [
+                  "60",
+                  "21"
+                ],
+                [
+                  "70",
+                  "9"
+                ],
+                [
+                  "80",
+                  "15"
+                ]
+              ]
+            },
+            "body": "The second column says how many times each price appears. The biggest count is 21, and it belongs to ₹60. So the mode is ₹60.\n\nThe count 21 only tells you where to look. It is not the answer."
+          },
+          {
+            "type": "example",
+            "title": "One mode, two modes or none",
+            "body": "4, 6, 6, 9: only 6 repeats, so the mode is 6\n4, 4, 6, 9, 9: 4 and 9 tie, so there are two modes, 4 and 9\n4, 6, 7, 9: nothing repeats, so there is no mode"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The mode is always a value from the data. If your answer is a number of people or a number of times, you have stopped one step too early."
+          },
+          {
+            "type": "check",
+            "questionId": "mean-median-mode-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Estimating the mode from the other two",
+            "body": "When most values sit together and a few trail off to one side, the trailing values pull the mean the furthest. The median moves only a little. The mode stays where the crowd is.\n\nIn data that lean gently like this, the gap from the mean to the mode is about three times the gap from the mean to the median. If the mean is 30 and the median is 28, the gap is 2. So the mode is about 3 × 2 = 6 below the mean: 24."
+          },
+          {
+            "type": "formula",
+            "title": "The same rule in one line",
+            "body": "Mode ≈ 3 × Median − 2 × Mean",
+            "caption": "Check: 3 × 28 − 2 × 30 = 24. It is an estimate, so use it only when the question asks for it."
+          },
+          {
+            "type": "check",
+            "questionId": "mean-median-mode-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mean-median-mode-level-2",
+      "topicId": "mean-median-mode",
+      "order": 3,
       "title": "Direct Calculations",
       "description": "Finding the mean, median and mode of a given data set.",
       "type": "easy_practice",
@@ -270,9 +359,93 @@
       "xpReward": 35
     },
     {
+      "id": "mean-median-mode-level-7",
+      "topicId": "mean-median-mode",
+      "order": 4,
+      "title": "Missing Values and Joined Groups",
+      "description": "Both are solved by turning a mean back into a total.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "mean-median-mode-level-2"
+      ],
+      "conceptIds": [
+        "mmm-missing",
+        "mmm-combined"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A mean is a total in disguise",
+            "body": "Three friends have ₹20 each on average. You do not know what each one has. But you do know that together they have 3 × 20 = ₹60.\n\nNow suppose two of them have ₹15 and ₹27. That is ₹42. The third must have the rest of the ₹60, which is ₹18."
+          },
+          {
+            "type": "example",
+            "title": "Find the missing number",
+            "body": "The mean of 9, 14, x and 17 is 13.\nAll four together: 4 × 13 = 52\nThe three you know: 9 + 14 + 17 = 40\nMissing number: 52 − 40 = 12"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Multiply the mean by the full count, with the missing value included. In the example it is 4 × 13, not 3 × 13."
+          },
+          {
+            "type": "check",
+            "questionId": "mean-median-mode-q-016"
+          },
+          {
+            "type": "text",
+            "title": "When two groups join",
+            "body": "Two friends have ₹10 each and six friends have ₹50 each. Put them together: ₹20 + ₹300 = ₹320, shared by 8 people, is ₹40 each.\n\nThe halfway value, ₹30, is wrong. Six of the eight people have ₹50, so the mean sits three quarters of the way from 10 to 50. The bigger group pulls harder."
+          },
+          {
+            "type": "table",
+            "title": "Keep one line for each group",
+            "table": {
+              "caption": "Marks in two sections",
+              "headers": [
+                "Section",
+                "Students",
+                "Mean",
+                "Total"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "20",
+                  "70",
+                  "1,400"
+                ],
+                [
+                  "B",
+                  "30",
+                  "60",
+                  "1,800"
+                ],
+                [
+                  "Both",
+                  "50",
+                  "?",
+                  "3,200"
+                ]
+              ]
+            },
+            "body": "Fill in the totals first and add them. The combined mean is 3,200 ÷ 50 = 64. It is nearer 60 because Section B has more students.\n\nYou may add the Students column and the Total column. Never add or average the Mean column."
+          },
+          {
+            "type": "check",
+            "questionId": "mean-median-mode-q-017"
+          }
+        ]
+      }
+    },
+    {
       "id": "mean-median-mode-level-3",
       "topicId": "mean-median-mode",
-      "order": 3,
+      "order": 5,
       "title": "Missing Values and Combined Groups",
       "description": "Working backwards from the mean, and combining two groups.",
       "type": "medium_practice",
@@ -303,7 +476,7 @@
     {
       "id": "mean-median-mode-level-4",
       "topicId": "mean-median-mode",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Problems",
       "description": "Removing or correcting values, and linking the mean to the median.",
       "type": "complex_practice",
@@ -330,7 +503,7 @@
     {
       "id": "mean-median-mode-level-5",
       "topicId": "mean-median-mode",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Mean, Median and Mode Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -586,6 +759,7 @@
         "tolerance": 0
       },
       "explanation": "Sum of 10 numbers = 150. Sum of remaining 9 = 15.5 × 9 = 139.5. Removed number = 150 − 139.5 = 10.5.",
+      "examWay": "The other 9 each go up by 0.5, so the removed number was 9 × 0.5 = 4.5 below the mean: 15 − 4.5 = 10.5.",
       "solutionSteps": [
         "Sum of 10 = 150.",
         "Sum of 9 = 139.5.",
@@ -626,6 +800,7 @@
         "tolerance": 0
       },
       "explanation": "Combined mean = (5×60 + 3×80) / 8 = (300 + 240) / 8 = 540 / 8 = 67.5.",
+      "examWay": "3 of the 8 students are in the higher group, so go 3/8 of the 20 gap above 60: 67.5.",
       "solutionSteps": [
         "5×60 = 300; 3×80 = 240.",
         "300 + 240 = 540.",
@@ -667,6 +842,7 @@
         "tolerance": 0
       },
       "explanation": "Sum of 6 numbers = 72. Sum of 7 numbers = 13 × 7 = 91. The 7th number = 91 − 72 = 19.",
+      "examWay": "The new number needs 13 for itself, and 1 more for each of the other six: 13 + 6 = 19.",
       "solutionSteps": [
         "Sum of 6 = 72.",
         "Sum of 7 = 91.",
@@ -784,6 +960,7 @@
         "tolerance": 0
       },
       "explanation": "Sum of 5 numbers = 90. Removing 10 and 20 leaves a sum of 90 − 10 − 20 = 60. Mean of remaining 3 = 60 ÷ 3 = 20.",
+      "examWay": "Against the mean of 18, 10 and 20 are −8 and +2, so −6. The other three are 6 above between them, 2 each: 20.",
       "solutionSteps": [
         "Sum of 5 = 90.",
         "90 − 10 − 20 = 60.",
@@ -825,6 +1002,7 @@
         "tolerance": 0
       },
       "explanation": "Recorded sum = 68 × 30 = 2,040. Corrected sum = 2,040 − 46 + 64 = 2,058. Corrected mean = 2,058 ÷ 30 = 68.6.",
+      "examWay": "The total was 64 − 46 = 18 too small. Shared by 30, that is 0.6 each: 68.6.",
       "solutionSteps": [
         "Recorded sum = 2,040.",
         "Corrected sum = 2,040 − 46 + 64 = 2,058.",
@@ -866,6 +1044,7 @@
         "tolerance": 0
       },
       "explanation": "The sum must be 10 × 5 = 50, so 4+7+x+12+15 = 38+x = 50, giving x = 12. The sorted data is 4, 7, 12, 12, 15, so the median (the middle value) is 12.",
+      "examWay": "Against 10, the known values are −6, −3, +2, +5, so −2 in all. Then x is 2 above 10. It is already in the middle of the sorted list, so the median is 12.",
       "solutionSteps": [
         "38 + x = 50 → x = 12.",
         "Sorted data: 4, 7, 12, 12, 15.",
@@ -889,6 +1068,264 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mean-median-mode-q-014",
+      "topicId": "mean-median-mode",
+      "conceptId": "mmm-mode",
+      "levelId": "mean-median-mode-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The table shows the shoes sold in a shop today. What is the modal (most common) size?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Size 7"
+        },
+        {
+          "id": "b",
+          "text": "Size 8"
+        },
+        {
+          "id": "c",
+          "text": "Size 6"
+        },
+        {
+          "id": "d",
+          "text": "Size 10"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "table": {
+        "caption": "Shoes sold today",
+        "headers": [
+          "Shoe size",
+          "Pairs sold"
+        ],
+        "rows": [
+          [
+            "6",
+            "3"
+          ],
+          [
+            "7",
+            "5"
+          ],
+          [
+            "8",
+            "6"
+          ],
+          [
+            "9",
+            "4"
+          ],
+          [
+            "10",
+            "7"
+          ]
+        ]
+      },
+      "explanation": "The biggest count is 7 pairs, and it belongs to size 10. Size 7 mixes up the count with the size. Size 8 is the median: the 13th of the 25 pairs. Size 6 is the row with the fewest sales.",
+      "solutionSteps": [
+        "Find the biggest number in the “Pairs sold” column: 7.",
+        "Read the size in that row: 10."
+      ],
+      "formulaIds": [
+        "mmm-mode-f"
+      ],
+      "method": "Find the biggest count, then read the value beside it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which row has the most pairs sold?"
+        },
+        {
+          "level": 2,
+          "text": "The answer is a size, not a number of pairs."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the count, 7, as if it were the size."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mean-median-mode-q-015",
+      "topicId": "mean-median-mode",
+      "conceptId": "mmm-mode",
+      "levelId": "mean-median-mode-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In a moderately skewed set of data the mean is 52 and the median is 50. Estimate the mode.",
+      "options": [
+        {
+          "id": "a",
+          "text": "56"
+        },
+        {
+          "id": "b",
+          "text": "46"
+        },
+        {
+          "id": "c",
+          "text": "51"
+        },
+        {
+          "id": "d",
+          "text": "48"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Mode ≈ 3 × 50 − 2 × 52 = 150 − 104 = 46. 56 swaps the 3 and the 2. 51 is halfway between the mean and the median. 48 takes one more step of 2 below the median, but the full gap from the mean is three steps.",
+      "examWay": "The mean is 2 above the median, so the mode is 3 × 2 = 6 below the mean: 52 − 6 = 46.",
+      "solutionSteps": [
+        "3 × median = 150 and 2 × mean = 104.",
+        "Mode ≈ 150 − 104 = 46."
+      ],
+      "formulaIds": [
+        "mmm-sc-empirical"
+      ],
+      "method": "Mode ≈ 3 × median − 2 × mean.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How far is the median from the mean?"
+        },
+        {
+          "level": 2,
+          "text": "The mode is three times as far from the mean, on the same side."
+        }
+      ],
+      "commonMistakes": [
+        "Swapping the 3 and the 2, which gives 56."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mean-median-mode-q-016",
+      "topicId": "mean-median-mode",
+      "conceptId": "mmm-missing",
+      "levelId": "mean-median-mode-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "Five friends spent ₹240 each on average at a fair. Four of them spent ₹210, ₹260, ₹180 and ₹250. How much did the fifth friend spend?",
+      "answer": {
+        "value": 300,
+        "tolerance": 0,
+        "unit": "₹"
+      },
+      "explanation": "All five spent 5 × 240 = ₹1,200. The four known amounts add up to ₹900. The fifth friend spent 1,200 − 900 = ₹300.",
+      "examWay": "Compare each amount with 240: −30, +20, −60, +10 makes −60. The fifth must be 60 above: 300.",
+      "solutionSteps": [
+        "Total for five = 5 × 240 = 1,200.",
+        "Known: 210 + 260 + 180 + 250 = 900.",
+        "Fifth friend = 1,200 − 900 = 300."
+      ],
+      "formulaIds": [
+        "mmm-missing-f"
+      ],
+      "method": "Total from the mean, minus the known values.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What did all five spend together?"
+        },
+        {
+          "level": 2,
+          "text": "Add the four amounts you know and take them away."
+        }
+      ],
+      "commonMistakes": [
+        "Using 4 × 240 = 960 as the total, which gives 60."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mean-median-mode-q-017",
+      "topicId": "mean-median-mode",
+      "conceptId": "mmm-combined",
+      "levelId": "mean-median-mode-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "12 children in a club have a mean weight of 45 kg. 18 others join them, and those 18 have a mean weight of 50 kg. What is the mean weight of all 30?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48 kg"
+        },
+        {
+          "id": "b",
+          "text": "47.5 kg"
+        },
+        {
+          "id": "c",
+          "text": "47 kg"
+        },
+        {
+          "id": "d",
+          "text": "95 kg"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The totals are 12 × 45 = 540 and 18 × 50 = 900. Together 1,440 kg for 30 children is 48 kg each. 47.5 is halfway between the two means and ignores the group sizes. 47 gives each group the other group’s size. 95 adds the two means.",
+      "examWay": "18 of the 30 are in the heavier group. That is 3/5, so go 3/5 of the 5 kg gap above 45: 48 kg.",
+      "solutionSteps": [
+        "12 × 45 = 540 and 18 × 50 = 900.",
+        "540 + 900 = 1,440.",
+        "1,440 ÷ 30 = 48."
+      ],
+      "formulaIds": [
+        "mmm-combined-f"
+      ],
+      "method": "Add the group totals, then divide by everyone.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Turn each mean into a total."
+        },
+        {
+          "level": 2,
+          "text": "The second group is bigger, so the answer is nearer 50."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 45 and 50 to get 47.5."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

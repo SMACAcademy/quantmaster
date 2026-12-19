@@ -101,6 +101,8 @@
       "explanation": "Draw a third parallel line through the bend: it splits the angle into two alternate angles.",
       "example": "The path makes 40° with the top line and 30° with the bottom line: the bend is 70°.",
       "commonMistake": "Subtracting the angles instead of adding them.",
+      "useWhen": "A path bends once between two parallel lines, and the given angles are the two sharp ones on the side the tip points to.",
+      "avoidWhen": "The given angles open the other way, like 140° and 120°. First take each from 180°: the bend is 40° + 60° = 100°.",
       "applicationPrompt": "Angles of 55° and 35° at two parallel lines meet at a bend. Find it.",
       "tags": [
         "shortcut"
@@ -119,6 +121,8 @@
       "explanation": "The halves add to half of 180°.",
       "example": "130° and 50°: halves 65° and 25° add to 90°.",
       "commonMistake": "Working out each half separately and not noticing the answer never changes.",
+      "useWhen": "Two angles make a straight line and the question asks for the angle between their bisectors.",
+      "avoidWhen": "The two angles do not make a straight line. The answer is then half of their total, such as 50° for a total of 100°.",
       "applicationPrompt": "Angles of 112° and 68° lie on a line. Find the angle between their bisectors.",
       "tags": [
         "shortcut"
@@ -203,9 +207,143 @@
       "xpReward": 25
     },
     {
-      "id": "lines-angles-level-2",
+      "id": "lines-angles-level-6",
       "topicId": "lines-angles",
       "order": 2,
+      "title": "Angles Side by Side on a Line",
+      "description": "Why two angles on a straight line always share 180°, and how to turn a picture into an equation.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "lines-angles-level-1"
+      ],
+      "conceptIds": [
+        "la-pairs",
+        "la-solve"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Open a door",
+            "body": "A door is fixed to a long wall. Open it a little, so that it makes 30° with the wall on one side. The angle left on the other side is 150°. Open it to 45°, and the other side drops to 135°.\n\nWhatever one side gains, the other side loses. Together they always fill the half turn from one end of the wall to the other, which is 180°. Two angles like this are called a linear pair."
+          },
+          {
+            "type": "figure",
+            "title": "A linear pair",
+            "figure": {
+              "type": "diagram",
+              "caption": "Ray OC standing on the straight line AB",
+              "points": [
+                {
+                  "id": "A",
+                  "x": -6,
+                  "y": 0,
+                  "labelOffset": [
+                    -14,
+                    4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 6,
+                  "y": 0,
+                  "labelOffset": [
+                    10,
+                    4
+                  ]
+                },
+                {
+                  "id": "O",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    -4,
+                    18
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 4.24,
+                  "y": 4.24
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B"
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "C"
+                }
+              ],
+              "angles": [
+                {
+                  "at": "O",
+                  "from": "A",
+                  "to": "C",
+                  "label": "135°",
+                  "radius": 24,
+                  "labelRadius": 42
+                },
+                {
+                  "at": "O",
+                  "from": "C",
+                  "to": "B",
+                  "label": "45°",
+                  "radius": 32,
+                  "labelRadius": 50
+                }
+              ],
+              "ariaSummary": "A straight line AB with a point O on it and a ray OC. Angle AOC is 135° and angle COB is 45°."
+            },
+            "body": "The two angles share the corner O and the arm OC. Their other arms, OA and OB, make one straight line. So 135° + 45° = 180°."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Being side by side is not enough. If the two outer arms do not make a straight line, the angles can add up to anything."
+          },
+          {
+            "type": "check",
+            "questionId": "lines-angles-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Cut both angles in half",
+            "body": "Take the 135° and 45° above and cut each one in half: 67.5° and 22.5°. The two cutting lines are 67.5 + 22.5 = 90° apart.\n\nThis is true for every linear pair, because half of 180° is 90°."
+          },
+          {
+            "type": "text",
+            "title": "Say how the angles are related, then write it",
+            "body": "Two straight lines cross. One angle is 2x° and another is 70°. What is x? It depends on where they are.\n\nIf they face each other, they are equal: 2x = 70, so x = 35. If they are side by side, they add up to 180°: 2x + 70 = 180, so x = 55.\n\nThe labels are the same, but the equations are different. So decide first: equal, or adding to 180°?"
+          },
+          {
+            "type": "example",
+            "title": "Two angles on a line",
+            "body": "Angles of (5x − 8)° and (3x + 20)° make a straight line.\nThey add up to 180°: 8x + 12 = 180\n8x = 168, so x = 21\nThe angles are 5 × 21 − 8 = 97° and 3 × 21 + 20 = 83°\nCheck: 97 + 83 = 180"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Most questions want the angle, not x. Put x back into the angle, then check that the pair is equal or adds to 180°."
+          },
+          {
+            "type": "check",
+            "questionId": "lines-angles-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lines-angles-level-2",
+      "topicId": "lines-angles",
+      "order": 3,
       "title": "Direct Angle Reading",
       "description": "Vertically opposite and linear-pair angles from a crossing-lines figure.",
       "type": "easy_practice",
@@ -233,9 +371,390 @@
       "xpReward": 35
     },
     {
+      "id": "lines-angles-level-7",
+      "topicId": "lines-angles",
+      "order": 4,
+      "title": "One Line Across Two Parallel Lines",
+      "description": "Why the same two angle sizes appear at both crossings, and what to do when a path bends.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "lines-angles-level-2"
+      ],
+      "conceptIds": [
+        "la-parallel"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A road across a railway track",
+            "body": "The two rails of a track are parallel. A straight road crosses both. Because the rails point the same way, the road meets each rail at the same tilt.\n\nNow slide the top crossing down along the road. It lands exactly on the lower crossing. So the four angles at the top are repeated at the bottom. A line that crosses others like this is called a transversal."
+          },
+          {
+            "type": "figure",
+            "title": "Eight angles, only two sizes",
+            "figure": {
+              "type": "diagram",
+              "caption": "A transversal crossing parallel lines AB and CD at X and Y",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 6,
+                  "labelOffset": [
+                    -14,
+                    -4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 10,
+                  "y": 6,
+                  "labelOffset": [
+                    10,
+                    -4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    -14,
+                    12
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 10,
+                  "y": 0,
+                  "labelOffset": [
+                    10,
+                    12
+                  ]
+                },
+                {
+                  "id": "X",
+                  "x": 6.1,
+                  "y": 6,
+                  "labelOffset": [
+                    -24,
+                    19
+                  ]
+                },
+                {
+                  "id": "Y",
+                  "x": 3.92,
+                  "y": 0,
+                  "labelOffset": [
+                    4,
+                    24
+                  ]
+                },
+                {
+                  "id": "P",
+                  "x": 7.05,
+                  "y": 8.6,
+                  "hidden": true,
+                  "label": ""
+                },
+                {
+                  "id": "Q",
+                  "x": 2.97,
+                  "y": -2.6,
+                  "hidden": true,
+                  "label": ""
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B"
+                },
+                {
+                  "type": "segment",
+                  "from": "C",
+                  "to": "D"
+                },
+                {
+                  "type": "segment",
+                  "from": "P",
+                  "to": "Q"
+                }
+              ],
+              "parallels": [
+                {
+                  "on": [
+                    "A",
+                    "B"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "C",
+                    "D"
+                  ],
+                  "count": 1
+                }
+              ],
+              "angles": [
+                {
+                  "at": "X",
+                  "from": "P",
+                  "to": "B",
+                  "label": "70°",
+                  "radius": 16,
+                  "labelRadius": 31
+                },
+                {
+                  "at": "X",
+                  "from": "A",
+                  "to": "P",
+                  "label": "110°",
+                  "radius": 12,
+                  "labelRadius": 29
+                },
+                {
+                  "at": "X",
+                  "from": "Y",
+                  "to": "B",
+                  "label": "110°",
+                  "radius": 12,
+                  "labelRadius": 29
+                },
+                {
+                  "at": "Y",
+                  "from": "X",
+                  "to": "D",
+                  "label": "70°",
+                  "radius": 16,
+                  "labelRadius": 31
+                },
+                {
+                  "at": "Y",
+                  "from": "C",
+                  "to": "X",
+                  "label": "110°",
+                  "radius": 12,
+                  "labelRadius": 29
+                },
+                {
+                  "at": "Y",
+                  "from": "C",
+                  "to": "Q",
+                  "label": "70°",
+                  "radius": 16,
+                  "labelRadius": 31
+                }
+              ],
+              "ariaSummary": "Parallel lines AB and CD are crossed by a slanting line at X and Y. At both crossings the angles are 70° and 110°: above AB on the right 70° and on the left 110°, and the same two angles above CD."
+            },
+            "body": "Above AB, the road makes 70° on the right and 110° on the left. Above CD it makes the same two angles. Every angle in the picture is either 70° or 110°, and 70 + 110 = 180."
+          },
+          {
+            "type": "table",
+            "title": "The three names exams use",
+            "table": {
+              "caption": "Pairs of angles on two parallel lines",
+              "headers": [
+                "Name",
+                "Where they are",
+                "Rule"
+              ],
+              "rows": [
+                [
+                  "Corresponding",
+                  "Same place at each crossing",
+                  "Equal"
+                ],
+                [
+                  "Alternate",
+                  "Between the lines, on opposite sides of the crossing line (a Z shape)",
+                  "Equal"
+                ],
+                [
+                  "Co-interior",
+                  "Between the lines, on the same side of the crossing line",
+                  "Add to 180°"
+                ]
+              ]
+            },
+            "body": "In the figure above, the 110° below AB on the right and the 70° above CD on the right are both between the lines and on the same side. They are co-interior: one is large and one is small, so they add up to 180°."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "If you forget the names, look at the sizes. Two small angles, or two large ones, are equal. One small and one large add up to 180°. This works only when the lines are parallel."
+          },
+          {
+            "type": "example",
+            "title": "Co-interior angles with an unknown",
+            "body": "Two co-interior angles between parallel lines: one is four times the other.\nCall them x and 4x. They add up to 180°.\n5x = 180, so x = 36\nThe angles are 36° and 144°"
+          },
+          {
+            "type": "check",
+            "questionId": "lines-angles-q-016"
+          },
+          {
+            "type": "figure",
+            "title": "When the path bends",
+            "figure": {
+              "type": "diagram",
+              "caption": "A path from B to E to D between parallel lines, with a helper line through E",
+              "points": [
+                {
+                  "id": "A",
+                  "x": -6,
+                  "y": 5,
+                  "labelOffset": [
+                    -14,
+                    -4
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 2,
+                  "y": 5,
+                  "labelOffset": [
+                    10,
+                    -4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": -6,
+                  "y": 0,
+                  "labelOffset": [
+                    -14,
+                    12
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 2,
+                  "y": 0,
+                  "labelOffset": [
+                    10,
+                    12
+                  ]
+                },
+                {
+                  "id": "E",
+                  "x": -0.83,
+                  "y": 1.63,
+                  "labelOffset": [
+                    -16,
+                    4
+                  ]
+                },
+                {
+                  "id": "F",
+                  "x": 2,
+                  "y": 1.63,
+                  "labelOffset": [
+                    10,
+                    4
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B"
+                },
+                {
+                  "type": "segment",
+                  "from": "C",
+                  "to": "D"
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "E"
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "E"
+                },
+                {
+                  "type": "segment",
+                  "from": "E",
+                  "to": "F",
+                  "style": "dashed"
+                }
+              ],
+              "parallels": [
+                {
+                  "on": [
+                    "A",
+                    "B"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "C",
+                    "D"
+                  ],
+                  "count": 1
+                }
+              ],
+              "angles": [
+                {
+                  "at": "B",
+                  "from": "A",
+                  "to": "E",
+                  "label": "50°",
+                  "radius": 24,
+                  "labelRadius": 40
+                },
+                {
+                  "at": "D",
+                  "from": "C",
+                  "to": "E",
+                  "label": "30°",
+                  "radius": 28,
+                  "labelRadius": 46
+                },
+                {
+                  "at": "E",
+                  "from": "B",
+                  "to": "F",
+                  "label": "50°",
+                  "radius": 22,
+                  "labelRadius": 38
+                },
+                {
+                  "at": "E",
+                  "from": "F",
+                  "to": "D",
+                  "label": "30°",
+                  "radius": 28,
+                  "labelRadius": 46
+                }
+              ],
+              "ariaSummary": "Parallel lines AB and CD with a path from B to E to D between them. Angle ABE is 50° and angle CDE is 30°. A dashed line EF through E, parallel to both lines, splits the angle at E into 50° and 30°."
+            },
+            "body": "No single line crosses both parallels here, so add one: draw EF through the bend, parallel to both. The top part of the bend is alternate to the 50° at B, and the lower part is alternate to the 30° at D. The whole bend is 50 + 30 = 80°."
+          },
+          {
+            "type": "check",
+            "questionId": "lines-angles-q-017"
+          }
+        ]
+      }
+    },
+    {
       "id": "lines-angles-level-3",
       "topicId": "lines-angles",
-      "order": 3,
+      "order": 5,
       "title": "Parallel Lines and a Transversal",
       "description": "Corresponding, alternate and co-interior angle relationships.",
       "type": "medium_practice",
@@ -265,7 +784,7 @@
     {
       "id": "lines-angles-level-4",
       "topicId": "lines-angles",
-      "order": 4,
+      "order": 6,
       "title": "Solving for an Unknown Angle",
       "description": "Setting up and solving equations from angle relationships.",
       "type": "complex_practice",
@@ -292,7 +811,7 @@
     {
       "id": "lines-angles-level-5",
       "topicId": "lines-angles",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Lines and Angles Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -770,7 +1289,7 @@
           },
           {
             "id": "X",
-            "x": 3.2,
+            "x": 3.6,
             "y": 6,
             "labelOffset": [
               -6,
@@ -779,7 +1298,7 @@
           },
           {
             "id": "Y",
-            "x": 6.8,
+            "x": 6.4,
             "y": 0,
             "labelOffset": [
               6,
@@ -788,13 +1307,13 @@
           },
           {
             "id": "P",
-            "x": 2,
+            "x": 2.67,
             "y": 8,
             "hidden": true
           },
           {
             "id": "Q",
-            "x": 8,
+            "x": 7.33,
             "y": -2,
             "hidden": true
           }
@@ -925,7 +1444,7 @@
           },
           {
             "id": "X",
-            "x": 3.2,
+            "x": 3.6,
             "y": 6,
             "labelOffset": [
               -6,
@@ -934,7 +1453,7 @@
           },
           {
             "id": "Y",
-            "x": 6.8,
+            "x": 6.4,
             "y": 0,
             "labelOffset": [
               6,
@@ -943,13 +1462,13 @@
           },
           {
             "id": "P",
-            "x": 2,
+            "x": 2.67,
             "y": 8,
             "hidden": true
           },
           {
             "id": "Q",
-            "x": 8,
+            "x": 7.33,
             "y": -2,
             "hidden": true
           }
@@ -1158,6 +1677,7 @@
         "unit": "°"
       },
       "explanation": "AOC + AOD = 180°, so (3x+10) + (2x+30) = 180, giving 5x + 40 = 180, so x = 28. Angle AOC = 3(28) + 10 = 94°.",
+      "examWay": "The five x’s share 180 − 40 = 140, so x = 28 and AOC = 84 + 10 = 94.",
       "solutionSteps": [
         "(3x+10) + (2x+30) = 180.",
         "5x + 40 = 180 → x = 28.",
@@ -1314,6 +1834,7 @@
         "unit": "°"
       },
       "explanation": "Co-interior angles sum to 180°: (3x+15) + (2x+45) = 180, giving 5x + 60 = 180, so x = 24. Angle BXY = 3(24) + 15 = 87°.",
+      "examWay": "The five x’s share 180 − 60 = 120, so x = 24 and BXY = 72 + 15 = 87.",
       "solutionSteps": [
         "(3x+15) + (2x+45) = 180.",
         "5x + 60 = 180 → x = 24.",
@@ -1371,6 +1892,7 @@
         "c"
       ],
       "explanation": "Complementary angles add up to 90°. 35° + 55° = 90°. The pairs 35° and 145°, and 45° and 135°, add up to 180°, so they are supplementary; 50° + 50° = 100°.",
+      "examWay": "A pair with an angle over 90° can never total 90°, which removes two pairs. 50° and 50° total 100°. That leaves 35° and 55°.",
       "solutionSteps": [
         "Complementary means the two angles add up to 90°.",
         "35° + 55° = 90°."
@@ -1635,6 +2157,7 @@
         "unit": "°"
       },
       "explanation": "Draw a line EF through E parallel to AB and CD, pointing the same way as B and D. It splits angle BED into two parts, each an alternate angle: angle BEF = angle ABE = 40° and angle FED = angle CDE = 35°. So angle BED = 40° + 35° = 75°.",
+      "examWay": "The two given angles are on the side the tip points to, so add them: 40 + 35 = 75.",
       "solutionSteps": [
         "Draw EF through E parallel to AB and CD.",
         "Angle BEF = angle ABE = 40° (alternate angles, transversal BE).",
@@ -1699,6 +2222,7 @@
         "d"
       ],
       "explanation": "Let the angle be x. Its supplement is 180° − x and its complement is 90° − x. So 180 − x = 3(90 − x) = 270 − 3x, which gives 2x = 90 and x = 45°. Check: the supplement is 135° and three times the complement is 3 × 45° = 135°.",
+      "examWay": "A supplement is always 90° more than the complement. If it is also three times as big, then two complements make 90°. So the complement is 45°, and the angle is 45°.",
       "solutionSteps": [
         "Supplement = 180° − x; complement = 90° − x.",
         "180 − x = 3(90 − x).",
@@ -1723,6 +2247,571 @@
       ],
       "tags": [
         "multi-step"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "lines-angles-q-014",
+      "topicId": "lines-angles",
+      "conceptId": "la-pairs",
+      "levelId": "lines-angles-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In the figure, AOB is a straight line. Angle AOC = 48° and angle COD = 75°. What is angle DOB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "132°"
+        },
+        {
+          "id": "b",
+          "text": "57°"
+        },
+        {
+          "id": "c",
+          "text": "105°"
+        },
+        {
+          "id": "d",
+          "text": "237°"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "figure": {
+        "type": "diagram",
+        "caption": "Rays OC and OD standing on the straight line AB",
+        "points": [
+          {
+            "id": "A",
+            "x": -6,
+            "y": 0,
+            "labelOffset": [
+              -14,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "x": 6,
+            "y": 0,
+            "labelOffset": [
+              10,
+              4
+            ]
+          },
+          {
+            "id": "O",
+            "x": 0,
+            "y": 0,
+            "labelOffset": [
+              -4,
+              18
+            ]
+          },
+          {
+            "id": "C",
+            "x": -4.01,
+            "y": 4.46,
+            "labelOffset": [
+              -14,
+              -6
+            ]
+          },
+          {
+            "id": "D",
+            "x": 3.27,
+            "y": 5.03
+          }
+        ],
+        "shapes": [
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "type": "segment",
+            "from": "O",
+            "to": "C"
+          },
+          {
+            "type": "segment",
+            "from": "O",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "C",
+            "label": "48°",
+            "radius": 24,
+            "labelRadius": 42
+          },
+          {
+            "at": "O",
+            "from": "C",
+            "to": "D",
+            "label": "75°",
+            "radius": 30,
+            "labelRadius": 44
+          },
+          {
+            "at": "O",
+            "from": "D",
+            "to": "B",
+            "label": "?",
+            "radius": 24,
+            "labelRadius": 38
+          }
+        ],
+        "ariaSummary": "A straight line AB with a point O on it and two rays OC and OD. Angle AOC is 48°, angle COD is 75° and angle DOB is marked with a question mark."
+      },
+      "explanation": "The three angles fill the straight line AB, so they add up to 180°. 48 + 75 = 123 and 180 − 123 = 57°. 132° takes away only the 48°, and 105° takes away only the 75°. 237° uses a full turn of 360° in place of 180°.",
+      "solutionSteps": [
+        "The angles on line AB add up to 180°.",
+        "48 + 75 = 123.",
+        "Angle DOB = 180 − 123 = 57°."
+      ],
+      "formulaIds": [
+        "la-straight-f"
+      ],
+      "method": "Take all the known angles on the line away from 180°.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many degrees are there from OA round to OB?"
+        },
+        {
+          "level": 2,
+          "text": "Three angles share those 180°."
+        }
+      ],
+      "commonMistakes": [
+        "Using 360°, which is for angles all the way round a point."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "lines-angles-q-015",
+      "topicId": "lines-angles",
+      "conceptId": "la-solve",
+      "levelId": "lines-angles-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Two straight lines cross. Two angles that face each other are (4x + 9)° and (6x − 35)°. How big is each of them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "22°"
+        },
+        {
+          "id": "b",
+          "text": "91.4°"
+        },
+        {
+          "id": "c",
+          "text": "83°"
+        },
+        {
+          "id": "d",
+          "text": "97°"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Angles that face each other are equal, so 4x + 9 = 6x − 35. That gives 2x = 44 and x = 22, and each angle is 4 × 22 + 9 = 97°. 22° is x, not the angle. 91.4° comes from making the two add up to 180°. 83° is the angle next to them.",
+      "examWay": "Equal angles: the extra 2x makes up the gap of 9 + 35 = 44, so x = 22 and the angle is 88 + 9 = 97°.",
+      "solutionSteps": [
+        "Facing angles are equal: 4x + 9 = 6x − 35.",
+        "44 = 2x, so x = 22.",
+        "Each angle = 4 × 22 + 9 = 97°. Check: 6 × 22 − 35 = 97°."
+      ],
+      "formulaIds": [
+        "la-vertical-f"
+      ],
+      "method": "Set facing angles equal, find x, then put it back.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Are these two angles equal, or do they add up to 180°?"
+        },
+        {
+          "level": 2,
+          "text": "Once you have x, work out 4x + 9."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at x = 22.",
+        "Adding the two angles to 180°."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "lines-angles-q-016",
+      "topicId": "lines-angles",
+      "conceptId": "la-parallel",
+      "levelId": "lines-angles-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In the figure, AB is parallel to CD, and angle AXY = 118°. What is angle CYX?",
+      "options": [
+        {
+          "id": "a",
+          "text": "118°"
+        },
+        {
+          "id": "b",
+          "text": "28°"
+        },
+        {
+          "id": "c",
+          "text": "62°"
+        },
+        {
+          "id": "d",
+          "text": "242°"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "figure": {
+        "type": "diagram",
+        "caption": "Parallel lines AB and CD crossed at X and Y",
+        "points": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 6,
+            "labelOffset": [
+              -14,
+              -4
+            ]
+          },
+          {
+            "id": "B",
+            "x": 10,
+            "y": 6,
+            "labelOffset": [
+              10,
+              -4
+            ]
+          },
+          {
+            "id": "C",
+            "x": 0,
+            "y": 0,
+            "labelOffset": [
+              -14,
+              12
+            ]
+          },
+          {
+            "id": "D",
+            "x": 10,
+            "y": 0,
+            "labelOffset": [
+              10,
+              12
+            ]
+          },
+          {
+            "id": "X",
+            "x": 3.4,
+            "y": 6,
+            "labelOffset": [
+              8,
+              -8
+            ]
+          },
+          {
+            "id": "Y",
+            "x": 6.59,
+            "y": 0,
+            "labelOffset": [
+              8,
+              -8
+            ]
+          },
+          {
+            "id": "P",
+            "x": 2.34,
+            "y": 8,
+            "hidden": true,
+            "label": ""
+          },
+          {
+            "id": "Q",
+            "x": 7.65,
+            "y": -2,
+            "hidden": true,
+            "label": ""
+          }
+        ],
+        "shapes": [
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "type": "segment",
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "type": "segment",
+            "from": "P",
+            "to": "Q"
+          }
+        ],
+        "parallels": [
+          {
+            "on": [
+              "A",
+              "B"
+            ],
+            "count": 1
+          },
+          {
+            "on": [
+              "C",
+              "D"
+            ],
+            "count": 1
+          }
+        ],
+        "angles": [
+          {
+            "at": "X",
+            "from": "A",
+            "to": "Y",
+            "label": "118°",
+            "radius": 18,
+            "labelRadius": 36
+          },
+          {
+            "at": "Y",
+            "from": "C",
+            "to": "X",
+            "label": "?",
+            "radius": 22,
+            "labelRadius": 36
+          }
+        ],
+        "ariaSummary": "Parallel lines AB and CD are crossed by a slanting line at X and Y. Angle AXY is marked 118° and angle CYX is marked with a question mark."
+      },
+      "explanation": "Both angles are between the parallel lines and on the left of the crossing line, so they are co-interior and add up to 180°: 180 − 118 = 62°. 118° treats them as equal. 28° takes 90 away from 118, and 242° takes 118 away from 360.",
+      "solutionSteps": [
+        "AXY and CYX are both between the lines and on the same side: co-interior.",
+        "Angle CYX = 180 − 118 = 62°."
+      ],
+      "formulaIds": [
+        "la-parallel-f"
+      ],
+      "method": "Co-interior angles add up to 180°.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Are the two angles on the same side of the crossing line?"
+        },
+        {
+          "level": 2,
+          "text": "One angle is large and the other is small."
+        }
+      ],
+      "commonMistakes": [
+        "Treating co-interior angles as equal."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "lines-angles-q-017",
+      "topicId": "lines-angles",
+      "conceptId": "la-parallel",
+      "levelId": "lines-angles-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "In the figure, AB is parallel to CD. Angle ABE = 35° and angle BED = 98°. Find angle CDE.",
+      "answer": {
+        "value": 63,
+        "tolerance": 0,
+        "unit": "°"
+      },
+      "figure": {
+        "type": "diagram",
+        "caption": "Parallel lines AB and CD with a bend at E",
+        "points": [
+          {
+            "id": "A",
+            "x": -6,
+            "y": 5,
+            "labelOffset": [
+              -14,
+              -4
+            ]
+          },
+          {
+            "id": "B",
+            "x": 2,
+            "y": 5,
+            "labelOffset": [
+              10,
+              -4
+            ]
+          },
+          {
+            "id": "C",
+            "x": -6,
+            "y": 0,
+            "labelOffset": [
+              -14,
+              12
+            ]
+          },
+          {
+            "id": "D",
+            "x": 2,
+            "y": 0,
+            "labelOffset": [
+              10,
+              12
+            ]
+          },
+          {
+            "id": "E",
+            "x": 0.12,
+            "y": 3.69,
+            "labelOffset": [
+              -16,
+              4
+            ]
+          }
+        ],
+        "shapes": [
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "type": "segment",
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "type": "segment",
+            "from": "B",
+            "to": "E"
+          },
+          {
+            "type": "segment",
+            "from": "D",
+            "to": "E"
+          }
+        ],
+        "parallels": [
+          {
+            "on": [
+              "A",
+              "B"
+            ],
+            "count": 1
+          },
+          {
+            "on": [
+              "C",
+              "D"
+            ],
+            "count": 1
+          }
+        ],
+        "angles": [
+          {
+            "at": "B",
+            "from": "A",
+            "to": "E",
+            "label": "35°",
+            "radius": 26,
+            "labelRadius": 44
+          },
+          {
+            "at": "E",
+            "from": "B",
+            "to": "D",
+            "label": "98°",
+            "radius": 16,
+            "labelRadius": 32
+          },
+          {
+            "at": "D",
+            "from": "C",
+            "to": "E",
+            "label": "?",
+            "radius": 22,
+            "labelRadius": 34
+          }
+        ],
+        "ariaSummary": "Parallel lines AB and CD with a point E between them, joined to B and D. Angle ABE is 35°, angle BED is 98° and angle CDE is marked with a question mark."
+      },
+      "explanation": "A line through E parallel to AB splits the 98° into two parts. The top part is alternate to angle ABE, so it is 35°. The rest, 98 − 35 = 63°, is alternate to angle CDE.",
+      "examWay": "The bend is the sum of the two angles at the lines, so the missing one is 98 − 35 = 63.",
+      "solutionSteps": [
+        "Draw EF through E, parallel to AB and CD.",
+        "Angle BEF = angle ABE = 35° (alternate).",
+        "Angle FED = 98 − 35 = 63°.",
+        "Angle CDE = angle FED = 63° (alternate)."
+      ],
+      "formulaIds": [
+        "la-parallel-f",
+        "la-sc-bend"
+      ],
+      "method": "Split the bend with a third parallel line.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Draw a line through E parallel to AB."
+        },
+        {
+          "level": 2,
+          "text": "The part of the bend above that line is 35°."
+        }
+      ],
+      "commonMistakes": [
+        "Adding 35 and 98 to get 133."
+      ],
+      "tags": [
+        "lesson-check"
       ],
       "estimatedSeconds": 60,
       "source": "original",

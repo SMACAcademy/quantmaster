@@ -118,6 +118,8 @@
       "explanation": "The exterior angles of any polygon add to 360°, and in a regular one they are equal.",
       "example": "Interior 150°: exterior 30°, so n = 12.",
       "commonMistake": "Dividing 360 by the interior angle.",
+      "useWhen": "The polygon is regular, one interior or exterior angle is given, and you need the number of sides.",
+      "avoidWhen": "You are given the total of the interior angles, or the polygon is not regular. From a total, n = total ÷ 180 + 2.",
       "applicationPrompt": "Each interior angle is 4 times each exterior angle. How many sides?",
       "tags": [
         "shortcut"
@@ -204,9 +206,168 @@
       "xpReward": 25
     },
     {
-      "id": "polygons-level-2",
+      "id": "polygons-level-6",
       "topicId": "polygons",
       "order": 2,
+      "title": "Counting the Diagonals",
+      "description": "Where n(n − 3) ÷ 2 comes from, and how to run it backwards.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "polygons-level-1"
+      ],
+      "conceptIds": [
+        "poly-diagonals"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Seven friends at a round table",
+            "body": "Seven friends sit round a table. Each one wants to shake hands with everybody except the two neighbours. How many handshakes is that?\n\nEach person skips three people: themselves and the two neighbours. That leaves 7 − 3 = 4 handshakes each. Seven people with 4 each looks like 28. But every handshake belongs to two people, so it was counted twice. The real number is 28 ÷ 2 = 14."
+          },
+          {
+            "type": "figure",
+            "title": "The same thing as diagonals",
+            "figure": {
+              "type": "diagram",
+              "caption": "A 7-sided polygon with all the diagonals from corner A",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 5,
+                  "labelOffset": [
+                    -4,
+                    -9
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 3.91,
+                  "y": 3.12,
+                  "labelOffset": [
+                    6,
+                    -4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 4.87,
+                  "y": -1.11,
+                  "labelOffset": [
+                    9,
+                    7
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 2.17,
+                  "y": -4.5,
+                  "labelOffset": [
+                    2,
+                    16
+                  ]
+                },
+                {
+                  "id": "E",
+                  "x": -2.17,
+                  "y": -4.5,
+                  "labelOffset": [
+                    -10,
+                    16
+                  ]
+                },
+                {
+                  "id": "F",
+                  "x": -4.87,
+                  "y": -1.11,
+                  "labelOffset": [
+                    -17,
+                    7
+                  ]
+                },
+                {
+                  "id": "G",
+                  "x": -3.91,
+                  "y": 3.12,
+                  "labelOffset": [
+                    -14,
+                    -4
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "C",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "D",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "E",
+                  "style": "dashed"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "F",
+                  "style": "dashed"
+                }
+              ],
+              "ariaSummary": "A 7-sided polygon ABCDEFG. Dashed diagonals join A to C, D, E and F."
+            },
+            "body": "The corners are the friends. A joins to C, D, E and F: four diagonals. A to B and A to G are sides, not diagonals. Every corner has four like this, and each diagonal has two ends, so there are 7 × 4 ÷ 2 = 14 in all."
+          },
+          {
+            "type": "formula",
+            "title": "Diagonals of an n-sided polygon",
+            "body": "From one corner: n − 3\nIn the whole polygon: n(n − 3) ÷ 2",
+            "caption": "The polygon does not have to be regular. Only the number of corners matters."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Read whether the question wants the diagonals from one corner or all of them. For 7 sides the answers are 4 and 14."
+          },
+          {
+            "type": "example",
+            "title": "Working backwards",
+            "body": "A polygon has 27 diagonals. How many sides?\nn(n − 3) is twice that: 54\nFind two numbers that are 3 apart and multiply to 54: 9 and 6\nThe larger one is n: 9 sides\nCheck: 9 × 6 ÷ 2 = 27"
+          },
+          {
+            "type": "check",
+            "questionId": "polygons-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polygons-level-2",
+      "topicId": "polygons",
+      "order": 3,
       "title": "Direct Polygon Facts",
       "description": "Interior angle sum, the exterior angle sum, and counting diagonals.",
       "type": "easy_practice",
@@ -234,9 +395,269 @@
       "xpReward": 35
     },
     {
+      "id": "polygons-level-7",
+      "topicId": "polygons",
+      "order": 4,
+      "title": "Regular Polygons: Start From the Outside",
+      "description": "One turn at each corner gives both angles and the number of sides.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "polygons-level-2"
+      ],
+      "conceptIds": [
+        "poly-regular",
+        "poly-extangle"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "What “regular” asks for",
+            "body": "A regular polygon has all its sides equal and all its angles equal. It needs both. A rhombus has equal sides but two sizes of angle. A rectangle has equal angles but two lengths of side. Neither is regular. A square is."
+          },
+          {
+            "type": "text",
+            "title": "Walk round the park",
+            "body": "A park is a regular polygon with 10 sides. Walk all the way round it. At every corner you turn by the same amount, and when you are back at the start you face the way you began. You have made one full turn, 360°.\n\nTen equal turns make 360°, so each turn is 36°. That turn is the exterior angle."
+          },
+          {
+            "type": "figure",
+            "title": "The turn and the inside angle",
+            "figure": {
+              "type": "diagram",
+              "caption": "A regular 10-sided polygon with side JA carried on to T",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 1.55,
+                  "y": 4.76,
+                  "labelOffset": [
+                    0,
+                    -8
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 4.05,
+                  "y": 2.94,
+                  "labelOffset": [
+                    7,
+                    -4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 5,
+                  "y": 0,
+                  "labelOffset": [
+                    9,
+                    4
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "D",
+                  "x": 4.05,
+                  "y": -2.94,
+                  "labelOffset": [
+                    7,
+                    12
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "E",
+                  "x": 1.55,
+                  "y": -4.76,
+                  "labelOffset": [
+                    0,
+                    16
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "F",
+                  "x": -1.55,
+                  "y": -4.76,
+                  "labelOffset": [
+                    -8,
+                    16
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "G",
+                  "x": -4.05,
+                  "y": -2.94,
+                  "labelOffset": [
+                    -15,
+                    12
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "H",
+                  "x": -5,
+                  "y": 0,
+                  "labelOffset": [
+                    -17,
+                    4
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "I",
+                  "x": -4.05,
+                  "y": 2.94,
+                  "labelOffset": [
+                    -15,
+                    -4
+                  ],
+                  "label": ""
+                },
+                {
+                  "id": "J",
+                  "x": -1.55,
+                  "y": 4.76,
+                  "labelOffset": [
+                    -8,
+                    -8
+                  ]
+                },
+                {
+                  "id": "T",
+                  "x": 4.96,
+                  "y": 4.76,
+                  "labelOffset": [
+                    7,
+                    4
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "T",
+                  "style": "dashed"
+                }
+              ],
+              "angles": [
+                {
+                  "at": "A",
+                  "from": "T",
+                  "to": "B",
+                  "label": "36°",
+                  "radius": 24,
+                  "labelRadius": 40
+                },
+                {
+                  "at": "A",
+                  "from": "J",
+                  "to": "B",
+                  "label": "144°",
+                  "radius": 16,
+                  "labelRadius": 34
+                }
+              ],
+              "ariaSummary": "A regular 10-sided polygon. Side JA is extended past A to T. The exterior angle TAB is 36° and the interior angle JAB is 144°."
+            },
+            "body": "You walk from J to A and would go on to T, but you turn towards B. The turn is 360 ÷ 10 = 36°. The inside angle makes a straight line with it, so it is 180 − 36 = 144°."
+          },
+          {
+            "type": "formula",
+            "title": "The quick order of work",
+            "body": "Exterior angle = 360° ÷ n\nInterior angle = 180° − exterior angle\nn = 360° ÷ exterior angle",
+            "caption": "This gives the same interior angle as (n − 2) × 180° ÷ n, with smaller numbers."
+          },
+          {
+            "type": "table",
+            "title": "More sides, smaller turns",
+            "table": {
+              "caption": "Angles of regular polygons",
+              "headers": [
+                "Sides",
+                "Exterior angle",
+                "Interior angle"
+              ],
+              "rows": [
+                [
+                  "3",
+                  "120°",
+                  "60°"
+                ],
+                [
+                  "4",
+                  "90°",
+                  "90°"
+                ],
+                [
+                  "5",
+                  "72°",
+                  "108°"
+                ],
+                [
+                  "6",
+                  "60°",
+                  "120°"
+                ],
+                [
+                  "8",
+                  "45°",
+                  "135°"
+                ],
+                [
+                  "10",
+                  "36°",
+                  "144°"
+                ]
+              ]
+            },
+            "body": "Each row adds up to 180°. As the sides increase, the turns get smaller and the inside angle gets closer to 180°, but it never reaches it. The exterior angle must always divide 360 exactly."
+          },
+          {
+            "type": "check",
+            "questionId": "polygons-q-015"
+          },
+          {
+            "type": "example",
+            "title": "When the two angles are compared",
+            "body": "In a regular polygon, the interior angle is 8 times the exterior angle.\nTogether they make 180°, and that is 1 + 8 = 9 equal parts.\nExterior angle = 180 ÷ 9 = 20°\nSides = 360 ÷ 20 = 18"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "To count sides, divide 360 by the exterior angle, never by the interior angle. For an interior angle of 144°, 360 ÷ 144 = 2.5, and no polygon has 2.5 sides."
+          },
+          {
+            "type": "check",
+            "questionId": "polygons-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "polygons-level-3",
       "topicId": "polygons",
-      "order": 3,
+      "order": 5,
       "title": "Regular Polygon Angles and Diagonals",
       "description": "Interior and exterior angles of regular polygons, and diagonals from a single vertex.",
       "type": "medium_practice",
@@ -267,7 +688,7 @@
     {
       "id": "polygons-level-4",
       "topicId": "polygons",
-      "order": 4,
+      "order": 6,
       "title": "Working Backwards from an Angle",
       "description": "Finding the number of sides from a given interior or exterior angle.",
       "type": "complex_practice",
@@ -295,7 +716,7 @@
     {
       "id": "polygons-level-5",
       "topicId": "polygons",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Polygons Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -573,6 +994,7 @@
         "tolerance": 0
       },
       "explanation": "Number of diagonals = n(n − 3) ÷ 2 = 5(5 − 3) ÷ 2 = 10 ÷ 2 = 5.",
+      "examWay": "Joining every second corner of a pentagon draws a five-pointed star. Its 5 lines are all the diagonals: 5.",
       "solutionSteps": [
         "5 × (5 − 3) = 10.",
         "10 ÷ 2 = 5."
@@ -688,6 +1110,7 @@
         "unit": "°"
       },
       "explanation": "Interior angle = (n − 2) × 180 ÷ n = (6 − 2) × 180 ÷ 6 = 720 ÷ 6 = 120°.",
+      "examWay": "Go through the exterior angle: 360 ÷ 6 = 60, and 180 − 60 = 120.",
       "solutionSteps": [
         "(6 − 2) × 180 = 720.",
         "720 ÷ 6 = 120."
@@ -948,6 +1371,7 @@
         "unit": "°"
       },
       "explanation": "Sum = (n − 2) × 180° = (8 − 2) × 180 = 1080°.",
+      "examWay": "A square has 360°, and each extra side adds 180°. Four more sides: 360 + 720 = 1,080.",
       "solutionSteps": [
         "8 − 2 = 6.",
         "6 × 180 = 1080."
@@ -1253,6 +1677,7 @@
         "tolerance": 0
       },
       "explanation": "Set up (n − 2) × 180 ÷ n = 150. Then 180n − 360 = 150n, so 30n = 360, giving n = 12.",
+      "examWay": "The exterior angle is 180 − 150 = 30, and 360 ÷ 30 = 12.",
       "solutionSteps": [
         "(n − 2) × 180 ÷ n = 150.",
         "180n − 360 = 150n.",
@@ -1531,6 +1956,7 @@
         "c"
       ],
       "explanation": "For a regular polygon, each exterior angle = 180° − interior angle, and the number of sides is 360° ÷ exterior angle, which must be a whole number. 150° → 360 ÷ 30 = 12; 140° → 360 ÷ 40 = 9; 135° → 360 ÷ 45 = 8; 130° → 360 ÷ 50 = 7.2, not a whole number.",
+      "examWay": "The exterior angle must divide 360. The options give 30°, 40°, 50° and 45°, and only 50 does not divide 360. So it is 130°.",
       "solutionSteps": [
         "Exterior angle = 180° − interior angle.",
         "Number of sides n = 360° ÷ exterior angle.",
@@ -1573,6 +1999,7 @@
         "tolerance": 0
       },
       "explanation": "The number of diagonals is n(n − 3) ÷ 2. So n(n − 3) ÷ 2 = 35, n² − 3n − 70 = 0, and (n − 10)(n + 7) = 0. A polygon cannot have a negative number of sides, so n = 10.",
+      "examWay": "Two numbers 3 apart that multiply to 70: 10 and 7. The larger is n = 10.",
       "solutionSteps": [
         "n(n − 3) ÷ 2 = 35.",
         "n(n − 3) = 70, so n² − 3n − 70 = 0.",
@@ -1600,6 +2027,173 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "polygons-q-014",
+      "topicId": "polygons",
+      "conceptId": "poly-diagonals",
+      "levelId": "polygons-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many diagonals does a 12-sided polygon have in all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "54"
+        },
+        {
+          "id": "b",
+          "text": "108"
+        },
+        {
+          "id": "c",
+          "text": "66"
+        },
+        {
+          "id": "d",
+          "text": "60"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Each of the 12 corners joins to 12 − 3 = 9 others, and every diagonal has two ends: 12 × 9 ÷ 2 = 54. 108 forgets to halve. 66 counts every pair of corners, so it includes the 12 sides. 60 leaves out only 2 corners in place of 3.",
+      "solutionSteps": [
+        "From one corner: 12 − 3 = 9 diagonals.",
+        "12 × 9 = 108 counts each diagonal twice.",
+        "108 ÷ 2 = 54."
+      ],
+      "formulaIds": [
+        "poly-diagonals-f"
+      ],
+      "method": "n(n − 3) ÷ 2.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which three corners can a corner not join to with a diagonal?"
+        },
+        {
+          "level": 2,
+          "text": "Each diagonal has two ends, so halve at the end."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to divide by 2."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "polygons-q-015",
+      "topicId": "polygons",
+      "conceptId": "poly-extangle",
+      "levelId": "polygons-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "Priya walks once round a park shaped like a regular polygon. They turn through 40° at every corner. How many sides does the park have?",
+      "answer": {
+        "value": 9,
+        "tolerance": 0
+      },
+      "explanation": "All the turns together make one full turn, 360°. Each is 40°, so there are 360 ÷ 40 = 9 corners, and 9 sides.",
+      "solutionSteps": [
+        "The turns add up to 360°.",
+        "Number of corners = 360 ÷ 40 = 9, the same as the number of sides."
+      ],
+      "formulaIds": [
+        "poly-extangle-f"
+      ],
+      "method": "n = 360° ÷ exterior angle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How far has Priya turned in all when they get back to the start?"
+        },
+        {
+          "level": 2,
+          "text": "How many 40s are there in 360?"
+        }
+      ],
+      "commonMistakes": [
+        "Treating 40° as the inside angle: the inside angle is 140°.",
+        "Dividing 180 by 40."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "polygons-q-016",
+      "topicId": "polygons",
+      "conceptId": "poly-regular",
+      "levelId": "polygons-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is each interior angle of a regular polygon with 20 sides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "18°"
+        },
+        {
+          "id": "b",
+          "text": "171°"
+        },
+        {
+          "id": "c",
+          "text": "162°"
+        },
+        {
+          "id": "d",
+          "text": "3,240°"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The exterior angle is 360 ÷ 20 = 18°, so the interior angle is 180 − 18 = 162°. 18° is the exterior angle. 171° uses 19 × 180 ÷ 20, taking away 1 side in place of 2. 3,240° is the total of all 20 interior angles.",
+      "solutionSteps": [
+        "Exterior angle = 360 ÷ 20 = 18°.",
+        "Interior angle = 180 − 18 = 162°."
+      ],
+      "formulaIds": [
+        "poly-regular-f",
+        "poly-extangle-f"
+      ],
+      "method": "Find the exterior angle first, then take it from 180°.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with the turn at each corner."
+        },
+        {
+          "level": 2,
+          "text": "The two angles at a corner make a straight line."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the exterior angle.",
+        "Giving the total of all the angles."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
       "source": "original",
       "version": 1,
       "active": true

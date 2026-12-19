@@ -152,6 +152,8 @@
       "explanation": "An equals sign never turns the path and never makes it strict.",
       "example": "P = Q > R = S < T: P to S reads just \">\" ⇒ P > S.",
       "commonMistake": "Treating = as if it weakened a strict result.",
+      "useWhen": "The path has one or more = signs mixed with others, as in P = Q > R = S.",
+      "avoidWhen": "Every sign on the path is =. Then do not skip them: the result itself is =.",
       "applicationPrompt": "A = B = C < D. What is A compared with D?",
       "tags": [
         "shortcut"
@@ -170,6 +172,8 @@
       "explanation": "Swapping the letters flips the sign; the meaning is unchanged.",
       "example": "Chain gives Q > T; the conclusion T < Q is true.",
       "commonMistake": "Rejecting a true conclusion because it is written right to left.",
+      "useWhen": "The conclusion names the letters in the opposite order from your chain.",
+      "avoidWhen": "The two letters lie on the same side of the shared letter. Turning it round does not help: nothing follows.",
       "applicationPrompt": "The chain gives L ≥ J. Is \"J ≤ L\" true?",
       "tags": [
         "shortcut"
@@ -297,9 +301,80 @@
       "xpReward": 35
     },
     {
-      "id": "reasoning-inequalities-level-3",
+      "id": "reasoning-inequalities-level-6",
       "topicId": "reasoning-inequalities",
       "order": 3,
+      "title": "Joining Statements Through a Shared Letter",
+      "description": "Turn statements round safely, build one chain, and spot the pairs that can never be compared.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "reasoning-inequalities-level-2"
+      ],
+      "conceptIds": [
+        "iq-combined"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Who do they both know?",
+            "body": "Asha is taller than Bina. Chetan is at least as tall as Asha. Who is taller, Chetan or Bina?\n\nNo sentence compares Chetan with Bina. But both are compared with Asha, so line the three up: Chetan ≥ Asha > Bina. Chetan is taller than Bina.\n\nAsha is the bridge. Without a shared name, two statements tell you nothing about each other."
+          },
+          {
+            "type": "table",
+            "title": "Turn a statement round",
+            "table": {
+              "caption": "The same fact, read from the other end",
+              "headers": [
+                "As given",
+                "Turned round"
+              ],
+              "rows": [
+                [
+                  "A > B",
+                  "B < A"
+                ],
+                [
+                  "A ≥ B",
+                  "B ≤ A"
+                ],
+                [
+                  "A = B",
+                  "B = A"
+                ]
+              ]
+            },
+            "body": "Swap the letters and flip the sign. A line under the sign stays: ≥ becomes ≤, never <.\n\nA useful check: the open side of the sign always faces the bigger letter, before and after."
+          },
+          {
+            "type": "example",
+            "title": "Build one chain",
+            "body": "Statements: W > X; Y ≤ X; Y = Z\nStart with W > X. The next statement also has X.\nTurn Y ≤ X round: X ≥ Y\nJoin at X, then at Y: W > X ≥ Y = Z\nAll signs open the same way and one is strict, so W > Z"
+          },
+          {
+            "type": "text",
+            "title": "Two letters above the same one",
+            "body": "Suppose P > R and Q > R. Both are bigger than R. Which is bigger, P or Q? If R is 1, then P and Q could be 5 and 3, or 3 and 5. You cannot tell.\n\nThe same happens when both are smaller than R. So when two letters lie on the same side of the shared letter, stop there: nothing follows. Only letters on opposite sides of it can be compared."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Flip the sign when you swap the letters. Turning D ≥ C into C ≥ D is the slip that spoils most joined chains."
+          },
+          {
+            "type": "check",
+            "questionId": "reasoning-inequalities-q-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reasoning-inequalities-level-3",
+      "topicId": "reasoning-inequalities",
+      "order": 4,
       "title": "Either–Or and Joined Statements",
       "description": "Either–or pairs and statements joined through a shared letter.",
       "type": "medium_practice",
@@ -330,9 +405,105 @@
       "xpReward": 45
     },
     {
+      "id": "reasoning-inequalities-level-7",
+      "topicId": "reasoning-inequalities",
+      "order": 5,
+      "title": "Coded Signs and Missing Signs",
+      "description": "Decode a symbol by crossing out, and find a missing sign by working back from the conclusion.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "reasoning-inequalities-level-3"
+      ],
+      "conceptIds": [
+        "iq-coded",
+        "iq-missing"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Cross out what is refused",
+            "body": "Compare any two numbers and there are just three results: smaller, equal or greater. A coded phrase refuses one or two of them. What is left is the sign.\n\n“P is not smaller than Q” refuses only “smaller”. Greater and equal are left, so it is P ≥ Q. “P is neither smaller than nor equal to Q” refuses two. Only “greater” is left, so it is P > Q."
+          },
+          {
+            "type": "table",
+            "title": "Refused, left, sign",
+            "table": {
+              "caption": "P compared with Q",
+              "headers": [
+                "P is refused",
+                "What is left",
+                "Sign"
+              ],
+              "rows": [
+                [
+                  "smaller",
+                  "greater, equal",
+                  "≥"
+                ],
+                [
+                  "greater",
+                  "smaller, equal",
+                  "≤"
+                ],
+                [
+                  "smaller, equal",
+                  "greater",
+                  ">"
+                ],
+                [
+                  "greater, equal",
+                  "smaller",
+                  "<"
+                ],
+                [
+                  "smaller, greater",
+                  "equal",
+                  "="
+                ]
+              ]
+            },
+            "body": "One refusal leaves a sign with a line under it. Two refusals leave a plain sign.\n\nThe symbols mean different things in different questions, so never learn them by heart. Learn this table."
+          },
+          {
+            "type": "example",
+            "title": "Decode everything first",
+            "body": "Here “K * L” means K is not greater than L, and “K ~ L” means K is neither smaller than nor equal to L.\nStatements: M * N; R ~ N\nDecoded: M ≤ N and R > N\nJoin at N: M ≤ N < R, so M < R\nIs “R ~ M” true? It says R > M. Yes."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The conclusions are coded too. Decode them as well before you decide."
+          },
+          {
+            "type": "check",
+            "questionId": "reasoning-inequalities-q-024"
+          },
+          {
+            "type": "text",
+            "title": "A missing sign",
+            "body": "L ≥ M ? N ≥ O, and you need L > O to be certain.\n\nThe sign must open the same way as the others, so < and ≤ are out. With = or ≥ the chain has no strict sign and gives only L ≥ O. So the sign must be >, the one thing that makes the chain strict."
+          },
+          {
+            "type": "formula",
+            "title": "What the conclusion asks for",
+            "body": "An = conclusion: every sign on its path is =\nA strict conclusion: the same direction, with at least one strict sign",
+            "caption": "If the path already has a strict sign, the missing one may be weak. Then the other conclusion decides."
+          },
+          {
+            "type": "check",
+            "questionId": "reasoning-inequalities-q-025"
+          }
+        ]
+      }
+    },
+    {
       "id": "reasoning-inequalities-level-4",
       "topicId": "reasoning-inequalities",
-      "order": 4,
+      "order": 6,
       "title": "Coded Signs and Missing Signs",
       "description": "Longer joins, coded symbols, and finding the missing sign.",
       "type": "complex_practice",
@@ -366,7 +537,7 @@
     {
       "id": "reasoning-inequalities-level-5",
       "topicId": "reasoning-inequalities",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Inequality Practice",
       "description": "All inequality patterns, shuffled.",
       "type": "mixed_practice",
@@ -689,6 +860,7 @@
         "c"
       ],
       "explanation": "R ≥ S = T gives R ≥ T. That allows R > T or R = T, so neither I nor II is certain. But they are about the same two letters and together make up R ≥ T: exactly one of them must hold. Either I or II is true.",
+      "examWay": "R to T has no strict sign, so it is R ≥ T. I and II are the two halves of ≥. Either conclusion I or II is true.",
       "solutionSteps": [
         "Find the path between the two letters of each conclusion.",
         "R ≥ S = T ⇒ R ≥ T.",
@@ -754,6 +926,7 @@
         "c"
       ],
       "explanation": "From E to H the path is E > F ≤ G < H: the first two signs point opposite ways, so E and H have no definite relation. Neither conclusion is certain. But E > H and E ≤ H are exact opposites (between them they cover every case), so exactly one is true: either I or II.",
+      "examWay": "> and ≤ are exact opposites, so one of them must hold. The path turns at F, so you cannot say which. Either conclusion I or II is true.",
       "solutionSteps": [
         "Find the path between the two letters of each conclusion.",
         "E > F ≤ … ⇒ no relation between E and H.",
@@ -818,6 +991,7 @@
         "c"
       ],
       "explanation": "V ≤ W ≥ X: the signs point opposite ways, so V and X have no definite relation. V < X and V ≥ X are exact opposites, so one of them must be true: either I or II.",
+      "examWay": "< and ≥ are exact opposites, so one of them must hold. The path turns at W, so you cannot say which. Either conclusion I or II is true.",
       "solutionSteps": [
         "Find the path between the two letters of each conclusion.",
         "V ≤ W ≥ X ⇒ no relation between V and X.",
@@ -1012,6 +1186,7 @@
         "a"
       ],
       "explanation": "Join at C: A < B ≤ C ≤ D (D ≥ C read the other way) and C > E. I: A < B ≤ C ≤ D gives A < D. II: from E to B: E < C ≥ B, opposite directions, so no relation. Only I.",
+      "examWay": "B and E are both on the small side of C, so nothing links them and II fails. A < B ≤ C ≤ D gives I. Only conclusion I is true.",
       "solutionSteps": [
         "Rewrite D ≥ C > E around C: A < B ≤ C ≤ D, and C > E.",
         "I: <, ≤, ≤ ⇒ A < D.",
@@ -1077,6 +1252,7 @@
         "a"
       ],
       "explanation": "Join at M: K = L ≥ M > N (N < M read the other way) and M ≤ O. I: K = L ≥ M > N gives K > N. II: from L to O: L ≥ M ≤ O, opposite directions, so no relation. Only I.",
+      "examWay": "L and O are both on the big side of M, so nothing links them and II fails. K = L ≥ M > N gives I. Only conclusion I is true.",
       "solutionSteps": [
         "Rewrite N < M as M > N: K = L ≥ M > N, and M ≤ O.",
         "I: =, ≥, > ⇒ K > N.",
@@ -1206,6 +1382,7 @@
         "a"
       ],
       "explanation": "Join at W: U > V ≥ W ≥ X (X ≤ W read the other way) and W < Y = Z. I: U > V ≥ W ≥ X gives U > X. II: from Z to V: Z = Y > W ≤ V, opposite directions, so no relation. Only I.",
+      "examWay": "V and Z are both on the big side of W, so nothing links them and II fails. U > V ≥ W ≥ X gives I. Only conclusion I is true.",
       "solutionSteps": [
         "Rewrite around W: U > V ≥ W ≥ X, and W < Y = Z.",
         "I: >, ≥, ≥ ⇒ U > X.",
@@ -1336,6 +1513,7 @@
         "a"
       ],
       "explanation": "Decoded: A ≤ B < C ≥ D. I is A < C: from A ≤ B < C, true. II is D > A: the path D ≤ C > B ≥ A turns at C, so there is no definite relation. Only I.",
+      "examWay": "B < C and D ≤ C: A, B and D are all on the small side of C, so II fails. A ≤ B < C gives I. Only conclusion I is true.",
       "solutionSteps": [
         "Decode: % = ≤, & = <, @ = ≥, # = >.",
         "A ≤ B < C ≥ D.",
@@ -1529,6 +1707,7 @@
         "e"
       ],
       "explanation": "II needs B < C exactly, so the sign must be <. Check I: A < B < C ≤ D gives A < D. With ≤ in its place, II would only give B ≤ C; with =, ≥ or > it fails.",
+      "examWay": "II is about B and C, the letters on either side of the question mark, so it names the sign for you: <.",
       "solutionSteps": [
         "II involves only B and C, so the missing sign must say B < C.",
         "Check I with < in place: A < B < C ≤ D ⇒ A < D."
@@ -1592,6 +1771,7 @@
         "c"
       ],
       "explanation": "II needs Q = R, so the sign must be =. Check I: P = Q = R ≤ S gives P ≤ S. Any other sign breaks II.",
+      "examWay": "II is about Q and R, the letters on either side of the question mark, so it names the sign for you: =.",
       "solutionSteps": [
         "II is about Q and R, either side of \"?\": the sign must be =.",
         "Check I: P = Q = R ≤ S ⇒ P ≤ S."
@@ -1655,6 +1835,7 @@
         "a"
       ],
       "explanation": "II needs H > I exactly, so the sign must be >. Check I: G ≥ H > I ≥ J gives G > J. With ≥, both conclusions would only be ≥.",
+      "examWay": "II is about H and I, the letters on either side of the question mark, so it names the sign for you: >.",
       "solutionSteps": [
         "II links H and I, either side of \"?\": the sign must be >.",
         "Check I: G ≥ H > I ≥ J ⇒ G > J (one strict sign)."
@@ -1776,6 +1957,7 @@
         "c"
       ],
       "explanation": "X > Y ≤ Z: X is above Y, and Z is at least Y, so Z could be above, equal to or below X. In the other pairs both signs point the same way (or one is =), so a relation always follows.",
+      "examWay": "Look for two signs that open opposite ways. An = never turns the path, so the only such pair is > and ≤.",
       "solutionSteps": [
         "≥ and >: X ≥ Y > Z ⇒ X > Z.",
         "= and <: X = Y < Z ⇒ X < Z.",
@@ -1803,6 +1985,197 @@
         "recognition"
       ],
       "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-inequalities-q-023",
+      "topicId": "reasoning-inequalities",
+      "conceptId": "iq-combined",
+      "levelId": "reasoning-inequalities-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which of the conclusions is definitely true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only conclusion I is true"
+        },
+        {
+          "id": "b",
+          "text": "Only conclusion II is true"
+        },
+        {
+          "id": "c",
+          "text": "Neither conclusion I nor II is true"
+        },
+        {
+          "id": "d",
+          "text": "Both conclusions I and II are true"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "context": "Statements: X = W > V; T ≤ V; U ≥ W\nConclusions:\nI. U ≥ X\nII. T < X",
+      "explanation": "Join at W and V: U ≥ W > V ≥ T, with X = W. I: U ≥ W = X gives U ≥ X, true. II: X = W > V ≥ T gives X > T, which is T < X, true. “Only I” misses that T < X is X > T read from the other end. “Only II” or “neither” comes from not joining U ≥ W to X = W.",
+      "solutionSteps": [
+        "Join the statements: U ≥ W > V ≥ T, and X = W.",
+        "I: U ≥ W = X, so U ≥ X.",
+        "II: X = W > V ≥ T, so X > T, which is T < X."
+      ],
+      "formulaIds": [
+        "iq-combine-f",
+        "iq-sc-flip"
+      ],
+      "method": "Join at the shared letters, then read each conclusion.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "W and V each appear in two statements."
+        },
+        {
+          "level": 2,
+          "text": "T < X is the same as X > T."
+        }
+      ],
+      "commonMistakes": [
+        "Rejecting II because it is written from the small end."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-inequalities-q-024",
+      "topicId": "reasoning-inequalities",
+      "conceptId": "iq-coded",
+      "levelId": "reasoning-inequalities-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which of the conclusions is definitely true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only conclusion I is true"
+        },
+        {
+          "id": "b",
+          "text": "Only conclusion II is true"
+        },
+        {
+          "id": "c",
+          "text": "Neither conclusion I nor II is true"
+        },
+        {
+          "id": "d",
+          "text": "Both conclusions I and II are true"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "context": "'P @ Q' means 'P is not smaller than Q'.\n'P # Q' means 'P is neither smaller than nor equal to Q'.\n'P $ Q' means 'P is neither smaller than nor greater than Q'.\n'P % Q' means 'P is not greater than Q'.\n'P & Q' means 'P is neither greater than nor equal to Q'.\nStatements: A & B; C @ B; C $ D\nConclusions:\nI. B & D\nII. D # A",
+      "explanation": "Decoded: A < B, C ≥ B and C = D. Joined: A < B ≤ C = D. I says B < D, but the chain gives only B ≤ D, so B could equal D. II says D > A, and A < B ≤ C = D proves it. Only II is true. “Both” reads @ as >, which would make B < D. “Only I” or “neither” misses that D > A is A < D read from the other end.",
+      "solutionSteps": [
+        "Decode: & is <, @ is ≥, $ is =, # is >.",
+        "Join: A < B ≤ C = D.",
+        "I is B < D: not certain, because B ≤ D.",
+        "II is D > A: true."
+      ],
+      "formulaIds": [
+        "iq-coded-f",
+        "iq-path-f"
+      ],
+      "method": "Decode, join, then test each conclusion.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "“Not smaller than” leaves greater or equal."
+        },
+        {
+          "level": 2,
+          "text": "Turn C ≥ B round to join it after A < B."
+        }
+      ],
+      "commonMistakes": [
+        "Reading “not smaller than” as “greater than”."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "reasoning-inequalities-q-025",
+      "topicId": "reasoning-inequalities",
+      "conceptId": "iq-missing",
+      "levelId": "reasoning-inequalities-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which sign should replace the question mark so that both conclusions are definitely true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "≤"
+        },
+        {
+          "id": "b",
+          "text": "<"
+        },
+        {
+          "id": "c",
+          "text": "="
+        },
+        {
+          "id": "d",
+          "text": ">"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "context": "Expression: R ≤ S ? T = U\nConclusions that must definitely be true:\nI. U > R\nII. T > S",
+      "explanation": "II is T > S, which is S < T, so the sign must be <. Then R ≤ S < T = U gives R < U, which is I. With ≤ or = the chain has no strict sign, so I and II would not be certain. With > the chain turns at S. That sign comes from copying the > in T > S without swapping the letters.",
+      "examWay": "II is about S and T, the two letters beside the question mark. T > S read from S is S < T, so the sign is <.",
+      "solutionSteps": [
+        "II: T > S is the same as S < T.",
+        "So the missing sign is <.",
+        "Check I: R ≤ S < T = U, so U > R."
+      ],
+      "formulaIds": [
+        "iq-missing-f",
+        "iq-sc-flip"
+      ],
+      "method": "Read the conclusion beside the gap from the correct end.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which conclusion uses the two letters beside the question mark?"
+        },
+        {
+          "level": 2,
+          "text": "The expression has S first, but the conclusion has T first."
+        }
+      ],
+      "commonMistakes": [
+        "Copying the sign > from “T > S” without turning it round."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

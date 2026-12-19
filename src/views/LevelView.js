@@ -16,6 +16,7 @@ import {
   badge,
   breadcrumbs,
   button,
+  dataTable,
   difficultyBadge,
   emptyState,
   linkButton,
@@ -23,6 +24,7 @@ import {
 } from '../components/ui.js';
 import { questionCard } from '../components/QuestionCard.js';
 import { figureWidget } from '../components/Figure.js';
+import { chartWidget } from '../components/Chart.js';
 import { requiresFullRerender } from '../components/questionRenderers.js';
 import { solutionPanel, feedbackHeader } from '../components/SolutionPanel.js';
 import {
@@ -139,6 +141,12 @@ function conceptLessonView(level, topic) {
   return { element: root, title: level.title };
 }
 
+/** What a figure, table or chart block shows above its text. */
+function lessonPicture(block) {
+  if (block.type === 'table') return dataTable(block.table);
+  return block.type === 'chart' ? chartWidget(block.chart) : figureWidget(block.figure);
+}
+
 function lessonBlock(block) {
   if (block.type === 'check') {
     const question = questionRepository.getById(block.questionId);
@@ -179,10 +187,10 @@ function lessonBlock(block) {
       el('p', { text: block.body })
     ]);
   }
-  if (block.type === 'figure') {
+  if (block.type === 'figure' || block.type === 'table' || block.type === 'chart') {
     return el('div.lesson__block', {}, [
       block.title ? el('h3', { text: block.title }) : null,
-      figureWidget(block.figure),
+      lessonPicture(block),
       block.body ? el('p', { style: { marginTop: '10px' }, text: block.body }) : null
     ]);
   }

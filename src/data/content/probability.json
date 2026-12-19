@@ -160,6 +160,8 @@
       "explanation": "The counts rise 1, 2, …, 6 up to 7 and fall back symmetrically.",
       "example": "Total 9: 6 − 2 = 4 ways, so the probability is 4/36 = 1/9.",
       "commonMistake": "Counting (3, 6) and (6, 3) as the same outcome.",
+      "useWhen": "Two ordinary dice and a question about their total: exactly 9, at least 10, a multiple of 4.",
+      "avoidWhen": "There are three dice, or it asks about a difference or a product. Then list the outcomes.",
       "applicationPrompt": "Find the probability that two dice show a total of 10 or more.",
       "tags": [
         "shortcut"
@@ -178,6 +180,8 @@
       "explanation": "The only way to fail is to miss every time, which is easy to compute.",
       "example": "At least one six in 3 throws: 1 − (5/6)³ = 1 − 125/216 = 91/216.",
       "commonMistake": "Adding 1/6 three times to get 1/2.",
+      "useWhen": "“At least one” in several independent tries, with the same chance each time.",
+      "avoidWhen": "The items are not put back, or the chances differ: multiply the separate chances of missing. For “exactly one”, add the cases.",
       "applicationPrompt": "Three coins are tossed. What is the chance of at least one head?",
       "tags": [
         "shortcut"
@@ -196,6 +200,8 @@
       "explanation": "Odds compare successes with failures; probability compares successes with all outcomes.",
       "example": "Odds 3 : 5 in favour: P = 3/8.",
       "commonMistake": "Writing 3/5.",
+      "useWhen": "The chance is given as odds, “a to b”, in favour or against.",
+      "avoidWhen": "The numbers already compare a part with the whole. “3 wins in 8 games” is 3/8, not 3/11.",
       "applicationPrompt": "The odds against a horse winning are 7 : 2. What is its chance of winning?",
       "tags": [
         "shortcut"
@@ -313,9 +319,75 @@
       "xpReward": 35
     },
     {
-      "id": "probability-level-3",
+      "id": "probability-level-8",
       "topicId": "probability",
       "order": 3,
+      "title": "And, Or, and the Overlap",
+      "description": "Why “and” multiplies, why “or” adds, and what must be taken off.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "probability-level-2"
+      ],
+      "conceptIds": [
+        "prob-combined"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A coin and a die",
+            "body": "Toss a coin and roll a die. There are 2 × 6 = 12 equally likely results: H1, H2, …, T6. Only one of them is “head and 5”, so the chance is 1/12.\n\nYou can get there without listing. Half of the time the coin shows a head. In one sixth of those times the die shows 5. One sixth of a half is 1/2 × 1/6 = 1/12. This is why “and” multiplies, as long as neither event affects the other."
+          },
+          {
+            "type": "figure",
+            "title": "Or: do not count anyone twice",
+            "figure": {
+              "type": "venn",
+              "caption": "Tickets numbered 1 to 20",
+              "sets": [
+                "By 3",
+                "By 5"
+              ],
+              "universe": "20 tickets",
+              "regions": {
+                "a": 5,
+                "b": 3,
+                "ab": 1,
+                "none": 11
+              },
+              "ariaSummary": "Two overlapping circles among 20 tickets: multiples of 3 only, 5 tickets; multiples of 5 only, 3 tickets; both, 1 ticket; neither, 11 tickets."
+            },
+            "body": "One ticket is drawn from 20. What is the chance that its number is a multiple of 3 or of 5?\n\nMultiples of 3: 3, 6, 9, 12, 15, 18, which is six. Multiples of 5: 5, 10, 15, 20, which is four. Ticket 15 is in both lists. Adding 6 + 4 counts it twice, so take one off: 9 tickets, and the chance is 9/20."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "You may add without taking anything off only when the two events can never happen together, like a 2 and a 5 on one die. “Independent” is a different idea: it means they do not affect each other, and such events can happen together."
+          },
+          {
+            "type": "example",
+            "title": "Both, neither, exactly one",
+            "body": "Asha hits a target with chance 2/3 and Binu with chance 3/4, each on their own.\nBoth hit: 2/3 × 3/4 = 6/12\nNeither hits: 1/3 × 1/4 = 1/12\nOnly Asha: 2/3 × 1/4 = 2/12\nOnly Binu: 1/3 × 3/4 = 3/12\nExactly one: 2/12 + 3/12 = 5/12\nCheck: 6 + 1 + 5 = 12, so every case is counted once"
+          },
+          {
+            "type": "text",
+            "title": "Two roads to “at least one”",
+            "body": "For Asha and Binu, at least one hit means both or exactly one: 6/12 + 5/12 = 11/12.\n\nThe OR rule agrees: 2/3 + 3/4 is 17/12, and 17/12 − 6/12 = 11/12. So does 1 minus “neither”: 1 − 1/12. Without taking off the overlap you would get 17/12, more than 1, which no chance can be."
+          },
+          {
+            "type": "check",
+            "questionId": "probability-q-032"
+          }
+        ]
+      }
+    },
+    {
+      "id": "probability-level-3",
+      "topicId": "probability",
+      "order": 4,
       "title": "Combining Events",
       "description": "Two dice, card decks and overlapping events.",
       "type": "medium_practice",
@@ -340,9 +412,106 @@
       "xpReward": 45
     },
     {
+      "id": "probability-level-9",
+      "topicId": "probability",
+      "order": 5,
+      "title": "Drawing Without Putting Back",
+      "description": "The first draw changes what is left, so the second chance changes too.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "probability-level-3"
+      ],
+      "conceptIds": [
+        "prob-without-replacement"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Eat one, then take another",
+            "body": "A box has 3 mango sweets and 2 lemon sweets. You take one without looking and eat it. Then you take another.\n\nThe first is mango with chance 3/5. If it was, the box now holds 2 mango and 2 lemon, so the second is mango with chance 2/4. Both numbers have changed: one mango fewer, and one sweet fewer.\n\nBoth mango: 3/5 × 2/4 = 6/20 = 3/10."
+          },
+          {
+            "type": "figure",
+            "title": "All four results",
+            "figure": {
+              "type": "probtree",
+              "stages": [
+                "First",
+                "Second"
+              ],
+              "branches": [
+                {
+                  "label": "Mango",
+                  "p": "3/5",
+                  "children": [
+                    {
+                      "label": "Mango",
+                      "p": "1/2"
+                    },
+                    {
+                      "label": "Lemon",
+                      "p": "1/2",
+                      "mark": true
+                    }
+                  ]
+                },
+                {
+                  "label": "Lemon",
+                  "p": "2/5",
+                  "children": [
+                    {
+                      "label": "Mango",
+                      "p": "3/4",
+                      "mark": true
+                    },
+                    {
+                      "label": "Lemon",
+                      "p": "1/4"
+                    }
+                  ]
+                }
+              ],
+              "products": true,
+              "caption": "Two sweets taken, none put back",
+              "ariaSummary": "Probability tree. First mango 3/5, then mango 1/2 (path 3/10) or lemon 1/2 (path 3/10). First lemon 2/5, then mango 3/4 (path 3/10) or lemon 1/4 (path 1/10). The two paths with one of each are marked."
+            },
+            "body": "Multiply along a path. Look at the two marked paths: each ends with one mango and one lemon, and each has chance 3/10. So “one of each” has chance 3/10 + 3/10 = 3/5.\n\nThe four paths add up to 1, which is a good check."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "“One of each” has two orders: mango then lemon, and lemon then mango. Multiplying along one path gives only half of the answer."
+          },
+          {
+            "type": "text",
+            "title": "Taking both at once",
+            "body": "What if you take the two sweets together in one hand? Nothing changes: one of them can be called the first.\n\nSo you can also count pairs. Five sweets make 10 pairs, and 3 of them are both mango: 3/10, the same answer. When a question says “two are drawn at random” and nothing about putting back, use either method."
+          },
+          {
+            "type": "example",
+            "title": "Three draws",
+            "body": "A cup holds 4 pens that work and 3 that are dry. Three are taken.\nAll three work: 4/7 × 3/6 × 2/5 = 24/210 = 4/35\nAt least one is dry: 1 − 4/35 = 31/35"
+          },
+          {
+            "type": "text",
+            "title": "If it is put back",
+            "body": "Suppose the first sweet goes back before the second is taken. The box is the same as before, so both mango is 3/5 × 3/5 = 9/25. That is more than 3/10, because the first mango is there to be drawn again. Read the question for “replaced”, “put back” or “without replacement”."
+          },
+          {
+            "type": "check",
+            "questionId": "probability-q-033"
+          }
+        ]
+      }
+    },
+    {
       "id": "probability-level-4",
       "topicId": "probability",
-      "order": 4,
+      "order": 6,
       "title": "Dependent Events",
       "description": "Drawing without replacement, and 'at least one' problems.",
       "type": "complex_practice",
@@ -368,7 +537,7 @@
     {
       "id": "probability-level-5",
       "topicId": "probability",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Probability Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -402,7 +571,7 @@
     {
       "id": "probability-level-6",
       "topicId": "probability",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Conditional and Multi-stage Probability",
       "description": "Probability when you already know something, and events that happen in stages.",
       "type": "concept",
@@ -448,7 +617,7 @@
     {
       "id": "probability-level-7",
       "topicId": "probability",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Conditional and Multi-stage Probability",
       "description": "Given-that questions, two-bag draws, repeated trials and taking turns.",
       "type": "challenge",
@@ -791,6 +960,7 @@
         "b"
       ],
       "explanation": "Six of the 36 outcomes total 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1). So P = 6/36 = 1/6.",
+      "examWay": "Whatever the first die shows, exactly one face of the second brings the total to 7. So the chance is 1/6.",
       "solutionSteps": [
         "Total outcomes = 6 × 6 = 36.",
         "Pairs summing to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — six of them.",
@@ -852,6 +1022,7 @@
         "a"
       ],
       "explanation": "P(king) + P(heart) − P(king of hearts) = 4/52 + 13/52 − 1/52 = 16/52 = 4/13.",
+      "examWay": "Count cards: 13 hearts and the 3 other kings make 16. 16/52 = 4/13.",
       "solutionSteps": [
         "Kings: 4. Hearts: 13.",
         "The king of hearts is in both groups, so subtract it once.",
@@ -914,6 +1085,7 @@
         "b"
       ],
       "explanation": "P = (5/8) × (4/7) = 20/56 = 5/14. After the first red ball is taken, only 4 red remain among 7 balls.",
+      "examWay": "Count pairs: 5 × 4 ÷ 2 = 10 red pairs out of 8 × 7 ÷ 2 = 28. That is 5/14.",
       "solutionSteps": [
         "First draw: P(red) = 5/8.",
         "Without replacement, 4 red remain out of 7 balls.",
@@ -980,6 +1152,7 @@
         "b"
       ],
       "explanation": "P(no six) = (5/6)² = 25/36, so P(at least one six) = 1 − 25/36 = 11/36.",
+      "examWay": "Count results with a six: 6 on the first die, 6 on the second, and double six is in both. 6 + 6 − 1 = 11, so 11/36.",
       "solutionSteps": [
         "P(no six on one roll) = 5/6.",
         "P(no six on either roll) = (5/6)² = 25/36.",
@@ -1230,6 +1403,7 @@
         "a"
       ],
       "explanation": "P(red) = ½ × 3/5 + ½ × 1/5 = 3/10 + 1/10 = 2/5.",
+      "examWay": "The bags are equally likely and both hold 5 balls, so every ball has the same chance. 4 of the 10 are red: 2/5.",
       "solutionSteps": [
         "Route via bag A: ½ × 3/5 = 3/10.",
         "Route via bag B: ½ × 1/5 = 1/10.",
@@ -1338,6 +1512,7 @@
         "a"
       ],
       "explanation": "A wins on toss 1, 3, 5 …: ½ + (½)³ + (½)⁵ + … = ½ ÷ (1 − ¼) = 2/3.",
+      "examWay": "B only gets a turn if A tosses a tail, so B has half of A’s chance. Shared 2 : 1, A wins with chance 2/3.",
       "solutionSteps": [
         "A wins on the 1st toss with probability ½.",
         "Each full round of two tails multiplies by ¼.",
@@ -1399,6 +1574,7 @@
         "a"
       ],
       "explanation": "P(red) = 3/10 + 1/10 = 2/5. P(A and red) = 3/10. So P(A | red) = (3/10) ÷ (2/5) = 3/4.",
+      "examWay": "The bags are equally likely and the same size, so all balls are equally likely. Of the 4 red balls, 3 are in bag A: 3/4.",
       "solutionSteps": [
         "P(A and red) = ½ × 3/5 = 3/10.",
         "P(red) = 3/10 + 1/10 = 2/5.",
@@ -1427,6 +1603,131 @@
         "advanced"
       ],
       "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "probability-q-032",
+      "topicId": "probability",
+      "conceptId": "prob-combined",
+      "levelId": "probability-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Ravi solves a puzzle with probability 3/5. Sita, working separately, solves it with probability 1/4. What is the probability that at least one of them solves it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "17/20"
+        },
+        {
+          "id": "b",
+          "text": "3/20"
+        },
+        {
+          "id": "c",
+          "text": "7/10"
+        },
+        {
+          "id": "d",
+          "text": "11/20"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Both solve it with chance 3/5 × 1/4 = 3/20. So at least one: 12/20 + 5/20 − 3/20 = 14/20 = 7/10. 17/20 forgets to take off the overlap. 3/20 is the chance that both solve it. 11/20 is the chance that exactly one does.",
+      "examWay": "Both fail with chance 2/5 × 3/4 = 3/10. So at least one succeeds: 1 − 3/10 = 7/10.",
+      "solutionSteps": [
+        "Both: 3/5 × 1/4 = 3/20.",
+        "Add the two chances: 12/20 + 5/20 = 17/20.",
+        "Take off the overlap: 17/20 − 3/20 = 14/20 = 7/10."
+      ],
+      "formulaIds": [
+        "prob-and-or"
+      ],
+      "method": "OR rule, or 1 minus the chance that both fail.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Can both of them solve it? Then adding counts that case twice."
+        },
+        {
+          "level": 2,
+          "text": "They work separately, so multiply for “both”."
+        }
+      ],
+      "commonMistakes": [
+        "Adding 3/5 and 1/4 and stopping there."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "probability-q-033",
+      "topicId": "probability",
+      "conceptId": "prob-without-replacement",
+      "levelId": "probability-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A drawer has 6 black socks and 4 white socks. Two socks are taken out without looking. What is the probability that they are of different colours?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4/15"
+        },
+        {
+          "id": "b",
+          "text": "12/25"
+        },
+        {
+          "id": "c",
+          "text": "7/15"
+        },
+        {
+          "id": "d",
+          "text": "8/15"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Black then white: 6/10 × 4/9 = 24/90. White then black: 4/10 × 6/9 = 24/90. Together 48/90 = 8/15. 4/15 counts only one of the two orders. 12/25 puts the first sock back. 7/15 is the chance that the colours are the same.",
+      "examWay": "Count pairs: 6 × 4 = 24 mixed pairs out of 10 × 9 ÷ 2 = 45. That is 8/15.",
+      "solutionSteps": [
+        "Black then white: 6/10 × 4/9 = 24/90.",
+        "White then black: 4/10 × 6/9 = 24/90.",
+        "48/90 = 8/15."
+      ],
+      "formulaIds": [
+        "prob-dependent"
+      ],
+      "method": "Multiply along each order, then add the two orders.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "After one sock is out, how many are left?"
+        },
+        {
+          "level": 2,
+          "text": "Black could come first or second."
+        }
+      ],
+      "commonMistakes": [
+        "Counting only black then white.",
+        "Using 4/10 for the second draw as if the first sock went back."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
       "source": "original",
       "version": 1,
       "active": true

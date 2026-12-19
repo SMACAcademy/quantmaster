@@ -128,7 +128,9 @@ Every concept should have a lesson: a `concept` level whose `conceptIds` include
 - Give every shortcut a `useWhen` and an `avoidWhen`.
 - Give a question an `examWay` when there is a faster route than its steps: one or two lines that end in the answer. The validator refuses one that does not state the keyed answer. Leave it out when the steps are already the quickest way.
 
-When a whole category is complete, add it to `DONE_CATEGORIES` in `tests/teachingDepth.test.js`.
+Every topic meets this standard, and `tests/teachingDepth.test.js` keeps it so: a new concept needs a lesson, a new shortcut needs both lines, and at least a fifth of a topic's questions need an exam way.
+
+A lesson can show a picture: a `figure`, `chart` or `table` block takes the same data as a question's, plus a `body` that says what to notice. Keep tables to four short columns, so they fit a phone. Never refer to an option by its place ("the first option"); the app shuffles options, so quote it instead.
 
 While writing, `node scripts/validate-data.js --generators=none` checks the content alone in about a second. The full `npm run validate-data` also sweeps every question generator and takes minutes; `--generators=1/8` to `8/8` sweep it in slices that can run side by side.
 

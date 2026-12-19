@@ -43,6 +43,19 @@ const S6 = { layout: 'circle', mixed: true, people: ['Om', 'Priya', 'Ravi', 'Sar
   { t: 'side', p: 4, q: 5, side: 'right', k: 1 }, { t: 'side', p: 3, q: 4, side: 'left', k: 1 }, { t: 'opp', p: 3, q: 0 }, { t: 'face', p: 3, dir: 'in' }] };
 const S7 = { layout: 'row', people: ['Kiran', 'Latha', 'Mohan', 'Neel', 'Om'], clues: [
   { t: 'end', p: 0 }, { t: 'side', p: 1, q: 0, side: 'right', k: 1 }, { t: 'notEnd', p: 2 }] };
+// Lesson checks.
+const S8 = { layout: 'rows', rowOne: [0, 1, 2], people: ['Farid', 'Gauri', 'Hema', 'Imran', 'Jyoti', 'Kabir'], clues: [
+  { t: 'side', p: 3, q: 5, side: 'right', k: 2 }, { t: 'opp', p: 2, q: 5 }, { t: 'side', p: 1, q: 0, side: 'left', k: 1 }] };
+const S9 = { layout: 'circle', mixed: true, people: ['Nisha', 'Omar', 'Pooja', 'Rehan', 'Sunil'], clues: [
+  { t: 'face', p: 0, dir: 'in' }, { t: 'side', p: 1, q: 0, side: 'left', k: 1 }, { t: 'side', p: 3, q: 1, side: 'right', k: 1 }, { t: 'side', p: 2, q: 1, side: 'left', k: 2 }] };
+const S10 = { layout: 'row', people: ['Aman', 'Vani', 'Wasim', 'Yamini', 'Zoya'], clues: [
+  { t: 'pos', p: 2, k: 2, from: 'left' }, { t: 'pos', p: 1, k: 1, from: 'right' }, { t: 'adj', p: 4, q: 2 }, { t: 'notAdj', p: 0, q: 1 }] };
+
+/** The one statement true in every solution, from { option text: (solution) => boolean }. */
+const mustBeTrue = (options, sols) => {
+  if (sols.length < 2) throw new Error('this set is meant to have more than one case');
+  return only(Object.keys(options).filter((k) => sols.every(options[k])));
+};
 
 export const seatingSets = [
   {
@@ -122,6 +135,26 @@ export const seatingSets = [
         return only([must.length === 1 ? must[0] : must]);
       }
     }
+  },
+  {
+    id: 'S8', puzzle: S8,
+    intro: 'Six people sit in two parallel rows of three, facing each other. Farid, Gauri and Hema sit in Row 1 and face south. Imran, Jyoti and Kabir sit in Row 2 and face north. Each person faces exactly one person in the other row.',
+    questions: { 'seating-arrangement-q-023': (sols) => only(sols.map((a) => S8.people[personOpposite(S8, a, 1)])) }
+  },
+  {
+    id: 'S9', puzzle: S9, intro: 'Five friends, Nisha, Omar, Pooja, Rehan and Sunil, sit around a circular table. Some of them face the centre and the others face away from it.',
+    questions: { 'seating-arrangement-q-024': (sols) => only(sols.map(side(S9, 1, 'right', 2))) }
+  },
+  {
+    id: 'S10', puzzle: S10, intro: 'Five people, Aman, Vani, Wasim, Yamini and Zoya, sit in a row facing north.',
+    questions: {
+      'seating-arrangement-q-025': (sols) => mustBeTrue({
+        'Zoya sits at the extreme left end.': (a) => a.seats[0] === 4,
+        'Aman sits in the middle of the row.': (a) => a.seats[2] === 0,
+        'Yamini sits fourth from the left end.': (a) => a.seats[3] === 3,
+        'Zoya sits next to Yamini.': (a) => Math.abs(seatOf(a.seats)[4] - seatOf(a.seats)[3]) === 1
+      }, sols)
+    }
   }
 ];
 
@@ -162,6 +195,13 @@ const P7 = { kind: 'months', slots: true, slotNames: ['January', 'March', 'June'
   { t: 'at', x: P(1), k: 2 }, { t: 'above', x: P(1), y: P(2) }, { t: 'justAbove', x: P(3), y: P(1) }, { t: 'gap', x: P(2), y: P(0), k: 2 }] };
 const P8 = { kind: 'floors', slots: true, people: ['Xavier', 'Yash', 'Zubin', 'Aditi', 'Bela', 'Charu', 'Dhruv'], attrs: [], attrSpecs: [], clues: [
   { t: 'at', x: P(0), k: 1 }, { t: 'gap', x: P(0), y: P(1), k: 2 }] };
+// Lesson checks.
+const P9 = { kind: 'days', slots: true, people: ['Harish', 'Irfan', 'Janaki', 'Kirti', 'Lalita'], attrs: [], attrSpecs: [], clues: [
+  { t: 'at', x: P(2), k: 3 }, { t: 'gap', x: P(2), y: P(0), k: 1 }, { t: 'justAbove', x: P(3), y: P(0) }, { t: 'above', x: P(1), y: P(4) }] };
+const P10 = { kind: 'boxes', slots: true, people: ['G', 'H', 'J', 'K', 'L'], attrs: [], attrSpecs: [], clues: [
+  { t: 'at', x: P(4), k: 0 }, { t: 'gap', x: P(2), y: P(3), k: 2 }, { t: 'above', x: P(3), y: P(2) }, { t: 'justAbove', x: P(0), y: P(1) }] };
+const P11 = { kind: 'floors', slots: true, people: ['Pranav', 'Rekha', 'Sanjay', 'Tanvi', 'Uma'], attrs: [], attrSpecs: [], clues: [
+  { t: 'at', x: P(1), k: 2 }, { t: 'gap', x: P(1), y: P(2), k: 1 }, { t: 'justAbove', x: P(0), y: P(1) }, { t: 'above', x: P(3), y: P(4) }] };
 
 export const puzzleSets = [
   { id: 'P1', puzzle: P1, intro: 'Five friends, Anu, Bala, Chandra, Deepa and Elango, live on the five floors of a building, one on each floor. The lowest floor is floor 1 and the top floor is floor 5.', questions: {
@@ -210,6 +250,20 @@ export const puzzleSets = [
       const floors = new Set(sols.map((s) => floorOf(s, 5)));
       return ['Floor 1', 'Floor 2', 'Floor 3', 'Floor 5'].filter((f) => floors.has(Number(f.slice(6))));
     }
+  } },
+  { id: 'P9', puzzle: P9, intro: 'Five people, Harish, Irfan, Janaki, Kirti and Lalita, visit a library on five consecutive days of one week, from Monday to Friday, one person a day.', questions: {
+    'puzzles-q-023': (sols) => only(sols.map((s) => at(P9, s, 4)))
+  } },
+  { id: 'P10', puzzle: P10, intro: 'Five boxes, G, H, J, K and L, are stacked one above another. The bottom box is at position 1 and the top box at position 5.', questions: {
+    'puzzles-q-024': (sols) => only(sols.map((s) => Math.abs(s.slot[0] - s.slot[4]) - 1))
+  } },
+  { id: 'P11', puzzle: P11, intro: 'Five people, Pranav, Rekha, Sanjay, Tanvi and Uma, live on the five floors of a building, one on each floor. The lowest floor is floor 1 and the top floor is floor 5.', questions: {
+    'puzzles-q-025': (sols) => mustBeTrue({
+      'Tanvi lives on the top floor.': (s) => floorOf(s, 3) === 5,
+      'Sanjay lives on the top floor.': (s) => floorOf(s, 2) === 5,
+      'Tanvi lives on a floor below Rekha.': (s) => floorOf(s, 3) < floorOf(s, 1),
+      'Uma lives on a floor below Rekha.': (s) => floorOf(s, 4) < floorOf(s, 1)
+    }, sols)
   } }
 ];
 
@@ -236,7 +290,9 @@ export const syllogismSets = [
   { id: 'syllogism-q-018', terms: ['coins', 'rings', 'chains'], statements: [c('onlyFew', 0, 1), c('no', 1, 2)], conclusions: [c('someNot', 0, 2), c('all', 0, 2, true)] },
   { id: 'syllogism-q-019', terms: ['lions', 'cats', 'dogs', 'wolves'], statements: [c('all', 0, 1), c('some', 1, 2), c('no', 2, 3)], conclusions: [c('someNot', 1, 3), c('some', 0, 2)] },
   { id: 'syllogism-q-020', terms: ['bags', 'boxes', 'cartons', 'crates'], statements: [c('some', 0, 1), c('all', 1, 2), c('all', 2, 3)], conclusions: [c('some', 0, 3), c('some', 3, 1)] },
-  { id: 'syllogism-q-021', terms: ['pens', 'inks', 'papers', 'files'], statements: [c('no', 0, 1), c('all', 1, 2), c('some', 2, 3)], conclusions: [c('some', 3, 0), c('no', 3, 0)] }
+  { id: 'syllogism-q-021', terms: ['pens', 'inks', 'papers', 'files'], statements: [c('no', 0, 1), c('all', 1, 2), c('some', 2, 3)], conclusions: [c('some', 3, 0), c('no', 3, 0)] },
+  // Lesson check.
+  { id: 'syllogism-q-023', terms: ['tailors', 'drummers', 'joggers'], statements: [c('no', 0, 1), c('all', 1, 2)], conclusions: [c('some', 0, 2), c('no', 2, 0)] }
 ];
 
 /** One statement, one option that definitely follows. */
@@ -245,7 +301,10 @@ export const syllogismPick = [
   { id: 'syllogism-q-002', terms: ['rivers', 'lakes'], statements: [c('no', 0, 1)], options: [c('no', 1, 0), c('some', 1, 0), c('all', 0, 1), c('some', 0, 1)] },
   { id: 'syllogism-q-003', terms: ['poets', 'singers'], statements: [c('some', 0, 1)], options: [c('some', 1, 0), c('all', 1, 0), c('someNot', 0, 1), c('no', 1, 0)] },
   // Multiple choice: every option that definitely follows.
-  { id: 'syllogism-q-022', terms: ['mangoes', 'fruits', 'sweets'], statements: [c('all', 0, 1), c('some', 1, 2)], options: [c('some', 1, 0), c('some', 0, 2), c('some', 2, 1), c('all', 1, 0)], multiple: true }
+  { id: 'syllogism-q-022', terms: ['mangoes', 'fruits', 'sweets'], statements: [c('all', 0, 1), c('some', 1, 2)], options: [c('some', 1, 0), c('some', 0, 2), c('some', 2, 1), c('all', 1, 0)], multiple: true },
+  // Lesson checks.
+  { id: 'syllogism-q-024', terms: ['gardeners', 'bakers', 'sailors'], statements: [c('some', 0, 1), c('no', 1, 2)], options: [c('all', 0, 2, true), c('all', 2, 0, true), c('some', 0, 2), c('some', 1, 2, true)] },
+  { id: 'syllogism-q-025', terms: ['lawyers', 'skaters', 'campers'], statements: [c('onlyFew', 0, 1), c('all', 1, 2)], options: [c('someNot', 0, 1), c('all', 0, 1, true), c('someNot', 1, 0), c('no', 2, 0)] }
 ];
 
 export const syllogismAnswer = (set) => verdict(set.terms.length, set.statements, ...set.conclusions);
@@ -279,7 +338,10 @@ export const inequalitySets = [
   { id: 'reasoning-inequalities-q-014', coded: true, statements: [t('P # Q'), t('Q @ R'), t('R $ S')], conclusions: [cc('P # S'), cc('S & Q')] },
   { id: 'reasoning-inequalities-q-015', coded: true, statements: [t('A % B'), t('B & C'), t('C @ D')], conclusions: [cc('A & C'), cc('D # A')] },
   { id: 'reasoning-inequalities-q-016', coded: true, statements: [t('M @ N'), t('N $ O'), t('O % P')], conclusions: [cc('M # O'), cc('M $ O')] },
-  { id: 'reasoning-inequalities-q-017', coded: true, statements: [t('H & J'), t('J % K'), t('K $ L')], conclusions: [cc('H & L'), cc('L @ J')] }
+  { id: 'reasoning-inequalities-q-017', coded: true, statements: [t('H & J'), t('J % K'), t('K $ L')], conclusions: [cc('H & L'), cc('L @ J')] },
+  // Lesson checks.
+  { id: 'reasoning-inequalities-q-023', statements: [t('X = W > V'), t('T ≤ V'), t('U ≥ W')], conclusions: [cc('U ≥ X'), cc('T < X')] },
+  { id: 'reasoning-inequalities-q-024', coded: true, statements: [t('A & B'), t('C @ B'), t('C $ D')], conclusions: [cc('B & D'), cc('D # A')] }
 ];
 
 /** Decode a coded set into plain signs. */
@@ -302,7 +364,9 @@ export const inequalityAnswer = (set) => {
 export const missingSignSets = [
   { id: 'reasoning-inequalities-q-018', expression: t('A < B ? C ≤ D'), targets: [cc('A < D'), cc('B < C')] },
   { id: 'reasoning-inequalities-q-019', expression: t('P = Q ? R ≤ S'), targets: [cc('P ≤ S'), cc('Q = R')] },
-  { id: 'reasoning-inequalities-q-020', expression: t('G ≥ H ? I ≥ J'), targets: [cc('G > J'), cc('H > I')] }
+  { id: 'reasoning-inequalities-q-020', expression: t('G ≥ H ? I ≥ J'), targets: [cc('G > J'), cc('H > I')] },
+  // Lesson check.
+  { id: 'reasoning-inequalities-q-025', expression: t('R ≤ S ? T = U'), targets: [cc('U > R'), cc('T > S')] }
 ];
 
 export function missingSignAnswer(set) {
@@ -378,7 +442,9 @@ export const bloodSets = [
   { id: 'blood-relations-q-018', coded: 'P × Q ÷ R + S', names: ['P', 'Q', 'R', 'S'], statements: st([[0, 'brother', 1], [1, 'daughter', 2], [2, 'father', 3]]), ask: [0, 3] },
   { id: 'blood-relations-q-019', names: ['Neel', 'Kavi', 'Asha'], statements: st([[0, 'brother', 1], [1, 'child', 2]]), ask: [1, 0] },
   // "Kiran's father is my father's only son", said by Mala, a woman: that son is her brother.
-  { id: 'blood-relations-q-021', deduced: true, names: ['Mala', 'Mala’s brother', 'Kiran'], statements: st([[1, 'brother', 0], [0, 'sister', 1], [1, 'father', 2]]), ask: [2, 0] }
+  { id: 'blood-relations-q-021', deduced: true, names: ['Mala', 'Mala’s brother', 'Kiran'], statements: st([[1, 'brother', 0], [0, 'sister', 1], [1, 'father', 2]]), ask: [2, 0] },
+  // Lesson check.
+  { id: 'blood-relations-q-025', coded: 'P ÷ Q + R − S', names: ['P', 'Q', 'R', 'S'], statements: st([[0, 'daughter', 1], [1, 'father', 2], [2, 'wife', 3]]), ask: [0, 3] }
 ];
 
 export const BLOOD_CODE = { '+': 'father', '−': 'wife', '×': 'brother', '÷': 'daughter' };
@@ -401,6 +467,10 @@ export const bloodGenderPick = {
   }
 };
 
+/** Lesson check: a straight line down with one sister on the way. */
+const T3 = ['Farida', 'Ganesh', 'Hina', 'Ishwar', 'Jasmin'];
+const T3S = st([[0, 'mother', 1], [2, 'sister', 1], [3, 'son', 2], [4, 'daughter', 3]]);
+
 /** Generations. */
 export const bloodGenerations = [
   { id: 'blood-relations-q-022', names: T1, statements: T1S, answer: () => Math.max(...generations(buildFamily(8, T1S))) + 1 },
@@ -411,6 +481,15 @@ export const bloodGenerations = [
     answer: () => {
       const g = generations(buildFamily(8, T2S));
       return Math.abs(g[2] - g[5]);
+    }
+  },
+  {
+    id: 'blood-relations-q-024',
+    names: T3,
+    statements: T3S,
+    answer: () => {
+      const g = generations(buildFamily(5, T3S));
+      return Math.abs(g[0] - g[4]);
     }
   }
 ];

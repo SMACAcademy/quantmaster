@@ -183,6 +183,8 @@
       "explanation": "Most exam right triangles are one of these, scaled up.",
       "example": "Legs 15 and 36 are 3 × (5, 12), so the hypotenuse is 3 × 13 = 39.",
       "commonMistake": "Adding the sides instead of the squares.",
+      "useWhen": "The triangle is right-angled and the two given sides are the same multiple of a known set: 15 and 36 are 3 × 5 and 3 × 12.",
+      "avoidWhen": "The sides are in other places. With 3 and 4 the answer is 5 only if both are legs. If 4 is the hypotenuse, the third side is √7.",
       "applicationPrompt": "A ladder reaches 24 m up a wall from 7 m away. How long is it?",
       "tags": [
         "shortcut"
@@ -201,6 +203,8 @@
       "explanation": "Pythagoras is the boundary case: a longer c opens the angle beyond 90°.",
       "example": "5, 6, 8: 64 > 25 + 36 = 61, so obtuse. 4, 7, 12: 4 + 7 < 12, so no triangle at all.",
       "commonMistake": "Comparing a side that is not the longest.",
+      "useWhen": "All three sides are given, and the question asks if the triangle is acute, right or obtuse, or if it exists.",
+      "avoidWhen": "You are given angles. Look at the largest angle: under 90° is acute, 90° is right, over 90° is obtuse.",
       "applicationPrompt": "What kind of triangle has sides 7, 8 and 10?",
       "tags": [
         "shortcut"
@@ -219,6 +223,8 @@
       "explanation": "The height splits it into two 30-60-90 triangles.",
       "example": "Side 6: height 3√3 ≈ 5.2, area 9√3 ≈ 15.6.",
       "commonMistake": "Using √3/2 for the area as well.",
+      "useWhen": "All three sides are equal, or every angle is 60°, and you need the height or the area.",
+      "avoidWhen": "Only two sides are equal. Then drop a height to the middle of the third side and use Pythagoras.",
       "applicationPrompt": "An equilateral triangle has area 16√3. Find its side.",
       "tags": [
         "shortcut"
@@ -237,6 +243,8 @@
       "explanation": "Each median is also an altitude, an angle bisector and a perpendicular bisector, so all four centres sit at the centroid, which splits the height 2 : 1.",
       "example": "Side 6√3: height 9, R = 6, r = 3.",
       "commonMistake": "Giving the full height (√3/2)a as the circumradius.",
+      "useWhen": "The triangle is equilateral and you need the radius of the circle inside it or of the circle through its corners.",
+      "avoidWhen": "The sides are not all equal. The centres are then different points: use r = Area ÷ s.",
       "applicationPrompt": "The inradius of an equilateral triangle is 5 cm. Find its circumradius and its side.",
       "tags": [
         "shortcut"
@@ -255,6 +263,8 @@
       "explanation": "The hypotenuse is a diameter of the circumcircle. The two tangents from the right-angle vertex are both r long, and the tangents from the other two vertices add up to c, so a + b = c + 2r.",
       "example": "Legs 5 and 12, hypotenuse 13: R = 6.5, r = (5 + 12 − 13) ÷ 2 = 2.",
       "commonMistake": "Forgetting to halve: a + b − c is the diameter of the incircle, not its radius.",
+      "useWhen": "The triangle has a right angle and you know, or can quickly find, all three sides, such as 8, 15, 17.",
+      "avoidWhen": "There is no right angle. For 13, 14, 15 it would give r = 6, but the true value is Area ÷ s = 4.",
       "applicationPrompt": "A right triangle has legs 8 cm and 15 cm. Find R and r.",
       "tags": [
         "shortcut"
@@ -341,9 +351,226 @@
       "xpReward": 25
     },
     {
-      "id": "triangles-level-2",
+      "id": "triangles-level-8",
       "topicId": "triangles",
       "order": 2,
+      "title": "Right Triangles: the Squares on the Sides",
+      "description": "Where a² + b² = c² comes from, and how to find any side of a right triangle.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "triangles-level-1"
+      ],
+      "conceptIds": [
+        "tri-pythagoras"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Cutting across the field",
+            "body": "A field has a square corner. Walking along two edges is 30 m and then 40 m, which is 70 m. Walking straight across is shorter, but how long is it?\n\nAdding or subtracting the lengths does not help. It is the squares of the lengths that add up: 900 + 1,600 = 2,500, and 2,500 is 50 × 50. The direct path is 50 m."
+          },
+          {
+            "type": "figure",
+            "title": "Why the squares add up",
+            "figure": {
+              "type": "diagram",
+              "caption": "Four copies of a right triangle with legs 3 and 4, inside a square of side 7",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 7,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 7,
+                  "y": 7,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": 7,
+                  "hidden": true
+                },
+                {
+                  "id": "P",
+                  "x": 3,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "Q",
+                  "x": 7,
+                  "y": 3,
+                  "hidden": true
+                },
+                {
+                  "id": "R",
+                  "x": 4,
+                  "y": 7,
+                  "hidden": true
+                },
+                {
+                  "id": "S",
+                  "x": 0,
+                  "y": 4,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "polygon",
+                  "points": [
+                    "P",
+                    "Q",
+                    "R",
+                    "S"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "P",
+                  "label": "3",
+                  "labelOffset": [
+                    0,
+                    12
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "P",
+                  "to": "B",
+                  "label": "4",
+                  "labelOffset": [
+                    0,
+                    12
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "Q",
+                  "label": "3",
+                  "labelOffset": [
+                    12,
+                    0
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "Q",
+                  "to": "C",
+                  "label": "4",
+                  "labelOffset": [
+                    12,
+                    0
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "P",
+                  "to": "Q",
+                  "label": "5",
+                  "labelOffset": [
+                    -10,
+                    -12
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "P",
+                        "Q",
+                        "R",
+                        "S"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "A",
+                  "from": "P",
+                  "to": "S"
+                },
+                {
+                  "at": "B",
+                  "from": "P",
+                  "to": "Q"
+                },
+                {
+                  "at": "C",
+                  "from": "Q",
+                  "to": "R"
+                },
+                {
+                  "at": "D",
+                  "from": "R",
+                  "to": "S"
+                }
+              ],
+              "ariaSummary": "A square of side 7 with a right triangle in each corner. Each triangle has legs 3 and 4. The tilted square left in the middle, whose side is the slanting side of the triangles, is shaded."
+            },
+            "body": "The big square is 7 × 7 = 49. Each corner triangle is ½ × 3 × 4 = 6, so the four take up 24. The shaded square is 49 − 24 = 25, and its side, 5, is the slanting side of the triangle. And 25 = 9 + 16, which is 3² + 4². The same cutting works for any two legs."
+          },
+          {
+            "type": "text",
+            "title": "Which side stands alone?",
+            "body": "The slanting side, opposite the right angle, is the hypotenuse. It is always the longest side. Its square is the total of the other two squares.\n\nSo to find the hypotenuse you add squares. To find one of the shorter sides (a leg), you start from the hypotenuse and subtract."
+          },
+          {
+            "type": "example",
+            "title": "A ladder against a wall",
+            "body": "The ladder is 6.5 m long and its foot is 2.5 m from the wall.\nThe ladder is opposite the right angle, so it is the hypotenuse.\nHeight² = 6.5² − 2.5² = 42.25 − 6.25 = 36\nHeight = 6 m"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Multiply every side of a right triangle by the same number and it stays right-angled. So 5, 12, 13 also gives 10, 24, 26 and 50, 120, 130. The ladder above is half of 5, 12, 13."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Before you add squares, find the longest side. If it is already given, you must subtract."
+          },
+          {
+            "type": "check",
+            "questionId": "triangles-q-010"
+          }
+        ]
+      }
+    },
+    {
+      "id": "triangles-level-2",
+      "topicId": "triangles",
+      "order": 3,
       "title": "Direct Triangle Facts",
       "description": "Angle sum, classification, and the Pythagorean relationship.",
       "type": "easy_practice",
@@ -369,9 +596,310 @@
       "xpReward": 35
     },
     {
+      "id": "triangles-level-9",
+      "topicId": "triangles",
+      "order": 4,
+      "title": "Outside Angles and Matching Shapes",
+      "description": "Why an outside angle is the sum of two inside ones, and how to scale from one triangle to another.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "triangles-level-2"
+      ],
+      "conceptIds": [
+        "tri-exterior",
+        "tri-similar"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "figure",
+            "title": "The angle outside the corner",
+            "figure": {
+              "type": "diagram",
+              "caption": "Side BC carried on to D, with CE drawn parallel to BA",
+              "points": [
+                {
+                  "id": "B",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    -14,
+                    12
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 7.1,
+                  "y": 0,
+                  "labelOffset": [
+                    -4,
+                    18
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 12,
+                  "y": 0,
+                  "labelOffset": [
+                    4,
+                    18
+                  ]
+                },
+                {
+                  "id": "A",
+                  "x": 5.6,
+                  "y": 5.6,
+                  "labelOffset": [
+                    -4,
+                    -10
+                  ]
+                },
+                {
+                  "id": "E",
+                  "x": 11.1,
+                  "y": 4,
+                  "labelOffset": [
+                    8,
+                    -4
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "C",
+                  "to": "D"
+                },
+                {
+                  "type": "segment",
+                  "from": "C",
+                  "to": "E",
+                  "style": "dashed"
+                }
+              ],
+              "parallels": [
+                {
+                  "on": [
+                    "B",
+                    "A"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "C",
+                    "E"
+                  ],
+                  "count": 1
+                }
+              ],
+              "angles": [
+                {
+                  "at": "A",
+                  "from": "B",
+                  "to": "C",
+                  "label": "60°",
+                  "radius": 18,
+                  "labelRadius": 32
+                },
+                {
+                  "at": "B",
+                  "from": "A",
+                  "to": "C",
+                  "label": "45°",
+                  "radius": 22,
+                  "labelRadius": 38
+                },
+                {
+                  "at": "C",
+                  "from": "A",
+                  "to": "E",
+                  "label": "60°",
+                  "radius": 24,
+                  "labelRadius": 40
+                },
+                {
+                  "at": "C",
+                  "from": "E",
+                  "to": "D",
+                  "label": "45°",
+                  "radius": 30,
+                  "labelRadius": 47
+                }
+              ],
+              "ariaSummary": "Triangle ABC with angle A 60° and angle B 45°. Side BC is extended to D. A dashed line CE, parallel to BA, splits the outside angle ACD into 60° and 45°."
+            },
+            "body": "Angle ACD is an exterior angle: it lies between one side and the next side carried on. CE is parallel to BA. It splits angle ACD into a copy of angle A (alternate) and a copy of angle B (corresponding). So angle ACD = 60 + 45 = 105°."
+          },
+          {
+            "type": "text",
+            "title": "The same thing without the extra line",
+            "body": "The inside angle at C is 180 − 60 − 45 = 75°. The outside angle makes a straight line with it, so it is 180 − 75 = 105°.\n\nA and B together are what is left when C is taken from 180°. The outside angle is also what is left when C is taken from 180°. That is why the two are always equal, and why you never need to find C."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Add the two inside angles that are far from the outside angle. The one that touches it is not part of the sum: together with the outside angle it makes 180°."
+          },
+          {
+            "type": "check",
+            "questionId": "triangles-q-011"
+          },
+          {
+            "type": "text",
+            "title": "The same shape in another size",
+            "body": "A photo is 4 cm by 6 cm. Enlarge it so that the 4 becomes 10. If you add 6 to both sides you get 10 by 12, and everyone looks squashed. To keep the shape, multiply: 4 became 10, which is × 2.5, so 6 becomes 15.\n\nSimilar triangles work the same way. The angles are equal and every side is multiplied by the same number. For triangles, two equal angles are enough to be sure, because the third one is then equal too."
+          },
+          {
+            "type": "figure",
+            "title": "A small triangle inside a large one",
+            "figure": {
+              "type": "diagram",
+              "caption": "Triangle ABC with DE parallel to BC",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 4,
+                  "y": 11.31,
+                  "labelOffset": [
+                    -4,
+                    -10
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 0,
+                  "y": 0,
+                  "labelOffset": [
+                    -14,
+                    12
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 15,
+                  "y": 0,
+                  "labelOffset": [
+                    8,
+                    12
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": 1.33,
+                  "y": 3.77,
+                  "labelOffset": [
+                    -18,
+                    2
+                  ]
+                },
+                {
+                  "id": "E",
+                  "x": 11.33,
+                  "y": 3.77,
+                  "labelOffset": [
+                    9,
+                    0
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "E"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "D",
+                  "label": "8 cm",
+                  "labelOffset": [
+                    -24,
+                    -4
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "D",
+                  "to": "B",
+                  "label": "4 cm",
+                  "labelOffset": [
+                    -24,
+                    -2
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "C",
+                  "label": "15 cm",
+                  "labelOffset": [
+                    0,
+                    15
+                  ]
+                }
+              ],
+              "parallels": [
+                {
+                  "on": [
+                    "D",
+                    "E"
+                  ],
+                  "count": 1
+                },
+                {
+                  "on": [
+                    "B",
+                    "C"
+                  ],
+                  "count": 1
+                }
+              ],
+              "ariaSummary": "Triangle ABC with a line DE across it, parallel to BC. AD is 8 cm, DB is 4 cm and BC is 15 cm."
+            },
+            "body": "Triangles ADE and ABC share the angle at A, and DE is parallel to BC, so the angles at D and B are equal. The triangles are similar. Compare whole sides from A: AD is 8 and AB is 8 + 4 = 12. So the small triangle is 8/12 = 2/3 of the large one, and DE = 2/3 of 15 = 10 cm."
+          },
+          {
+            "type": "example",
+            "title": "How tall is the tower?",
+            "body": "A 1.5 m stick casts a shadow of 2 m. At the same time a tower casts a shadow of 36 m.\nThe sun makes the same angle with both, so the triangles are similar.\nScale: 36 ÷ 2 = 18\nTower = 1.5 × 18 = 27 m"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Write the letters in matching order, such as ADE and ABC. Then AD goes with AB, DE with BC and AE with AC. Areas grow faster than lengths: sides × 3 means area × 9."
+          },
+          {
+            "type": "check",
+            "questionId": "triangles-q-012"
+          }
+        ]
+      }
+    },
+    {
       "id": "triangles-level-3",
       "topicId": "triangles",
-      "order": 3,
+      "order": 5,
       "title": "Exterior Angles and Similarity",
       "description": "The exterior angle theorem, similar triangles, and classification.",
       "type": "medium_practice",
@@ -401,7 +929,7 @@
     {
       "id": "triangles-level-4",
       "topicId": "triangles",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Triangle Problems",
       "description": "Solving for an unknown using the exterior angle theorem, and applying similarity.",
       "type": "complex_practice",
@@ -427,7 +955,7 @@
     {
       "id": "triangles-level-5",
       "topicId": "triangles",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Triangles Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -466,7 +994,7 @@
     {
       "id": "triangles-level-6",
       "topicId": "triangles",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Centres and Congruence",
       "description": "The four centres of a triangle, and the tests that prove two triangles congruent.",
       "type": "concept",
@@ -533,7 +1061,7 @@
     {
       "id": "triangles-level-7",
       "topicId": "triangles",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Centres and Congruence",
       "description": "Radii, angles at the centres, and congruence traps.",
       "type": "challenge",
@@ -597,8 +1125,8 @@
           },
           {
             "id": "C",
-            "x": 3,
-            "y": 6,
+            "x": 5.58,
+            "y": 6.65,
             "labelOffset": [
               -4,
               -12
@@ -782,6 +1310,7 @@
         "tolerance": 0
       },
       "explanation": "Hypotenuse = √(6² + 8²) = √(36 + 64) = √100 = 10.",
+      "examWay": "6 and 8 are double 3 and 4, so the hypotenuse is double 5: 10.",
       "solutionSteps": [
         "6² + 8² = 36 + 64 = 100.",
         "√100 = 10."
@@ -823,8 +1352,8 @@
         "points": [
           {
             "id": "A",
-            "x": 3,
-            "y": 6,
+            "x": 3.84,
+            "y": 5.48,
             "labelOffset": [
               -4,
               -12
@@ -1169,6 +1698,7 @@
         "tolerance": 0
       },
       "explanation": "Hypotenuse = √(9² + 12²) = √(81 + 144) = √225 = 15.",
+      "examWay": "9 and 12 are 3 × 3 and 3 × 4, so the hypotenuse is 3 × 5 = 15.",
       "solutionSteps": [
         "9² + 12² = 81 + 144 = 225.",
         "√225 = 15."
@@ -1209,8 +1739,8 @@
         "points": [
           {
             "id": "A",
-            "x": 3,
-            "y": 6,
+            "x": 1.22,
+            "y": 6.89,
             "labelOffset": [
               -4,
               -12
@@ -1817,6 +2347,7 @@
         "unit": "cm"
       },
       "explanation": "The hypotenuse AC = √(9² + 12²) = √225 = 15 cm. In a right triangle the hypotenuse is a diameter of the circumcircle, so R = 15 ÷ 2 = 7.5 cm.",
+      "examWay": "9-12-15 is 3 × (3-4-5), and the radius is half the hypotenuse: 7.5.",
       "solutionSteps": [
         "AC² = 81 + 144 = 225, so AC = 15 cm.",
         "The circumcentre is the midpoint of the hypotenuse.",
@@ -1945,6 +2476,7 @@
         "d"
       ],
       "explanation": "s = (13 + 14 + 15) ÷ 2 = 21. By Heron's formula, Area = √(21 × 8 × 7 × 6) = √7056 = 84 cm². So r = Area ÷ s = 84 ÷ 21 = 4 cm.",
+      "examWay": "This triangle is a 5-12-13 and a 9-12-15 joined along the 12. So the area is ½ × 14 × 12 = 84, s = 21 and r = 84 ÷ 21 = 4 cm.",
       "solutionSteps": [
         "s = 21.",
         "Area = √(21 × 8 × 7 × 6) = 84.",
@@ -2007,6 +2539,7 @@
         "d"
       ],
       "explanation": "(a) is SSS. (b) is SAS, because ∠B lies between AB and BC. (c) is ASA, because AB lies between ∠A and ∠B. In (d) the equal angle ∠A is not between AB and BC: that is SSA, which can fit two different triangles. For example, with AB = 10, BC = 6 and ∠A = 30°, AC can be about 12.0 or about 5.3.",
+      "examWay": "Look for an equal angle that is not between its two equal sides. Only “AB = PQ, BC = QR and ∠A = ∠P” has one: ∠A does not touch BC.",
       "solutionSteps": [
         "(a) three sides: SSS.",
         "(b) ∠B is between AB and BC: SAS.",
@@ -2149,6 +2682,7 @@
         "b"
       ],
       "explanation": "∠BIC = 90° + A/2, so A/2 = 125 − 90 = 35° and ∠BAC = 70°. Another way: the base angles of triangle BIC add up to 180 − 125 = 55°, which is half of ∠B + ∠C. So ∠B + ∠C = 110° and ∠A = 180 − 110 = 70°.",
+      "examWay": "∠BIC is 35° more than 90°, and ∠A is twice that: 70°.",
       "solutionSteps": [
         "90 + A/2 = 125.",
         "A/2 = 35.",
@@ -2290,6 +2824,7 @@
         "unit": "°"
       },
       "explanation": "An arc subtends twice the angle at the centre that it does at the circumference, so ∠BOC = 2 × 50 = 100°. OB = OC (both radii), so triangle OBC is isosceles and ∠OBC = (180 − 100) ÷ 2 = 40°.",
+      "examWay": "The base angle at the circumcentre is always 90° − A: 90 − 50 = 40.",
       "solutionSteps": [
         "∠BOC = 2 × 50 = 100°.",
         "OB = OC, so ∠OBC = ∠OCB.",
@@ -2430,6 +2965,7 @@
         "unit": "cm"
       },
       "explanation": "Triangles ABD and ACD are congruent by SAS: AB = AC, ∠BAD = ∠CAD and AD is common. So BD = DC = 8 cm, and ∠ADB = ∠ADC; they add up to 180°, so each is 90°. By Pythagoras in triangle ABD, AD = √(10² − 8²) = √36 = 6 cm.",
+      "examWay": "In an isosceles triangle this bisector meets the base at its middle, at 90°. With 8 and 10 that is a 6-8-10 triangle, so AD = 6.",
       "solutionSteps": [
         "ΔABD ≅ ΔACD by SAS (AB = AC, ∠BAD = ∠CAD, AD common).",
         "So BD = DC = 8 cm and ∠ADB = ∠ADC = 90°.",
@@ -2457,6 +2993,421 @@
         "advanced"
       ],
       "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "triangles-q-010",
+      "topicId": "triangles",
+      "conceptId": "tri-pythagoras",
+      "levelId": "triangles-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The longest side of a right triangle is 34 cm and one of the other sides is 16 cm. How long is the third side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 cm"
+        },
+        {
+          "id": "b",
+          "text": "18 cm"
+        },
+        {
+          "id": "c",
+          "text": "50 cm"
+        },
+        {
+          "id": "d",
+          "text": "25 cm"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "figure": {
+        "type": "triangle",
+        "caption": "A right triangle with sides of 16 cm and 34 cm",
+        "sides": [
+          16,
+          30,
+          34
+        ],
+        "names": [
+          "A",
+          "B",
+          "C"
+        ],
+        "sideLabels": [
+          "16 cm",
+          "?",
+          "34 cm"
+        ],
+        "ariaSummary": "A right triangle with the right angle at C. The longest side AB is 34 cm, BC is 16 cm and AC is marked with a question mark."
+      },
+      "explanation": "34 cm is the hypotenuse, so subtract the squares: 34² − 16² = 1156 − 256 = 900, and √900 = 30 cm. 18 cm subtracts the lengths and 50 cm adds them. 25 cm is the average of the two lengths.",
+      "examWay": "16 and 34 are 2 × 8 and 2 × 17. The triplet is 8-15-17, so the third side is 2 × 15 = 30 cm.",
+      "solutionSteps": [
+        "The longest side, 34, is the hypotenuse.",
+        "34² − 16² = 1156 − 256 = 900.",
+        "Third side = √900 = 30 cm."
+      ],
+      "formulaIds": [
+        "tri-pythagoras-f",
+        "tri-sc-triplets"
+      ],
+      "method": "Subtract the squares, because the hypotenuse is given.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which side is the hypotenuse?"
+        },
+        {
+          "level": 2,
+          "text": "Work out 34² and take away 16²."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting the lengths instead of their squares."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "triangles-q-011",
+      "topicId": "triangles",
+      "conceptId": "tri-exterior",
+      "levelId": "triangles-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In triangle ABC, AB = AC. Side BA is extended to D, and angle CAD = 112°. What is angle B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "68°"
+        },
+        {
+          "id": "b",
+          "text": "112°"
+        },
+        {
+          "id": "c",
+          "text": "56°"
+        },
+        {
+          "id": "d",
+          "text": "34°"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "figure": {
+        "type": "diagram",
+        "caption": "Triangle ABC with AB = AC and side BA extended to D",
+        "points": [
+          {
+            "id": "B",
+            "x": 0,
+            "y": 0,
+            "labelOffset": [
+              -14,
+              12
+            ]
+          },
+          {
+            "id": "C",
+            "x": 6.71,
+            "y": 0,
+            "labelOffset": [
+              8,
+              12
+            ]
+          },
+          {
+            "id": "A",
+            "x": 3.36,
+            "y": 4.97,
+            "labelOffset": [
+              -18,
+              0
+            ]
+          },
+          {
+            "id": "D",
+            "x": 5.6,
+            "y": 8.3,
+            "labelOffset": [
+              8,
+              -4
+            ]
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "D"
+          }
+        ],
+        "ticks": [
+          {
+            "on": [
+              "A",
+              "B"
+            ],
+            "count": 1
+          },
+          {
+            "on": [
+              "A",
+              "C"
+            ],
+            "count": 1
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "C",
+            "label": "112°",
+            "radius": 18,
+            "labelRadius": 36
+          },
+          {
+            "at": "B",
+            "from": "A",
+            "to": "C",
+            "label": "?",
+            "radius": 22,
+            "labelRadius": 36
+          }
+        ],
+        "ariaSummary": "Triangle ABC with equal sides AB and AC. BA is extended beyond A to D. Angle CAD is 112° and angle B is marked with a question mark."
+      },
+      "explanation": "The outside angle at A is the sum of the two far angles, B and C. AB = AC makes those two equal, so each is half of 112: 56°. 68° is the inside angle at A, and 34° is half of it. 112° forgets that B shares the total with C.",
+      "solutionSteps": [
+        "Angle B + angle C = 112° (exterior angle).",
+        "AB = AC, so angle B = angle C.",
+        "Angle B = 112 ÷ 2 = 56°."
+      ],
+      "formulaIds": [
+        "tri-exterior-f"
+      ],
+      "method": "Exterior angle = sum of the two far angles, which are equal here.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which two inside angles are far from the 112°?"
+        },
+        {
+          "level": 2,
+          "text": "Equal sides have equal angles opposite them."
+        }
+      ],
+      "commonMistakes": [
+        "Halving the inside angle at A instead of the outside one."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "triangles-q-012",
+      "topicId": "triangles",
+      "conceptId": "tri-similar",
+      "levelId": "triangles-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In triangle ABC, D is on AB and E is on AC, with DE parallel to BC. AD = 6 cm, DB = 4 cm and DE = 9 cm. How long is BC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13.5 cm"
+        },
+        {
+          "id": "b",
+          "text": "6 cm"
+        },
+        {
+          "id": "c",
+          "text": "13 cm"
+        },
+        {
+          "id": "d",
+          "text": "15 cm"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "figure": {
+        "type": "diagram",
+        "caption": "Triangle ABC with DE parallel to BC",
+        "points": [
+          {
+            "id": "A",
+            "x": 5,
+            "y": 8.66,
+            "labelOffset": [
+              -4,
+              -10
+            ]
+          },
+          {
+            "id": "B",
+            "x": 0,
+            "y": 0,
+            "labelOffset": [
+              -14,
+              12
+            ]
+          },
+          {
+            "id": "C",
+            "x": 15,
+            "y": 0,
+            "labelOffset": [
+              6,
+              12
+            ]
+          },
+          {
+            "id": "D",
+            "x": 2,
+            "y": 3.46,
+            "labelOffset": [
+              -18,
+              2
+            ]
+          },
+          {
+            "id": "E",
+            "x": 11,
+            "y": 3.46,
+            "labelOffset": [
+              9,
+              0
+            ]
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "D",
+            "to": "E",
+            "label": "9 cm",
+            "labelOffset": [
+              0,
+              -12
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "D",
+            "label": "6 cm",
+            "labelOffset": [
+              -22,
+              -4
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "D",
+            "to": "B",
+            "label": "4 cm",
+            "labelOffset": [
+              -22,
+              -2
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "B",
+            "to": "C",
+            "label": "?",
+            "labelOffset": [
+              0,
+              14
+            ]
+          }
+        ],
+        "parallels": [
+          {
+            "on": [
+              "D",
+              "E"
+            ],
+            "count": 1
+          },
+          {
+            "on": [
+              "B",
+              "C"
+            ],
+            "count": 1
+          }
+        ],
+        "ariaSummary": "Triangle ABC with a line DE across it, parallel to BC. AD is 6 cm, DB is 4 cm, DE is 9 cm and BC is marked with a question mark."
+      },
+      "explanation": "Triangles ADE and ABC are similar, and AB = 6 + 4 = 10 cm. The scale is 10/6, so BC = 9 × 10/6 = 15 cm. 13.5 cm uses 6/4, which compares AD with DB, and 6 cm uses 4/6. 13 cm adds 4 in place of multiplying.",
+      "solutionSteps": [
+        "AB = AD + DB = 6 + 4 = 10 cm.",
+        "Scale from ADE to ABC = AB ÷ AD = 10/6.",
+        "BC = 9 × 10/6 = 15 cm."
+      ],
+      "formulaIds": [
+        "tri-similar-f"
+      ],
+      "method": "Compare whole sides from A: AD with AB, and DE with BC.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which side of the large triangle goes with AD?"
+        },
+        {
+          "level": 2,
+          "text": "It is AB, not DB."
+        }
+      ],
+      "commonMistakes": [
+        "Using DB where the whole side AB is needed."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

@@ -135,6 +135,8 @@
       "explanation": "The question asks whether the answer can be determined, not whether it is Yes.",
       "example": "Is x > 5? Statement: x < 3. The answer is always No, so the statement is sufficient.",
       "commonMistake": "Marking a statement insufficient because it answers \"No\".",
+      "useWhen": "The question can be answered Yes or No: “Is x > 5?”, “Is n even?”",
+      "avoidWhen": "The question asks for a value, such as “What is x?”. There you need exactly one number.",
       "applicationPrompt": "Is n even? Statement: n² is odd.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "A multiple of an equation carries no new information.",
       "example": "x + y = 10 and 2x + 2y = 20 together still leave x = 3, y = 7 or x = 4, y = 6: not sufficient.",
       "commonMistake": "Counting equations without checking that they are independent.",
+      "useWhen": "Both statements are equations in the same two unknowns and the numbers look alike, such as 3x − y = 5 and 6x − 2y = 10.",
+      "avoidWhen": "The question asks only for a combination the equation gives directly, such as 6x − 2y. Then one equation alone is enough.",
       "applicationPrompt": "What is x? (1) 3x − y = 5 (2) 6x − 2y = 10.",
       "tags": [
         "shortcut"
@@ -195,6 +199,8 @@
       "explanation": "Sufficiency needs only whether a unique value exists, not the value. Count the unknowns, count independent equations, and solve only if the counts match.",
       "example": "Three cousins’ ages, statements: the average, one difference, one ratio. Three unknowns, one equation per statement: only all three can work.",
       "commonMistake": "Solving every pair in full when counting would have ruled most of them out.",
+      "useWhen": "The statements turn into linear equations: ages, prices, or sums and differences of unknowns.",
+      "avoidWhen": "The unknowns must be whole numbers, or only a ratio or sum is asked. Fewer equations may then be enough, so test with cases.",
       "applicationPrompt": "A question has two unknowns. Statement I gives one equation, II an inequality, III one equation independent of I. Which sets can be sufficient?",
       "tags": [
         "shortcut",
@@ -300,9 +306,94 @@
       "xpReward": 25
     },
     {
-      "id": "data-sufficiency-level-2",
+      "id": "data-sufficiency-level-6",
       "topicId": "data-sufficiency",
       "order": 2,
+      "title": "Alone or Together?",
+      "description": "A statement is enough when one answer is left. Learn to test it by looking for a second answer.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "data-sufficiency-level-1"
+      ],
+      "conceptIds": [
+        "dsq-single",
+        "dsq-combined"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Enough means one answer is left",
+            "body": "A friend hides a coin and asks what it is worth. They say: “It is not a ₹1 coin.” It could still be ₹2, ₹5, ₹10 or ₹20, so the clue is not enough.\n\nThen they say: “It is worth half of a ₹10 coin.” Only ₹5 is left. That clue alone is enough. Notice that the first clue was true and even useful. But “useful” is not the same as “sufficient”."
+          },
+          {
+            "type": "text",
+            "title": "Try to break the statement",
+            "body": "What is the whole number n?\n\nStatement: n is a two-digit multiple of 40. Both 40 and 80 fit. Two answers, so not sufficient.\n\nStatement: n is a two-digit multiple of 60. Only 60 fits, because 120 has three digits. Sufficient, although it does not look like an equation.\n\nSo do not judge by how a statement looks. Find one value that fits, then hunt for a second one. If you find it, the statement has failed."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Finding a value that fits proves nothing. Some value nearly always fits. The question is whether another value fits too."
+          },
+          {
+            "type": "check",
+            "questionId": "data-sufficiency-q-023"
+          },
+          {
+            "type": "table",
+            "title": "Two weak clues can make a strong one",
+            "table": {
+              "caption": "Ila is between 10 and 40. What is Ila’s age, in whole years?",
+              "headers": [
+                "Clue",
+                "Ages that fit",
+                "Enough?"
+              ],
+              "rows": [
+                [
+                  "(1) Multiple of 9",
+                  "18, 27, 36",
+                  "No"
+                ],
+                [
+                  "(2) Odd, over 20",
+                  "21, 23, …, 39",
+                  "No"
+                ],
+                [
+                  "Both together",
+                  "27",
+                  "Yes"
+                ]
+              ]
+            },
+            "body": "Each clue alone leaves several ages. Together, an age must be on both lists, and only 27 is. Combining means keeping what the two lists share. Do it only after each clue has failed alone."
+          },
+          {
+            "type": "example",
+            "title": "The same idea with equations",
+            "body": "What does a pen cost?\n(1) 3 pens and 2 notebooks cost ₹110.\n(2) A notebook costs ₹10 more than a pen.\nAlone, (1) allows a pen at ₹10 with a notebook at ₹40, or a pen at ₹20 with a notebook at ₹25.\nAlone, (2) allows any price for the pen.\nTogether: 3p + 2(p + 10) = 110, so 5p = 90 and p = 18\nOne answer is left, so the two together are sufficient."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Test only what is asked. If the question is “What is x + y?”, the statement 2x + 2y = 30 is enough alone: x + y is 15, even though x and y stay unknown."
+          },
+          {
+            "type": "check",
+            "questionId": "data-sufficiency-q-024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data-sufficiency-level-2",
+      "topicId": "data-sufficiency",
+      "order": 3,
       "title": "Single-Statement Sufficiency",
       "description": "Recognising when one statement alone is enough (or each is).",
       "type": "easy_practice",
@@ -335,7 +426,7 @@
     {
       "id": "data-sufficiency-level-3",
       "topicId": "data-sufficiency",
-      "order": 3,
+      "order": 4,
       "title": "Sharper Single Statements and Simple Combinations",
       "description": "Trickier single-statement cases, and straightforward combined-sufficiency problems.",
       "type": "medium_practice",
@@ -366,9 +457,84 @@
       "xpReward": 45
     },
     {
+      "id": "data-sufficiency-level-7",
+      "topicId": "data-sufficiency",
+      "order": 5,
+      "title": "When Even Both Are Not Enough",
+      "description": "Prove it with two cases, and recognise the pairs of statements that only look like enough.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "data-sufficiency-level-3"
+      ],
+      "conceptIds": [
+        "dsq-neither"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two cases settle it",
+            "body": "Two bags weigh 12 kg together, and the first is heavier. What does the first bag weigh?\n\nTry 7 and 5: both facts hold. Try 8 and 4: both hold again. The first bag could be 7 kg or 8 kg, so the facts are not enough.\n\nYou do not need every possible case. Two cases that fit all the statements and give different answers are a complete proof."
+          },
+          {
+            "type": "table",
+            "title": "Pairs that look like enough",
+            "table": {
+              "caption": "What is the whole number x?",
+              "headers": [
+                "Statements",
+                "Problem",
+                "x could be"
+              ],
+              "rows": [
+                [
+                  "x − y = 3; y = x − 3",
+                  "Same fact",
+                  "5 or 9"
+                ],
+                [
+                  "x > 20; x < 25",
+                  "A range",
+                  "21 or 22"
+                ],
+                [
+                  "x even; x multiple of 4",
+                  "Overlap",
+                  "4 or 8"
+                ]
+              ]
+            },
+            "body": "Each row has two statements, but not two separate pieces of news. In the first row both say the same thing. In the next, they only trim a range. In the last, every multiple of 4 is even already, so “even” adds nothing. Before you combine, ask what the second statement adds."
+          },
+          {
+            "type": "example",
+            "title": "The area of a rectangle",
+            "body": "(1) Its perimeter is 28 m.\n(2) Its length is more than its width.\nLength and width add to 14.\nCase 1: 8 and 6, area 8 × 6 = 48\nCase 2: 10 and 4, area 10 × 4 = 40\nBoth fit both statements, and the areas differ. Not sufficient.\nIf (2) said “the length is 4 m more”, only 9 and 5 would fit, and the area would be 45."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The two cases must give different answers to the question asked. For “Is x positive?”, x = 5 and x = 9 both say Yes, so they prove nothing. Keep looking for a case that says No."
+          },
+          {
+            "type": "text",
+            "title": "A range is sometimes enough",
+            "body": "If x is a whole number, x > 20 and x < 22 together leave only 21, so they are sufficient. If x can be any number, 20.5 and 21.5 both fit.\n\nSo read the small words: “whole number”, “positive”, “number of students”. They can decide the answer."
+          },
+          {
+            "type": "check",
+            "questionId": "data-sufficiency-q-025"
+          }
+        ]
+      }
+    },
+    {
       "id": "data-sufficiency-level-4",
       "topicId": "data-sufficiency",
-      "order": 4,
+      "order": 6,
       "title": "Harder Combinations and True Insufficiency",
       "description": "Using one statement to filter another, and recognising when even both together fail.",
       "type": "complex_practice",
@@ -399,7 +565,7 @@
     {
       "id": "data-sufficiency-level-5",
       "topicId": "data-sufficiency",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Data Sufficiency Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -1251,6 +1417,7 @@
         "a"
       ],
       "explanation": "I gives R − S = 6 and II gives R + S = 50: two equations in two ages, so R = 28. I and II together are sufficient. Alone, each is one equation in two unknowns. III is not an equation at all: I and III leave every even S with R = S + 6, and II and III leave many pairs. So only I and II together.",
+      "examWay": "Two ages need two equations. III (“even”) is not an equation, so a pair with III has only one. I and II are the two equations: Only I and II together are sufficient.",
       "solutionSteps": [
         "I: R − S = 6. II: R + S = 50. III: S even.",
         "I + II: R = 28. Sufficient. I + III, II + III: many pairs left. Not sufficient.",
@@ -1320,6 +1487,7 @@
         "b"
       ],
       "explanation": "II and III: B = A + 14 and A + B = 56 give 2A + 14 = 56, so A = 21. Sufficient. I and II: A can be 7, 14, 21, ... with B 14 more: not sufficient. I and III: A = 7, 14, 21, 28, ... with B = 56 − A: not sufficient. Only II and III together.",
+      "examWay": "I (“a multiple of 7”) is not an equation. II and III are two different equations in A and B, so they fix both: Only II and III together are sufficient.",
       "solutionSteps": [
         "II + III: 2A + 14 = 56, A = 21. Sufficient.",
         "I + II: any multiple of 7. Not sufficient. I + III: A = 7, 14, 21, 28, 35, 42 or 49. Not sufficient.",
@@ -1389,6 +1557,7 @@
         "a"
       ],
       "explanation": "I alone: 180 ÷ 3 = 60 km/h. Sufficient. II says car − bus = 20; III says 2(car − bus) = 40, which is the same equation. So II and III together are still one equation in two speeds: not sufficient. Only I alone.",
+      "examWay": "I gives the speed at once. Now test II with III: halve III and it is II again, one equation for two speeds. So Only I alone is sufficient.",
       "solutionSteps": [
         "I: 180 ÷ 3 = 60 km/h. Sufficient.",
         "II: c − b = 20. III: 2c − 2b = 40, the same equation. II + III: one equation, two unknowns. Not sufficient.",
@@ -1458,6 +1627,7 @@
         "c"
       ],
       "explanation": "I and III: 25% of the cost price is ₹120, so the cost price is ₹480. Sufficient. I and II: selling price = 1.25 × cost price > 500 only says the cost price is more than ₹400: not sufficient. II and III: cost price = selling price − 120 > 380, many values: not sufficient. Only I and III together.",
+      "examWay": "A percentage and an amount of the same profit fix the cost price. II is only “more than ₹500” and fixes nothing. So Only I and III together are sufficient.",
       "solutionSteps": [
         "I + III: 0.25 × CP = 120, CP = ₹480. Sufficient.",
         "I + II: CP > ₹400. Not sufficient.",
@@ -1528,6 +1698,7 @@
         "d"
       ],
       "explanation": "I alone: 32 + 4 = 36. Sufficient. II alone and III alone are one equation each in two ages. II and III together: M = 3D and M + D + 12 = 60 give 4D = 48, D = 12, M = 36. Sufficient. So either I alone or II and III together.",
+      "examWay": "I gives the age alone. Only one option lists I alone, and it needs II and III to work too. They are two different equations in two ages, so they do: Either I alone or II and III together are sufficient.",
       "solutionSteps": [
         "I: M = 36. Sufficient.",
         "II: M = 3D. III: M + D = 48. Neither alone.",
@@ -1668,6 +1839,7 @@
         "e"
       ],
       "explanation": "I gives 1/a + 1/b = 1/12, one equation in two unknowns. II and III are only inequalities. Together they leave b = 16 with a = 48, b = 18 with a = 36, b = 20 with a = 30, and b = 21 with a = 28. Even all three statements are not sufficient.",
+      "examWay": "I is one equation for two unknowns, and II and III are only ranges. Two cases fit everything: A 48 with B 16, and A 36 with B 18. Even all three statements together are not sufficient.",
       "solutionSteps": [
         "I: 1/a + 1/b = 1/12. II: b < a. III: 15 < b < 25.",
         "Whole-number solutions with 15 < b < 25 and b < a: (48, 16), (36, 18), (30, 20), (28, 21).",
@@ -1737,6 +1909,7 @@
         "c"
       ],
       "explanation": "Three unknown ages need three equations. I: A + B + C = 60. II: A = B + 4. III: 4B = 5C. Any pair leaves one age free (for example II and III: B = 5k, C = 4k, A = 5k + 4 for any k). All three: (5k + 4) + 5k + 4k = 60, so 14k = 56, k = 4, Charu is 16. All three are needed.",
+      "examWay": "Three ages are unknown and each statement is one equation, so any pair still leaves Charu’s age open. All three, I, II and III, are needed together.",
       "solutionSteps": [
         "I: A + B + C = 60. II: A = B + 4. III: B : C = 5 : 4.",
         "Each pair: two equations in three ages. Not sufficient.",
@@ -1807,6 +1980,7 @@
         "b"
       ],
       "explanation": "I: P × r × 3 / 100 = 1200, so Pr = 40,000. II: the difference between CI and SI for 2 years is P(r/100)², so Pr² = 3,20,000. III: r = 8. Alone, I and II each tie P to the unknown r. I and II: dividing, r = 8, so P = ₹5,000. I and III: P = 40,000 ÷ 8 = ₹5,000. II and III: P = 3,20,000 ÷ 64 = ₹5,000. Every pair works and no single statement does: any two of the three.",
+      "examWay": "I gives Pr, II gives Pr² and III gives r. One alone leaves P open, but any two lead to r and then P. Any two of the three statements together are sufficient.",
       "solutionSteps": [
         "I: Pr = 40,000. II: Pr² = 3,20,000. III: r = 8.",
         "I + II: r = 8, P = 5,000. I + III: P = 5,000. II + III: P = 5,000.",
@@ -1837,6 +2011,189 @@
         "bank-mains"
       ],
       "estimatedSeconds": 140,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-023",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-single",
+      "levelId": "data-sufficiency-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the perimeter of a square field? (1) Its diagonal is longer than 20 m. (2) Its area is 400 m².",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only statement (1) alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only statement (2) alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Both statements together are sufficient, but neither alone is"
+        },
+        {
+          "id": "d",
+          "text": "Each statement alone is sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "From (2), the side is 20 m, because a length cannot be negative, so the perimeter is 80 m: one answer. (1) is only a range. Diagonals of 25 m and 30 m both fit and give different perimeters. Choosing (1) or “each alone” treats a range as a value. Choosing “together” misses that (2) needs no help.",
+      "solutionSteps": [
+        "(1): the diagonal could be 25 m or 30 m. Not sufficient.",
+        "(2): side × side = 400, so the side is 20 m and the perimeter is 80 m. Sufficient."
+      ],
+      "formulaIds": [
+        "dsq-single-f"
+      ],
+      "method": "Test each statement alone and look for a second possible answer.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "One exact measurement fixes everything about a square. Which statement gives one?"
+        },
+        {
+          "level": 2,
+          "text": "Can you find two squares with diagonals over 20 m?"
+        }
+      ],
+      "commonMistakes": [
+        "Joining the statements when one of them already settles the question."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-024",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-combined",
+      "levelId": "data-sufficiency-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many students are in the class? (1) They can stand in rows of 8 with nobody left over. (2) There are more than 33 and fewer than 47 students.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only statement (1) alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only statement (2) alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Both statements together are sufficient, but neither alone is"
+        },
+        {
+          "id": "d",
+          "text": "Even both statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "(1) allows 8, 16, 24, 32, 40, 48 and so on. (2) allows 34 to 46. Only 40 is on both lists, so together they are sufficient. Choosing either statement alone stops after finding one number that fits. Choosing “not sufficient” means the two lists were never compared.",
+      "solutionSteps": [
+        "(1): any multiple of 8. Not sufficient.",
+        "(2): any number from 34 to 46. Not sufficient.",
+        "Together: the only multiple of 8 from 34 to 46 is 40. Sufficient."
+      ],
+      "formulaIds": [
+        "dsq-combined-f"
+      ],
+      "method": "List what each statement allows, then keep what the lists share.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Statement (1) says the number is a multiple of 8."
+        },
+        {
+          "level": 2,
+          "text": "Which multiples of 8 lie between 33 and 47?"
+        }
+      ],
+      "commonMistakes": [
+        "Assuming that a range can never help to fix a value."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "data-sufficiency-q-025",
+      "topicId": "data-sufficiency",
+      "conceptId": "dsq-neither",
+      "levelId": "data-sufficiency-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A purse holds only ₹5 and ₹10 coins. How many ₹5 coins are there? (1) The coins are worth ₹60 in all. (2) There are at least two coins of each kind.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only statement (1) alone is sufficient"
+        },
+        {
+          "id": "b",
+          "text": "Only statement (2) alone is sufficient"
+        },
+        {
+          "id": "c",
+          "text": "Both statements together are sufficient, but neither alone is"
+        },
+        {
+          "id": "d",
+          "text": "Even both statements together are not sufficient"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Four ₹5 and four ₹10 coins make ₹60. Two ₹5 and five ₹10 coins also make ₹60. Both cases have at least two of each kind, so there are different answers. Choosing (1) alone stops at one case that fits. Choosing (2) alone reads “at least two” as “exactly two”. Choosing “together” counts (2) as a second equation, but it is only a range.",
+      "examWay": "One equation and one limit for two unknowns, so try two cases: 4 and 4 coins, or 2 and 5. Both fit. Even both statements together are not sufficient.",
+      "solutionSteps": [
+        "(1): 5a + 10b = 60 has several whole-number solutions. Not sufficient.",
+        "(2): only a lower limit. Not sufficient.",
+        "Together: a = 4 with b = 4, or a = 2 with b = 5. Still not sufficient."
+      ],
+      "formulaIds": [
+        "dsq-neither-f"
+      ],
+      "method": "Look for two cases that fit both statements and give different answers.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Try four coins of each kind."
+        },
+        {
+          "level": 2,
+          "text": "Now swap two ₹5 coins for one ₹10 coin. Do both statements still hold?"
+        }
+      ],
+      "commonMistakes": [
+        "Assuming two statements always fix two unknowns."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

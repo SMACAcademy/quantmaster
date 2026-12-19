@@ -259,6 +259,8 @@
       "explanation": "The alternating series is the start of 1/e, and the tail is smaller than ½ for n ≥ 1.",
       "example": "D(5): 120 ÷ 2.718 ≈ 44.1, so 44. D(6): 720 ÷ 2.718 ≈ 264.9, so 265.",
       "commonMistake": "Rounding down every time; round to the nearest whole number.",
+      "useWhen": "You need D(n) for n of 5 or more, or the chance that nobody gets their own item, about 37%.",
+      "avoidWhen": "“Exactly k right” or “at least one right” is asked: D(n) is then only one part. For n from 1 to 4, just remember 0, 1, 2, 9.",
       "applicationPrompt": "Find D(7) from 7! = 5040.",
       "tags": [
         "shortcut"
@@ -277,6 +279,8 @@
       "explanation": "C(9, 2) = 36 pairs of lines each way; squares are 1² + 2² + … + 8².",
       "example": "Squares: 8 × 9 × 17 ÷ 6 = 204.",
       "commonMistake": "Taking 64 for the number of squares.",
+      "useWhen": "The board is exactly 8 × 8 and the question asks for all its squares or all its rectangles.",
+      "avoidWhen": "The board is another size, or has a piece missing. For m × n rectangles use C(m + 1, 2) × C(n + 1, 2).",
       "applicationPrompt": "How many rectangles on a chessboard are not squares?",
       "tags": [
         "shortcut"
@@ -295,6 +299,8 @@
       "explanation": "The left side has c lines to choose from, the right side m − c + 1, and the same for top and bottom.",
       "example": "5 × 4 grid, column 2, row 2: 2 × 4 × 2 × 3 = 48.",
       "commonMistake": "Counting only the rectangles with that square in a corner.",
+      "useWhen": "One square is marked and you want every rectangle that contains it.",
+      "avoidWhen": "Only squares are wanted, or the marked square must be avoided. For “avoid”, subtract this count from all the rectangles.",
       "applicationPrompt": "On a 4 × 4 grid, how many rectangles contain a corner square?",
       "tags": [
         "shortcut"
@@ -817,6 +823,7 @@
         "c"
       ],
       "explanation": "This is the derangement number D₄ = 4!(1 − 1/1! + 1/2! − 1/3! + 1/4!) = 24 − 24 + 12 − 4 + 1 = 9. 23 = 4! − 1 removes only the arrangement with all four right, but arrangements with one or two right are not allowed either. 6 = 3! counts only the arrangements that pass the letters round one circle and misses the 3 ways of swapping two pairs. 15 = 24 − 9 counts the arrangements with at least one letter right, the opposite of what is asked.",
+      "examWay": "4! ÷ e = 24 ÷ 2.718, about 8.8. The nearest whole number is 9.",
       "solutionSteps": [
         "D₄ = 4! (1 − 1/1! + 1/2! − 1/3! + 1/4!).",
         "= 24 − 24 + 12 − 4 + 1 = 9.",
@@ -892,6 +899,7 @@
         "d"
       ],
       "explanation": "A rectangle is fixed by choosing 2 of the 5 vertical lines and 2 of the 4 horizontal lines: C(5, 2) × C(4, 2) = 10 × 6 = 60. The outlined one uses the 2nd and 5th vertical lines and the bottom and third-from-bottom horizontal lines. 18 = C(4, 2) × C(3, 2) chooses from the 4 columns and 3 rows of squares instead of the lines. 20 counts only the squares (12 + 6 + 2), and 12 only the unit squares.",
+      "examWay": "Add up the counts each way: (1 + 2 + 3 + 4) × (1 + 2 + 3) = 10 × 6 = 60.",
       "solutionSteps": [
         "A 4 × 3 grid has 5 vertical and 4 horizontal lines.",
         "Choose 2 vertical lines: C(5, 2) = 10. Choose 2 horizontal lines: C(4, 2) = 6.",
@@ -1072,6 +1080,7 @@
         "b"
       ],
       "explanation": "The bags look the same, so only the split of the toys matters. A 3 + 1 split: 4 ways (choose the toy that is alone). A 2 + 2 split: C(4, 2) ÷ 2 = 3 (choosing {A, B} is the same split as choosing {C, D}). Total 7 = S(4, 2). 14 = 2⁴ − 2 treats the bags as different, counting each split twice. 16 = 2⁴ also lets a bag be empty. 2 counts the size patterns 3 + 1 and 2 + 2 as if the toys were identical.",
+      "examWay": "Follow one toy. Each of the other 3 joins its bag or not: 2 × 2 × 2 = 8. Drop the case where all join it: 7.",
       "solutionSteps": [
         "Identical bags: count the splits into two non-empty groups.",
         "3 + 1: 4 ways. 2 + 2: 6 ÷ 2 = 3 ways.",
@@ -1141,6 +1150,7 @@
         "c"
       ],
       "explanation": "A k × k square fits in (9 − k) positions across and (9 − k) down, so there are (9 − k)² of each size. Over all sizes: 8² + 7² + … + 1² = 8 × 9 × 17 ÷ 6 = 204. 64 counts only the unit squares, 1296 = C(9, 2)² counts every rectangle, and 140 = 1² + … + 7² leaves out the 64 unit squares.",
+      "examWay": "Sides 1, 2 and 3 alone give 64 + 49 + 36 = 149, so 64 and 140 are too small. 1296 is 36², the rectangles. That leaves 204.",
       "solutionSteps": [
         "Side 1: 64 squares; side 2: 49; side 3: 36; … side 8: 1.",
         "Sum of the squares 1 to 8: 8 × 9 × 17 ÷ 6.",
@@ -1472,6 +1482,7 @@
         "d"
       ],
       "explanation": "All shortest routes: C(8, 4) = 70. Routes through X: A to X is C(4, 2) = 6 and X to B is C(4, 2) = 6, so 36. Avoiding X: 70 − 36 = 34. 70 ignores the closure. 36 is the number that go through X, not those that avoid it. 69 subtracts just 1 for the closed point, but every one of the 36 routes through it is lost.",
+      "examWay": "Every route crosses the diagonal from top left to bottom right once. Its five crossings carry 1, 16, 36, 16 and 1 routes. Drop the middle one: 34.",
       "solutionSteps": [
         "All routes: C(8, 4) = 70.",
         "Through X: C(4, 2) × C(4, 2) = 36.",
@@ -1533,6 +1544,7 @@
         "a"
       ],
       "explanation": "Without the cap: C(12, 2) = 66. Remove the cases where a child gets 5 or more: give that child 5 first and share the other 5 freely, C(7, 2) = 21, for each of 3 children, 63. A case where two children each get 5 (5 + 5 + 0) was removed twice; there are 3 such cases, so add them back: 66 − 63 + 3 = 6. Check: (4, 4, 2) and (4, 3, 3), each in 3 orders. 66 has no cap, 3 = 66 − 63 forgets to add back, and 2 counts the patterns without saying which child gets which share.",
+      "examWay": "A full 4 each would be 12 sweets, so only 2 are missing. Share 2 missing sweets among 3 children: C(4, 2) = 6.",
       "solutionSteps": [
         "No cap: C(10 + 2, 2) = 66.",
         "One child over: 3 × C(5 + 2, 2) = 63. Two children over: 3 × C(0 + 2, 2) = 3.",
@@ -1949,6 +1961,7 @@
         "c"
       ],
       "explanation": "Give each boy 2 first: 7 marbles are left and each boy can take 0 to 3 more. Without the cap: C(7 + 3, 3) = 120. A boy taking 4 or more extra: give him 4, leaving 3 to share, C(6, 3) = 20, for each of 4 boys, 80. Two boys cannot both take 4 or more extra (8 > 7), so nothing is added back. 120 − 80 = 40. 120 ignores the cap, 816 = C(18, 3) ignores both limits, and 100 = 120 − 20 applies the cap to one boy only.",
+      "examWay": "A full 5 each is 20, so 5 are missing, at most 3 from a boy. No limit: C(8, 3) = 56. A boy missing 4 or more: 4 × C(4, 3) = 16. 56 − 16 = 40.",
       "solutionSteps": [
         "Minimum: give 2 each, 7 left; each boy may take at most 3 more.",
         "No cap: C(10, 3) = 120. One boy over: 4 × C(6, 3) = 80. Two over: impossible.",
@@ -2010,6 +2023,7 @@
         "d"
       ],
       "explanation": "This is S(6, 3). By team sizes: 4 + 1 + 1: C(6, 4) = 15 (the two singles are then fixed); 3 + 2 + 1: C(6, 3) × C(3, 2) = 60; 2 + 2 + 2: 6! ÷ (2!³ × 3!) = 15. Total 90. 540 = 3⁶ − 3 × 2⁶ + 3 names the teams, 90 × 3!. 15 counts only the equal teams of two. 3 counts the size patterns 4+1+1, 3+2+1 and 2+2+2, as if the people were identical.",
+      "examWay": "With named teams it is 3⁶ − 3 × 2⁶ + 3 = 540. The names do not matter, so divide by 3! = 6: 90.",
       "solutionSteps": [
         "Size patterns: 4+1+1, 3+2+1, 2+2+2.",
         "15 + 60 + 15.",

@@ -101,6 +101,8 @@
       "explanation": "An element whose turn comes while it is already first among the elements not yet placed stays put, and no step is counted.",
       "example": "Smallest first: 63 17 25 41 88. 17, 25 and 41 have 63 ahead: 3 steps. 63 and 88 cost none.",
       "commonMistake": "Answering n − 1 = 4 without checking which elements are already in place.",
+      "useWhen": "Only the number of steps is asked, and the machine places one element in each step.",
+      "avoidWhen": "Two elements move in each step, such as a word and a number. Then write the steps out.",
       "applicationPrompt": "Smallest first: 41 88 17 25 63. How many steps?",
       "tags": [
         "shortcut"
@@ -119,6 +121,8 @@
       "explanation": "So an option where unplaced elements have swapped places cannot be a step of a sorting machine.",
       "example": "Largest first: 15 37 82 29 51 64. Step III = 82 64 51 | 15 37 29: 15, 37, 29 still in input order.",
       "commonMistake": "Choosing an option where the unplaced elements have been sorted too.",
+      "useWhen": "You need a middle step of a sorting machine, or must pick it from four lines that look alike.",
+      "avoidWhen": "The machine turns the whole line round or changes the numbers. Then follow that rule for every element.",
       "applicationPrompt": "Input 48 kurta 91 saree 27 dhoti 65 lungi (a word left, a number right). In Step II, in what order are saree, 27, lungi and 48?",
       "tags": [
         "shortcut"
@@ -154,6 +158,8 @@
       "explanation": "Each element comes back to its place after n turns.",
       "example": "6 elements, step IV given: turn 2 more steps the same way to get the input.",
       "commonMistake": "Turning k more steps the same way instead of n − k.",
+      "useWhen": "Each step sends the first element to the back, or the last to the front, and the input or a far step is asked.",
+      "avoidWhen": "The machine sorts. Its steps do not come round again, and a later step cannot give you the input.",
       "applicationPrompt": "A line of 5 is turned one place per step. Step VII equals which earlier step?",
       "tags": [
         "shortcut"
@@ -449,6 +455,7 @@
         "a"
       ],
       "explanation": "The machine moves the word that comes first in dictionary order to the left end, after the words already placed: idli in Step I, jalebi in Step II. Next comes kheer. The words not yet placed (rasam, laddu, samosa) keep their order, so Step III is idli jalebi kheer rasam laddu samosa.",
+      "examWay": "kheer goes just after idli and jalebi, and the rest keep their input order: rasam, laddu, samosa. Only one line has both: idli jalebi kheer rasam laddu samosa.",
       "solutionSteps": [
         "Rule: the next word in dictionary order goes to the left, after those already placed.",
         "Placed so far: idli, jalebi. Next: kheer.",
@@ -498,6 +505,7 @@
         "tolerance": 0
       },
       "explanation": "Step III places kheer and Step IV places laddu: idli jalebi kheer laddu rasam samosa. Now rasam and samosa are already in dictionary order at the end, so no step is spent on them. The last step is Step IV: 4 steps.",
+      "examWay": "Count the words with a later word ahead of them in the input: laddu, idli, kheer and jalebi. Each needs one step: 4.",
       "solutionSteps": [
         "Step I: idli rasam laddu samosa kheer jalebi",
         "Step II: idli jalebi rasam laddu samosa kheer",
@@ -682,6 +690,7 @@
         "a"
       ],
       "explanation": "The machine places the numbers from the largest down: 82, 64, 51, 37, 29, and then 15 is left at the end. The last step is 82 64 51 37 29 15.",
+      "examWay": "In the last step everything is in order, largest to smallest. Only one line is: 82 64 51 37 29 15.",
       "solutionSteps": [
         "Step III: 82 64 51 15 37 29",
         "Step IV: 82 64 51 37 15 29",
@@ -834,6 +843,7 @@
         "a"
       ],
       "explanation": "Each step moves the word first in dictionary order to the left (after the words placed) and the largest number to the right (before the numbers placed). Step I: dhoti and 91. Step II: kurta and 65, giving dhoti kurta 48 saree 27 lungi 65 91. The others keep their input order.",
+      "examWay": "After two steps 65 91 must stand at the right end, which leaves two lines. The rest keep their input order, so 48 comes before lungi: dhoti kurta 48 saree 27 lungi 65 91.",
       "solutionSteps": [
         "Step I: dhoti 48 kurta saree 27 65 lungi 91",
         "Step II: dhoti kurta 48 saree 27 lungi 65 91"
@@ -1109,6 +1119,7 @@
         "a"
       ],
       "explanation": "Each step sends the first element to the back. To undo a step, bring the last element to the front. Undo four steps: 2 comes to the front, then narmada, then 7, then godavari. (Or: 6 steps bring the line back, so turning 2 more steps the same way also gives the input.)",
+      "examWay": "Six elements come round again after 6 steps, so 2 more steps from Step IV give the input. Send krishna and then 8 to the back: godavari 7 narmada 2 krishna 8.",
       "solutionSteps": [
         "Step IV: krishna 8 godavari 7 narmada 2",
         "Undo IV: 2 krishna 8 godavari 7 narmada",
@@ -1156,6 +1167,7 @@
         "tolerance": 0
       },
       "explanation": "Step I: 12 17 9 14. Step II: 24 34 18 28. Sum: 104. Quicker: the input adds to 32; adding 5 to four numbers adds 20 (52), and doubling gives 104.",
+      "examWay": "Follow the sum, not the numbers. The input adds to 32, four lots of + 5 make it 52, and doubling gives 104.",
       "solutionSteps": [
         "Step I (+ 5): 12 17 9 14",
         "Step II (× 2): 24 34 18 28",
@@ -1217,6 +1229,7 @@
         "a"
       ],
       "explanation": "The machine moves the word that comes last in dictionary order to the left, after those placed. In Step II, tulsi and pudina are placed. Then neem (Step III), methi (Step IV) and karela (Step V): tulsi pudina neem methi karela amla. The input itself is not needed.",
+      "examWay": "By Step V five of the six words are placed, so the line is fully sorted, last in the dictionary first: tulsi pudina neem methi karela amla.",
       "solutionSteps": [
         "Step II: tulsi pudina amla neem karela methi",
         "Step III: tulsi pudina neem amla karela methi",
@@ -1565,6 +1578,7 @@
         "a"
       ],
       "explanation": "In Step I, chess and 86 are placed. Step II places hockey and 57: chess hockey 39 ludo 24 kabaddi 57 86. Step III places kabaddi and 39: chess hockey kabaddi ludo 24 39 57 86. Now ludo and 24 are already in place, so Step III is the last step.",
+      "examWay": "The last step has the words in dictionary order and then the numbers, smallest to largest. Only one line does: chess hockey kabaddi ludo 24 39 57 86.",
       "solutionSteps": [
         "Step I: chess 39 ludo 24 hockey 57 kabaddi 86",
         "Step II: chess hockey 39 ludo 24 kabaddi 57 86",

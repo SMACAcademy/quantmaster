@@ -135,6 +135,8 @@
       "explanation": "The overlap cannot exceed either group, and the two groups cannot together exceed the total without overlapping.",
       "example": "100 students, 70 like tea and 60 coffee: both is at least 30 and at most 60.",
       "commonMistake": "Giving one fixed answer when the question only allows a range.",
+      "useWhen": "The question asks for the least or the greatest number who could be in both groups.",
+      "avoidWhen": "It tells you how many are in neither, or in at least one. The overlap is then one fixed number: A + B − at least one.",
       "applicationPrompt": "In a class of 50, 35 play cricket and 28 play football. What is the least number who play both?",
       "tags": [
         "shortcut"
@@ -222,9 +224,171 @@
       "xpReward": 25
     },
     {
-      "id": "set-theory-level-2",
+      "id": "set-theory-level-6",
       "topicId": "set-theory",
       "order": 2,
+      "title": "Two Groups in One Crowd",
+      "description": "Find how many are in both, in neither or in only one, from a total.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "set-theory-level-1"
+      ],
+      "conceptIds": [
+        "st-venn-two"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Ten homes on a street",
+            "body": "Of ten homes, 6 take milk, 5 take a newspaper, and 1 takes neither. How many take both?\n\nOne home takes neither, so 9 homes take at least one. But 6 + 5 = 11 deliveries. Nine homes receive 11 deliveries, so 2 homes must receive two. Those 2 take both."
+          },
+          {
+            "type": "figure",
+            "title": "The same street as a picture",
+            "figure": {
+              "type": "venn",
+              "caption": "The ten homes",
+              "sets": [
+                "Milk",
+                "Paper"
+              ],
+              "universe": "10 homes",
+              "regions": {
+                "a": 4,
+                "b": 3,
+                "ab": 2,
+                "none": 1
+              },
+              "ariaSummary": "Two overlapping circles among 10 homes: only milk 4, only paper 3, both 2, neither 1."
+            },
+            "body": "Each home is in one place only, so the four numbers add to 10. The milk circle holds 4 + 2 = 6 and the paper circle holds 3 + 2 = 5. Adding 6 and 5 counts the middle 2 twice."
+          },
+          {
+            "type": "formula",
+            "title": "Total, with neither",
+            "body": "Total = |A| + |B| − Both + Neither",
+            "caption": "If any one of the five numbers is missing, this finds it."
+          },
+          {
+            "type": "example",
+            "title": "An office of 60",
+            "body": "38 speak Hindi, 30 speak Tamil, 7 speak neither.\nAt least one: 60 − 7 = 53\nBoth: 38 + 30 − 53 = 15\nOnly Hindi: 38 − 15 = 23\nOnly Tamil: 30 − 15 = 15\nCheck: 23 + 15 + 15 + 7 = 60"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Take “neither” off the total before you look for “both”. In the office, 38 + 30 − 60 = 8 is wrong, because 7 of the 60 people are in no group at all."
+          },
+          {
+            "type": "check",
+            "questionId": "set-theory-q-014"
+          },
+          {
+            "type": "text",
+            "title": "When nobody tells you “neither”",
+            "body": "Of 10 homes, 7 take milk and 6 take a paper. How many take both? There is no single answer, only limits.\n\nAt most 6, because the smaller group can sit wholly inside the larger one. At least 3, because 13 deliveries to 10 homes leave 3 extra. Any number from 3 to 6 is possible."
+          }
+        ]
+      }
+    },
+    {
+      "id": "set-theory-level-7",
+      "topicId": "set-theory",
+      "order": 3,
+      "title": "In or Out: Counting Subsets",
+      "description": "Why every new element doubles the number of subsets.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "set-theory-level-1"
+      ],
+      "conceptIds": [
+        "st-subsets"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Toppings on a dosa",
+            "body": "A stall offers onion and cheese as extras. You can have neither, onion only, cheese only, or both: 4 ways.\n\nNow it adds chilli. Each of those 4 ways can be had without chilli or with it, so there are 8. One more extra doubles the count again.\n\nA subset is the same thing: for each element you say “in” or “out”."
+          },
+          {
+            "type": "table",
+            "title": "Doubling each time",
+            "table": {
+              "caption": "Elements and subsets",
+              "headers": [
+                "Elements",
+                "Subsets",
+                "Without the empty set"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "1",
+                  "0"
+                ],
+                [
+                  "1",
+                  "2",
+                  "1"
+                ],
+                [
+                  "2",
+                  "4",
+                  "3"
+                ],
+                [
+                  "3",
+                  "8",
+                  "7"
+                ],
+                [
+                  "4",
+                  "16",
+                  "15"
+                ],
+                [
+                  "5",
+                  "32",
+                  "31"
+                ]
+              ]
+            },
+            "body": "Each new element doubles the count, so n elements give 2ⁿ subsets. The first row is 1, not 0: a set with nothing in it still has one subset, the empty set."
+          },
+          {
+            "type": "example",
+            "title": "Groups of at least two",
+            "body": "From 5 friends, how many groups of two or more can be formed?\nAll subsets: 2⁵ = 32\nTake off the empty set: 1\nTake off the groups of one person: 5\n32 − 1 − 5 = 26"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "It is 2ⁿ, not n². Four elements hide the mistake, because 2⁴ and 4² are both 16. Test with 3: there are 8 subsets, not 9."
+          },
+          {
+            "type": "text",
+            "title": "Read the small words",
+            "body": "A “proper” subset leaves out the set itself. A “non-empty” subset leaves out the empty set. Each takes off 1. If both words appear, take off 2.\n\nIf one element must be in, its choice is already made, so only the others are free. A set of 5 has 2⁴ = 16 subsets that contain a given element."
+          },
+          {
+            "type": "check",
+            "questionId": "set-theory-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "set-theory-level-2",
+      "topicId": "set-theory",
+      "order": 4,
       "title": "Direct Set Counting",
       "description": "Applying the union formula, complements and subset counts directly.",
       "type": "easy_practice",
@@ -254,7 +418,7 @@
     {
       "id": "set-theory-level-3",
       "topicId": "set-theory",
-      "order": 3,
+      "order": 5,
       "title": "Rearranging and Applying",
       "description": "Solving for an unknown region, and word problems with two sets.",
       "type": "medium_practice",
@@ -282,9 +446,92 @@
       "xpReward": 45
     },
     {
+      "id": "set-theory-level-8",
+      "topicId": "set-theory",
+      "order": 6,
+      "title": "Three Groups: Why the Last Term Comes Back",
+      "description": "Follow one person through the three-set formula and see that each is counted once.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "set-theory-level-3"
+      ],
+      "conceptIds": [
+        "st-venn-three"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Follow one person",
+            "body": "A club runs chess, carrom and badminton. You add the three lists of names. Someone who plays all three is on every list, so you counted them 3 times.\n\nNow you take off the three “plays both” lists. That person is on all three of those as well, so you take them off 3 times. They have vanished completely. You must put them back once."
+          },
+          {
+            "type": "table",
+            "title": "Everyone ends at one",
+            "table": {
+              "caption": "How often a person is counted",
+              "headers": [
+                "Plays",
+                "Added by the lists",
+                "Taken off by pairs",
+                "Put back",
+                "Result"
+              ],
+              "rows": [
+                [
+                  "One game",
+                  "1",
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "Two games",
+                  "2",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "All three",
+                  "3",
+                  "3",
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "body": "Read each row across: add, take off, put back. Whatever a person plays, the result is 1. That is the whole reason for the formula."
+          },
+          {
+            "type": "example",
+            "title": "Forward",
+            "body": "25 families. 12 own a cycle, 11 a scooter, 10 a car.\nCycle and scooter 5, scooter and car 4, cycle and car 3, all three 2.\nAdd: 12 + 11 + 10 = 33\nTake off the pairs: 33 − 5 − 4 − 3 = 21\nPut back all three: 21 + 2 = 23\nOwn none: 25 − 23 = 2"
+          },
+          {
+            "type": "text",
+            "title": "Backward",
+            "body": "Often “all three” is the missing number. Say 40 students each passed at least one of three tests. 22, 20 and 18 passed each test, and the pairs are 10, 9 and 8.\n\nWithout the last term: 60 − 27 = 33. But there are 40 students. The missing 7 are the ones who must be put back, so 7 passed all three."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Check what the pair numbers mean. “10 passed both A and B” includes those who passed all three. If the question says “exactly two” or “only A and B”, those people are left out, and this formula does not fit as it stands."
+          },
+          {
+            "type": "check",
+            "questionId": "set-theory-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "set-theory-level-4",
       "topicId": "set-theory",
-      "order": 4,
+      "order": 7,
       "title": "Three-Set Problems",
       "description": "Inclusion-exclusion with three overlapping sets.",
       "type": "complex_practice",
@@ -311,7 +558,7 @@
     {
       "id": "set-theory-level-5",
       "topicId": "set-theory",
-      "order": 5,
+      "order": 8,
       "title": "Mixed Set Theory Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -489,6 +736,7 @@
         "tolerance": 0
       },
       "explanation": "|A∪B| = 10 + 6 − 3 = 13.",
+      "examWay": "Keep all 10 of A and add only the part of B outside A, which is 6 − 3 = 3: 13.",
       "solutionSteps": [
         "10 + 6 = 16.",
         "16 − 3 = 13."
@@ -643,6 +891,7 @@
         "tolerance": 0
       },
       "explanation": "At least one: 25 + 20 − 10 = 35. Neither: 40 − 35 = 5.",
+      "examWay": "One line: 40 − 25 − 20 + 10 = 5. The 10 go back because they were taken off twice.",
       "solutionSteps": [
         "|Math∪Science| = 25+20−10 = 35.",
         "40 − 35 = 5."
@@ -682,6 +931,7 @@
         "tolerance": 0
       },
       "explanation": "|A∪B| = 18+22−7 = 33. Neither: 50 − 33 = 17.",
+      "examWay": "One line: 50 − 18 − 22 + 7 = 17. The 7 go back because they were taken off twice.",
       "solutionSteps": [
         "|A∪B| = 33.",
         "50 − 33 = 17."
@@ -761,6 +1011,7 @@
         "tolerance": 0
       },
       "explanation": "|A∪B∪C| = 30+25+20−10−8−7+3 = 53.",
+      "examWay": "Build up: all 30 of A, then B outside A: 25 − 10 = 15, then C outside both: 20 − 8 − 7 + 3 = 8. Total 53.",
       "solutionSteps": [
         "Sum individual: 30+25+20 = 75.",
         "Subtract pairwise: 75−10−8−7 = 50.",
@@ -801,6 +1052,7 @@
         "tolerance": 0
       },
       "explanation": "|A∪B∪C| = 50+40+30−20−15−10+5 = 80. None: 100 − 80 = 20.",
+      "examWay": "Build up: all 50 of A, then B outside A: 40 − 20 = 20, then C outside both: 30 − 15 − 10 + 5 = 10. That is 80, so 20 read none.",
       "solutionSteps": [
         "Sum: 50+40+30 = 120.",
         "Subtract pairwise: 120−20−15−10 = 75.",
@@ -863,6 +1115,176 @@
         "multi-step"
       ],
       "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "set-theory-q-014",
+      "topicId": "set-theory",
+      "conceptId": "st-venn-two",
+      "levelId": "set-theory-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Of 80 tourists, 52 visited the fort, 45 visited the museum and 9 visited neither. How many visited both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "17"
+        },
+        {
+          "id": "b",
+          "text": "26"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "71"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "80 − 9 = 71 visited at least one place. 52 + 45 = 97 visits, so 97 − 71 = 26 people visited both. 17 is 97 − 80, which forgets the 9 who visited neither. 8 is 97 − 89, which adds the 9 to the total instead of removing them. 71 is the number who visited at least one.",
+      "solutionSteps": [
+        "At least one: 80 − 9 = 71.",
+        "Add the two groups: 52 + 45 = 97.",
+        "Both: 97 − 71 = 26."
+      ],
+      "formulaIds": [
+        "st-union-f",
+        "st-complement-f"
+      ],
+      "method": "Remove “neither” first, then see how far the two groups overshoot.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many of the 80 visited at least one place?"
+        },
+        {
+          "level": 2,
+          "text": "The two groups add up to more than that. The extra people were counted twice."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing 97 with 80 instead of 71."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "set-theory-q-015",
+      "topicId": "set-theory",
+      "conceptId": "st-subsets",
+      "levelId": "set-theory-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A gift box can be filled from 5 different sweets, with at most one of each kind. The box must hold at least one sweet. How many different boxes are possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "32"
+        },
+        {
+          "id": "b",
+          "text": "25"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "31"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Each of the 5 sweets is in or out: 2⁵ = 32 choices. One of them is the empty box, which is not allowed, so 31. 32 keeps the empty box. 25 is 5², with the 2 and the 5 swapped. 10 is 5 × 2, which adds the two choices for each sweet instead of multiplying them.",
+      "solutionSteps": [
+        "Each sweet is in or out: 2 choices, 5 times.",
+        "2 × 2 × 2 × 2 × 2 = 32.",
+        "Take off the empty box: 32 − 1 = 31."
+      ],
+      "formulaIds": [
+        "st-subsets-f"
+      ],
+      "method": "Count all the subsets, then remove the one not allowed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Decide for each sweet: in or out."
+        },
+        {
+          "level": 2,
+          "text": "One of those choices leaves the box empty."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting that the empty box was counted."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "set-theory-q-016",
+      "topicId": "set-theory",
+      "conceptId": "st-venn-three",
+      "levelId": "set-theory-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A club has 90 members. 40 play chess, 35 play carrom and 30 play badminton. 12 play chess and carrom, 10 play carrom and badminton, and 8 play chess and badminton. 8 members play none of these. How many play all three?",
+      "answer": {
+        "value": 7,
+        "tolerance": 0,
+        "unit": "members"
+      },
+      "explanation": "82 members play at least one game. Adding the lists gives 105, and taking off the pairs leaves 75. The 7 still missing from 82 are those who play all three. Check the parts: only one game 27, 20 and 19, exactly two 5, 3 and 1, all three 7: total 82.",
+      "solutionSteps": [
+        "At least one game: 90 − 8 = 82.",
+        "Add the three lists: 40 + 35 + 30 = 105.",
+        "Take off the pairs: 105 − 12 − 10 − 8 = 75.",
+        "All three: 82 − 75 = 7."
+      ],
+      "formulaIds": [
+        "st-three-f",
+        "st-complement-f"
+      ],
+      "method": "Use the three-set formula with “all three” as the unknown.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Some members play nothing. How many play at least one game?"
+        },
+        {
+          "level": 2,
+          "text": "Add the lists, take off the pairs, and see how many are still missing."
+        }
+      ],
+      "commonMistakes": [
+        "Using 90 instead of 82, which gives 15."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
       "source": "original",
       "version": 1,
       "active": true

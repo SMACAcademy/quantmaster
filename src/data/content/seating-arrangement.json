@@ -162,6 +162,8 @@
       "explanation": "Going from B to A is clockwise; going back from A to B is the same number of seats anticlockwise, which is A’s right.",
       "example": "A is 2nd to the left of B, so B is 2nd to the right of A.",
       "commonMistake": "Using it when one of the two faces outwards: then the rule breaks.",
+      "useWhen": "You know where A sits from B, and the question or the next clue counts from A. Both must face the same way.",
+      "avoidWhen": "One of the two faces the other way, as in a mixed circle or two facing rows. Then count the seats on your drawing.",
       "applicationPrompt": "All face the centre and P is 3rd to the right of Q. Where is Q from P?",
       "tags": [
         "shortcut"
@@ -189,6 +191,8 @@
       "explanation": "The two arcs between A and B hold all n − 2 other people.",
       "example": "n = 8, k = 3: 2 between one way, 8 − 3 − 1 = 4 the other way.",
       "commonMistake": "Forgetting there are two ways round a circle; the question says which.",
+      "useWhen": "The question asks how many sit between two people in a circle, “counting from the left of” one of them.",
+      "avoidWhen": "The people sit in a row. A row has only one way to count: the difference in seat numbers minus 1.",
       "applicationPrompt": "Ten people sit in a circle and B is 4th to the left of A. How many sit between them counting from A’s right?",
       "tags": [
         "shortcut"
@@ -319,9 +323,82 @@
       "xpReward": 35
     },
     {
-      "id": "seating-arrangement-level-3",
+      "id": "seating-arrangement-level-6",
       "topicId": "seating-arrangement",
       "order": 3,
+      "title": "Two Rows, Face to Face",
+      "description": "Why left and right are mirrored across the table, and how to draw both rows safely.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "seating-arrangement-level-2"
+      ],
+      "conceptIds": [
+        "sa-two-rows"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Raise your left hand",
+            "body": "Sit facing a friend and both raise your left hands. The two hands are not in front of each other. Your friend’s left hand is in front of your right hand.\n\nTwo rows that face each other work the same way. On your page, one row’s left points to the right edge and the other row’s left points to the left edge."
+          },
+          {
+            "type": "table",
+            "title": "One drawing, two directions",
+            "table": {
+              "caption": "Two rows, drawn with west on the left",
+              "headers": [
+                "Row",
+                "Seat 1",
+                "Seat 2",
+                "Seat 3"
+              ],
+              "rows": [
+                [
+                  "Row 1, faces south",
+                  "Ila",
+                  "Jatin",
+                  "Kavya"
+                ],
+                [
+                  "Row 2, faces north",
+                  "Meera",
+                  "Nitin",
+                  "Puja"
+                ]
+              ]
+            },
+            "body": "People in the same column face each other: Jatin faces Nitin.\n\nJatin looks south, towards you, so Jatin’s left is the right side of your page. Kavya is on Jatin’s left. Nitin looks north, the same way as you, so Nitin’s left is the left side of your page. Meera is on Nitin’s left."
+          },
+          {
+            "type": "example",
+            "title": "Fill the seats one clue at a time",
+            "body": "Row 1 (south): Anil, Bela, Chetan. Row 2 (north): Dina, Eshan, Farah.\nEshan is at the left end of Row 2. Facing north, that is seat 1.\nBela faces Eshan: seat 1 of Row 1.\nChetan is immediately to Bela’s left. Facing south, left is the next seat to the right on the page: seat 2. Anil takes seat 3.\nDina does not face Anil, so Dina has seat 2 and Farah seat 3."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Before you use any clue, write the facing beside each row and draw a small arrow for its left. Most wrong answers in this puzzle come from using one row’s left for both."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "“Faces” is the strongest clue here. It ties the rows together, so a seat found in one row gives you a seat in the other."
+          },
+          {
+            "type": "check",
+            "questionId": "seating-arrangement-q-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seating-arrangement-level-3",
+      "topicId": "seating-arrangement",
+      "order": 4,
       "title": "Rows and Facing Rows",
       "description": "Longer rows, multi-select checks, and two rows facing each other.",
       "type": "medium_practice",
@@ -350,9 +427,220 @@
       "xpReward": 45
     },
     {
+      "id": "seating-arrangement-level-7",
+      "topicId": "seating-arrangement",
+      "order": 5,
+      "title": "When Some Face Away",
+      "description": "Turn one person round and their left and right swap. Use that to find who faces where.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "seating-arrangement-level-3"
+      ],
+      "conceptIds": [
+        "sa-mixed"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Turn round on your chair",
+            "body": "You sit at a round table facing the food, with a friend on your left. Now turn your chair round so that you face the wall. Nobody has moved, but your friend is on your right.\n\nSo in a mixed circle there is no single rule for everyone. Each person has their own left, and it depends on which way that person faces."
+          },
+          {
+            "type": "table",
+            "title": "The only two lines you need",
+            "table": {
+              "caption": "Which way is left, seen from above?",
+              "headers": [
+                "The person faces",
+                "Left",
+                "Right"
+              ],
+              "rows": [
+                [
+                  "the centre",
+                  "clockwise",
+                  "anticlockwise"
+                ],
+                [
+                  "away",
+                  "anticlockwise",
+                  "clockwise"
+                ]
+              ]
+            },
+            "body": "Learn the first line. The second is the same line with the words swapped.\n\n“Opposite” and “immediate neighbour” do not depend on facing, so you can always use those clues safely."
+          },
+          {
+            "type": "figure",
+            "title": "A clue can tell you the facing",
+            "figure": {
+              "type": "diagram",
+              "caption": "Four people round a table, seen from above",
+              "points": [
+                {
+                  "id": "O",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true,
+                  "label": "",
+                  "labelOffset": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 5,
+                  "label": "Anu (in)",
+                  "labelOffset": [
+                    -20,
+                    -10
+                  ]
+                },
+                {
+                  "id": "B",
+                  "x": 5,
+                  "y": 0,
+                  "label": "Bhavin (out)",
+                  "labelOffset": [
+                    -82,
+                    4
+                  ]
+                },
+                {
+                  "id": "C",
+                  "x": 0,
+                  "y": -5,
+                  "label": "Charu (?)",
+                  "labelOffset": [
+                    -24,
+                    20
+                  ]
+                },
+                {
+                  "id": "D",
+                  "x": -5,
+                  "y": 0,
+                  "label": "Dev (in)",
+                  "labelOffset": [
+                    10,
+                    4
+                  ]
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "circle",
+                  "center": "O",
+                  "radius": 5
+                }
+              ],
+              "ariaSummary": "A round table. Clockwise from the top: Anu, facing in; Bhavin, facing out; Charu, facing not known; Dev, facing in."
+            },
+            "body": "Anu faces in, and Bhavin is immediately to Anu’s left. So Bhavin has the next seat clockwise.\n\nCharu is immediately to Bhavin’s right. If Bhavin faced in, that would be Anu’s seat, which is taken. So Bhavin faces out, and Charu has the next seat clockwise. Dev gets the last seat.\n\nAnu is immediately to Dev’s left. Anu is the next seat clockwise from Dev, so Dev faces in. No clue uses Charu’s left or right, so we cannot say which way Charu faces."
+          },
+          {
+            "type": "example",
+            "title": "What to ask at each clue",
+            "body": "“X is immediately to the left of Y”: the hand belongs to Y, so ask which way Y faces.\nY’s facing is known: the clue gives X’s seat.\nBoth seats are known: the clue gives Y’s facing.\nNeither is known: draw two cases, or leave the clue for later."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The clue is about Y’s left, so it can never tell you which way X faces."
+          },
+          {
+            "type": "check",
+            "questionId": "seating-arrangement-q-024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seating-arrangement-level-8",
+      "topicId": "seating-arrangement",
+      "order": 6,
+      "title": "Two Drawings Are Better Than a Guess",
+      "description": "What to do when a clue allows two seats, and what “must be true” really asks.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "seating-arrangement-level-3"
+      ],
+      "conceptIds": [
+        "sa-cases"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Start where there is no choice",
+            "body": "Four people sit in a row of four seats, facing north. Rina is second from the left. Only one person sits between Rina and Sameer.\n\nSameer could be two seats to the right, seat 4, or two seats to the left, which would be seat 0. There is no seat 0. So Sameer is in seat 4, with no guessing.\n\nNow the next clue: Tuli is Rina’s immediate neighbour. That allows seat 1 or seat 3. Do not choose one. Draw both."
+          },
+          {
+            "type": "table",
+            "title": "One line for each case",
+            "table": {
+              "caption": "Both cases fit the clues so far",
+              "headers": [
+                "Case",
+                "Seat 1",
+                "Seat 2",
+                "Seat 3",
+                "Seat 4"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "Tuli",
+                  "Rina",
+                  "Uma",
+                  "Sameer"
+                ],
+                [
+                  "B",
+                  "Uma",
+                  "Rina",
+                  "Tuli",
+                  "Sameer"
+                ]
+              ]
+            },
+            "body": "“Sameer is at the right end” is true in both lines, so it must be true.\n\n“Uma is at the left end” is true only in line B. It may be true, but you cannot be sure of it."
+          },
+          {
+            "type": "example",
+            "title": "A negative clue closes a case",
+            "body": "Last clue: Uma is not an immediate neighbour of Sameer.\nCase A: Uma is in seat 3, next to Sameer. Cross it out.\nCase B: Uma is in seat 1. It stays.\nOnly one line is left: Uma, Rina, Tuli, Sameer.\nRead this clue first and it tells you nothing. Read it last and it settles everything."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Finding one arrangement that fits is not the end. If a second one fits too, an answer taken from the first may be wrong."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "To reject a “must be true” option, one case where it fails is enough. You do not need to list every case."
+          },
+          {
+            "type": "check",
+            "questionId": "seating-arrangement-q-025"
+          }
+        ]
+      }
+    },
+    {
       "id": "seating-arrangement-level-4",
       "topicId": "seating-arrangement",
-      "order": 4,
+      "order": 7,
       "title": "Bigger Tables and Mixed Facing",
       "description": "Eight round a table, mixed facing directions, and counting cases.",
       "type": "complex_practice",
@@ -385,7 +673,7 @@
     {
       "id": "seating-arrangement-level-5",
       "topicId": "seating-arrangement",
-      "order": 5,
+      "order": 8,
       "title": "Mixed Seating Practice",
       "description": "All seating patterns, shuffled.",
       "type": "mixed_practice",
@@ -448,6 +736,7 @@
         "a"
       ],
       "explanation": "Chitra is third from the left, the middle seat. Dev is immediately to her right (seat 4) and Asha is at the left end (seat 1). Esha and Bharat share seats 2 and 5; seat 5 is next to Dev, so Esha takes seat 2 and Bharat seat 5. From the left end: Asha, Esha, Chitra, Dev, Bharat. Bharat is at the right end.",
+      "examWay": "Seats 2 and 5 are left for Bharat and Esha. Seat 5 is beside Dev, so Esha cannot take it. The right end is Bharat.",
       "solutionSteps": [
         "Seat 3 is Chitra, seat 4 is Dev, seat 1 is Asha.",
         "Seats 2 and 5 are left for Esha and Bharat. Seat 5 is next to Dev, and Esha is not, so Esha takes seat 2.",
@@ -509,6 +798,7 @@
         "a"
       ],
       "explanation": "From the left end: Asha, Esha, Chitra, Dev, Bharat. Facing north, Chitra’s left is towards the left end, so the person immediately to her left is in seat 2: Esha.",
+      "examWay": "The seat on Chitra’s left is seat 2, which Bharat or Esha must take. Esha cannot have seat 5, beside Dev, so seat 2 is Esha.",
       "solutionSteps": [
         "Seat 3 is Chitra, seat 4 is Dev, seat 1 is Asha.",
         "Seats 2 and 5 are left for Esha and Bharat. Seat 5 is next to Dev, and Esha is not, so Esha takes seat 2.",
@@ -553,6 +843,7 @@
         "tolerance": 0
       },
       "explanation": "From the left end: Asha, Esha, Chitra, Dev, Bharat. Asha is in seat 1 and Dev in seat 4, so 4 − 1 − 1 = 2 people (Esha and Chitra) sit between them.",
+      "examWay": "Ignore Bharat and Esha. Asha is in seat 1 and Dev in seat 4, so 4 − 1 − 1 = 2.",
       "solutionSteps": [
         "Seat 3 is Chitra, seat 4 is Dev, seat 1 is Asha.",
         "Seats 2 and 5 are left for Esha and Bharat. Seat 5 is next to Dev, and Esha is not, so Esha takes seat 2.",
@@ -614,6 +905,7 @@
         "a"
       ],
       "explanation": "Fix Gita. Hari is second to her left: two seats clockwise. Jay is opposite Gita, three seats round. Lata is immediately to Hari’s right, one seat anticlockwise from Hari, so she sits between Gita and Hari. Indu must be next to Gita, and the only free seat beside Gita is on her other side; Kiran takes the last seat. Clockwise from Gita: Gita, Lata, Hari, Jay, Kiran, Indu. With six seats, the person opposite is three seats round: Indu sits opposite Hari.",
+      "examWay": "Call Gita’s seat 0 and count clockwise. Hari is at 2, so seat 5 is opposite. Seats 1 and 5 are beside Gita. Lata has 1, so Indu is at 5: Indu.",
       "solutionSteps": [
         "Fix Gita; put Hari two seats clockwise and Jay opposite Gita.",
         "Lata is one seat anticlockwise from Hari, between Gita and Hari.",
@@ -913,6 +1205,7 @@
         "tolerance": 0
       },
       "explanation": "From the left end: Tejas, Shalini, Rohit, Pallavi, Usman, Qasim. Pallavi is in seat 4 of 6, so Usman and Qasim (2 people) sit to her right.",
+      "examWay": "Stop as soon as Usman is in seat 5 and Pallavi in seat 4. Seats 5 and 6 are to the right: 2.",
       "solutionSteps": [
         "Rohit: seat 3. Usman: seat 1 or 5, and not an end, so seat 5.",
         "Pallavi is immediately left of Usman: seat 4. Tejas is second left of Rohit: seat 1.",
@@ -1163,6 +1456,7 @@
         "a"
       ],
       "explanation": "Row 1 (west to east): Disha, Amit, Charan, Bina. Row 2 (west to east): Rani, Pavan, Sona, Qadir. Disha is at the west end of Row 1, so diagonally opposite her is the east end of Row 2: Qadir. (Rani faces her directly.)",
+      "examWay": "Rani faces Disha, so Rani is at one end of Row 2. Qadir is also at an end, so the other end is Qadir.",
       "solutionSteps": [
         "Draw both rows and mark the facing: Row 1 south (left = east), Row 2 north (left = west).",
         "Qadir at the east end of Row 2, Pavan two seats west of him; Amit faces Pavan.",
@@ -1226,6 +1520,7 @@
         "a"
       ],
       "explanation": "Fix A. E is opposite, four seats round. B is immediately to E’s left (one seat clockwise from E) and G immediately to B’s left (one more seat clockwise). C is second to A’s left, two seats clockwise from A. H is immediately to E’s right, one seat anticlockwise from E. D is opposite H, which puts D in the seat just anticlockwise of A, and F takes the last seat, between A and C. Clockwise from A: A, F, C, H, E, B, G, D. A’s right is anticlockwise: the seat just before A in that list, D.",
+      "examWay": "H is immediately right of E. Step across the table: A is opposite E and D is opposite H, and sides stay the same. So D is immediately right of A.",
       "solutionSteps": [
         "Fix A; E sits opposite (4 seats round).",
         "B then G go clockwise after E; C goes two seats clockwise after A.",
@@ -1275,6 +1570,7 @@
         "tolerance": 0
       },
       "explanation": "Clockwise from A: A, F, C, H, E, B, G, D. Going clockwise from C you pass H, E and B before reaching G: 3 people.",
+      "examWay": "Count clockwise from A: C is at 2, E at 4 and G at 6. From 2 to 6 there are 4 − 1 = 3 people between.",
       "solutionSteps": [
         "Fix A; E sits opposite (4 seats round).",
         "B then G go clockwise after E; C goes two seats clockwise after A.",
@@ -1451,6 +1747,7 @@
         "a"
       ],
       "explanation": "Clockwise from Om: Om (facing in), Priya (out), Ravi (in), Sara (in), Tara (out), Usha (in). Tara faces away from the centre, so her right is clockwise: the next seat clockwise is Usha’s.",
+      "examWay": "Tara’s two neighbours are Usha and Sara. Sara is on Tara’s left, so Usha is on the right.",
       "solutionSteps": [
         "Om faces in, so Priya is the seat clockwise from Om.",
         "Ravi can be on Priya’s right only if Priya faces out; Tara can be second to Ravi’s left only if Ravi faces in.",
@@ -1623,7 +1920,8 @@
       "correctAnswer": [
         "a"
       ],
-      "explanation": "In all four arrangements Kiran is in seat 1. Mohan can be in seat 3 or 4, Om in seat 3, 4 or 5, and Neel is next to Latha only when he is in seat 3; so only the first statement holds in every case.",
+      "explanation": "In all four arrangements Kiran is in seat 1. Mohan can be in seat 3 or 4, Om in seat 3, 4 or 5, and Neel is next to Latha only when he is in seat 3; so only “Kiran sits at the extreme left end” holds in every case.",
+      "examWay": "No clue gives Mohan, Om or Neel one fixed seat. Latha needs a seat on Kiran’s right, so Kiran cannot be at the right end: Kiran sits at the extreme left end.",
       "solutionSteps": [
         "List the four arrangements: Kiran, Latha, Mohan, Neel, Om; Kiran, Latha, Mohan, Om, Neel; Kiran, Latha, Neel, Mohan, Om; Kiran, Latha, Om, Mohan, Neel.",
         "A statement \"must be true\" only if it holds in all four."
@@ -1683,6 +1981,7 @@
         "a"
       ],
       "explanation": "A is 3 seats clockwise from B, so B is 3 seats anticlockwise from A. A faces the centre, so anticlockwise is A’s right: B is third to the right of A.",
+      "examWay": "Both face the same way, so swap the names and swap the side: 3rd to the right of A.",
       "solutionSteps": [
         "A is third to B’s left: 3 seats clockwise from B.",
         "So B is 3 seats anticlockwise from A, which is A’s right."
@@ -1708,6 +2007,197 @@
         "recognition"
       ],
       "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "seating-arrangement-q-023",
+      "topicId": "seating-arrangement",
+      "conceptId": "sa-two-rows",
+      "levelId": "seating-arrangement-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Who faces Gauri?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jyoti"
+        },
+        {
+          "id": "b",
+          "text": "Imran"
+        },
+        {
+          "id": "c",
+          "text": "Kabir"
+        },
+        {
+          "id": "d",
+          "text": "Farid"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "context": "Six people sit in two parallel rows of three, facing each other. Farid, Gauri and Hema sit in Row 1 and face south. Imran, Jyoti and Kabir sit in Row 2 and face north. Each person faces exactly one person in the other row.\n1. Imran sits second to the right of Kabir.\n2. Hema faces Kabir.\n3. Gauri sits immediately to the left of Farid.",
+      "explanation": "Row 2 faces north, so right is east: Kabir is in column 1, Jyoti in 2 and Imran in 3. Hema faces Kabir, so Hema is in column 1 of Row 1. Row 1 faces south, so left is east: Gauri is one column east of Farid, which puts Farid in 2 and Gauri in 3. Gauri faces Imran. Jyoti comes from using north’s left and right for Row 1 too. Kabir is diagonally opposite Gauri, and Farid is beside Gauri in the same row.",
+      "solutionSteps": [
+        "Row 2 from west to east: Kabir, Jyoti, Imran.",
+        "Hema faces Kabir, so Hema is in column 1 of Row 1.",
+        "Row 1 faces south, so Gauri is east of Farid: Hema, Farid, Gauri.",
+        "Column 3 holds Gauri and Imran."
+      ],
+      "formulaIds": [
+        "sa-rows-f"
+      ],
+      "method": "Place Row 2, cross over with “faces”, then use Row 1’s own left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which way is east for someone facing north: left or right?"
+        },
+        {
+          "level": 2,
+          "text": "Row 1 faces south, so its left is on the right side of your page."
+        }
+      ],
+      "commonMistakes": [
+        "Using the same left for both rows, which puts Gauri opposite Jyoti."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "seating-arrangement-q-024",
+      "topicId": "seating-arrangement",
+      "conceptId": "sa-mixed",
+      "levelId": "seating-arrangement-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Who sits second to the right of Omar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pooja"
+        },
+        {
+          "id": "b",
+          "text": "Rehan"
+        },
+        {
+          "id": "c",
+          "text": "Nisha"
+        },
+        {
+          "id": "d",
+          "text": "Sunil"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "context": "Five friends, Nisha, Omar, Pooja, Rehan and Sunil, sit around a circular table. Some of them face the centre and the others face away from it.\n1. Nisha faces the centre.\n2. Omar sits immediately to the left of Nisha.\n3. Rehan sits immediately to the right of Omar.\n4. Pooja sits second to the left of Omar.",
+      "explanation": "Nisha faces in, so Omar is one seat clockwise from Nisha. If Omar faced in, Omar’s right would be Nisha’s seat. So Omar faces out, and Rehan is one more seat clockwise. Omar’s left is anticlockwise: Nisha, then Pooja. Sunil takes the last seat, second to Omar’s right. Pooja is what you get if you think Omar faces the centre. Rehan and Nisha are the immediate neighbours.",
+      "solutionSteps": [
+        "Nisha faces in, so Omar is the next seat clockwise.",
+        "Rehan is on Omar’s right, but that cannot be Nisha’s seat, so Omar faces out.",
+        "Clockwise from Nisha: Nisha, Omar, Rehan, Sunil, Pooja.",
+        "Omar’s right is clockwise: Rehan, then Sunil."
+      ],
+      "formulaIds": [
+        "sa-outward-f",
+        "sa-circle-f"
+      ],
+      "method": "Find Omar’s facing first, then count on the correct side.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Could Omar’s right hand point to Nisha’s seat?"
+        },
+        {
+          "level": 2,
+          "text": "For someone facing out, right is clockwise."
+        }
+      ],
+      "commonMistakes": [
+        "Counting Omar’s right as anticlockwise, which gives Pooja."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "seating-arrangement-q-025",
+      "topicId": "seating-arrangement",
+      "conceptId": "sa-cases",
+      "levelId": "seating-arrangement-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which one of the following must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zoya sits at the extreme left end."
+        },
+        {
+          "id": "b",
+          "text": "Aman sits in the middle of the row."
+        },
+        {
+          "id": "c",
+          "text": "Yamini sits fourth from the left end."
+        },
+        {
+          "id": "d",
+          "text": "Zoya sits next to Yamini."
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "context": "Five people, Aman, Vani, Wasim, Yamini and Zoya, sit in a row facing north.\n1. Wasim sits second from the left end of the row.\n2. Vani sits at the extreme right end of the row.\n3. Zoya is an immediate neighbour of Wasim.\n4. Aman is not an immediate neighbour of Vani.",
+      "explanation": "Wasim is in seat 2 and Vani in seat 5. Seat 4 is beside Vani, so Aman cannot have it. Zoya must be beside Wasim, in seat 1 or 3. So seat 4 is Yamini’s in every case. Zoya and Aman share seats 1 and 3 either way round. “Zoya at the extreme left” and “Aman in the middle” hold only when Zoya is in seat 1. “Zoya next to Yamini” holds only when Zoya is in seat 3.",
+      "examWay": "Who can sit in seat 4? Not Aman, who is kept away from Vani, and not Zoya, who is beside Wasim. So Yamini sits fourth from the left end.",
+      "solutionSteps": [
+        "Wasim is in seat 2 and Vani in seat 5.",
+        "Zoya is in seat 1 or seat 3. Aman is not in seat 4.",
+        "So seat 4 must be Yamini’s.",
+        "Two cases: Zoya, Wasim, Aman, Yamini, Vani, or Aman, Wasim, Zoya, Yamini, Vani."
+      ],
+      "formulaIds": [
+        "sa-cases-f"
+      ],
+      "method": "Draw every case, then keep only what is the same in all of them.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which seats are left after Wasim and Vani?"
+        },
+        {
+          "level": 2,
+          "text": "Zoya has two possible seats. Draw both cases."
+        }
+      ],
+      "commonMistakes": [
+        "Drawing only the case with Zoya in seat 1 and answering from it."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
       "source": "original",
       "version": 1,
       "active": true

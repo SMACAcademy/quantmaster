@@ -150,6 +150,8 @@
       "explanation": "The differences are small, so the arithmetic stays in your head.",
       "example": "412, 398, 405, 395: assume 400; differences +12, −2, +5, −5 sum to +10, so the average is 400 + 2.5 = 402.5.",
       "commonMistake": "Dividing the total of the differences by 1 instead of by the number of values.",
+      "useWhen": "You need the average of a row or column and the entries are close together, such as 412, 398, 405, 395.",
+      "avoidWhen": "The entries are far apart and no round value sits near them, such as 43, 217, 98. The differences are then no easier, so add and divide.",
       "applicationPrompt": "Average 1,206, 1,189, 1,215 and 1,198.",
       "tags": [
         "shortcut"
@@ -239,9 +241,95 @@
       "xpReward": 25
     },
     {
-      "id": "di-tables-level-2",
+      "id": "di-tables-level-8",
       "topicId": "di-tables",
       "order": 2,
+      "title": "Growth Along a Row, and Comparing Entries",
+      "description": "Why growth is measured from the start, and how to pick the right base when you compare two entries.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "di-tables-level-1"
+      ],
+      "conceptIds": [
+        "di-change",
+        "di-comparison"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Ten more cups, out of what?",
+            "body": "A tea stall sold 40 cups on Monday and 50 on Tuesday. That is 10 more cups. Measured against the 40 it started with, 10 is a quarter: a rise of 25%.\n\nOn Wednesday it falls back to 40. Again 10 cups, but now the start is 50, so it is a fifth: a fall of 20%. The change is the same size. The starting point is not, and the starting point is what you divide by."
+          },
+          {
+            "type": "table",
+            "title": "Read the growth of each row",
+            "table": {
+              "caption": "Visitors to three parks (thousand)",
+              "headers": [
+                "Park",
+                "2022",
+                "2023"
+              ],
+              "rows": [
+                [
+                  "Lake",
+                  "40",
+                  "50"
+                ],
+                [
+                  "Hill",
+                  "80",
+                  "92"
+                ],
+                [
+                  "Fort",
+                  "50",
+                  "45"
+                ]
+              ]
+            },
+            "body": "Each row starts from its own 2022 value. Lake gained 10 on 40, which is 25%. Hill gained 12 on 80, which is 15%. Fort lost 5 on 50, a fall of 10%. Hill added the most people, but Lake grew fastest, because it began much smaller."
+          },
+          {
+            "type": "formula",
+            "title": "Growth as a multiplier",
+            "body": "Later = Earlier × (1 + rate)",
+            "caption": "A 15% rise is × 1.15. A 10% fall is × 0.9. This saves time when growth is carried forward."
+          },
+          {
+            "type": "example",
+            "title": "The same growth, one more year",
+            "body": "Hill went from 80 to 92. Suppose it grows at the same rate again.\nMultiplier: 92 ÷ 80 = 1.15\nNext year: 92 × 1.15 = 105.8 thousand\nAdding another 12 would give only 104. The same rate on a bigger number is a bigger amount."
+          },
+          {
+            "type": "check",
+            "questionId": "di-tables-q-032"
+          },
+          {
+            "type": "text",
+            "title": "Comparing two entries: look for “of” or “than”",
+            "body": "In 2023 Lake had 50 thousand visitors and Fort had 45 thousand. You can say this in several ways:\n\nThe ratio of Lake to Fort is 50 : 45, or 10 : 9.\nFort is 45 ÷ 50 = 90% of Lake.\nFort is 5 ÷ 50 = 10% less than Lake.\nLake is 5 ÷ 45, about 11.1%, more than Fort.\n\nThe entry named after “of” or “than” is the base. It goes underneath."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "“Fort is 10% less than Lake” does not turn round into “Lake is 10% more than Fort”. When the base changes, the percentage changes."
+          },
+          {
+            "type": "check",
+            "questionId": "di-tables-q-033"
+          }
+        ]
+      }
+    },
+    {
+      "id": "di-tables-level-2",
+      "topicId": "di-tables",
+      "order": 3,
       "title": "Reading the Table",
       "description": "Totals, comparisons and shares read straight from the data.",
       "type": "easy_practice",
@@ -268,7 +356,7 @@
     {
       "id": "di-tables-level-3",
       "topicId": "di-tables",
-      "order": 3,
+      "order": 4,
       "title": "Growth and Ratios",
       "description": "Comparing years and products.",
       "type": "medium_practice",
@@ -294,9 +382,77 @@
       "xpReward": 45
     },
     {
+      "id": "di-tables-level-9",
+      "topicId": "di-tables",
+      "order": 5,
+      "title": "Percentage Points or Per Cent?",
+      "description": "Two true ways to describe one change in a share, and how to tell which one is asked.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "di-tables-level-3"
+      ],
+      "conceptIds": [
+        "di-points"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "One change, two numbers",
+            "body": "In a class of 20, 5 students cycle to school. That is 25%. Next term 8 of the 20 cycle, which is 40%.\n\nSubtract the two percentages: 40 − 25 = 15. The share rose by 15 percentage points.\n\nNow look at the cyclists. They went from 5 to 8, which is 3 more on 5: a rise of 60%. The share also rose by 60% of itself, because 15 ÷ 25 = 60%. Both numbers are true. They answer different questions."
+          },
+          {
+            "type": "table",
+            "title": "Shares that must add to 100",
+            "table": {
+              "caption": "How the customers of a shop pay (share of bills)",
+              "headers": [
+                "Month",
+                "Cash",
+                "Card",
+                "UPI"
+              ],
+              "rows": [
+                [
+                  "January",
+                  "50%",
+                  "30%",
+                  "20%"
+                ],
+                [
+                  "June",
+                  "40%",
+                  "25%",
+                  "35%"
+                ]
+              ]
+            },
+            "body": "Cash fell by 10 percentage points. Compared with its own 50%, that is a 20% fall. UPI rose by 15 points, which is 75% of its old 20%. Notice the points: −10, −5 and +15 cancel out. They always do, because every row adds to 100%. The percentage changes do not cancel."
+          },
+          {
+            "type": "example",
+            "title": "From amounts to points",
+            "body": "Rice was ₹90 crore out of ₹300 crore of exports. Later it was ₹120 crore out of ₹480 crore.\nOld share: 90 ÷ 300 = 30%\nNew share: 120 ÷ 480 = 25%\nThe share fell by 5 percentage points.\nYet rice itself grew: 30 more on 90, about 33.3%.\nThe share fell because the total grew faster than rice did."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Look for the word “points”. A share goes from 30% to 36%. With the word, subtract: 6 percentage points. Without it, divide by the old share: 6 ÷ 30 = 20%."
+          },
+          {
+            "type": "check",
+            "questionId": "di-tables-q-034"
+          }
+        ]
+      }
+    },
+    {
       "id": "di-tables-level-4",
       "topicId": "di-tables",
-      "order": 4,
+      "order": 6,
       "title": "Projections and Share Shifts",
       "description": "Extending a trend, and the percentage-points trap.",
       "type": "complex_practice",
@@ -322,7 +478,7 @@
     {
       "id": "di-tables-level-5",
       "topicId": "di-tables",
-      "order": 5,
+      "order": 7,
       "title": "Mixed DI Practice",
       "description": "All question types from the same dataset.",
       "type": "mixed_practice",
@@ -357,7 +513,7 @@
     {
       "id": "di-tables-level-6",
       "topicId": "di-tables",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Comparing Data Efficiently",
       "description": "Comparing rates and growth across rows quickly, without dividing everything out.",
       "type": "concept",
@@ -403,7 +559,7 @@
     {
       "id": "di-tables-level-7",
       "topicId": "di-tables",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Comparing Data Efficiently",
       "description": "Ranking rates, cross-multiplying, and telling absolute change from relative change.",
       "type": "challenge",
@@ -582,6 +738,7 @@
         "b"
       ],
       "explanation": "A: 120 → 180 is +50%. B: 80 → 150 is +87.5%. C: 100 → 120 is +20%. B grew most in percentage terms, even though A grew more in absolute value.",
+      "examWay": "B has both the largest rise (70) and the smallest starting value (80), so no other product can have a larger percentage: Product B.",
       "solutionSteps": [
         "Product A: (180 − 120) ÷ 120 = 50%.",
         "Product B: (150 − 80) ÷ 80 = 87.5%.",
@@ -809,6 +966,7 @@
         "b"
       ],
       "explanation": "Totals are 300 and 360, so growth = 60 ÷ 300 = 20%.",
+      "examWay": "Add the changes, not the 2022 row: +30, +40 and −10 make +60, on 2021’s total of 300. That is a fifth: 20%.",
       "solutionSteps": [
         "2021 total = 120 + 80 + 100 = 300.",
         "2022 total = 150 + 120 + 90 = 360.",
@@ -900,6 +1058,7 @@
         "b"
       ],
       "explanation": "(80 + 120 + 150) ÷ 3 = 350 ÷ 3 ≈ ₹116.67 lakh.",
+      "examWay": "Measure from 120: −40, 0 and +30 make −10, or about −3.33 for each year. 120 less 3.33 is ₹116.67 lakh.",
       "solutionSteps": [
         "Read down the Product B column: 80, 120, 150.",
         "Total = 350.",
@@ -1080,6 +1239,7 @@
         "b"
       ],
       "explanation": "C grew from 90 to 120, which is 33⅓%. Applying that to 120 gives 120 × 4/3 = ₹160 lakh.",
+      "examWay": "90 to 120 is a third more. A third of 120 is 40, so ₹160 lakh.",
       "solutionSteps": [
         "2022 → 2023: 90 → 120, an increase of 30 on 90 = 33⅓%.",
         "Apply the same rate to 2023: 120 × 4/3.",
@@ -1176,6 +1336,7 @@
         "a"
       ],
       "explanation": "B's share was 80/300 = 26.7% and became 150/450 = 33.3% — a rise of about 6.7 percentage points. (That is also a 25% increase in the share, but the question asked for points.)",
+      "examWay": "80 out of 300 is about 27%, and 150 out of 450 is a third, about 33%. The gap is near 6 or 7, and only one option is that small: About 6.7 percentage points.",
       "solutionSteps": [
         "2021 share: 80 ÷ 300 = 26.7%.",
         "2023 share: 150 ÷ 450 = 33.3%.",
@@ -1277,6 +1438,7 @@
         "a"
       ],
       "explanation": "Rates: P 1560 ÷ 4800 = 32.5%, Q 1260 ÷ 3600 = 35%, R 1870 ÷ 5500 = 34%, S 900 ÷ 2400 = 37.5%. S is highest.",
+      "examWay": "Compare each row with one third. P is below it. Q is 60 above its third, R about 37 above and S 100 above. The biggest extra is on the smallest total, so it is S.",
       "solutionSteps": [
         "P: 32.5%.",
         "Q: 35%. R: 34%.",
@@ -1353,6 +1515,7 @@
         "unit": "states"
       },
       "explanation": "Rates: P 32.5%, Q 35%, R 34%, S 37.5%. Three states (Q, R and S) are above 33%.",
+      "examWay": "Q, R and S all beat one third of their totals (1,200, about 1,833 and 800), so they beat 33%. For P, 33% of 4,800 is 1,584, more than 1,560. So 3 states.",
       "solutionSteps": [
         "P: 1560 ÷ 4800 = 32.5%.",
         "Q: 35%, R: 34%, S: 37.5%.",
@@ -1761,6 +1924,7 @@
         "tolerance": 0
       },
       "explanation": "300 ÷ 480 × 100 = 62.5%.",
+      "examWay": "300 : 480 = 5 : 8, and 5/8 is 62.5%.",
       "solutionSteps": [
         "X in 2023: 300. Y in 2023: 480.",
         "300 ÷ 480 = 0.625.",
@@ -1787,6 +1951,260 @@
         "advanced"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-tables-q-032",
+      "topicId": "di-tables",
+      "conceptId": "di-change",
+      "levelId": "di-tables-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "If the Drama club grows in 2025 by the same percentage as it did from 2023 to 2024, how many members will it have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "70"
+        },
+        {
+          "id": "b",
+          "text": "69"
+        },
+        {
+          "id": "c",
+          "text": "72"
+        },
+        {
+          "id": "d",
+          "text": "80"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "table": {
+        "caption": "Members of three school clubs",
+        "headers": [
+          "Club",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            "Chess",
+            "80",
+            "92"
+          ],
+          [
+            "Music",
+            "120",
+            "150"
+          ],
+          [
+            "Drama",
+            "50",
+            "60"
+          ]
+        ]
+      },
+      "explanation": "Drama grew by 10 on 50, which is 20%. The next 20% is taken on 60, so it adds 12 and gives 72. 70 adds the same 10 members again. 69 uses the Chess row, which grew by 15%. 80 adds 20 members instead of 20%.",
+      "examWay": "Up by a fifth. A fifth of 60 is 12, so 60 + 12 = 72.",
+      "solutionSteps": [
+        "Growth from 2023 to 2024: 10 ÷ 50 = 20%.",
+        "2025: 60 × 1.2 = 72."
+      ],
+      "formulaIds": [
+        "di-growth"
+      ],
+      "method": "Find the rate, then apply it to the latest value.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Divide the rise by the 2023 value."
+        },
+        {
+          "level": 2,
+          "text": "The new 20% is taken on 60, not on 50."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the same number of members again instead of the same percentage."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-tables-q-033",
+      "topicId": "di-tables",
+      "conceptId": "di-comparison",
+      "levelId": "di-tables-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "By what percentage is the number of English books in River School more than the number of English books in Hill School?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25%"
+        },
+        {
+          "id": "b",
+          "text": "20%"
+        },
+        {
+          "id": "c",
+          "text": "80%"
+        },
+        {
+          "id": "d",
+          "text": "125%"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "table": {
+        "caption": "Books in three school libraries",
+        "headers": [
+          "School",
+          "Tamil",
+          "English"
+        ],
+        "rows": [
+          [
+            "Green",
+            "360",
+            "250"
+          ],
+          [
+            "River",
+            "300",
+            "400"
+          ],
+          [
+            "Hill",
+            "200",
+            "320"
+          ]
+        ]
+      },
+      "explanation": "River has 400 and Hill has 320, a gap of 80. The base comes after “than”, so it is Hill: 80 ÷ 320 = 25%. 20% divides by River’s 400. 80% reads the gap of 80 books as a percentage. 125% is River as a percentage of Hill, not how much more it is.",
+      "solutionSteps": [
+        "English books: River 400, Hill 320.",
+        "Gap: 400 − 320 = 80.",
+        "80 ÷ 320 × 100 = 25%."
+      ],
+      "formulaIds": [
+        "di-growth"
+      ],
+      "method": "Gap ÷ the entry after “than” × 100.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Read both values from the English column."
+        },
+        {
+          "level": 2,
+          "text": "Which school is named after the word “than”?"
+        }
+      ],
+      "commonMistakes": [
+        "Dividing by the larger value because it is mentioned first."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-tables-q-034",
+      "topicId": "di-tables",
+      "conceptId": "di-points",
+      "levelId": "di-tables-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "By how many percentage points did the pass rate (passed as a share of appeared) rise from 2022 to 2023?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 percentage points"
+        },
+        {
+          "id": "b",
+          "text": "32 percentage points"
+        },
+        {
+          "id": "c",
+          "text": "64 percentage points"
+        },
+        {
+          "id": "d",
+          "text": "8 percentage points"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "table": {
+        "caption": "Results of a school",
+        "headers": [
+          "Year",
+          "Appeared",
+          "Passed"
+        ],
+        "rows": [
+          [
+            "2022",
+            "250",
+            "200"
+          ],
+          [
+            "2023",
+            "300",
+            "264"
+          ]
+        ]
+      },
+      "explanation": "The rates are 200 ÷ 250 = 80% and 264 ÷ 300 = 88%, so the rise is 8 percentage points. 10 is the percentage increase in the rate (8 ÷ 80). 32 is the percentage growth in students who passed (64 ÷ 200). 64 is the number of extra students who passed.",
+      "solutionSteps": [
+        "2022: 200 ÷ 250 = 80%.",
+        "2023: 264 ÷ 300 = 88%.",
+        "88 − 80 = 8 percentage points."
+      ],
+      "formulaIds": [
+        "di-points-rule",
+        "di-share"
+      ],
+      "method": "Work out both rates, then subtract.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the pass rate for each year first."
+        },
+        {
+          "level": 2,
+          "text": "“Points” means a plain subtraction of the two rates."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing the rise by the old rate, which answers the “per cent” question."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

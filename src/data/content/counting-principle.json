@@ -135,6 +135,8 @@
       "explanation": "\"None\" is usually a single product, while \"at least one\" splits into many cases.",
       "example": "3-digit numbers with at least one 7: 900 − (8 × 9 × 9) = 900 − 648 = 252.",
       "commonMistake": "Counting \"exactly one 7\" and calling it \"at least one\".",
+      "useWhen": "The question says “at least one” or “some digit repeats”, and the “none” case is a single product.",
+      "avoidWhen": "“Exactly one” or “exactly two” is asked. Total − None gives more than that, so count the exact case directly.",
       "applicationPrompt": "How many 4-digit numbers have at least one repeated digit?",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "A number cannot start with 0, so the leading place is the restricted one.",
       "example": "4-digit numbers from 0 to 5, no repeats: 5 × 5 × 4 × 3 = 300.",
       "commonMistake": "Writing 6 × 5 × 4 × 3 = 360, which includes numbers starting with 0.",
+      "useWhen": "You are forming numbers, 0 is one of the digits, and a number cannot start with 0.",
+      "avoidWhen": "It is a PIN, code or password, where 0 may come first. If the number must also be even, split into “ends in 0” and “does not”.",
       "applicationPrompt": "How many 3-digit even numbers can be made from 0, 1, 2, 3, 4 without repeating?",
       "tags": [
         "shortcut"
@@ -240,9 +244,90 @@
       "xpReward": 25
     },
     {
-      "id": "counting-principle-level-2",
+      "id": "counting-principle-level-6",
       "topicId": "counting-principle",
       "order": 2,
+      "title": "Do the Choices Run Out?",
+      "description": "Filling places one at a time, when each choice is used up and when it can be used again.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "counting-principle-level-1"
+      ],
+      "conceptIds": [
+        "cp-factorial",
+        "cp-repetition"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Three friends, three chairs",
+            "body": "Anu, Bala and Charu sit in a row of three chairs. Fill the chairs one at a time.\n\nAny of the 3 can take the first chair. That person is now seated, so only 2 are left for the second chair, and 1 for the last. That is 3 × 2 × 1 = 6 ways: ABC, ACB, BAC, BCA, CAB, CBA.\n\nThe number falls by one each time because nobody can sit in two chairs."
+          },
+          {
+            "type": "formula",
+            "title": "Arranging n different things in a row",
+            "body": "n! = n × (n − 1) × … × 2 × 1",
+            "caption": "Read n! as “n factorial”. Each one is the one before times n: 4! is 24, so 5! is 5 × 24 = 120."
+          },
+          {
+            "type": "check",
+            "questionId": "counting-principle-q-014"
+          },
+          {
+            "type": "text",
+            "title": "When a choice can be used again",
+            "body": "A small lock has two wheels, and each wheel shows 1, 2 or 3.\n\nIf a digit may repeat, the second wheel still has all 3 choices: 3 × 3 = 9 settings. If the two digits must differ, the second wheel has only 2: 3 × 2 = 6 settings. The three that vanish are 11, 22 and 33."
+          },
+          {
+            "type": "table",
+            "title": "Which kind is it?",
+            "table": {
+              "caption": "Does the number of choices fall?",
+              "headers": [
+                "Situation",
+                "Choices at each place",
+                "Three places, five symbols"
+              ],
+              "rows": [
+                [
+                  "PIN, password, repeated dice rolls",
+                  "Stay the same",
+                  "5 × 5 × 5 = 125"
+                ],
+                [
+                  "People in seats, books on a shelf, “all digits different”",
+                  "Fall by one",
+                  "5 × 4 × 3 = 60"
+                ]
+              ]
+            },
+            "body": "Ask one thing: after I use a choice, is it still there for the next place? The first row says yes, so the number stays at 5. The second row says no, so it goes 5, 4, 3."
+          },
+          {
+            "type": "example",
+            "title": "Numbers with a 0 among the digits",
+            "body": "Three-digit numbers from 0, 1, 2, 3 with no digit repeated:\nHundreds place: 3 choices, because 0 cannot come first\nTens place: 3 choices, because 0 is now allowed and one digit is used\nUnits place: 2 choices\n3 × 3 × 2 = 18"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "With repetition, the number of places is the power. A 4-place code from 3 symbols has 3 × 3 × 3 × 3 = 81 settings, not 4 × 4 × 4 = 64. Multiply once for each place, not once for each symbol."
+          },
+          {
+            "type": "check",
+            "questionId": "counting-principle-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "counting-principle-level-2",
+      "topicId": "counting-principle",
+      "order": 3,
       "title": "Direct Counting",
       "description": "Applying the multiplication and addition principles, and factorial arrangements.",
       "type": "easy_practice",
@@ -271,9 +356,64 @@
       "xpReward": 35
     },
     {
+      "id": "counting-principle-level-7",
+      "topicId": "counting-principle",
+      "order": 4,
+      "title": "Together, Apart, and Fussy Places",
+      "description": "Three ways to handle a condition: tie things into a block, subtract, or fill the fussy place first.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "counting-principle-level-2"
+      ],
+      "conceptIds": [
+        "cp-restricted"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Hold hands and become one",
+            "body": "P, Q, R and S stand in a row, and P and Q must be side by side. Let them hold hands. Now there are three things to arrange: the pair, R and S. That is 3 × 2 × 1 = 6 ways.\n\nBut each of those can be made in two ways, with P on the left or with Q on the left. So there are 6 × 2 = 12 arrangements."
+          },
+          {
+            "type": "example",
+            "title": "A block of three",
+            "body": "Seven different books, with the three maths books kept together:\nUnits to arrange: 1 block + 4 other books = 5\nArrange the units: 5 × 4 × 3 × 2 × 1 = 120\nArrange the maths books inside the block: 3 × 2 × 1 = 6\n120 × 6 = 720"
+          },
+          {
+            "type": "text",
+            "title": "Apart is everything else",
+            "body": "In how many rows are P and Q not side by side? In every row they are either together or apart. There are 4 × 3 × 2 × 1 = 24 rows in all, and 12 have them together, so 24 − 12 = 12 have them apart.\n\nCounting “apart” directly would mean checking every pair of seats. Subtracting needs only the block."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "For three people, “not all three together” and “no two of them together” are different. Total minus the block answers only the first. For the second, seat the others first, then put each of the three into a different gap."
+          },
+          {
+            "type": "example",
+            "title": "Using the gaps",
+            "body": "4 boys and 3 girls in a row, no two girls side by side:\nSeat the boys first: 4 × 3 × 2 × 1 = 24\nThey leave 5 gaps, counting both ends: _ B _ B _ B _ B _\nThe girls take different gaps: 5 × 4 × 3 = 60\n24 × 60 = 1440"
+          },
+          {
+            "type": "text",
+            "title": "Fill the fussy place first",
+            "body": "How many 4-digit odd numbers can be made from 1, 2, 3, 4, 5, 6 with no digit repeated? The units place is fussy: it accepts only 1, 3 or 5. Fill it first, in 3 ways. The other places then have 5, 4 and 3 digits to choose from.\n\n3 × 5 × 4 × 3 = 180. If you began at the other end, you would not know how many odd digits were still left for the units place."
+          },
+          {
+            "type": "check",
+            "questionId": "counting-principle-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "counting-principle-level-3",
       "topicId": "counting-principle",
-      "order": 3,
+      "order": 5,
       "title": "Combining Principles",
       "description": "Mixing addition and multiplication, repetition, and simple restrictions.",
       "type": "medium_practice",
@@ -304,7 +444,7 @@
     {
       "id": "counting-principle-level-4",
       "topicId": "counting-principle",
-      "order": 4,
+      "order": 6,
       "title": "Restricted Arrangements",
       "description": "Complement counting and multi-stage restrictions.",
       "type": "complex_practice",
@@ -331,7 +471,7 @@
     {
       "id": "counting-principle-level-5",
       "topicId": "counting-principle",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Fundamental Principle of Counting Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -628,6 +768,7 @@
         "tolerance": 0
       },
       "explanation": "Each of the 3 positions has 10 choices: 10 × 10 × 10 = 1,000.",
+      "examWay": "The codes run from 000 to 999, so there are 1000.",
       "solutionSteps": [
         "10 × 10 × 10.",
         "= 1,000."
@@ -707,6 +848,7 @@
         "tolerance": 0
       },
       "explanation": "Treat the pair as one block: 4 units to arrange (4! = 24), and 2 ways to arrange the pair inside the block. Total: 24 × 2 = 48.",
+      "examWay": "Of the 10 pairs of seats, 4 are side by side. That is 2/5, and 2/5 of 5! = 120 is 48.",
       "solutionSteps": [
         "Block + 3 others = 4 units: 4! = 24.",
         "Arrange the pair inside: × 2.",
@@ -747,6 +889,7 @@
         "tolerance": 0
       },
       "explanation": "Letters: 26 × 26 = 676. Digits: 10 × 10 = 100. Total: 676 × 100 = 67,600.",
+      "examWay": "Two free digits just put two zeros after the letter count: 26² = 676, so 67600.",
       "solutionSteps": [
         "26 × 26 = 676.",
         "10 × 10 = 100.",
@@ -788,6 +931,7 @@
         "tolerance": 0
       },
       "explanation": "Total arrangements: 6! = 720. Arrangements with all 3 together (as a block): treat as 1 block + 3 others = 4 units (4! = 24), times 3! = 6 ways inside the block, giving 144. Subtract: 720 − 144 = 576.",
+      "examWay": "The three can take 20 sets of seats, and 4 of these are three in a row: 1/5. So 4/5 of 720 = 576.",
       "solutionSteps": [
         "Total: 6! = 720.",
         "Together: 4! × 3! = 24 × 6 = 144.",
@@ -870,6 +1014,7 @@
         "tolerance": 0
       },
       "explanation": "Total arrangements: 5! = 120. Arrangements with the two together (as a block): 4! × 2 = 48. Not adjacent: 120 − 48 = 72.",
+      "examWay": "Of the 10 pairs of seats, 4 are side by side and 6 are not. So 6/10 of 120 = 72.",
       "solutionSteps": [
         "Total: 5! = 120.",
         "Together: 4! × 2 = 48.",
@@ -893,6 +1038,192 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-principle-q-014",
+      "topicId": "counting-principle",
+      "conceptId": "cp-factorial",
+      "levelId": "counting-principle-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Six different paintings are hung in a row on a wall. In how many orders can they be hung?",
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "36"
+        },
+        {
+          "id": "c",
+          "text": "720"
+        },
+        {
+          "id": "d",
+          "text": "46656"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Each painting hung leaves one fewer for the next place: 6 × 5 × 4 × 3 × 2 × 1 = 720. 21 adds the choices instead of multiplying them. 36 is 6 × 6, the number of places times the number of paintings. 46656 is 6⁶, which lets the same painting hang in every place.",
+      "solutionSteps": [
+        "The places have 6, 5, 4, 3, 2 and 1 choices.",
+        "6 × 5 × 4 = 120, and 3 × 2 × 1 = 6.",
+        "120 × 6 = 720."
+      ],
+      "formulaIds": [
+        "cp-factorial-f"
+      ],
+      "method": "Multiply the choices place by place, down to 1.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many paintings can go in the first place?"
+        },
+        {
+          "level": 2,
+          "text": "One painting is used up, so how many are left for the second place?"
+        }
+      ],
+      "commonMistakes": [
+        "Keeping 6 choices at every place.",
+        "Adding 6 + 5 + 4 + 3 + 2 + 1."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-principle-q-015",
+      "topicId": "counting-principle",
+      "conceptId": "cp-repetition",
+      "levelId": "counting-principle-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A lock opens with 3 letters in order, each chosen from A, B, C, D, E and F. All three letters must be different. How many settings are possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "216"
+        },
+        {
+          "id": "b",
+          "text": "120"
+        },
+        {
+          "id": "c",
+          "text": "18"
+        },
+        {
+          "id": "d",
+          "text": "729"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The choices fall by one each time: 6 × 5 × 4 = 120. 216 is 6 × 6 × 6, which allows settings like AAB. 18 is 6 × 3, which multiplies the letters by the places. 729 is 3⁶, with the places and the letters swapped.",
+      "solutionSteps": [
+        "First letter: 6 choices.",
+        "Second: 5 left. Third: 4 left.",
+        "6 × 5 × 4 = 120."
+      ],
+      "formulaIds": [
+        "cp-repetition-f"
+      ],
+      "method": "Decide whether a letter can be used again, then multiply.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Can a letter be used again here?"
+        },
+        {
+          "level": 2,
+          "text": "The choices go 6, then one fewer, then one fewer again."
+        }
+      ],
+      "commonMistakes": [
+        "Using 6 × 6 × 6 although the letters must differ."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "counting-principle-q-016",
+      "topicId": "counting-principle",
+      "conceptId": "cp-restricted",
+      "levelId": "counting-principle-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Six different flags are put up in a row. The red flag and the green flag must not be next to each other. In how many ways can this be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "480"
+        },
+        {
+          "id": "b",
+          "text": "240"
+        },
+        {
+          "id": "c",
+          "text": "600"
+        },
+        {
+          "id": "d",
+          "text": "360"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "There are 720 orders in all. With red and green tied together there are 5 units, so 120 × 2 = 240 orders. That leaves 720 − 240 = 480. 240 counts the orders where they are together. 600 takes away 120 and forgets that the pair can swap. 360 is half of 720, as if together and apart were equally common.",
+      "examWay": "Of the 15 pairs of places, 5 are side by side: one third. So the flags are apart in two thirds of 720 = 480.",
+      "solutionSteps": [
+        "All orders: 6 × 5 × 4 × 3 × 2 × 1 = 720.",
+        "Together: 5 units in 120 ways, and the pair swaps in 2: 240.",
+        "Apart: 720 − 240 = 480."
+      ],
+      "formulaIds": [
+        "cp-restricted-f",
+        "cp-factorial-f"
+      ],
+      "method": "Count everything, then subtract the orders with the two together.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "It is easier to count the orders where they are together."
+        },
+        {
+          "level": 2,
+          "text": "The tied pair can be red-green or green-red."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to multiply by 2 for the order inside the pair."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

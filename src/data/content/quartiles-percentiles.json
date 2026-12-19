@@ -226,6 +226,8 @@
       "explanation": "Each tail is half of what lies outside the middle band: (100 − 68) ÷ 2 = 16.",
       "example": "Mean 1,200, SD 150: above 1,500 (z = 2) is about 2.5%.",
       "commonMistake": "Taking the whole outside share (5%) for one tail.",
+      "useWhen": "The question asks for “above” or “below” one value, and that value is exactly 1, 2 or 3 SDs from the mean.",
+      "avoidWhen": "The range has two ends, as in “between 400 and 700”. One tail is then not enough: take both tails away from 100%.",
       "applicationPrompt": "Mean 70, SD 10: what percent score above 80?",
       "tags": [],
       "difficulty": "easy",
@@ -242,6 +244,8 @@
       "explanation": "With 4k values the halves split cleanly into 2k and 2k. Ties beside a quartile make the interpolating methods land on the same value.",
       "example": "4, 9, 9, 13, 16, 21, 21, 25: Q1 = 9 and Q3 = 21 by every method.",
       "commonMistake": "Mixing methods within one question.",
+      "useWhen": "You wonder whether the method matters: the count is 8, 12 or 16, or equal values sit at the quartile.",
+      "avoidWhen": "The question names its own method. Then follow that method, even if you know another.",
       "applicationPrompt": "Do all methods agree on Q1 for 2, 5, 5, 8, 10, 13, 13, 17?",
       "tags": [],
       "difficulty": "easy",
@@ -631,6 +635,7 @@
         "b"
       ],
       "explanation": "Sorted: 12, 15, 18, 18, 20, 23, 25, 29, 29, 31, 34. The median is the 6th value, 23. With an odd count the median is left out, so the lower half is 12, 15, 18, 18, 20 and Q1 is its middle value, 18. (Keeping 23 in the half gives (18 + 18) ÷ 2 = 18 as well.) 23 is the median, 12 the minimum and 29 the third quartile.",
+      "examWay": "With 11 values, each half has 5, so Q1 is the 3rd smallest. Pick them out: 12, 15, 18. Q1 is 18.",
       "solutionSteps": [
         "Sort the 11 times.",
         "Median = 6th value = 23.",
@@ -692,6 +697,7 @@
         "c"
       ],
       "explanation": "Below Asha: 40 − 9 − 1 = 30 students (everyone except the 9 above and Asha herself). 30 ÷ 40 × 100 = 75, so she is at the 75th percentile. 77.5 counts Asha among those below her (31 ÷ 40), 22.5 is the percentage above her (9 ÷ 40), and 30 is the number below, not a percentage.",
+      "examWay": "Those not below Asha are the 9 above and Asha: 10 of 40, a quarter. So the rank is 100 − 25 = 75.",
       "solutionSteps": [
         "Students below = 40 − 9 above − Asha = 30.",
         "Percentile rank = 30 ÷ 40 × 100 = 75."
@@ -1015,6 +1021,7 @@
         "d"
       ],
       "explanation": "Adding 5 moves every value, and so both quartiles, up by 5: Q1 = 19 and Q3 = 31. The gap between them does not change: IQR = 31 − 19 = 12, as before. 17 adds 5 to the IQR, 60 multiplies it by 5, and 31 is the new Q3.",
+      "examWay": "Both quartiles move up together, so the gap does not change: 26 − 14 = 12.",
       "solutionSteps": [
         "Old IQR = 26 − 14 = 12.",
         "New quartiles 19 and 31.",
@@ -1138,6 +1145,7 @@
         "a"
       ],
       "explanation": "Below Ravi: 92.5% of 2,400 = 2,220. Above him: 2,400 − 2,220 − 1 (Ravi) = 179. So 179 candidates are ahead of him and his rank is 180. 179 is the number ahead of him, 181 forgets that Ravi himself is not below him (2,400 − 2,220 + 1), and 2,220 is the count below.",
+      "examWay": "Those not below Ravi are 7.5%, and Ravi is the lowest of them. So the rank is 7.5% of 2,400 = 180.",
       "solutionSteps": [
         "Below = 0.925 × 2,400 = 2,220.",
         "Above = 2,400 − 2,220 − 1 = 179.",
@@ -1351,6 +1359,7 @@
         "a"
       ],
       "explanation": "400 is z = −1 and 700 is z = +2. From −1 to 0 holds 34%; from 0 to +2 holds 34% + 13.5% = 47.5%. Total 34% + 47.5% = 81.5%. 95% is the whole band from −2 to +2, 68% from −1 to +1, and 47.5% only the part from 500 to 700.",
+      "examWay": "Take off the two tails: 16% score below 400 and 2.5% above 700. 100 − 18.5 = 81.5%.",
       "solutionSteps": [
         "z(400) = −1, z(700) = +2.",
         "−1 to 0: 34%.",
@@ -1660,6 +1669,7 @@
         "b"
       ],
       "explanation": "The median goes through the same change as the values: 3 × 40 − 10 = 110. Spreads are multiplied by 3 and ignore the −10: IQR = 3 × 12 = 36 and SD = 3 × 5 = 15. \"110, 26 and 5\" applies ×3 − 10 to the spreads too; \"110, 36 and 5\" leaves the SD unchanged by the multiplying; \"120, 36 and 15\" forgets to subtract 10 from the median.",
+      "examWay": "The SD becomes 3 × 5 = 15 and the median 120 − 10 = 110. Only “110, 36 and 15” has both.",
       "solutionSteps": [
         "Median: 3 × 40 − 10 = 110.",
         "IQR: 3 × 12 = 36 (the −10 cancels in Q3 − Q1).",
@@ -1720,6 +1730,7 @@
         "d"
       ],
       "explanation": "Lower half 3, 5, 8, 11: Q1 = (5 + 8) ÷ 2 = 6.5. Upper half 13, 16, x, 24: Q3 = (16 + x) ÷ 2. IQR = 12 gives Q3 = 18.5, so 16 + x = 37 and x = 21, which is between 16 and 24 as required. 20 takes the 3rd and 7th values as Q1 and Q3 (x − 8 = 12); 18.5 takes Q3 to be x itself; 32 takes the IQR to be Q3 − median and is outside 16 < x < 24 anyway.",
+      "examWay": "Both quartiles are halves of sums, so double the IQR: (16 + x) − (5 + 8) = 24, and x = 21.",
       "solutionSteps": [
         "Q1 = (5 + 8) ÷ 2 = 6.5.",
         "Q3 = 6.5 + 12 = 18.5.",
@@ -1782,6 +1793,7 @@
         "a"
       ],
       "explanation": "Below Anu: 85% of 1,200 = 1,020. Below Bala: 60% of 1,200 = 720. The 1,020 below Anu are the 720 below Bala, Bala himself, and those in between, so between = 1,020 − 720 − 1 = 299. 300 forgets that Bala is among the 1,020; 301 counts both Anu and Bala; 25 is the gap in percentiles, not a number of candidates.",
+      "examWay": "The gap is 25% of 1,200 = 300 candidates, counted from Bala up. Leave out Bala: 299.",
       "solutionSteps": [
         "Below Anu = 1,020.",
         "Below Bala = 720.",
@@ -1967,6 +1979,7 @@
         "d"
       ],
       "explanation": "900 is z = (900 − 1,200) ÷ 150 = −2 and 1,350 is z = +1. From −2 to 0 holds 13.5% + 34% = 47.5%, and from 0 to +1 holds 34%: 81.5% in all. 81.5% of 2,000 = 1,630. 1,360 is 68% (within ±1 SD), 1,900 is 95% (within ±2 SD) and 1,680 is 84%, everything below 1,350.",
+      "examWay": "Take off the tails: 2.5% last under 900 hours and 16% last over 1,350. That is 18.5% of 2,000 = 370, leaving 1,630.",
       "solutionSteps": [
         "z(900) = −2, z(1,350) = +1.",
         "−2 to 0: 47.5%; 0 to +1: 34%.",
@@ -2113,6 +2126,7 @@
         "b"
       ],
       "explanation": "Predicted: Amit 40 + 5 × 6 = 70, Bina 40 + 5 × 8 = 80. Residuals: Amit 62 − 70 = −8 (below the line), Bina 84 − 80 = +4 (above it). Difference 4 − (−8) = 12. 22 compares the actual scores, 10 compares the predictions, and 4 subtracts the residuals' sizes, 8 − 4, ignoring their signs.",
+      "examWay": "Bina studied 2 hours more, so the line expects 10 marks more. Bina scored 22 more: 22 − 10 = 12.",
       "solutionSteps": [
         "Amit: predicted 70, residual −8.",
         "Bina: predicted 80, residual +4.",

@@ -135,6 +135,8 @@
       "explanation": "Expanding Σ(x − x̄)² gives Σx² − n x̄², so the deviations are not needed.",
       "example": "2, 4, 6: mean of squares (4 + 16 + 36)/3 = 56/3, square of the mean 16, variance 8/3.",
       "commonMistake": "Squaring the sum instead of summing the squares.",
+      "useWhen": "The mean is not a whole number, or the question already gives Σx and Σx².",
+      "avoidWhen": "The mean is whole and the values sit close to it, like 98, 100, 102. Small deviations are easier than squaring 98.",
       "applicationPrompt": "Find the variance of 1, 3, 5, 7.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "Adding moves every value together; multiplying stretches the gaps.",
       "example": "SD of marks 8; each mark × 1.5 + 10: new SD 12.",
       "commonMistake": "Adding c to the standard deviation too.",
+      "useWhen": "Every value gets the same change, as in “all marks doubled, then 5 added”, and the old SD is known.",
+      "avoidWhen": "Only some values change. Also, for the variance multiply by k², not by k.",
       "applicationPrompt": "The SD of temperatures is 5 °C. What is it in °F (F = 1.8C + 32)?",
       "tags": [
         "shortcut"
@@ -269,9 +273,185 @@
       "xpReward": 35
     },
     {
-      "id": "dispersion-level-3",
+      "id": "dispersion-level-6",
       "topicId": "dispersion",
       "order": 3,
+      "title": "Two Ways to Average the Distances",
+      "description": "Mean deviation and standard deviation, side by side on the same small set of numbers.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "dispersion-level-2"
+      ],
+      "conceptIds": [
+        "disp-meandeviation",
+        "disp-stddev"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "How far from the mean, usually?",
+            "body": "On four days you wait 3, 9, 11 and 17 minutes for the bus. The mean is 10 minutes. But no day was exactly 10. How far off is a day, usually?\n\nThe differences from 10 are −7, −1, +1 and +7. Add them and you get 0. That always happens, because the mean is the balance point. So we must get rid of the minus signs first, and there are two ways to do it."
+          },
+          {
+            "type": "table",
+            "title": "Drop the sign, or square it",
+            "table": {
+              "caption": "Four waiting times, mean 10 minutes",
+              "headers": [
+                "Wait",
+                "Difference",
+                "Without sign",
+                "Squared"
+              ],
+              "rows": [
+                [
+                  "3",
+                  "−7",
+                  "7",
+                  "49"
+                ],
+                [
+                  "9",
+                  "−1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "11",
+                  "+1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "17",
+                  "+7",
+                  "7",
+                  "49"
+                ],
+                [
+                  "Total",
+                  "0",
+                  "16",
+                  "100"
+                ]
+              ]
+            },
+            "body": "Drop the sign: the average distance is 16 ÷ 4 = 4 minutes. This is the mean deviation.\n\nSquare: the average square is 100 ÷ 4 = 25. This is the variance, but it is in “square minutes”. Take the root to return to minutes: √25 = 5. This is the standard deviation, or SD."
+          },
+          {
+            "type": "formula",
+            "title": "The two measures",
+            "body": "Mean deviation = Σ|x − mean| ÷ n\nStandard deviation = √( Σ(x − mean)² ÷ n )",
+            "caption": "Σ means “add them all up”, and the bars |…| mean “ignore the minus sign”."
+          },
+          {
+            "type": "check",
+            "questionId": "dispersion-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Why they differ",
+            "body": "Squaring makes far values count much more: a distance of 7 becomes 49, while a distance of 1 stays 1. So the SD is pulled up by values far from the mean.\n\nTry waits of 6, 6, 14 and 14. Every wait is 4 minutes off, so the mean deviation is 4 and the SD is √16 = 4 as well. They match only when all the distances are equal. Otherwise the SD is the larger of the two."
+          },
+          {
+            "type": "example",
+            "title": "Find an SD in four lines",
+            "body": "Data: 1, 2, 4, 9\nMean: 16 ÷ 4 = 4\nSquared distances: 9 + 4 + 0 + 25 = 38\nVariance: 38 ÷ 4 = 9.5, so the SD is √9.5, about 3.08"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Divide before you take the root. Taking √38 first and then dividing by 4 gives about 1.54, which is wrong. And if a question gives you the variance, the SD still needs its root."
+          },
+          {
+            "type": "check",
+            "questionId": "dispersion-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dispersion-level-7",
+      "topicId": "dispersion",
+      "order": 4,
+      "title": "Spread Compared With Size",
+      "description": "The coefficient of variation: how to say fairly which of two things is steadier.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "dispersion-level-2"
+      ],
+      "conceptIds": [
+        "disp-cv"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Is 2 kg a lot?",
+            "body": "School bags in a class weigh 5 kg on average, with an SD of 2 kg. Sacks in a rice shop weigh 50 kg on average, also with an SD of 2 kg.\n\nFor the bags, 2 kg is a big difference: 2 out of 5 is 40% of the mean. For the sacks it is small: 2 out of 50 is only 4%. The SD is the same, but the bags vary far more for their size. That percentage is the coefficient of variation, or CV."
+          },
+          {
+            "type": "formula",
+            "title": "Coefficient of variation",
+            "body": "CV = (SD ÷ Mean) × 100%",
+            "caption": "The units cancel, so you can compare kilograms with rupees."
+          },
+          {
+            "type": "table",
+            "title": "Who is more consistent?",
+            "table": {
+              "caption": "Two batters over a season",
+              "headers": [
+                "Batter",
+                "Mean runs",
+                "SD",
+                "CV"
+              ],
+              "rows": [
+                [
+                  "Devika",
+                  "60",
+                  "12",
+                  "20%"
+                ],
+                [
+                  "Farhan",
+                  "25",
+                  "10",
+                  "40%"
+                ]
+              ]
+            },
+            "body": "Farhan has the smaller SD, 10 against 12. But 10 is 40% of 25, while 12 is only 20% of 60. Devika’s scores vary less for their size, so Devika is more consistent."
+          },
+          {
+            "type": "example",
+            "title": "Working backwards",
+            "body": "The CV is 25% and the SD is 8. Find the mean.\n25% of the mean is 8\nMean = 8 × 4 = 32\nCheck: 8 is a quarter of 32, which is 25%"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Lower CV means more consistent, steady or uniform. It does not mean a better average. And if you are given the variance, take its root first."
+          },
+          {
+            "type": "check",
+            "questionId": "dispersion-q-016"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dispersion-level-3",
+      "topicId": "dispersion",
+      "order": 5,
       "title": "Variance, Deviation and Comparison",
       "description": "Computing variance, standard deviation, mean deviation and CV directly.",
       "type": "medium_practice",
@@ -302,7 +482,7 @@
     {
       "id": "dispersion-level-4",
       "topicId": "dispersion",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Dispersion Problems",
       "description": "Missing values, and how dispersion behaves under shifts.",
       "type": "complex_practice",
@@ -329,7 +509,7 @@
     {
       "id": "dispersion-level-5",
       "topicId": "dispersion",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Measures of Dispersion Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -600,6 +780,7 @@
         "tolerance": 0
       },
       "explanation": "Mean = 6. Deviations: −4,−2,0,2,4. Squared: 16,4,0,4,16, summing to 40. Variance = 40 ÷ 5 = 8.",
+      "examWay": "Five evenly spaced values always have variance 2 × gap². The gap is 2, so it is 2 × 4 = 8.",
       "solutionSteps": [
         "Mean = 6.",
         "Squared deviations sum to 40.",
@@ -640,6 +821,7 @@
         "tolerance": 0
       },
       "explanation": "Standard deviation = √8 ≈ 2.83.",
+      "examWay": "√8 = 2√2, and √2 is about 1.414, so it is 2.83.",
       "solutionSteps": [
         "√8 ≈ 2.83."
       ],
@@ -678,6 +860,7 @@
         "tolerance": 0
       },
       "explanation": "Mean = 14. Absolute deviations: 4,2,0,2,4, summing to 12. Mean deviation = 12 ÷ 5 = 2.4.",
+      "examWay": "In five evenly spaced values the distances are 2, 1, 0, 1, 2 gaps: 6 ÷ 5 = 1.2 gaps on average. Each gap is 2, so 2.4.",
       "solutionSteps": [
         "Mean = 14.",
         "Absolute deviations sum to 12.",
@@ -815,6 +998,7 @@
         "tolerance": 0
       },
       "explanation": "Since the mean is 8, the sum must be 32, so 4+8+x+12 = 24+x = 32, giving x = 8. The data set is 4, 8, 8, 12: deviations −4,0,0,4; squared 16,0,0,16, summing to 32. Variance = 32 ÷ 4 = 8.",
+      "examWay": "4 and 12 balance on the mean of 8, so x is 8 and adds no spread. Only two distances of 4 count: (16 + 16) ÷ 4 = 8.",
       "solutionSteps": [
         "24 + x = 32 → x = 8.",
         "Data: 4, 8, 8, 12.",
@@ -918,6 +1102,179 @@
         "trap"
       ],
       "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "dispersion-q-014",
+      "topicId": "dispersion",
+      "conceptId": "disp-meandeviation",
+      "levelId": "dispersion-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "Four parcels weigh 8 kg, 10 kg, 15 kg and 19 kg. What is the mean deviation from the mean?",
+      "answer": {
+        "value": 4,
+        "tolerance": 0,
+        "unit": "kg"
+      },
+      "explanation": "The mean is 52 ÷ 4 = 13. The distances from 13 are 5, 3, 2 and 6, which add up to 16. The mean deviation is 16 ÷ 4 = 4 kg.",
+      "examWay": "The distances below and above the mean, 13, have equal totals. Above it there are 2 and 6, so 8 on each side: 16 ÷ 4 = 4.",
+      "solutionSteps": [
+        "Mean = 52 ÷ 4 = 13.",
+        "Distances: 5 + 3 + 2 + 6 = 16.",
+        "16 ÷ 4 = 4."
+      ],
+      "formulaIds": [
+        "disp-meandev-f"
+      ],
+      "method": "Average the distances from the mean, without signs.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the mean first."
+        },
+        {
+          "level": 2,
+          "text": "How far is each parcel from 13 kg? Ignore the direction."
+        }
+      ],
+      "commonMistakes": [
+        "Keeping the minus signs, so that the total is 0.",
+        "Stopping at the total distance, 16."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "dispersion-q-015",
+      "topicId": "dispersion",
+      "conceptId": "disp-stddev",
+      "levelId": "dispersion-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the standard deviation of 20, 22, 23, 24 and 26?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "1.6"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The mean is 23 and the squared distances are 9, 1, 0, 1 and 9, which add up to 20. The variance is 20 ÷ 5 = 4 and the SD is √4 = 2. 4 is the variance. 1.6 is the mean deviation, 8 ÷ 5. 6 is the range.",
+      "examWay": "20 and 26 balance on 23, and so do 22 and 24, so the mean is 23 with no adding. Squares: 2 × (9 + 1) = 20. The variance is 20 ÷ 5 = 4 and the SD is 2.",
+      "solutionSteps": [
+        "Mean = 115 ÷ 5 = 23.",
+        "Squared distances: 9 + 1 + 0 + 1 + 9 = 20.",
+        "Variance = 20 ÷ 5 = 4.",
+        "SD = √4 = 2."
+      ],
+      "formulaIds": [
+        "disp-variance-f",
+        "disp-stddev-f"
+      ],
+      "method": "Mean, squared distances, average, root.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The numbers balance around one of them."
+        },
+        {
+          "level": 2,
+          "text": "Average the squares, then take the square root."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the variance, 4.",
+        "Averaging the distances without squaring, which gives 1.6."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "dispersion-q-016",
+      "topicId": "dispersion",
+      "conceptId": "disp-cv",
+      "levelId": "dispersion-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A shop’s daily rice sales have a mean of 40 kg and a variance of 36 kg². What is the coefficient of variation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15%"
+        },
+        {
+          "id": "b",
+          "text": "90%"
+        },
+        {
+          "id": "c",
+          "text": "6%"
+        },
+        {
+          "id": "d",
+          "text": "About 667%"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The SD is √36 = 6 kg, and 6 ÷ 40 = 0.15, which is 15%. 90% divides the variance by the mean without taking the root. 6% is the SD with a percent sign. About 667% divides the mean by the SD.",
+      "solutionSteps": [
+        "SD = √36 = 6 kg.",
+        "CV = 6 ÷ 40 = 0.15, which is 15%."
+      ],
+      "formulaIds": [
+        "disp-stddev-f",
+        "disp-cv-f"
+      ],
+      "method": "Root of the variance, then divide by the mean.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The CV uses the SD, not the variance."
+        },
+        {
+          "level": 2,
+          "text": "What percentage of 40 is 6?"
+        }
+      ],
+      "commonMistakes": [
+        "Using 36 ÷ 40 and answering 90%."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
       "source": "original",
       "version": 1,
       "active": true

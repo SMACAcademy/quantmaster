@@ -101,6 +101,8 @@
       "explanation": "The whole pie is 360° = 100%, so divide degrees by 3.6.",
       "example": "A 54° sector is 15% of the total.",
       "commonMistake": "Dividing by 360 and forgetting to multiply by 100.",
+      "useWhen": "The sectors are marked in degrees and you need percentages, or the other way round: 72°, 90°, 126°.",
+      "avoidWhen": "An amount is asked and the total divides well by 360, such as ₹7,200. Then find the value of 1° and skip the percentage.",
       "applicationPrompt": "A sector is 126°. What percentage is it?",
       "tags": [
         "shortcut"
@@ -119,6 +121,8 @@
       "explanation": "Every sector is the same fraction of the same total, so the total cancels.",
       "example": "Sectors of 72° and 108°: their values are in the ratio 2 : 3.",
       "commonMistake": "Working out each value from a total that is not needed.",
+      "useWhen": "Two sectors of the same pie are compared, or one amount is known and another is asked, such as rent ₹12,000, find food.",
+      "avoidWhen": "The sectors come from two pies with different totals. Turn each one into an amount first.",
       "applicationPrompt": "Rent is 30% and food 45% of a budget. If rent is ₹12,000, what is food?",
       "tags": [
         "shortcut"
@@ -203,9 +207,77 @@
       "xpReward": 25
     },
     {
-      "id": "di-pie-charts-level-2",
+      "id": "di-pie-charts-level-6",
       "topicId": "di-pie-charts",
       "order": 2,
+      "title": "From a Slice to an Amount",
+      "description": "Build any percentage of a total from 10%, 5% and 1%, or go straight from degrees.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "di-pie-charts-level-1"
+      ],
+      "conceptIds": [
+        "pch-value"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Find 10% first",
+            "body": "A slice says 30%. Thirty per cent of what? The caption or the question gives the total. Say it is 500 people.\n\n10% of 500 is 50. Three of those make 30%, so the slice is 150 people. From 10% you can reach almost anything: half of it is 5%, and a tenth of it is 1%."
+          },
+          {
+            "type": "chart",
+            "title": "Turn every slice into people",
+            "chart": {
+              "type": "pie",
+              "caption": "How 800 workers travel to a factory",
+              "unit": "%",
+              "categories": [
+                "Bus",
+                "Bicycle",
+                "Two-wheeler",
+                "On foot"
+              ],
+              "series": [
+                {
+                  "label": "Workers",
+                  "data": [
+                    45,
+                    25,
+                    20,
+                    10
+                  ]
+                }
+              ],
+              "ariaSummary": "How 800 workers travel to a factory: Bus 45%, Bicycle 25%, Two-wheeler 20%, On foot 10%."
+            },
+            "body": "10% of 800 is 80, so 80 walk and twice that, 160, use a two-wheeler. 25% is a quarter: 200 cycle. 45% is four 10s and a 5: 320 + 40 = 360 take the bus. Check: 360 + 200 + 160 + 80 = 800."
+          },
+          {
+            "type": "example",
+            "title": "When the slice gives an angle",
+            "body": "A total of ₹7,200 is shown, and one sector is 108°.\nThe whole circle, 360°, is ₹7,200\nOne degree: 7,200 ÷ 360 = 20\nThe sector: 108 × 20 = ₹2,160\nCheck with percentages: 108 ÷ 3.6 = 30%, and 30% of 7,200 is 2,160"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The picture does not show how big the total is. 20% of 500 is 100, but 20% of 900 is 180. Two slices that look the same can stand for different amounts."
+          },
+          {
+            "type": "check",
+            "questionId": "di-pie-charts-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "di-pie-charts-level-2",
+      "topicId": "di-pie-charts",
+      "order": 3,
       "title": "Direct Reading",
       "description": "Reading percentages, angles, and simple values.",
       "type": "easy_practice",
@@ -232,9 +304,88 @@
       "xpReward": 35
     },
     {
+      "id": "di-pie-charts-level-7",
+      "topicId": "di-pie-charts",
+      "order": 4,
+      "title": "Comparing Slices and Working Backwards",
+      "description": "What the percentages tell you with no total, and how one known amount unlocks everything.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "di-pie-charts-level-2"
+      ],
+      "conceptIds": [
+        "pch-compare",
+        "pch-reverse"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "chart",
+            "title": "What can you say without a total?",
+            "chart": {
+              "type": "pie",
+              "caption": "Cost of a family function",
+              "unit": "%",
+              "categories": [
+                "Food",
+                "Hall",
+                "Clothes",
+                "Travel"
+              ],
+              "series": [
+                {
+                  "label": "Cost",
+                  "data": [
+                    40,
+                    25,
+                    20,
+                    15
+                  ]
+                }
+              ],
+              "ariaSummary": "Cost of a family function: Food 40%, Hall 25%, Clothes 20%, Travel 15%."
+            },
+            "body": "No total is given, yet you can still compare. Food is twice Clothes. Food is 15 percentage points bigger than Hall, and 15 ÷ 25 = 60% more than Hall. All of this holds whether the function cost ₹10,000 or ten times that, because both slices grow together. Only a question about rupees needs the total."
+          },
+          {
+            "type": "check",
+            "questionId": "di-pie-charts-q-015"
+          },
+          {
+            "type": "text",
+            "title": "One amount unlocks the rest",
+            "body": "Now suppose the Hall cost ₹15,000. Hall is 25%, so 1% is 15,000 ÷ 25 = ₹600.\n\nOnce you know what 1% is worth, you know everything. The whole is 100 × 600 = ₹60,000. Food is 40 × 600 = ₹24,000. You can even go from Hall to Food without stopping at the total."
+          },
+          {
+            "type": "formula",
+            "title": "Through 1%",
+            "body": "1% = known amount ÷ its percentage\nAny slice = its percentage × the value of 1%",
+            "caption": "The total is the slice of 100%."
+          },
+          {
+            "type": "example",
+            "title": "When only a difference is known",
+            "body": "Clothes cost ₹3,000 more than Travel. What was the total?\nClothes 20%, Travel 15%: the gap is 5%\n5% is ₹3,000, so 1% is ₹600\nTotal: 100 × 600 = ₹60,000\nMatch the amount you know with the percentage it stands for. Here it is the gap, not a slice."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Percentages from two different pies cannot be compared directly. 30% of a ₹500 pie is ₹150, less than 20% of a ₹900 pie, which is ₹180. Turn both into amounts first."
+          },
+          {
+            "type": "check",
+            "questionId": "di-pie-charts-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "di-pie-charts-level-3",
       "topicId": "di-pie-charts",
-      "order": 3,
+      "order": 5,
       "title": "Comparing and Scaling",
       "description": "Comparing sectors, and scaling the whole budget up.",
       "type": "medium_practice",
@@ -265,7 +416,7 @@
     {
       "id": "di-pie-charts-level-4",
       "topicId": "di-pie-charts",
-      "order": 4,
+      "order": 6,
       "title": "Working Backwards",
       "description": "Finding the total from one sector, and multi-step adjustments.",
       "type": "complex_practice",
@@ -292,7 +443,7 @@
     {
       "id": "di-pie-charts-level-5",
       "topicId": "di-pie-charts",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Pie Charts Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -428,6 +579,7 @@
         "unit": "°"
       },
       "explanation": "Savings is 25% of the pie. Angle = 25 × 3.6 = 90°.",
+      "examWay": "25% is a quarter, and a quarter turn is 90°.",
       "solutionSteps": [
         "Savings = 25%.",
         "25 × 3.6 = 90°."
@@ -558,6 +710,7 @@
         "unit": "₹"
       },
       "explanation": "Rent = 30% of 40,000 = 12,000. Other = 15% of 40,000 = 6,000. Difference = 12,000 − 6,000 = 6,000.",
+      "examWay": "Subtract the percentages first: 30 − 15 = 15. Then 15% of 40,000 is 4,000 + 2,000 = 6,000.",
       "solutionSteps": [
         "Rent = 0.30 × 40,000 = 12,000.",
         "Other = 0.15 × 40,000 = 6,000.",
@@ -834,6 +987,7 @@
         "unit": "₹"
       },
       "explanation": "Other is 15% of the total. Total = 6,000 ÷ 0.15 = 40,000.",
+      "examWay": "15% is 6,000, so 5% is 2,000. The whole is twenty times 5%: 20 × 2,000 = 40,000.",
       "solutionSteps": [
         "Other = 15% of total.",
         "6,000 ÷ 0.15 = 40,000."
@@ -899,6 +1053,7 @@
         "unit": "%"
       },
       "explanation": "Food currently = 20% of 40,000 = 8,000. After adding 2,000: 8,000 + 2,000 = 10,000. New percentage = 10,000 ÷ 40,000 × 100 = 25%.",
+      "examWay": "₹2,000 is 5% of ₹40,000. So Food goes from 20% to 25%.",
       "solutionSteps": [
         "Current Food = 8,000.",
         "New Food = 8,000 + 2,000 = 10,000.",
@@ -1064,6 +1219,7 @@
         "b"
       ],
       "explanation": "Both sectors are shares of the same total, so compare the percentages directly: 20 ÷ 35 × 100 ≈ 57.1%, so the nearest option is 57%. (In students: 480 ÷ 840 gives the same.)",
+      "examWay": "20/35 is 4/7. One seventh is about 14.3%, so four are about 57%.",
       "solutionSteps": [
         "Commerce 20%, Engineering 35%.",
         "20 ÷ 35 × 100 ≈ 57.1%.",
@@ -1098,7 +1254,7 @@
     {
       "id": "di-pie-charts-q-012",
       "topicId": "di-pie-charts",
-      "conceptId": "pch-percent",
+      "conceptId": "pch-compare",
       "levelId": "di-pie-charts-level-3",
       "difficulty": "medium",
       "learningStage": "guided",
@@ -1135,6 +1291,7 @@
         "unit": "%"
       },
       "explanation": "Science = 18% and Law = 12% of the same total. Science exceeds Law by (18 − 12) ÷ 12 × 100 = 50%. In students: 432 and 288, and 144 ÷ 288 × 100 = 50% too.",
+      "examWay": "18 is one and a half times 12, so it is 50% more.",
       "solutionSteps": [
         "Science 18%, Law 12%: a gap of 6 percentage points.",
         "Divide the gap by Law's share: 6 ÷ 12 × 100 = 50%."
@@ -1206,6 +1363,7 @@
         "unit": "%"
       },
       "explanation": "This year: 20% of 2,400 = 480. Next year: 24% of 3,000 = 720. Increase = (720 − 480) ÷ 480 × 100 = 50%.",
+      "examWay": "Multiply the two changes. The total is 3,000 ÷ 2,400 = 1.25 times, and the share is 24 ÷ 20 = 1.2 times. 1.25 × 1.2 = 1.5, a rise of 50%.",
       "solutionSteps": [
         "This year: 20% of 2,400 = 480.",
         "Next year: 24% of 3,000 = 720.",
@@ -1233,6 +1391,241 @@
         "trap"
       ],
       "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-pie-charts-q-014",
+      "topicId": "di-pie-charts",
+      "conceptId": "pch-value",
+      "levelId": "di-pie-charts-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "How many Science and History books are there altogether?",
+      "answer": {
+        "value": 525,
+        "tolerance": 0,
+        "unit": "books"
+      },
+      "chart": {
+        "type": "pie",
+        "caption": "Books in a library (total 1,250 books)",
+        "unit": "%",
+        "categories": [
+          "Fiction",
+          "Science",
+          "History",
+          "Children"
+        ],
+        "series": [
+          {
+            "label": "Books",
+            "data": [
+              36,
+              24,
+              18,
+              22
+            ]
+          }
+        ],
+        "ariaSummary": "Books in a library (total 1,250 books): Fiction 36%, Science 24%, History 18%, Children 22%."
+      },
+      "explanation": "Science is 24% and History is 18%, which is 42% together. 42% of 1,250 is 525.",
+      "solutionSteps": [
+        "24% + 18% = 42%.",
+        "0.42 × 1,250 = 525."
+      ],
+      "formulaIds": [
+        "pch-value-f"
+      ],
+      "method": "Add the percentages, then take that share of the total.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Both slices belong to the same total, so add them first."
+        },
+        {
+          "level": 2,
+          "text": "10% of 1,250 is 125 and 1% is 12.5."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping after one slice: 300 is Science alone and 225 is History alone."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-pie-charts-q-015",
+      "topicId": "di-pie-charts",
+      "conceptId": "pch-compare",
+      "levelId": "di-pie-charts-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "By what percentage is the area under Rice more than the area under Wheat?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7%"
+        },
+        {
+          "id": "b",
+          "text": "25%"
+        },
+        {
+          "id": "c",
+          "text": "20%"
+        },
+        {
+          "id": "d",
+          "text": "125%"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "chart": {
+        "type": "pie",
+        "caption": "Land under four crops on a farm",
+        "unit": "%",
+        "categories": [
+          "Rice",
+          "Wheat",
+          "Maize",
+          "Pulses"
+        ],
+        "series": [
+          {
+            "label": "Land",
+            "data": [
+              35,
+              28,
+              12,
+              25
+            ]
+          }
+        ],
+        "ariaSummary": "Land under four crops on a farm: Rice 35%, Wheat 28%, Maize 12%, Pulses 25%."
+      },
+      "explanation": "Rice is 35% and Wheat is 28%, a gap of 7. Compared with Wheat, that is 7 ÷ 28 = 25%. 7% only subtracts, which gives percentage points. 20% divides by Rice (7 ÷ 35). 125% is Rice as a percentage of Wheat.",
+      "examWay": "35 : 28 = 5 : 4. One part more on four parts is 25%.",
+      "solutionSteps": [
+        "Gap: 35 − 28 = 7 percentage points.",
+        "7 ÷ 28 × 100 = 25%."
+      ],
+      "formulaIds": [
+        "pch-sc-ratio"
+      ],
+      "method": "Gap ÷ the slice after “than”. The total is not needed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The total cancels, so work with 35 and 28."
+        },
+        {
+          "level": 2,
+          "text": "The base is Wheat."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the gap in points as the percentage."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-pie-charts-q-016",
+      "topicId": "di-pie-charts",
+      "conceptId": "pch-reverse",
+      "levelId": "di-pie-charts-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The gym has 99 more members aged 20 to 35 than members over 50. How many members does it have in all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "220"
+        },
+        {
+          "id": "b",
+          "text": "825"
+        },
+        {
+          "id": "c",
+          "text": "300"
+        },
+        {
+          "id": "d",
+          "text": "3,267"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "chart": {
+        "type": "pie",
+        "caption": "Members of a gym by age",
+        "unit": "%",
+        "categories": [
+          "Under 20",
+          "20 to 35",
+          "36 to 50",
+          "Over 50"
+        ],
+        "series": [
+          {
+            "label": "Members",
+            "data": [
+              15,
+              45,
+              28,
+              12
+            ]
+          }
+        ],
+        "ariaSummary": "Members of a gym by age: Under 20 15%, 20 to 35 45%, 36 to 50 28%, Over 50 12%."
+      },
+      "explanation": "The gap is 45% − 12% = 33% of all members, and it is 99 people. So 1% is 3 people and the total is 300. 220 treats 99 as the whole 45% slice. 825 treats 99 as the 12% slice. 3,267 multiplies 99 by 33 instead of dividing.",
+      "solutionSteps": [
+        "Gap in percentages: 45 − 12 = 33.",
+        "1% is 99 ÷ 33 = 3 members.",
+        "Total: 100 × 3 = 300."
+      ],
+      "formulaIds": [
+        "pch-reverse-f"
+      ],
+      "method": "Match the known difference with the difference in percentages.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "99 is not a slice. It is the gap between two slices."
+        },
+        {
+          "level": 2,
+          "text": "Find what 1% is worth."
+        }
+      ],
+      "commonMistakes": [
+        "Treating the difference as the size of one slice."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
       "source": "original",
       "version": 1,
       "active": true

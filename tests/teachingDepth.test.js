@@ -8,9 +8,8 @@ import { getLevelStatus } from '../src/services/learningEngine.js';
 import { examWayProblems, MAX_EXAM_WAY } from '../src/utils/examWay.js';
 import { GLOSSARY, searchGlossary } from '../src/data/glossary.js';
 
-/** Categories whose teaching is complete: every concept has a lesson and every shortcut says when it fits. */
-const DONE_CATEGORIES = ['arithmetic', 'algebra'];
-const DONE = topicsFile.topics.filter((t) => DONE_CATEGORIES.includes(t.category)).map((t) => t.id);
+/** Teaching is complete in every topic: every concept has a lesson and every shortcut says when it fits. */
+const DONE = topicsFile.topics.map((t) => t.id);
 
 /** The number in a level id. Ids are given out in order, so a higher number was added later. */
 const added = (levelId) => Number(levelId.match(/\d+$/)[0]);

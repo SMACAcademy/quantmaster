@@ -101,6 +101,8 @@
       "explanation": "The same rise is a bigger percentage on a smaller base.",
       "example": "50 → 75 is +25 but +50%; 200 → 240 is +40 but only +20%.",
       "commonMistake": "Picking the steepest segment when the question asks for percentage growth.",
+      "useWhen": "The question asks for the greatest percentage growth and the line starts low and ends high. Check the early, low points first.",
+      "avoidWhen": "It asks for the greatest increase in amount. Then the steepest segment is the answer, whatever value it starts from.",
       "applicationPrompt": "Which grew faster in percentage terms: 80 → 100 or 300 → 360?",
       "tags": [
         "shortcut"
@@ -213,9 +215,177 @@
       "xpReward": 35
     },
     {
-      "id": "di-line-graphs-level-3",
+      "id": "di-line-graphs-level-6",
       "topicId": "di-line-graphs",
       "order": 3,
+      "title": "Slopes, Percentages and Crossings",
+      "description": "Why the steepest part may not be the fastest growth, and how to find where one line passes another.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "di-line-graphs-level-2"
+      ],
+      "conceptIds": [
+        "lng-growth",
+        "lng-compare"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The same slope, a different story",
+            "body": "One line climbs from 10 to 20. Another climbs from 50 to 60. On the graph the two slopes look the same: both rise by 10.\n\nBut the first one doubled, a growth of 100%. The second grew by 10 on 50, only 20%. A slope shows the amount of change. A percentage also asks where the line started."
+          },
+          {
+            "type": "chart",
+            "title": "Two lines to read",
+            "chart": {
+              "type": "line",
+              "caption": "Monthly riders of a cycle service (thousand)",
+              "unit": "thousand",
+              "categories": [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May"
+              ],
+              "series": [
+                {
+                  "label": "City",
+                  "data": [
+                    20,
+                    30,
+                    36,
+                    54,
+                    45
+                  ],
+                  "colorToken": "data"
+                },
+                {
+                  "label": "Town",
+                  "data": [
+                    40,
+                    38,
+                    35,
+                    42,
+                    50
+                  ],
+                  "colorToken": "advanced"
+                }
+              ],
+              "ariaSummary": "Monthly riders of a cycle service (thousand). City: Jan 20, Feb 30, Mar 36, Apr 54, May 45. Town: Jan 40, Feb 38, Mar 35, Apr 42, May 50."
+            },
+            "body": "Follow the City line. Its steepest climb is March to April, up 18 from 36, which is 50%. January to February rises by only 10, but from 20, so that is 50% too. From April to May it falls by 9 from 54, about 16.7%."
+          },
+          {
+            "type": "text",
+            "title": "Over a long stretch, use only the two ends",
+            "body": "How much did City grow from January to May? Go straight from 20 to 45: 25 more on 20 is 125%.\n\nDo not add the monthly percentages. 50 + 20 + 50 − 16.7 gives about 103, which is wrong, because each month’s percentage is taken on a different starting value."
+          },
+          {
+            "type": "check",
+            "questionId": "di-line-graphs-q-014"
+          },
+          {
+            "type": "example",
+            "title": "Where does City pass Town?",
+            "body": "Write City minus Town for each month.\nJan: 20 − 40 = −20\nFeb: 30 − 38 = −8\nMar: 36 − 35 = +1\nApr: 54 − 42 = +12\nMay: 45 − 50 = −5\nThe sign changes after February and again after April, so the lines cross twice.\nThey are closest in March, where the gap is 1."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Only the marked points are data. The lines cross somewhere between February and March, but the graph does not tell you the day. If asked when City was first ahead, answer with the first marked point: March."
+          },
+          {
+            "type": "check",
+            "questionId": "di-line-graphs-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "di-line-graphs-level-7",
+      "topicId": "di-line-graphs",
+      "order": 4,
+      "title": "The Average of a Line",
+      "description": "See the average as a level line, and find it from small differences instead of a long addition.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "di-line-graphs-level-2"
+      ],
+      "conceptIds": [
+        "lng-average"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Level the line",
+            "body": "A shop sells 10, 14 and 18 lamps in three days. Move 4 from the last day to the first and every day has 14. That is the average: the height of a flat line with the same total.\n\nSo what sticks out above the average must exactly fill what is missing below it."
+          },
+          {
+            "type": "chart",
+            "title": "Above and below cancel",
+            "chart": {
+              "type": "line",
+              "caption": "Parcels delivered each day",
+              "unit": "parcels",
+              "categories": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri"
+              ],
+              "series": [
+                {
+                  "label": "Parcels",
+                  "data": [
+                    42,
+                    50,
+                    47,
+                    55,
+                    56
+                  ],
+                  "colorToken": "data"
+                }
+              ],
+              "guides": [
+                {
+                  "value": 50
+                }
+              ],
+              "ariaSummary": "Parcels delivered each day. Parcels: Mon 42, Tue 50, Wed 47, Thu 55, Fri 56."
+            },
+            "body": "The dashed line is at 50. Monday is 8 below it and Wednesday is 3 below: 11 missing. Thursday is 5 above and Friday is 6 above: 11 extra. They cancel, so the average is 50. The total, 250, shared over 5 days says the same."
+          },
+          {
+            "type": "example",
+            "title": "Guess, then correct",
+            "body": "Average of 312, 298, 305 and 309\nGuess 300\nDifferences: +12, −2, +5, +9\nTheir sum: 12 − 2 + 5 + 9 = 24\nShared over 4 points: 24 ÷ 4 = 6\nAverage: 300 + 6 = 306\nAny guess works. A close one keeps the differences small."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not average only the first and last points. For the parcels that gives (42 + 56) ÷ 2 = 49, not 50. It is safe only when the line is perfectly straight."
+          },
+          {
+            "type": "check",
+            "questionId": "di-line-graphs-q-016"
+          }
+        ]
+      }
+    },
+    {
+      "id": "di-line-graphs-level-3",
+      "topicId": "di-line-graphs",
+      "order": 5,
       "title": "Growth, Comparison and Averages",
       "description": "Percentage growth, comparing two lines, and averages over time.",
       "type": "medium_practice",
@@ -246,7 +416,7 @@
     {
       "id": "di-line-graphs-level-4",
       "topicId": "di-line-graphs",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Line Graph Questions",
       "description": "Tracking crossovers and ratios across the whole period.",
       "type": "complex_practice",
@@ -273,7 +443,7 @@
     {
       "id": "di-line-graphs-level-5",
       "topicId": "di-line-graphs",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Line Graphs Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -603,6 +773,7 @@
         "unit": "%"
       },
       "explanation": "2019 = 20, 2023 = 40. Growth = (40−20) ÷ 20 × 100 = 100%.",
+      "examWay": "20 to 40 is double, and doubling is a rise of 100%.",
       "solutionSteps": [
         "40 − 20 = 20.",
         "20 ÷ 20 × 100 = 100%."
@@ -774,6 +945,7 @@
         "b"
       ],
       "explanation": "Differences: 2019: 10, 2020: 2, 2021: 6, 2022: 5, 2023: 4. The smallest difference, 2, is in 2020.",
+      "examWay": "The two points nearly touch in one year: 25 and 27, a gap of 2. Every other gap is 4 or more, so 2020.",
       "solutionSteps": [
         "Compute |X−Y| for every year.",
         "2020 has the smallest difference: |25−27| = 2."
@@ -850,6 +1022,7 @@
         "tolerance": 0
       },
       "explanation": "Sum = 20+25+30+27+40 = 142. Average = 142 ÷ 5 = 28.4.",
+      "examWay": "Measure from 28: −8, −3, +2, −1 and +12 make +2. Shared over 5 years that is 0.4: 28.4.",
       "solutionSteps": [
         "Sum of all five years: 142.",
         "142 ÷ 5 = 28.4."
@@ -943,6 +1116,7 @@
         "c"
       ],
       "explanation": "X vs Y: 2019 (20<30), 2020 (25<27), 2021 (30>24) — first year X is ahead, 2022 (27<32), 2023 (40>36). The first crossover is 2021.",
+      "examWay": "Follow the picture from the left. X’s line starts below Y’s and first comes out above it at 2021.",
       "solutionSteps": [
         "2019: X<Y. 2020: X<Y.",
         "2021: X=30 > Y=24 — first time X leads."
@@ -971,7 +1145,7 @@
     {
       "id": "di-line-graphs-q-009",
       "topicId": "di-line-graphs",
-      "conceptId": "lng-average",
+      "conceptId": "lng-compare",
       "levelId": "di-line-graphs-level-4",
       "difficulty": "medium",
       "learningStage": "challenge",
@@ -1230,6 +1404,7 @@
         "a"
       ],
       "explanation": "Growth over the previous year: 2019: 100 ÷ 400 × 100 = 25%; 2020: 20 ÷ 500 × 100 = 4%; 2021: a fall; 2022: 110 ÷ 480 × 100 ≈ 22.9%; 2023: 40 ÷ 590 × 100 ≈ 6.8%. The highest is 2019, even though 2022 has the steepest rise (110 students).",
+      "examWay": "2019 adds 100 on 400, exactly a quarter. 2022 adds 110, but a quarter of 480 is 120, so it is less. The other rises are 40 or under: 2019.",
       "solutionSteps": [
         "Growth % = rise ÷ previous year × 100.",
         "2019: 100 ÷ 400 × 100 = 25%; 2020: 20 ÷ 500 × 100 = 4%.",
@@ -1335,6 +1510,7 @@
         "c"
       ],
       "explanation": "In 2022, College N = 560 and College M = 590. 560 ÷ 590 × 100 ≈ 94.9%, so the nearest option is 95%.",
+      "examWay": "N is 30 short of M’s 590. 5% of 590 is 29.5, so N is about 5% short: 95%.",
       "solutionSteps": [
         "2022: College N 560, College M 590.",
         "560 ÷ 590 × 100 ≈ 94.9%.",
@@ -1419,6 +1595,7 @@
         "tolerance": 0
       },
       "explanation": "College M's total = 400 + 500 + 520 + 480 + 590 + 630 = 3,120, so its average = 3,120 ÷ 6 = 520. College N's total = 510 + 530 + 455 + 540 + 560 + 615 = 3,210, so its average = 3,210 ÷ 6 = 535. Difference = 535 − 520 = 15.",
+      "examWay": "Add the yearly gaps, N minus M: 110 + 30 − 65 + 60 − 30 − 15 = 90. Shared over 6 years: 15.",
       "solutionSteps": [
         "College M's total: 3,120; average 3,120 ÷ 6 = 520.",
         "College N's total: 3,210; average 3,210 ÷ 6 = 535.",
@@ -1447,6 +1624,261 @@
         "multi-step"
       ],
       "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-line-graphs-q-014",
+      "topicId": "di-line-graphs",
+      "conceptId": "lng-growth",
+      "levelId": "di-line-graphs-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "By what percentage did the price rise from June to September?",
+      "options": [
+        {
+          "id": "a",
+          "text": "300%"
+        },
+        {
+          "id": "b",
+          "text": "66.7%"
+        },
+        {
+          "id": "c",
+          "text": "132.9%"
+        },
+        {
+          "id": "d",
+          "text": "200%"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "chart": {
+        "type": "line",
+        "caption": "Price of onions (₹ per kg)",
+        "unit": "₹ per kg",
+        "categories": [
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep"
+        ],
+        "series": [
+          {
+            "label": "Price",
+            "data": [
+              20,
+              30,
+              42,
+              60
+            ],
+            "colorToken": "data"
+          }
+        ],
+        "ariaSummary": "Price of onions (₹ per kg). Price: Jun 20, Jul 30, Aug 42, Sep 60."
+      },
+      "explanation": "The price went from ₹20 to ₹60, a rise of 40 on 20, which is 200%. 300% is the new price as a percentage of the old one. 66.7% divides by the later price (40 ÷ 60). 132.9% adds the three monthly rises of 50%, 40% and 42.9%.",
+      "examWay": "The price became 3 times the old one. One of those three was already there, so the rise is 2 times the old price: 200%.",
+      "solutionSteps": [
+        "June 20, September 60.",
+        "Rise: 60 − 20 = 40.",
+        "40 ÷ 20 × 100 = 200%."
+      ],
+      "formulaIds": [
+        "lng-growth-f"
+      ],
+      "method": "Use only the first and last points, and divide by the first.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "You do not need July or August."
+        },
+        {
+          "level": 2,
+          "text": "Divide the rise by the June price."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the monthly percentages.",
+        "Calling “3 times” a 300% rise."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-line-graphs-q-015",
+      "topicId": "di-line-graphs",
+      "conceptId": "lng-compare",
+      "levelId": "di-line-graphs-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "At which of these marked times were the temperatures of the two towns closest to each other?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 noon"
+        },
+        {
+          "id": "b",
+          "text": "9 am"
+        },
+        {
+          "id": "c",
+          "text": "6 am"
+        },
+        {
+          "id": "d",
+          "text": "3 pm"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "chart": {
+        "type": "line",
+        "caption": "Temperature in two towns (°C)",
+        "unit": "°C",
+        "categories": [
+          "6 am",
+          "9 am",
+          "12 noon",
+          "3 pm",
+          "6 pm"
+        ],
+        "series": [
+          {
+            "label": "Hill town",
+            "data": [
+              12,
+              18,
+              24,
+              22,
+              15
+            ],
+            "colorToken": "data"
+          },
+          {
+            "label": "Coast town",
+            "data": [
+              22,
+              20,
+              23,
+              26,
+              24
+            ],
+            "colorToken": "advanced"
+          }
+        ],
+        "ariaSummary": "Temperature in two towns (°C). Hill town: 6 am 12, 9 am 18, 12 noon 24, 3 pm 22, 6 pm 15. Coast town: 6 am 22, 9 am 20, 12 noon 23, 3 pm 26, 6 pm 24."
+      },
+      "explanation": "Hill minus Coast is −10, −2, +1, −4 and −9. The smallest gap, ignoring the sign, is 1 degree at 12 noon. 9 am (gap 2) is the closest time only if you stop before the lines cross. 6 am comes from picking −10 as the smallest number. 3 pm is where the two readings together are highest, which says nothing about the gap.",
+      "solutionSteps": [
+        "Gaps: 6 am 10, 9 am 2, 12 noon 1, 3 pm 4, 6 pm 9.",
+        "The smallest gap is 1, at 12 noon."
+      ],
+      "formulaIds": [
+        "lng-compare-f"
+      ],
+      "method": "Subtract at each marked time and take the smallest size.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out the gap at each marked time."
+        },
+        {
+          "level": 2,
+          "text": "A gap of −2 and a gap of +2 are equally close."
+        }
+      ],
+      "commonMistakes": [
+        "Treating the most negative difference as the smallest gap."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "di-line-graphs-q-016",
+      "topicId": "di-line-graphs",
+      "conceptId": "lng-average",
+      "levelId": "di-line-graphs-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "What was the average number of patients a day over the five days?",
+      "answer": {
+        "value": 70,
+        "tolerance": 0,
+        "unit": "patients"
+      },
+      "chart": {
+        "type": "line",
+        "caption": "Patients seen at a clinic",
+        "unit": "patients",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "series": [
+          {
+            "label": "Patients",
+            "data": [
+              64,
+              71,
+              58,
+              75,
+              82
+            ],
+            "colorToken": "data"
+          }
+        ],
+        "ariaSummary": "Patients seen at a clinic. Patients: Mon 64, Tue 71, Wed 58, Thu 75, Fri 82."
+      },
+      "explanation": "The total is 64 + 71 + 58 + 75 + 82 = 350. Shared over 5 days, that is 70.",
+      "examWay": "Guess 70. The differences are −6, +1, −12, +5 and +12, which add to 0. So the average is 70.",
+      "solutionSteps": [
+        "Total: 64 + 71 + 58 + 75 + 82 = 350.",
+        "Average: 350 ÷ 5 = 70."
+      ],
+      "formulaIds": [
+        "lng-read-f"
+      ],
+      "method": "Add all the points and divide by how many there are.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Include all five points, not only the ends."
+        },
+        {
+          "level": 2,
+          "text": "Try a guess near the middle, such as 70, and add the differences."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging only Monday and Friday, which gives 73."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

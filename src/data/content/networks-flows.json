@@ -189,7 +189,9 @@
       "formula": "Pick one unknown as the free one (say p).\nWrite every other unknown in terms of p, junction by junction.\nApply every limit (each road at least 5, say) to get the range of p, then read off the road asked.",
       "explanation": "CAT sets often leave one degree of freedom. The limits on all the roads together decide the range, so check every road, not just the one asked about.",
       "example": "p + q = 50, r = 20 + p, s = q − 25 and each road at least 5: q ≥ 30, so p ≤ 20 and r is at most 40.",
-      "commonMistake": "Checking the limit only on the road asked about."
+      "commonMistake": "Checking the limit only on the road asked about.",
+      "useWhen": "The question asks for the greatest or least possible flow, and the junctions do not fix every road by themselves.",
+      "avoidWhen": "Some junction has only one unknown road. Start there and solve one by one; if every road comes out, there is no range to find."
     }
   ],
   "levels": [
@@ -1177,6 +1179,7 @@
         }
       ],
       "explanation": "Write the number of routes beside each junction. Every junction on the top row or the left column can be reached in only 1 way. E = B + D = 2. F = C + E = 1 + 2 = 3. H = E + G = 2 + 1 = 3. I = F + H = 3 + 3 = 6. 2 counts only the two routes around the edges. 12 is the number of streets. 4 multiplies two choices at A by two choices at E, but the choices are not independent: from the edge junctions there is no choice at all.",
+      "examWay": "Every route is two steps right and two steps down in some order. Choose which 2 of the 4 steps go right: 4 × 3 ÷ 2 = 6.",
       "solutionSteps": [
         "Top row and left column: 1 each.",
         "E = 1 + 1 = 2.",
@@ -1564,6 +1567,7 @@
         }
       ],
       "explanation": "At J: 60 = 35 + x, so x = 25. At K: 25 + 35 = 20 + y, so y = 40. At L: z = x + 20 = 45. Check at M: y + z = 40 + 45 = 85, the number that leaves. 25 is x, which forgets the 20 cars arriving at L from K. 50 is 85 − 35, which treats J→K as a road into M. 40 is y, the other road into M, not the one asked about.",
+      "examWay": "Treat J and L as one big junction, and x disappears. In: 60 + 20 = 80. Out: 35 + z. So z = 45.",
       "solutionSteps": [
         "J: 60 in = 35 + x out, so x = 25.",
         "K: 25 + 35 in = 20 + y out, so y = 40.",
@@ -1862,6 +1866,7 @@
         }
       ],
       "explanation": "Label each town with its least time from P. A: 7. B: 4. C: the least of 12 (direct), 7 + 3 = 10 and 4 + 4 = 8, so 8. D: the least of 7 + 9 = 16 and 8 + 5 = 13, so 13. E: the least of 4 + 10 = 14 and 8 + 4 = 12, so 12. Q: the least of 13 + 6 = 19, 12 + 9 = 21 and 8 + 11 = 19, so 19 (by P-B-C-D-Q or P-B-C-Q). 21 follows the quickest road out of each town in turn (P→B, B→C, C→E, E→Q). 23 is P→C→Q, the route with the fewest roads. 22 is P→A→D→Q along the top.",
+      "examWay": "From C the rest takes 11 at best, and the quickest way to C is 4 + 4 = 8. That makes 19. The two routes that avoid C take 22 and 23.",
       "solutionSteps": [
         "A 7, B 4.",
         "C = min(12, 7 + 3, 4 + 4) = 8.",
@@ -2028,6 +2033,7 @@
         }
       ],
       "explanation": "Routes into each town: P 1, A 1, B 1, C = P + A + B = 3, D = A + C = 4, E = B + C = 4, Q = D + E + C = 4 + 4 + 3 = 11. Check: 3 routes reach C and 3 go on from C (via D, via E, or direct), giving 9 routes through C, plus 2 that avoid C (P-A-D-Q and P-B-E-Q). 9 counts only the routes through C. 8 forgets the routes that start with the direct road P→C. 12 is the number of roads, not routes.",
+      "examWay": "Three ways into C and three ways on from C: 3 × 3 = 9. Two more routes avoid C, along the top and along the bottom. Total 11.",
       "solutionSteps": [
         "P 1, A 1, B 1.",
         "C = 1 + 1 + 1 = 3.",
@@ -2195,6 +2201,7 @@
         }
       ],
       "explanation": "Both 19-minute routes (P-B-C-D-Q and P-B-C-Q) use B→C, so the answer must change. Now C is reached quickest through A: 7 + 3 = 10. Then D: min(7 + 9, 10 + 5) = 15, E: min(4 + 10, 10 + 4) = 14, and Q: min(15 + 6, 14 + 9, 10 + 11) = 21 (by P-A-C-D-Q or P-A-C-Q). 19 keeps the old answer, whose routes both need B→C. 22 is P→A→D→Q, the best route avoiding C, but going through C via A is quicker. 23 stays on B's other road, P→B→E→Q.",
+      "examWay": "C to Q still takes 11 at best. The quickest way to C is now 7 + 3 = 10, through A, which makes 21. The routes that avoid C take 22 and 23.",
       "solutionSteps": [
         "The 19-minute routes both use B→C: recompute.",
         "C = min(12, 7 + 3) = 10.",
@@ -2676,6 +2683,7 @@
         }
       ],
       "explanation": "Without A→D, D can receive only B→D's 4, and E can still pass on at most 13. So the cut B→D, E→T has capacity 4 + 13 = 17, and 17 is reached (B sends 4 to D and 7 to E, C sends 6 to E). 25 assumes A's water can be rerouted, but its only other pipe goes to B, and B's ways on (to D and to E) are already full or lead to the full pipe E→T. 22 reroutes 5 litres through A→B and on, which E→T cannot take. 13 assumes D is cut off completely, but B still feeds it.",
+      "examWay": "A→D was part of the full bottleneck of 25, so the limit falls by its 8, to 17. B still feeds D with 4 and E still passes 13, so the flow does reach 17.",
       "solutionSteps": [
         "D now receives only from B: at most 4.",
         "E passes on at most 13.",
@@ -3146,6 +3154,7 @@
         }
       ],
       "explanation": "The bottleneck is A→D, B→D and E→T (25). B→T crosses it from the source side straight to T, and B has water to spare (S→B 12 and A→B 5), so the flow rises by the full 6 to 31. C→D adds a way into D, but C gets only 6 from S and E then gets less: the flow rises only to 27. A→E and D→E both lead into E, whose pipe to T is already full: no gain (25).",
+      "examWay": "E→T is already full, so a new pipe into E is wasted: strike out A→E and D→E. C→D only moves C’s 6 from E to D, and B→E can refill E by just 2. Straight to T is best: B→T.",
       "solutionSteps": [
         "Bottleneck cut: A→D, B→D, E→T = 25.",
         "B→T crosses the cut directly: 31.",
@@ -3282,6 +3291,7 @@
         }
       ],
       "explanation": "At A: p + q = 50. At B: 30 + p = r + 10, so r = p + 20. At D: q + 10 = 35 + s, so s = q − 25. (C then balances automatically.) Every road carries at least 5: s ≥ 5 means q ≥ 30, so p ≤ 20; also p ≥ 5. So r = p + 20 runs from 25 to 40, and the greatest is 40 (p = 20, q = 30, s = 5). 45 ignores the limit on D→C and lets s fall to 0. 25 is the least possible r, not the greatest. 50 forgets the 10 vehicles that leave B towards D.",
+      "examWay": "Look at C: r + s = 45, and s is at least 5, so r is at most 40. Check that it works: p = 20, q = 30 and s = 5 are all allowed.",
       "solutionSteps": [
         "A: p + q = 50. B: r = p + 20. D: s = q − 25.",
         "Each road at least 5: s ≥ 5 gives q ≥ 30, so p ≤ 20.",

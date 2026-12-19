@@ -135,6 +135,8 @@
       "explanation": "It equals the outer rectangle minus the inner one, simplified once.",
       "example": "20 × 10 plot, 2 m path outside: 2 × 2 × 34 = 136 m² (= 24 × 14 − 200).",
       "commonMistake": "Adding w instead of 2w to each side.",
+      "useWhen": "A path of one width goes all the way round a rectangle, inside or outside.",
+      "avoidWhen": "The path runs along only some of the sides, or its width changes. Then subtract the two rectangles.",
       "applicationPrompt": "A 30 × 20 lawn has a 2.5 m path inside along its edge. Find the path area.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "Each road covers w times its length; the overlap would otherwise be counted twice.",
       "example": "60 × 40 field, roads 3 m wide: 3 × 97 = 291 m².",
       "commonMistake": "Forgetting to subtract the w × w crossing square.",
+      "useWhen": "Two roads of equal width cross a field, each parallel to a side and running the whole way.",
+      "avoidWhen": "The roads have different widths p and q. Then add the two roads and take away p × q once.",
       "applicationPrompt": "Two 5 m roads cross an 80 × 50 park. Find the road area.",
       "tags": [
         "shortcut"
@@ -171,6 +175,8 @@
       "explanation": "The square's side is the circle's diameter in the first case, and its diagonal in the second.",
       "example": "A square inside a circle of radius 5 has area 2 × 25 = 50.",
       "commonMistake": "Using the diameter as the square's side when the square is inside.",
+      "useWhen": "The largest circle is cut from a square, or the largest square from a circle.",
+      "avoidWhen": "The outer shape is a rectangle. Then the largest circle has the shorter side as its diameter.",
       "applicationPrompt": "Find the area between a circle of radius 7 and the largest square inside it (π = 22/7).",
       "tags": [
         "shortcut"
@@ -259,9 +265,263 @@
       "xpReward": 25
     },
     {
-      "id": "mensuration-2d-level-2",
+      "id": "mensuration-2d-level-6",
       "topicId": "mensuration-2d",
       "order": 2,
+      "title": "Cut-outs: Shaded Areas, Circles and Squares",
+      "description": "What is left after a piece is cut away, and how a circle and a square fit inside each other.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "mensuration-2d-level-1"
+      ],
+      "conceptIds": [
+        "md-inscribed",
+        "md-shaded"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "figure",
+            "title": "The biggest biscuit from a square of dough",
+            "figure": {
+              "type": "diagram",
+              "caption": "A square of side 8 cm with the largest circle inside it; the waste is shaded",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 8,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 8,
+                  "y": 8,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": 8,
+                  "hidden": true
+                },
+                {
+                  "id": "O",
+                  "x": 4,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "M",
+                  "x": 0,
+                  "y": 4,
+                  "hidden": true
+                },
+                {
+                  "id": "N",
+                  "x": 8,
+                  "y": 4,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "circle",
+                  "center": "O",
+                  "radius": 4
+                },
+                {
+                  "type": "segment",
+                  "from": "M",
+                  "to": "N",
+                  "style": "dashed",
+                  "label": "diameter = 8 cm",
+                  "labelOffset": [
+                    0,
+                    -14
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "8 cm",
+                  "labelOffset": [
+                    0,
+                    14
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                      ]
+                    },
+                    {
+                      "type": "circle",
+                      "center": "O",
+                      "radius": 4
+                    }
+                  ]
+                }
+              ],
+              "ariaSummary": "A square of side 8 cm with a circle inside that touches all four sides. A dashed diameter, 8 cm, runs from the left side to the right side. The four corner pieces outside the circle are shaded."
+            },
+            "body": "A cook presses the largest round biscuit out of a square of dough 8 cm wide. It touches all four sides, so it is 8 cm across: the diameter is the side of the square. The radius is 4 cm and the biscuit is 3.14 × 4 × 4 = 50.24 cm². The shaded waste is 64 − 50.24 = 13.76 cm²."
+          },
+          {
+            "type": "figure",
+            "title": "Now the square goes inside",
+            "figure": {
+              "type": "diagram",
+              "caption": "A circle of radius 4 cm with the largest square inside it",
+              "points": [
+                {
+                  "id": "O",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "A",
+                  "x": -4,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 0,
+                  "y": -4,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 4,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": 4,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "circle",
+                  "center": "O",
+                  "radius": 4
+                },
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "O",
+                  "style": "dashed",
+                  "label": "4 cm",
+                  "labelOffset": [
+                    10,
+                    13
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "O",
+                  "to": "C",
+                  "style": "dashed",
+                  "label": "4 cm",
+                  "labelOffset": [
+                    -10,
+                    13
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "B",
+                  "to": "D",
+                  "style": "dashed"
+                }
+              ],
+              "rightAngles": [
+                {
+                  "at": "O",
+                  "from": "C",
+                  "to": "D"
+                }
+              ],
+              "ariaSummary": "A circle of radius 4 cm with a square inside it, standing on one corner so that all four corners touch the circle. Its two diagonals are dashed and cross at the centre at right angles, making four right triangles whose short sides are radii."
+            },
+            "body": "Cut the largest square from a circle of radius 4 cm. Its corners touch the circle, so its diagonal, not its side, is the diameter. The diagonals make four right triangles with short sides 4 and 4. Each has area 8 cm², so the square is 32 cm². In letters: 4 × ½r² = 2r²."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Ask what touches the edge. If the circle touches the sides of the square, the side is the diameter. If the corners of the square touch the circle, the diagonal is the diameter."
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-2d-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Join the pieces before you subtract",
+            "body": "A shaded part is what remains: the whole figure minus what was cut away. Often several pieces are cut away, and they fit together.\n\nTwo equal semicircles make one circle. Four quarter circles of the same radius make one circle. So work out one circle, not four small areas."
+          },
+          {
+            "type": "example",
+            "title": "Two semicircles cut from a sheet",
+            "body": "A sheet is 28 cm by 14 cm. A semicircle of diameter 14 cm is cut from each short side.\nSheet: 28 × 14 = 392 cm²\nThe two semicircles make one circle of radius 7: 22/7 × 7 × 7 = 154 cm²\nLeft: 392 − 154 = 238 cm²"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Subtract areas, never perimeters. Cutting a piece away makes the area smaller, but it gives the sheet a new edge, so the total edge can get longer."
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-2d-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mensuration-2d-level-2",
+      "topicId": "mensuration-2d",
+      "order": 3,
       "title": "Composite Perimeter, Area and Shaded Regions",
       "description": "Adding boundary sides, combining simple areas, and subtracting a removed shape.",
       "type": "easy_practice",
@@ -290,9 +550,380 @@
       "xpReward": 35
     },
     {
+      "id": "mensuration-2d-level-7",
+      "topicId": "mensuration-2d",
+      "order": 4,
+      "title": "Paths and Borders",
+      "description": "Why a border adds its width twice, and how to handle a path inside, a ring and two crossing roads.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "mensuration-2d-level-2"
+      ],
+      "conceptIds": [
+        "md-path"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "figure",
+            "title": "A frame 1 cm wide",
+            "figure": {
+              "type": "diagram",
+              "caption": "A 10 cm by 6 cm photo in a frame 1 cm wide; the frame is shaded",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 12,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 12,
+                  "y": 8,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": 8,
+                  "hidden": true
+                },
+                {
+                  "id": "E",
+                  "x": 1,
+                  "y": 1,
+                  "hidden": true
+                },
+                {
+                  "id": "F",
+                  "x": 11,
+                  "y": 1,
+                  "hidden": true
+                },
+                {
+                  "id": "G",
+                  "x": 11,
+                  "y": 7,
+                  "hidden": true
+                },
+                {
+                  "id": "K",
+                  "x": 1,
+                  "y": 7,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "polygon",
+                  "points": [
+                    "E",
+                    "F",
+                    "G",
+                    "K"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "1 + 10 + 1 = 12 cm",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "E",
+                  "to": "F",
+                  "label": "10 cm",
+                  "labelOffset": [
+                    0,
+                    -14
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "E",
+                  "to": "K",
+                  "label": "6 cm",
+                  "labelOffset": [
+                    24,
+                    0
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                      ]
+                    },
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "E",
+                        "F",
+                        "G",
+                        "K"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "ariaSummary": "A photo 10 cm by 6 cm inside a shaded frame. The outer edge of the frame is labelled 1 + 10 + 1 = 12 cm."
+            },
+            "body": "The frame sticks out on the left and on the right, so the length grows by 1 + 1 = 2 cm. The same happens at the top and bottom. The outer size is 12 cm by 8 cm. Frame = 12 × 8 − 10 × 6 = 96 − 60 = 36 cm²."
+          },
+          {
+            "type": "text",
+            "title": "A path inside the edge",
+            "body": "Now put the path inside a lawn 18 m by 12 m, 1 m wide all along the edge. The lawn is the outer rectangle this time, and the grass left in the middle is smaller by 1 m on each side: 16 m by 10 m.\n\nPath = 18 × 12 − 16 × 10 = 216 − 160 = 56 m². So read carefully: “around” or “outside” puts the path beyond the plot, “inside” or “within” takes it out of the plot."
+          },
+          {
+            "type": "example",
+            "title": "A round path",
+            "body": "A circular path 5 m wide goes round a pond of radius 15 m.\nOuter radius = 15 + 5 = 20 m\nPath = π × 20² − π × 15² = 175π m²\nWith π = 22/7: 22/7 × 175 = 550 m²\nThe radius starts at the centre, so it meets the path only once and grows by 5, not 10"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Add the width twice to a length, a breadth or a diameter. Add it once to a radius."
+          },
+          {
+            "type": "check",
+            "questionId": "mensuration-2d-q-016"
+          },
+          {
+            "type": "figure",
+            "title": "Two roads that cross",
+            "figure": {
+              "type": "diagram",
+              "caption": "A 30 m by 20 m field with two roads, each 2 m wide",
+              "points": [
+                {
+                  "id": "A",
+                  "x": 0,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "B",
+                  "x": 30,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "C",
+                  "x": 30,
+                  "y": 20,
+                  "hidden": true
+                },
+                {
+                  "id": "D",
+                  "x": 0,
+                  "y": 20,
+                  "hidden": true
+                },
+                {
+                  "id": "a",
+                  "x": 0,
+                  "y": 9,
+                  "hidden": true
+                },
+                {
+                  "id": "b",
+                  "x": 30,
+                  "y": 9,
+                  "hidden": true
+                },
+                {
+                  "id": "c",
+                  "x": 30,
+                  "y": 11,
+                  "hidden": true
+                },
+                {
+                  "id": "d",
+                  "x": 0,
+                  "y": 11,
+                  "hidden": true
+                },
+                {
+                  "id": "e",
+                  "x": 14,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "f",
+                  "x": 16,
+                  "y": 0,
+                  "hidden": true
+                },
+                {
+                  "id": "g",
+                  "x": 16,
+                  "y": 20,
+                  "hidden": true
+                },
+                {
+                  "id": "i",
+                  "x": 14,
+                  "y": 20,
+                  "hidden": true
+                },
+                {
+                  "id": "j",
+                  "x": 14,
+                  "y": 9,
+                  "hidden": true
+                },
+                {
+                  "id": "k",
+                  "x": 16,
+                  "y": 9,
+                  "hidden": true
+                },
+                {
+                  "id": "m",
+                  "x": 16,
+                  "y": 11,
+                  "hidden": true
+                },
+                {
+                  "id": "n",
+                  "x": 14,
+                  "y": 11,
+                  "hidden": true
+                }
+              ],
+              "shapes": [
+                {
+                  "type": "polygon",
+                  "points": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "a",
+                  "to": "b"
+                },
+                {
+                  "type": "segment",
+                  "from": "d",
+                  "to": "c"
+                },
+                {
+                  "type": "segment",
+                  "from": "e",
+                  "to": "i"
+                },
+                {
+                  "type": "segment",
+                  "from": "f",
+                  "to": "g"
+                },
+                {
+                  "type": "segment",
+                  "from": "A",
+                  "to": "B",
+                  "label": "30 m",
+                  "labelOffset": [
+                    0,
+                    16
+                  ]
+                },
+                {
+                  "type": "segment",
+                  "from": "d",
+                  "to": "D",
+                  "label": "20 m",
+                  "labelOffset": [
+                    24,
+                    0
+                  ]
+                }
+              ],
+              "shaded": [
+                {
+                  "parts": [
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "a",
+                        "b",
+                        "c",
+                        "d"
+                      ]
+                    },
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "e",
+                        "f",
+                        "g",
+                        "i"
+                      ]
+                    },
+                    {
+                      "type": "polygon",
+                      "points": [
+                        "j",
+                        "k",
+                        "m",
+                        "n"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "ariaSummary": "A rectangular field 30 m by 20 m with a shaded road 2 m wide along its length and another across its breadth. The roads cross in a small square in the middle."
+            },
+            "body": "One road covers 30 × 2 = 60 m² and the other 20 × 2 = 40 m². Their crossing, a 2 m by 2 m square, was counted in both, so take it away once: 60 + 40 − 4 = 96 m². Check it another way: push the four pieces of grass together and they make 28 × 18 = 504 m², and 600 − 504 = 96."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Read what is being paid for. Tiles, gravel and grass go by area. Fence and lace go along an edge, so they go by perimeter."
+          }
+        ]
+      }
+    },
+    {
       "id": "mensuration-2d-level-3",
       "topicId": "mensuration-2d",
-      "order": 3,
+      "order": 5,
       "title": "Paths, Semicircles and Inscribed Circles",
       "description": "Uniform-width paths, a rectangle-plus-semicircle composite, a triangle-in-rectangle shaded region, and the largest circle in a square.",
       "type": "medium_practice",
@@ -323,7 +954,7 @@
     {
       "id": "mensuration-2d-level-4",
       "topicId": "mensuration-2d",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Composite Problems",
       "description": "A circular path around a pond, and a running-track shape combining a rectangle with two semicircles.",
       "type": "complex_practice",
@@ -351,7 +982,7 @@
     {
       "id": "mensuration-2d-level-5",
       "topicId": "mensuration-2d",
-      "order": 5,
+      "order": 7,
       "title": "Mixed 2D Mensuration Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -704,6 +1335,7 @@
         "unit": "cm²"
       },
       "explanation": "Square area = 10² = 100 cm². Circle area = 3.14 × 5² = 78.5 cm². Shaded area = 100 − 78.5 = 21.5 cm².",
+      "examWay": "The largest circle covers 78.5% of any square (π ÷ 4), so the corners are 21.5%. Of 100, that is 21.5.",
       "solutionSteps": [
         "10² = 100.",
         "3.14 × 25 = 78.5.",
@@ -858,6 +1490,7 @@
         "unit": "m²"
       },
       "explanation": "The path adds 2 m on every side, so the outer rectangle is (20 + 4) × (15 + 4) = 24 × 19 = 456 m². Path area = 456 − (20 × 15) = 456 − 300 = 156 m².",
+      "examWay": "Path outside = 2w(l + b + 2w) = 4 × (35 + 4) = 4 × 39 = 156.",
       "solutionSteps": [
         "20 + 2×2 = 24; 15 + 2×2 = 19.",
         "24 × 19 = 456.",
@@ -1101,6 +1734,7 @@
         "unit": "cm²"
       },
       "explanation": "Rectangle area = 16 × 10 = 160 cm². Triangle area = ½ × 16 × 10 = 80 cm². Shaded area = 160 − 80 = 80 cm².",
+      "examWay": "A triangle with a full side as its base and the full height is half the rectangle. The rest is the other half: 160 ÷ 2 = 80.",
       "solutionSteps": [
         "16 × 10 = 160.",
         "½ × 16 × 10 = 80.",
@@ -1334,6 +1968,7 @@
         "unit": "m²"
       },
       "explanation": "The outer radius is 7 + 7 = 14 m. Outer area = 22/7 × 14² = 616 m². Inner (pond) area = 22/7 × 7² = 154 m². Path area = 616 − 154 = 462 m².",
+      "examWay": "R² − r² = (14 − 7)(14 + 7) = 7 × 21. Then 22/7 × 7 × 21 = 22 × 21 = 462.",
       "solutionSteps": [
         "Outer radius = 7 + 7 = 14.",
         "22/7 × 14² = 616.",
@@ -1550,6 +2185,7 @@
         "unit": "cm"
       },
       "explanation": "Curved edge = half the circumference = ½ × π × 14 = ½ × 22/7 × 14 = 22 cm. Add the straight edge (the diameter): 22 + 14 = 36 cm.",
+      "examWay": "Perimeter = πr + 2r = r × (22/7 + 2) = 7 × 36/7 = 36.",
       "solutionSteps": [
         "Curved part = ½ × 22/7 × 14 = 22 cm.",
         "Straight part = diameter = 14 cm.",
@@ -1884,6 +2520,7 @@
         "unit": "cm²"
       },
       "explanation": "The four quarter circles together make one full circle of radius 7 cm: area = 22/7 × 7 × 7 = 154 cm². The square's area is 14 × 14 = 196 cm². Remaining area = 196 − 154 = 42 cm².",
+      "examWay": "The four quarters make the largest circle in the square, which is 11/14 of it. So 3/14 is left: 196 × 3/14 = 42.",
       "solutionSteps": [
         "Square = 14 × 14 = 196 cm².",
         "4 quarter circles = 1 circle of radius 7: 22/7 × 7² = 154 cm².",
@@ -2042,6 +2679,7 @@
         "unit": "cm²"
       },
       "explanation": "Circle area = 22/7 × 7² = 154 cm². The square's diagonal is a diameter, 14 cm, so its area = ½ × 14² = 98 cm². Region between them = 154 − 98 = 56 cm².",
+      "examWay": "Circle − square = πr² − 2r² = (22/7 − 2) × 49 = 8/7 × 49 = 56.",
       "solutionSteps": [
         "Circle = 22/7 × 7 × 7 = 154 cm².",
         "Square diagonal = diameter = 14 cm.",
@@ -2070,6 +2708,337 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-2d-q-014",
+      "topicId": "mensuration-2d",
+      "conceptId": "md-inscribed",
+      "levelId": "mensuration-2d-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The largest possible square is cut from a circular sheet of radius 9 cm. What is the area of the square?",
+      "options": [
+        {
+          "id": "a",
+          "text": "324 cm²"
+        },
+        {
+          "id": "b",
+          "text": "81 cm²"
+        },
+        {
+          "id": "c",
+          "text": "254.34 cm²"
+        },
+        {
+          "id": "d",
+          "text": "162 cm²"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The corners of the square touch the circle, so its diagonal is 18 cm and its area is ½ × 18 × 18 = 162 cm². 324 cm² uses the diameter as the side. 81 cm² uses the radius as the side. 254.34 cm² is the area of the whole sheet (π = 3.14).",
+      "examWay": "A square inside a circle is 2r²: 2 × 81 = 162 cm².",
+      "solutionSteps": [
+        "Diagonal of the square = diameter = 18 cm.",
+        "Area = ½ × 18 × 18 = 162 cm²."
+      ],
+      "formulaIds": [
+        "md-sc-inscribed"
+      ],
+      "method": "The diagonal is the diameter, and the area of a square is half its diagonal squared.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which part of the square is as long as the diameter?"
+        },
+        {
+          "level": 2,
+          "text": "The two diagonals cut the square into four right triangles with short sides 9 and 9."
+        }
+      ],
+      "commonMistakes": [
+        "Taking 18 cm as the side of the square."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-2d-q-015",
+      "topicId": "mensuration-2d",
+      "conceptId": "md-shaded",
+      "levelId": "mensuration-2d-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Four round holes, each of radius 5 cm, are cut from a metal sheet 40 cm by 25 cm. What area of metal is left? (Use π = 3.14.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "686 cm²"
+        },
+        {
+          "id": "b",
+          "text": "921.5 cm²"
+        },
+        {
+          "id": "c",
+          "text": "874.4 cm²"
+        },
+        {
+          "id": "d",
+          "text": "314 cm²"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "figure": {
+        "type": "diagram",
+        "caption": "A 40 cm by 25 cm sheet with four round holes; the metal left is shaded",
+        "points": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0,
+            "hidden": true
+          },
+          {
+            "id": "B",
+            "x": 40,
+            "y": 0,
+            "hidden": true
+          },
+          {
+            "id": "C",
+            "x": 40,
+            "y": 25,
+            "hidden": true
+          },
+          {
+            "id": "D",
+            "x": 0,
+            "y": 25,
+            "hidden": true
+          },
+          {
+            "id": "P",
+            "x": 10,
+            "y": 6.5,
+            "hidden": true
+          },
+          {
+            "id": "Q",
+            "x": 30,
+            "y": 6.5,
+            "hidden": true
+          },
+          {
+            "id": "R",
+            "x": 10,
+            "y": 18.5,
+            "hidden": true
+          },
+          {
+            "id": "S",
+            "x": 30,
+            "y": 18.5,
+            "hidden": true
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          {
+            "type": "circle",
+            "center": "P",
+            "radius": 5
+          },
+          {
+            "type": "circle",
+            "center": "Q",
+            "radius": 5
+          },
+          {
+            "type": "circle",
+            "center": "R",
+            "radius": 5
+          },
+          {
+            "type": "circle",
+            "center": "S",
+            "radius": 5
+          },
+          {
+            "type": "segment",
+            "from": "A",
+            "to": "B",
+            "label": "40 cm",
+            "labelOffset": [
+              0,
+              16
+            ]
+          },
+          {
+            "type": "segment",
+            "from": "B",
+            "to": "C",
+            "label": "25 cm",
+            "labelOffset": [
+              -24,
+              0
+            ]
+          }
+        ],
+        "shaded": [
+          {
+            "parts": [
+              {
+                "type": "polygon",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "type": "circle",
+                "center": "P",
+                "radius": 5
+              },
+              {
+                "type": "circle",
+                "center": "Q",
+                "radius": 5
+              },
+              {
+                "type": "circle",
+                "center": "R",
+                "radius": 5
+              },
+              {
+                "type": "circle",
+                "center": "S",
+                "radius": 5
+              }
+            ]
+          }
+        ],
+        "ariaSummary": "A rectangle 40 cm long and 25 cm wide with four equal round holes inside it. The metal round the holes is shaded."
+      },
+      "explanation": "The sheet is 1,000 cm². Each hole is 3.14 × 25 = 78.5 cm², so four holes are 314 cm² and 686 cm² is left. 921.5 cm² takes away only one hole. 874.4 cm² takes away the four circumferences, 4 × 31.4 = 125.6, instead of the areas. 314 cm² is what was cut out.",
+      "examWay": "Four circles of radius 5 have the same area as one of radius 10, which is 314. So 1,000 − 314 = 686 cm².",
+      "solutionSteps": [
+        "Sheet = 40 × 25 = 1,000 cm².",
+        "One hole = 3.14 × 5 × 5 = 78.5 cm².",
+        "Four holes = 4 × 78.5 = 314 cm².",
+        "Left = 1,000 − 314 = 686 cm²."
+      ],
+      "formulaIds": [
+        "md-shaded-f"
+      ],
+      "method": "Whole sheet minus the area of all the holes.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the area of one hole first."
+        },
+        {
+          "level": 2,
+          "text": "There are four equal holes, so multiply by 4 before you subtract."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting only one hole.",
+        "Using 2πr in place of πr²."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mensuration-2d-q-016",
+      "topicId": "mensuration-2d",
+      "conceptId": "md-path",
+      "levelId": "mensuration-2d-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A park is 45 m by 30 m. A path 3 m wide runs inside it, all along the edge. What is the area of the path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "486 m²"
+        },
+        {
+          "id": "b",
+          "text": "414 m²"
+        },
+        {
+          "id": "c",
+          "text": "216 m²"
+        },
+        {
+          "id": "d",
+          "text": "450 m²"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The path is inside, so the grass is 45 − 6 = 39 m by 30 − 6 = 24 m, which is 936 m². The path is 1,350 − 936 = 414 m². 486 m² puts the path outside the park. 216 m² takes the 3 m off only once, leaving 42 m by 27 m. 450 m² is the perimeter × 3, which counts the corners twice.",
+      "examWay": "Inside path = 2w(l + b − 2w) = 6 × (75 − 6) = 6 × 69 = 414 m².",
+      "solutionSteps": [
+        "Inner length = 45 − 2 × 3 = 39 m. Inner breadth = 30 − 2 × 3 = 24 m.",
+        "Park = 45 × 30 = 1,350 m².",
+        "Inner grass = 39 × 24 = 936 m².",
+        "Path = 1,350 − 936 = 414 m²."
+      ],
+      "formulaIds": [
+        "md-path-f",
+        "md-sc-path"
+      ],
+      "method": "Outer rectangle minus inner rectangle.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is the 45 m by 30 m rectangle the outer one or the inner one?"
+        },
+        {
+          "level": 2,
+          "text": "The path takes 3 m from each end of the length."
+        }
+      ],
+      "commonMistakes": [
+        "Taking 3 m off each side instead of 6 m.",
+        "Adding the path outside the park."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

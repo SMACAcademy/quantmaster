@@ -508,7 +508,7 @@ const LOCI = {
 };
 
 describe('coordinate geometry: the locus and area questions', () => {
-  const added = questionRepository.getByTopic(CG).filter((q) => Number(q.id.slice(-3)) >= 14);
+  const added = questionRepository.getByTopic(CG).filter((q) => Number(q.id.slice(-3)) >= 14 && Number(q.id.slice(-3)) <= 24);
 
   it('adds 11 questions after q-013 without touching the old ids or levels', () => {
     expect(added.map((q) => q.id)).toEqual(Array.from({ length: 11 }, (_, i) => `${CG}-q-${String(14 + i).padStart(3, '0')}`));
@@ -562,6 +562,29 @@ describe('coordinate geometry: the locus and area questions', () => {
     });
     expect(fits).toHaveLength(1);
     expect(q.correctAnswer).toEqual([fits[0].id]);
+  });
+
+  it('lesson checks q-025 to q-028: slope, perpendicular, y-intercept and the triangle with the axes', () => {
+    const get = (k) => questionRepository.getById(`${CG}-q-0${k}`);
+    const checks = questionRepository.getByTopic(CG).filter((q) => Number(q.id.slice(-3)) > 24);
+    expect(checks.map((q) => q.id)).toEqual([25, 26, 27, 28].map((k) => `${CG}-q-0${k}`));
+    for (const q of checks) expect(levelRepository.getById(q.levelId).type, q.id).toBe('concept');
+    const num = (text) => {
+      const [top, bottom = '1'] = text.replace('−', '-').replace(/[()]/g, '').split('/');
+      return Number(top) / Number(bottom);
+    };
+    /** The only option that passes is the keyed one. */
+    const only = (q, passes) => expect(q.options.filter((o) => passes(o.text)).map((o) => o.id), q.id).toEqual(q.correctAnswer);
+
+    // Walking the slope from (−3, 4) as far as x = 5 must arrive at (5, −2).
+    only(get(25), (text) => eq(4 + num(text) * 8, -2));
+    // A step (5, 2) along the given line and a step (1, m) along the other are at 90°.
+    only(get(26), (text) => eq(5 + 2 * num(text.match(/^y = (.*)x/)[1]), 0));
+    // The line from the crossing point to (2, 5) must have slope −3.
+    only(get(27), (text) => eq((5 - num(text.match(/, (.*)\)/)[1])) / 2, -3));
+    // Corners found by stepping along each axis until 2x + 5y = 30.
+    const along = (f) => Array.from({ length: 100 }, (_, t) => t).find((t) => f(t) === 30);
+    expect(get(28).answer.value).toBe(area3([0, 0], [along((x) => 2 * x), 0], [0, along((y) => 5 * y)]));
   });
 
   it('explain every wrong option, with two named mistakes', () => {
