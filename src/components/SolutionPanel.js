@@ -52,9 +52,15 @@ export function solutionPanel(question, { showAnswer = true, compact = false } =
           el('div.solution__text', { text: question.explanation })
         ])
       : null,
+    question.examWay
+      ? el('div.solution__exam', {}, [
+          el('div.solution__label', { text: 'Exam way' }),
+          el('div.solution__text', { text: question.examWay })
+        ])
+      : null,
     question.solutionSteps?.length
       ? el('div', {}, [
-          el('div.solution__label', { text: 'Step by step' }),
+          el('div.solution__label', { text: question.examWay ? 'Long way' : 'Step by step' }),
           el(
             'ol.solution-steps',
             {},

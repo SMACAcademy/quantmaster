@@ -83,7 +83,8 @@ export async function TopicDetailView(ctx) {
           ])
         ]),
         el('p', { text: topic.description }),
-        examTags(topic.id)
+        examTags(topic.id),
+        buildsOn(topic)
       ]),
       hasContent
         ? el('div.row', { style: { gap: '14px' } }, [
@@ -325,6 +326,16 @@ export async function TopicDetailView(ctx) {
   }
 
   return { element: root, title: topic.name };
+}
+
+/** "Builds on: Fractions · Decimals": the topics to know first, as links. */
+function buildsOn(topic) {
+  const earlier = (topic.prerequisites || []).map((id) => topicRepository.getById(id)).filter(Boolean);
+  if (!earlier.length) return null;
+  return el('div.row.row--wrap.exam-tags.builds-on', { role: 'group', 'aria-label': 'Topics to know first' }, [
+    el('span.text-xs.text-subtle', { text: 'Builds on' }),
+    ...earlier.map((before) => el('a.builds-on__link', { href: `#/topics/${before.id}`, text: before.name }))
+  ]);
 }
 
 /** "Asked in: Bank · SSC · CAT", with the learner's own exam highlighted. */

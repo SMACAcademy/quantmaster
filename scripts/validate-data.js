@@ -29,6 +29,7 @@ import { matrixFigureProblems } from '../src/utils/matrices.js';
 import { countGridProblems } from '../src/utils/combinatorics/countGrid.js';
 import { timelineFigureProblems } from '../src/utils/reasoning/timeSequence.js';
 import { triangleFigureProblems } from '../src/utils/triangleRules.js';
+import { examWayProblems } from '../src/utils/examWay.js';
 import { optimisationFigureProblems } from '../src/utils/optimisation/optimisationFigures.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -266,6 +267,9 @@ for (const { item: concept, file } of concepts) {
 
 /* ----------------------------- formulas ----------------------------- */
 
+/** The longest "use when" or "don't use when" line that still reads at a glance. */
+const MAX_FIT_CHARS = 170;
+
 checkUnique(formulas, 'formula');
 for (const { item: formula, file } of formulas) {
   const where = `${file} → ${formula.id}`;
@@ -277,6 +281,13 @@ for (const { item: formula, file } of formulas) {
   if (formula.kind !== undefined && !VALID_CARD_KINDS.includes(formula.kind)) {
     error(where, `invalid kind "${formula.kind}" (use ${VALID_CARD_KINDS.join(' or ')})`);
   }
+  for (const key of ['useWhen', 'avoidWhen']) {
+    if (formula[key] === undefined) continue;
+    if (formula.kind !== 'shortcut') error(where, `"${key}" is for shortcut cards only`);
+    if (typeof formula[key] !== 'string' || !formula[key].trim()) error(where, `"${key}" must be text`);
+    else if (formula[key].length > MAX_FIT_CHARS) error(where, `"${key}" is longer than ${MAX_FIT_CHARS} characters`);
+  }
+  if (Boolean(formula.useWhen) !== Boolean(formula.avoidWhen)) error(where, 'give both "useWhen" and "avoidWhen", or neither');
   if (!formula.example) warn(where, 'formula has no worked example');
   if (!formula.commonMistake) warn(where, 'formula has no common mistake noted');
 }
@@ -305,6 +316,8 @@ for (const { item: question, file } of questions) {
   if (!VALID_QUESTION_TYPES.includes(question.type)) {
     error(where, `unknown question type "${question.type}" — add a renderer and evaluator first`);
   }
+
+  for (const problem of examWayProblems(question)) error(where, problem);
 
   for (const formulaId of question.formulaIds || []) {
     if (!formulaIds.has(formulaId)) error(where, `unknown formulaId "${formulaId}"`);
@@ -785,6 +798,9 @@ console.log(`Concepts:     ${concepts.length}`);
 const shortcutCount = formulas.filter(({ item }) => item.kind === 'shortcut').length;
 console.log(`Formulas:     ${formulas.length - shortcutCount} (plus ${shortcutCount} shortcuts)`);
 console.log(`Questions:    ${questions.length}`);
+const taught = new Set(levels.filter(({ item }) => item.type === 'concept').flatMap(({ item }) => item.conceptIds || []));
+console.log(`Taught:       ${concepts.filter(({ item }) => taught.has(item.id)).length} of ${concepts.length} concepts have a lesson`);
+console.log(`Guidance:     ${formulas.filter(({ item }) => item.useWhen).length} of ${shortcutCount} shortcuts say when to use them; ${questions.filter(({ item }) => item.examWay).length} questions have an exam way`);
 console.log(`Achievements: ${achievements.length}`);
 console.log(`Simulations:  ${SIMULATIONS.length}`);
 console.log(`Question sets: ${authoredSetCount} authored, ${QUESTION_SETS.length} generators`);

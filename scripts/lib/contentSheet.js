@@ -83,6 +83,8 @@ export const COLUMN_GUIDE = {
     ['explanation', 'yes', 'Why it works, in a sentence or two.'],
     ['example', 'no', 'A short worked example.'],
     ['commonMistake', 'no', 'The usual way people get it wrong.'],
+    ['useWhen', 'no', 'Shortcuts only: the sign in a question that this shortcut fits.'],
+    ['avoidWhen', 'no', 'Shortcuts only: when it gives a wrong answer or saves no time.'],
     ['applicationPrompt', 'no', 'A quick question that applies the formula.'],
     ['variables', 'no', 'One per line inside the cell, as: symbol = meaning.'],
     ['tags', 'no', 'Comma-separated.'],
@@ -141,6 +143,7 @@ export const COLUMN_GUIDE = {
     ['tolerance', 'no', 'numerical_input: how far off still counts as right. Blank means exact.'],
     ['unit', 'no', 'numerical_input: unit shown beside the answer box, for example %.'],
     ['explanation', 'yes', 'The full worked answer shown after answering.'],
+    ['examWay', 'no', 'The fastest safe route in an exam, in one or two lines, ending in the answer. Leave empty when the steps are already the quickest way.'],
     ['step1', 'no', 'Solution steps, one per cell, in order.'],
     ['step2', 'no', ''],
     ['step3', 'no', ''],
@@ -216,14 +219,14 @@ function ordered(object, keys) {
 
 const KEY_ORDER = {
   concept: ['id', 'topicId', 'name', 'description', 'sortOrder'],
-  formula: ['id', 'topicId', 'conceptId', 'kind', 'title', 'prompt', 'formula', 'variables', 'explanation', 'example', 'commonMistake', 'applicationPrompt', 'tags', 'difficulty'],
+  formula: ['id', 'topicId', 'conceptId', 'kind', 'title', 'prompt', 'formula', 'variables', 'explanation', 'example', 'commonMistake', 'useWhen', 'avoidWhen', 'applicationPrompt', 'tags', 'difficulty'],
   level: [
     'id', 'topicId', 'order', 'title', 'description', 'type', 'difficulty', 'estimatedMinutes', 'prerequisiteLevelIds', 'conceptIds',
     'formulaIds', 'questionIds', 'questionQuery', 'lesson', 'passCriteria', 'timerSecondsPerQuestion', 'xpReward'
   ],
   question: [
     'id', 'topicId', 'conceptId', 'levelId', 'difficulty', 'learningStage', 'type', 'question', 'context', 'table', 'chart', 'figure',
-    'assertion', 'reason', 'options', 'correctAnswer', 'answer', 'pairs', 'steps', 'explanation', 'solutionSteps', 'formulaIds', 'method',
+    'assertion', 'reason', 'options', 'correctAnswer', 'answer', 'pairs', 'steps', 'explanation', 'examWay', 'solutionSteps', 'formulaIds', 'method',
     'hints', 'commonMistakes', 'tags', 'estimatedSeconds', 'source', 'version', 'active'
   ]
 };
@@ -294,6 +297,8 @@ function parseFormula(row, { topicId }) {
     explanation: text(row.explanation),
     example: text(row.example),
     commonMistake: text(row.commonMistake),
+    ...(blank(row.useWhen) ? {} : { useWhen: text(row.useWhen) }),
+    ...(blank(row.avoidWhen) ? {} : { avoidWhen: text(row.avoidWhen) }),
     applicationPrompt: text(row.applicationPrompt),
     tags: list(row.tags),
     difficulty: text(row.difficulty) || 'easy'
@@ -384,6 +389,7 @@ function parseQuestion(row, { topicId }) {
   return {
     ...question,
     explanation: text(row.explanation),
+    ...(blank(row.examWay) ? {} : { examWay: text(row.examWay) }),
     solutionSteps: cells('step', 5),
     formulaIds: list(row.formulas),
     method: text(row.method),
@@ -427,6 +433,8 @@ export function toSheets(content) {
       explanation: formula.explanation,
       example: formula.example,
       commonMistake: formula.commonMistake,
+      useWhen: formula.useWhen,
+      avoidWhen: formula.avoidWhen,
       applicationPrompt: formula.applicationPrompt,
       variables: (formula.variables || []).map((v) => `${v.symbol} = ${v.meaning}`).join('\n'),
       tags: join(formula.tags),
@@ -503,6 +511,7 @@ export function toSheets(content) {
       tolerance: question.answer && question.answer.tolerance ? question.answer.tolerance : null,
       unit: question.answer?.unit,
       explanation: question.explanation,
+      examWay: question.examWay,
       method: question.method,
       formulas: join(question.formulaIds),
       tags: join(question.tags),

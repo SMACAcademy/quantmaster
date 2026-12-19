@@ -23,7 +23,7 @@ const PACK_PREFIX = 'virtual:qm-pack/';
 const LAYOUTS = ['content', 'levels', 'concepts', 'formulas', 'questions'];
 const KEYS = ['concepts', 'formulas', 'levels', 'questions'];
 /* Formula-card text only the flashcard views show; everything else stays in the catalogue. */
-const FORMULA_DETAIL_KEYS = ['prompt', 'explanation', 'example', 'commonMistake', 'applicationPrompt', 'variables'];
+const FORMULA_DETAIL_KEYS = ['prompt', 'explanation', 'example', 'commonMistake', 'useWhen', 'avoidWhen', 'applicationPrompt', 'variables'];
 
 function splitFormula(formula) {
   const meta = {};

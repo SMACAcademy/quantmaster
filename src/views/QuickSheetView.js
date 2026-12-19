@@ -11,6 +11,7 @@
 import { el } from '../utils/dom.js';
 import { plural } from '../utils/format.js';
 import { navigate } from '../app/router.js';
+import { shortcutFit } from '../components/FormulaCard.js';
 import { button, chip, emptyState, linkButton, segmented, switchControl } from '../components/ui.js';
 import { formulaRepository, topicRepository } from '../repositories/contentRepository.js';
 import { STRATEGIES } from '../data/strategies.js';
@@ -84,6 +85,7 @@ function sheetItem(card, detail) {
     el('h3.sheet-item__title', { text: card.title }),
     el('div.sheet-item__formula', { text: card.formula }),
     detail && card.example ? el('p.sheet-item__example', { text: card.example }) : null,
+    detail ? shortcutFit(card) : null,
     detail && card.commonMistake ? el('p.sheet-item__mistake', { text: `Watch out: ${card.commonMistake}` }) : null
   ]);
 }

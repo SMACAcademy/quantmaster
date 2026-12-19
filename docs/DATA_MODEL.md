@@ -72,7 +72,7 @@ Mastery is tracked per concept. Topic mastery is the average over all of a topic
 
 `commonMistake` also feeds the traps sheet (`#/sheet?kind=traps`), which lists every card's mistake by topic. Exam-strategy cards are not topic content: they live in `src/data/strategies.js`, each with a `check()` that recomputes its example.
 
-`kind` is optional and defaults to `formula`. A `shortcut` is a faster route to an answer (a derived result, a mental-arithmetic trick) rather than the rule itself. Both kinds are revision cards and share everything else: flashcards, review scheduling, sync. The kind only decides where a card is listed: the Revise page can be limited to one kind, and the quick sheets (`#/sheet`) show formulas and shortcuts separately. A shortcut should always carry an `example` and a `commonMistake`, because the shortcut sheet shows them.
+`kind` is optional and defaults to `formula`. A `shortcut` is a faster route to an answer (a derived result, a mental-arithmetic trick) rather than the rule itself. Both kinds are revision cards and share everything else: flashcards, review scheduling, sync. The kind only decides where a card is listed: the Revise page can be limited to one kind, and the quick sheets (`#/sheet`) show formulas and shortcuts separately. A shortcut should always carry an `example` and a `commonMistake`, because the shortcut sheet shows them. It should also carry `useWhen` (the sign in a question that it fits) and `avoidWhen` (when it gives a wrong answer or saves no time): both or neither, at most 170 characters each, and on shortcuts only. Flashcards, the shortcut sheet and the printed summary show them.
 
 ## Level
 
@@ -97,6 +97,8 @@ Mastery is tracked per concept. Topic mastery is the average over all of a topic
   "xpReward": 45
 }
 ```
+
+`order` is only the position on the ladder, so lessons can be added in the middle by renumbering it; ids never change. An added lesson takes the same prerequisite as the level after it, and no existing level may wait for it, so levels a learner has already opened stay open.
 
 Which fields apply depends on `type`:
 

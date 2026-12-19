@@ -24,7 +24,7 @@ import {
   segmented,
   statTile
 } from '../components/ui.js';
-import { createFormulaCard } from '../components/FormulaCard.js';
+import { createFormulaCard, shortcutFit } from '../components/FormulaCard.js';
 import {
   formulaRepository,
   levelRepository,
@@ -121,6 +121,7 @@ export async function FormulaRevisionView(ctx) {
                 iconName: 'book'
               }),
               linkButton('Tables and drills', '/tables', { variant: 'ghost', size: 'sm', iconName: 'bolt' }),
+              linkButton('Glossary', '/glossary', { variant: 'ghost', size: 'sm', iconName: 'info' }),
               linkButton('Printables', topicId ? `/print?topic=${topicId}` : '/print', { variant: 'ghost', size: 'sm', iconName: 'printer' })
             ])
           ]),
@@ -296,6 +297,7 @@ export async function FormulaRevisionView(ctx) {
             ])
           ]),
           current.example ? el('div.flashcard__example', { text: current.example }) : null,
+          shortcutFit(current),
           current.commonMistake
             ? el('div.flashcard__mistake', { text: `Common mistake: ${current.commonMistake}` })
             : null,
