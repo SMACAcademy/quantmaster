@@ -159,6 +159,8 @@
       "explanation": "A pattern built on n² grows by steadily increasing steps, so its second differences are constant.",
       "example": "2, 5, 10, 17, 26: gaps 3, 5, 7, 9 rise by 2, so the next gap is 11 and the next term 37 (n² + 1).",
       "commonMistake": "Guessing a ratio because the numbers grow quickly.",
+      "useWhen": "The gaps are unequal but grow or shrink slowly and steadily, such as 3, 5, 7, 9.",
+      "avoidWhen": "The terms double or more each time, or go up and down. Try ratios, or split the odd and even places.",
       "applicationPrompt": "Find the next term: 4, 11, 22, 37, 56, ?",
       "tags": [
         "shortcut"
@@ -177,6 +179,8 @@
       "explanation": "Many series are perfect squares or cubes shifted by a small constant.",
       "example": "3, 8, 15, 24, 35 are 2² − 1 to 6² − 1, so the next is 7² − 1 = 48.",
       "commonMistake": "Starting n at 1 when the pattern starts at 2.",
+      "useWhen": "Terms sit close to squares or cubes, such as 26, 63, 124 or 48, 63, 80.",
+      "avoidWhen": "Only one or two terms are near a power. The rule must fit every term, so go back to the gaps.",
       "applicationPrompt": "Find the next term: 2, 10, 30, 68, 130, ?",
       "tags": [
         "shortcut"
@@ -272,9 +276,69 @@
       "xpReward": 25
     },
     {
-      "id": "sequences-level-2",
+      "id": "sequences-level-6",
       "topicId": "sequences",
       "order": 2,
+      "title": "When the Steps Change",
+      "description": "Read the gaps between the gaps, know the famous lists, and fill a hole in the middle.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "sequences-level-1"
+      ],
+      "conceptIds": [
+        "sq-other",
+        "sq-missing"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Coins in a triangle",
+            "body": "Lay out 1 coin, then a row of 2 below it, then 3, then 4. The totals are 1, 3, 6, 10. The gaps are 2, 3, 4: not equal, but they follow a rule of their own, because each new row has one more coin.\n\nSo the next gap is 5 and the next total is 15. When the gaps are unequal, write them down and look for a pattern in the gaps."
+          },
+          {
+            "type": "example",
+            "title": "One line of working",
+            "body": "Series: 7, 10, 16, 25, 37, ?\nGaps: 3, 6, 9, 12, going up by 3\nNext gap: 15\nNext term: 37 + 15 = 52"
+          },
+          {
+            "type": "text",
+            "title": "When the terms nearly double",
+            "body": "In 4, 9, 19, 39 each term is a little more than twice the one before. 4 × 2 + 1 = 9, 9 × 2 + 1 = 19, 19 × 2 + 1 = 39. The next is 39 × 2 + 1 = 79.\n\nThe gaps 5, 10, 20 double exactly. The “+ 1” is in every step, so it disappears when you subtract."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Know these lists by sight.\nSquares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100\nCubes: 1, 8, 27, 64, 125, 216\nPrimes: 2, 3, 5, 7, 11, 13, 17, 19, 23\nAdding the last two terms: 1, 1, 2, 3, 5, 8, 13\nThey often hide in the gaps too."
+          },
+          {
+            "type": "check",
+            "questionId": "sequences-q-019"
+          },
+          {
+            "type": "text",
+            "title": "A hole in the middle",
+            "body": "Look at 40, 33, __, 19. The first gap is −7. Across the hole, from 33 to 19, the change is −14. That is two steps, and two steps of −7 fit exactly. So the missing term is 26.\n\nA jump over a hole always holds two steps. If the steps are equal, halve it. If the steps grow, split it unequally."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not take the halfway value until you know that the steps are equal. In 5, 10, __, 40 the halfway value is 25, but the rule is × 2 and the missing term is 20."
+          },
+          {
+            "type": "check",
+            "questionId": "sequences-q-020"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sequences-level-2",
+      "topicId": "sequences",
+      "order": 3,
       "title": "Direct Patterns",
       "description": "Continuing arithmetic and geometric sequences, and filling simple gaps.",
       "type": "easy_practice",
@@ -303,9 +367,69 @@
       "xpReward": 35
     },
     {
+      "id": "sequences-level-7",
+      "topicId": "sequences",
+      "order": 4,
+      "title": "Two Patterns in One Line, and the Wrong Number",
+      "description": "Separate series that are woven together, and find the one term that breaks the rule.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "sequences-level-2"
+      ],
+      "conceptIds": [
+        "sq-interleaved",
+        "sq-wrong"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Up, down, up, down",
+            "body": "12, 50, 15, 45, 18, 40, 21 jumps about. Read every second number: 12, 15, 18, 21 goes up by 3, and 50, 45, 40 goes down by 5. Two easy series share one line.\n\nThe ordinary gaps tell you nothing here, because each gap compares a number from one series with a number from the other."
+          },
+          {
+            "type": "example",
+            "title": "Which series comes next?",
+            "body": "Series: 4, 90, 8, 81, 12, 72, 16, ?\nOdd places: 4, 8, 12, 16 (add 4)\nEven places: 90, 81, 72 (take away 9)\nSeven numbers are shown, so the 8th is in an even place\nNext: 72 − 9 = 63"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Count the places before you answer. The wrong series often gives one of the options: in the example above, 20 would be waiting for you."
+          },
+          {
+            "type": "text",
+            "title": "Two steps that take turns",
+            "body": "In 2, 6, 5, 15, 14, 42 there is one series with two steps: × 3, then − 1, then × 3 again. The sign is that every second gap looks the same, here −1.\n\nThe last step was 14 × 3 = 42, so now it is the turn of − 1: the next term is 41."
+          },
+          {
+            "type": "check",
+            "questionId": "sequences-q-021"
+          },
+          {
+            "type": "text",
+            "title": "One wrong number spoils two gaps",
+            "body": "In 11, 15, 19, 24, 27, 31 the gaps are 4, 4, 5, 3, 4. Two gaps side by side are bad: 5 and 3. The number they share is 24, so that is the wrong one. It should be 23.\n\nThis works because each number in the middle is used in two gaps, the one before it and the one after it. The neighbours are fine: the two bad gaps add up to 8, just as two good ones would."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "If only the first gap or only the last gap is bad, suspect the number at that end. It belongs to one gap only."
+          },
+          {
+            "type": "check",
+            "questionId": "sequences-q-022"
+          }
+        ]
+      }
+    },
+    {
       "id": "sequences-level-3",
       "topicId": "sequences",
-      "order": 3,
+      "order": 5,
       "title": "Beyond the Basics",
       "description": "Second differences, famous sequences, alternating rules and a first wrong-term hunt.",
       "type": "medium_practice",
@@ -337,7 +461,7 @@
     {
       "id": "sequences-level-4",
       "topicId": "sequences",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Layer Patterns",
       "description": "Layered differences, interleaved sequences and wrong terms that hide their neighbours.",
       "type": "complex_practice",
@@ -367,7 +491,7 @@
     {
       "id": "sequences-level-5",
       "topicId": "sequences",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Sequences Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -519,7 +643,7 @@
     {
       "id": "sequences-q-004",
       "topicId": "sequences",
-      "conceptId": "sq-other",
+      "conceptId": "sq-geometric",
       "levelId": "sequences-level-2",
       "difficulty": "easy",
       "learningStage": "recognition",
@@ -625,6 +749,7 @@
         "tolerance": 0
       },
       "explanation": "The differences are 4, 6, 8, 10, increasing by 2 each time. The next difference is 12, so the next term is 30 + 12 = 42.",
+      "examWay": "These are 1 × 2, 2 × 3, 3 × 4, 4 × 5, 5 × 6. The next is 6 × 7 = 42.",
       "solutionSteps": [
         "Differences: 4, 6, 8, 10.",
         "Next difference: 12.",
@@ -866,6 +991,7 @@
         "tolerance": 0
       },
       "explanation": "Two sequences are woven together. Odd positions: 1, 3, 5, 7 (adding 2). Even positions: 10, 20, 30 (adding 10). The next term is in an even position, so it is 30 + 10 = 40.",
+      "examWay": "The 8th number is in an even place, so read only those: 10, 20, 30, then 40.",
       "solutionSteps": [
         "Odd positions: 1, 3, 5, 7.",
         "Even positions: 10, 20, 30.",
@@ -927,6 +1053,7 @@
         "a"
       ],
       "explanation": "The terms are cubes: 1³, 2³, 3³, 4³, 5³, 6³. But 5³ = 125, not 124, so 124 is the wrong number.",
+      "examWay": "You know the cubes by sight: 1, 8, 27, 64, 125, 216. The one that does not match is 124.",
       "solutionSteps": [
         "1 = 1³, 8 = 2³, 27 = 3³, 64 = 4³.",
         "5³ = 125, but the series shows 124.",
@@ -972,6 +1099,7 @@
         "tolerance": 0
       },
       "explanation": "Odd positions: 2, 4, 8, 16 (doubling). Even positions: 3, 9, 27 (multiplying by 3). The next term is in an even position: 27 × 3 = 81.",
+      "examWay": "The 8th number is in an even place, so read only those: 3, 9, 27, then 81.",
       "solutionSteps": [
         "Odd positions: 2, 4, 8, 16 (× 2).",
         "Even positions: 3, 9, 27 (× 3).",
@@ -1033,6 +1161,7 @@
         "a"
       ],
       "explanation": "Each term is double the previous term plus 1: 3 → 7 → 15 → 31 → 63 → 127. The series shows 64 instead of 63, so 64 is wrong. With 63, the last step 63 × 2 + 1 = 127 also fits.",
+      "examWay": "The rule is × 2 + 1, and that always gives an odd number. The only even number is 64, so it is wrong.",
       "solutionSteps": [
         "Rule from the first terms: × 2 + 1.",
         "31 × 2 + 1 = 63, but the series shows 64.",
@@ -1095,6 +1224,7 @@
         "a"
       ],
       "explanation": "The differences should be 4, 6, 8, 10, 12, 14: each term is n(n + 1). So the sixth term is 30 + 12 = 42 = 6 × 7, not 44. Then 42 + 14 = 56 fits.",
+      "examWay": "The terms are 1 × 2, 2 × 3, 3 × 4 and so on. The sixth should be 6 × 7 = 42, so 44 is wrong.",
       "solutionSteps": [
         "Differences so far: 4, 6, 8, 10 (up by 2).",
         "Next: 30 + 12 = 42, but the series shows 44.",
@@ -1122,6 +1252,235 @@
         "wrong-term"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sequences-q-019",
+      "topicId": "sequences",
+      "conceptId": "sq-other",
+      "levelId": "sequences-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What comes next: 5, 6, 10, 19, 35, ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60"
+        },
+        {
+          "id": "b",
+          "text": "51"
+        },
+        {
+          "id": "c",
+          "text": "58"
+        },
+        {
+          "id": "d",
+          "text": "54"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The gaps are 1, 4, 9, 16, the squares. The next gap is 25, so the next term is 35 + 25 = 60. 51 repeats the last gap, 16. 58 uses a gap of 16 + 7 = 23, but the gaps themselves grow by 3, 5, 7 and then 9. 54 adds the last two terms, a rule that fails for 5, 6, 10.",
+      "solutionSteps": [
+        "Gaps: 1, 4, 9, 16.",
+        "These are 1², 2², 3², 4², so the next is 25.",
+        "35 + 25 = 60."
+      ],
+      "formulaIds": [
+        "sq-other-f"
+      ],
+      "method": "Write the gaps and find their own rule.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write down the four gaps."
+        },
+        {
+          "level": 2,
+          "text": "Have you seen 1, 4, 9, 16 before?"
+        }
+      ],
+      "commonMistakes": [
+        "Repeating the last gap, to get 51."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sequences-q-020",
+      "topicId": "sequences",
+      "conceptId": "sq-missing",
+      "levelId": "sequences-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "What is the missing term: 3, 7, 13, __, 31, 43?",
+      "answer": {
+        "value": 21,
+        "tolerance": 0
+      },
+      "explanation": "The gaps you can see are 4, 6, then a hole, then 12. The steps grow by 2, so the two hidden gaps are 8 and 10. They add to 18, which is the jump from 13 to 31. The missing term is 13 + 8 = 21.",
+      "solutionSteps": [
+        "Known gaps: 4, 6, …, 12.",
+        "The gaps grow by 2: 4, 6, 8, 10, 12.",
+        "13 + 8 = 21, and 21 + 10 = 31."
+      ],
+      "formulaIds": [
+        "sq-missing-f",
+        "sq-other-f"
+      ],
+      "method": "Find the rule from the visible gaps, then split the jump over the hole.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The gaps at the start are 4 and 6, and the gap at the end is 12."
+        },
+        {
+          "level": 2,
+          "text": "The jump from 13 to 31 is two steps, and they are not equal."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the halfway value between 13 and 31, which is 22."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sequences-q-021",
+      "topicId": "sequences",
+      "conceptId": "sq-interleaved",
+      "levelId": "sequences-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What comes next: 7, 3, 10, 6, 13, 12, 16, ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "19"
+        },
+        {
+          "id": "b",
+          "text": "18"
+        },
+        {
+          "id": "c",
+          "text": "24"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Odd places: 7, 10, 13, 16, adding 3. Even places: 3, 6, 12, doubling. The 8th number is in an even place, so it is 12 × 2 = 24. 19 carries on the odd places. 18 adds 6 to 12 again instead of doubling. 15 adds 3 to 12, the rule of the other series.",
+      "examWay": "Seven numbers are shown, so you need only the even places: 3, 6, 12, then 24.",
+      "solutionSteps": [
+        "Odd places: 7, 10, 13, 16.",
+        "Even places: 3, 6, 12 (× 2).",
+        "The 8th is in an even place: 12 × 2 = 24."
+      ],
+      "formulaIds": [
+        "sq-interleaved-f"
+      ],
+      "method": "Split into odd and even places, then continue the right one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The numbers go up and down. Read every second one."
+        },
+        {
+          "level": 2,
+          "text": "Is the 8th number in an odd place or an even place?"
+        }
+      ],
+      "commonMistakes": [
+        "Continuing the odd places to get 19."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "sequences-q-022",
+      "topicId": "sequences",
+      "conceptId": "sq-wrong",
+      "levelId": "sequences-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which number is wrong in the series 5, 8, 14, 23, 36, 50, 68?",
+      "options": [
+        {
+          "id": "a",
+          "text": "23"
+        },
+        {
+          "id": "b",
+          "text": "36"
+        },
+        {
+          "id": "c",
+          "text": "50"
+        },
+        {
+          "id": "d",
+          "text": "68"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The gaps are 3, 6, 9, 13, 14, 18. They should be 3, 6, 9, 12, 15, 18, so the two bad gaps are 13 and 14, and the number between them is 36. It should be 35. 23 is the last number before the break, and it is correct. 50 and 68 look too small only if you carry on from 36 (36 + 15 = 51, 51 + 18 = 69). From 35 they fit.",
+      "solutionSteps": [
+        "Gaps: 3, 6, 9, 13, 14, 18.",
+        "The rule is multiples of 3, so 13 and 14 are bad.",
+        "The number between them is 36. It should be 23 + 12 = 35."
+      ],
+      "formulaIds": [
+        "sq-wrong-f"
+      ],
+      "method": "Find the two bad gaps that stand side by side. The number between them is wrong.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write down the six gaps."
+        },
+        {
+          "level": 2,
+          "text": "Which two gaps are not multiples of 3?"
+        }
+      ],
+      "commonMistakes": [
+        "Blaming 50, the number after the break."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

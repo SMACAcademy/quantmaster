@@ -135,6 +135,8 @@
       "explanation": "The inverse undoes the function, so applying both must give back what you started with.",
       "example": "f(x) = 3x − 2, f⁻¹(x) = (x + 2)/3: f⁻¹(5) = 7/3 and f(7/3) = 7 − 2 = 5.",
       "commonMistake": "Taking the reciprocal 1/f(x) as the inverse.",
+      "useWhen": "The options are possible inverses, or you have found one and want to be sure of it.",
+      "avoidWhen": "Only f⁻¹ of one number is asked, such as f⁻¹(10). Solve f(x) = 10 and skip the inverse rule.",
       "applicationPrompt": "Is (x − 5)/2 the inverse of 2x + 5? Check with x = 1.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "Changing the input shifts sideways, changing the output shifts up or down.",
       "example": "y = (x − 2)² + 3 is y = x² moved 2 right and 3 up, so its lowest point is (2, 3).",
       "commonMistake": "Moving f(x − 2) to the left.",
+      "useWhen": "The graph of a known curve such as y = x² is moved, and its new lowest point or position is asked.",
+      "avoidWhen": "x itself is multiplied, as in (2x − 6)². Take the 2 out first: the graph is moved right by 3, not by 6.",
       "applicationPrompt": "Where is the lowest point of y = (x + 4)² − 1?",
       "tags": [
         "shortcut"
@@ -245,9 +249,64 @@
       "xpReward": 25
     },
     {
-      "id": "functions-graphs-level-2",
+      "id": "functions-graphs-level-6",
       "topicId": "functions-graphs",
       "order": 2,
+      "title": "Reading a Straight Line",
+      "description": "What slope and intercept mean, and how to get both from two points.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "functions-graphs-level-1"
+      ],
+      "conceptIds": [
+        "fn-linear"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "An auto fare is a straight line",
+            "body": "An auto charges ₹30 to start and ₹15 for each km. The fare is ₹30 at 0 km, ₹45 at 1 km and ₹60 at 2 km. As a rule, y = 15x + 30.\n\nThe 15 is the slope: what one more km adds. The 30 is the y-intercept: the value before you move at all, at x = 0. The graph is straight because every km adds the same amount."
+          },
+          {
+            "type": "text",
+            "title": "Slope from two points",
+            "body": "In another city, a ride of 4 km costs ₹90 and a ride of 9 km costs ₹150. The extra 5 km cost ₹60, so each km costs ₹12. You have just found a slope: the change in y shared over the change in x."
+          },
+          {
+            "type": "formula",
+            "title": "Slope and intercept",
+            "body": "m = (y₂ − y₁) ÷ (x₂ − x₁)\nc = y − mx, using either point",
+            "caption": "A rising line has a positive slope. A falling line has a negative slope."
+          },
+          {
+            "type": "example",
+            "title": "A falling line",
+            "body": "Through (2, 11) and (5, 2)\nChange in y: 2 − 11 = −9\nChange in x: 5 − 2 = 3\nm = −9 ÷ 3 = −3\nc = 11 − (−3) × 2 = 17\nLine: y = −3x + 17\nCheck with the other point: −3 × 5 + 17 = 2"
+          },
+          {
+            "type": "check",
+            "questionId": "functions-graphs-q-014"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The number beside x is the slope only when y stands alone. In 2x + 5y = 20 the slope is not 2. Make y the subject: 5y = 20 − 2x, so y = 4 − (2/5)x and the slope is −2/5."
+          },
+          {
+            "type": "check",
+            "questionId": "functions-graphs-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "functions-graphs-level-2",
+      "topicId": "functions-graphs",
+      "order": 3,
       "title": "Direct Evaluation and Slope",
       "description": "Evaluating functions and reading slope-intercept form.",
       "type": "easy_practice",
@@ -275,9 +334,70 @@
       "xpReward": 35
     },
     {
+      "id": "functions-graphs-level-7",
+      "topicId": "functions-graphs",
+      "order": 4,
+      "title": "One After Another, and Back Again",
+      "description": "Put one function inside another, and undo a function with its inverse.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "functions-graphs-level-2"
+      ],
+      "conceptIds": [
+        "fn-compose",
+        "fn-inverse"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Coupon first, or sale first?",
+            "body": "A coupon takes ₹100 off: f(x) = x − 100. A sale leaves you 80% to pay: g(x) = 0.8x. The price is ₹1,000.\n\nCoupon first: 900, then 80% of it is ₹720. This is g(f(1000)).\nSale first: 800, then 100 off is ₹700. This is f(g(1000)).\n\nThe order changes the answer. The function next to the number works first, then the one outside it."
+          },
+          {
+            "type": "formula",
+            "title": "Inside first",
+            "body": "(f∘g)(x) = f(g(x)): do g, then give its answer to f",
+            "caption": "To get a rule, put the whole of g(x) where f has x. With f(x) = 2x + 3 and g(x) = 4x, f(g(x)) = 2(4x) + 3 = 8x + 3."
+          },
+          {
+            "type": "example",
+            "title": "Both orders",
+            "body": "f(x) = x² − 2 and g(x) = x + 5\nf(g(1)): g(1) = 6, then f(6) = 36 − 2 = 34\ng(f(1)): f(1) = −1, then g(−1) = 4"
+          },
+          {
+            "type": "check",
+            "questionId": "functions-graphs-q-016"
+          },
+          {
+            "type": "text",
+            "title": "Undoing a function",
+            "body": "f(x) = 3x + 4 multiplies by 3, then adds 4. To go back, undo the last step first: take away 4, then divide by 3. It is like socks and shoes: the shoes went on last, so they come off first.\n\nf(6) = 22, so f⁻¹(22) = 6. In words, f⁻¹(22) asks: which input gives 22?"
+          },
+          {
+            "type": "example",
+            "title": "Finding the rule",
+            "body": "f(x) = (2x − 7) ÷ 3\nWrite y = (2x − 7) ÷ 3 and find x\n3y = 2x − 7, so x = (3y + 7) ÷ 2\nUse x as the letter: f⁻¹(x) = (3x + 7) ÷ 2\nCheck: f(5) is 1, and f⁻¹(1) is 5"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "f⁻¹(x) is not 1 ÷ f(x). The small −1 means “undo” here, not a power. For f(x) = 3x + 4, f⁻¹(22) is 6, but 1 ÷ f(22) is 1/70."
+          },
+          {
+            "type": "check",
+            "questionId": "functions-graphs-q-017"
+          }
+        ]
+      }
+    },
+    {
       "id": "functions-graphs-level-3",
       "topicId": "functions-graphs",
-      "order": 3,
+      "order": 5,
       "title": "Composition, Slope From Points, and Inverses",
       "description": "Combining functions, and working with lines given only two points.",
       "type": "medium_practice",
@@ -308,7 +428,7 @@
     {
       "id": "functions-graphs-level-4",
       "topicId": "functions-graphs",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Function Problems",
       "description": "Composition and simultaneous-equation-style function problems.",
       "type": "complex_practice",
@@ -336,7 +456,7 @@
     {
       "id": "functions-graphs-level-5",
       "topicId": "functions-graphs",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Functions and Basic Graphs Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -713,6 +833,7 @@
         "tolerance": 0
       },
       "explanation": "Using y = 4x + c with (1,9): 9 = 4(1) + c, so c = 5.",
+      "examWay": "The y-intercept is one step left of x = 1, and each step is worth 4: 9 − 4 = 5.",
       "solutionSteps": [
         "9 = 4(1) + c.",
         "9 = 4 + c.",
@@ -753,6 +874,7 @@
         "tolerance": 0
       },
       "explanation": "The inverse is f⁻¹(x) = (x − 6)/2. So f⁻¹(10) = (10 − 6)/2 = 2.",
+      "examWay": "f⁻¹(10) asks which x gives 10. Solve 2x + 6 = 10: x is 2.",
       "solutionSteps": [
         "Swap x and y: x = 2y + 6.",
         "Solve for y: y = (x−6)/2.",
@@ -832,6 +954,7 @@
         "tolerance": 0
       },
       "explanation": "Slope m = (10−4)/(3−1) = 3. Using (1,4): 4 = 3(1) + c, so c = 1. Thus m + c = 3 + 1 = 4.",
+      "examWay": "m + c is the value of mx + c at x = 1. The point (1, 4) gives it at once: 4.",
       "solutionSteps": [
         "m = 6/2 = 3.",
         "c = 4 − 3 = 1.",
@@ -872,6 +995,7 @@
         "tolerance": 0
       },
       "explanation": "From the two equations: a + b = 5 and 3a + b = 13. Subtracting gives 2a = 8, so a = 4 and b = 1. Then f(10) = 4(10) + 1 = 41.",
+      "examWay": "It rises 8 over 2 steps, so 4 a step. From x = 3 to x = 10 is 7 steps: 13 + 28 = 41.",
       "solutionSteps": [
         "a + b = 5; 3a + b = 13.",
         "Subtract: 2a = 8 → a = 4, b = 1.",
@@ -895,6 +1019,238 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "functions-graphs-q-014",
+      "topicId": "functions-graphs",
+      "conceptId": "fn-linear",
+      "levelId": "functions-graphs-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A line passes through (−1, 8) and (3, −4). What is its y-intercept?",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explanation": "The slope is (−4 − 8) ÷ (3 − (−1)) = −12 ÷ 4 = −3. Using (−1, 8): 8 = −3 × (−1) + c = 3 + c, so c = 5. Check with (3, −4): −9 + 5 = −4.",
+      "examWay": "The line falls 12 over 4 steps, so 3 a step. From x = −1 to x = 0 is one step: 8 − 3 = 5.",
+      "solutionSteps": [
+        "m = (−4 − 8) ÷ (3 + 1) = −3.",
+        "8 = 3 + c.",
+        "c = 5."
+      ],
+      "formulaIds": [
+        "fn-linear-f"
+      ],
+      "method": "Find the slope, then use one point to find c.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How far does x move from −1 to 3?"
+        },
+        {
+          "level": 2,
+          "text": "The line is falling, so the slope is negative."
+        }
+      ],
+      "commonMistakes": [
+        "Losing the minus sign of the slope, to get 11."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "functions-graphs-q-015",
+      "topicId": "functions-graphs",
+      "conceptId": "fn-linear",
+      "levelId": "functions-graphs-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the slope of the line 3x + 4y = 24?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "3/4"
+        },
+        {
+          "id": "c",
+          "text": "−4/3"
+        },
+        {
+          "id": "d",
+          "text": "−3/4"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Make y the subject: 4y = 24 − 3x, so y = 6 − (3/4)x and the slope is −3/4. 3 reads the number beside x before y stands alone. 3/4 loses the minus sign when 3x moves across. −4/3 has the fraction upside down.",
+      "examWay": "For ax + by = c the slope is −a/b. Here that is −3/4.",
+      "solutionSteps": [
+        "4y = −3x + 24.",
+        "y = −(3/4)x + 6.",
+        "The slope is −3/4."
+      ],
+      "formulaIds": [
+        "fn-linear-f"
+      ],
+      "method": "Make y the subject, then read the number beside x.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Get y alone on one side."
+        },
+        {
+          "level": 2,
+          "text": "What happens to the sign of 3x when it moves across?"
+        }
+      ],
+      "commonMistakes": [
+        "Reading 3 as the slope without making y the subject."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "functions-graphs-q-016",
+      "topicId": "functions-graphs",
+      "conceptId": "fn-compose",
+      "levelId": "functions-graphs-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "If f(x) = 2x − 5 and g(x) = x², what is f(g(4))?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "27"
+        },
+        {
+          "id": "c",
+          "text": "19"
+        },
+        {
+          "id": "d",
+          "text": "48"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "g is next to the 4, so it goes first: g(4) = 16. Then f(16) = 32 − 5 = 27. 9 does f first: f(4) = 3, then 3². 19 adds f(4) and g(4), 3 + 16. 48 multiplies them, 3 × 16.",
+      "solutionSteps": [
+        "g(4) = 4² = 16.",
+        "f(16) = 2 × 16 − 5 = 27."
+      ],
+      "formulaIds": [
+        "fn-compose-f"
+      ],
+      "method": "Work out the inside function, then use its answer in the outside one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which function is next to the 4?"
+        },
+        {
+          "level": 2,
+          "text": "Give its answer to the other function."
+        }
+      ],
+      "commonMistakes": [
+        "Doing f first, which gives g(f(4)) = 9.",
+        "Multiplying f(4) by g(4)."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "functions-graphs-q-017",
+      "topicId": "functions-graphs",
+      "conceptId": "fn-inverse",
+      "levelId": "functions-graphs-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "If f(x) = 5 − 2x, what is f⁻¹(x)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(x − 5)/2"
+        },
+        {
+          "id": "b",
+          "text": "1/(5 − 2x)"
+        },
+        {
+          "id": "c",
+          "text": "(5 − x)/2"
+        },
+        {
+          "id": "d",
+          "text": "2x − 5"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Write y = 5 − 2x. Then 2x = 5 − y and x = (5 − y)/2, so f⁻¹(x) = (5 − x)/2. (x − 5)/2 loses the minus sign in front of 2x. 1/(5 − 2x) is the reciprocal of f, not its inverse. 2x − 5 only changes the signs of f.",
+      "examWay": "Try one number. f(2) = 1, so the inverse must turn 1 into 2. Only (5 − x)/2 does: the others give −2, 1/3 and −3.",
+      "solutionSteps": [
+        "y = 5 − 2x.",
+        "2x = 5 − y.",
+        "x = (5 − y)/2, so f⁻¹(x) = (5 − x)/2."
+      ],
+      "formulaIds": [
+        "fn-inverse-f",
+        "fn-sc-check-inverse"
+      ],
+      "method": "Write y = f(x), find x, then rename the letter.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write y = 5 − 2x and get x alone."
+        },
+        {
+          "level": 2,
+          "text": "Test your answer: f(2) = 1, so f⁻¹(1) should be 2."
+        }
+      ],
+      "commonMistakes": [
+        "Losing the minus sign in front of 2x.",
+        "Taking 1 ÷ f(x) as the inverse."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

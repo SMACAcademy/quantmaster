@@ -128,7 +128,9 @@ Every concept should have a lesson: a `concept` level whose `conceptIds` include
 - Give every shortcut a `useWhen` and an `avoidWhen`.
 - Give a question an `examWay` when there is a faster route than its steps: one or two lines that end in the answer. The validator refuses one that does not state the keyed answer. Leave it out when the steps are already the quickest way.
 
-When a topic is complete, add its id to `DONE` in `tests/teachingDepth.test.js`.
+When a whole category is complete, add it to `DONE_CATEGORIES` in `tests/teachingDepth.test.js`.
+
+While writing, `node scripts/validate-data.js --generators=none` checks the content alone in about a second. The full `npm run validate-data` also sweeps every question generator and takes minutes; `--generators=1/8` to `8/8` sweep it in slices that can run side by side.
 
 Exam words in plain English, Hindi and Tamil are in `src/data/glossary.js`.
 

@@ -111,7 +111,9 @@
       "explanation": "Each changed quantity scales the answer up or down independently.",
       "example": "12 men build 60 m in 10 days. Days for 8 men to build 40 m: 10 × (12/8) × (40/60) = 10 days.",
       "commonMistake": "Putting a ratio upside down: fewer men need more days.",
-      "applicationPrompt": "15 pumps empty a tank in 8 hours working 6 hours a day. How many days for 10 pumps working 4 hours a day?",
+      "useWhen": "Two or more things change together, such as people, hours and the size of the job, and one answer is asked.",
+      "avoidWhen": "The crew changes in the middle of the job. Count the man-days of each stage and add them.",
+      "applicationPrompt": "15 pumps empty a tank in 8 days working 6 hours a day. How many days for 10 pumps working 4 hours a day?",
       "tags": [
         "shortcut"
       ],
@@ -257,9 +259,69 @@
       "xpReward": 45
     },
     {
-      "id": "direct-inverse-proportion-level-4",
+      "id": "direct-inverse-proportion-level-6",
       "topicId": "direct-inverse-proportion",
       "order": 4,
+      "title": "When Several Things Change at Once",
+      "description": "People, days, hours and the size of the job: handle them together through one fixed number.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "direct-inverse-proportion-level-3"
+      ],
+      "conceptIds": [
+        "dp-compound"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Find the number that does not change",
+            "body": "Four tailors stitch 60 shirts in 5 days. How many shirts can 6 tailors stitch in 7 days?\n\nCount the effort first. Four tailors for 5 days is 20 tailor-days, and 20 tailor-days made 60 shirts. So one tailor makes 3 shirts in a day. That number stays the same whatever the crew.\n\nSix tailors for 7 days is 42 tailor-days, so they make 42 × 3 = 126 shirts."
+          },
+          {
+            "type": "formula",
+            "title": "Effort for each unit of work is fixed",
+            "body": "(Men × Hours × Days) ÷ Work is the same in both cases",
+            "caption": "Leave out anything the question does not mention. Put the two cases equal and solve for the missing number."
+          },
+          {
+            "type": "text",
+            "title": "Or change one thing at a time",
+            "body": "You can also start from the old answer and adjust it once for each change. For each change ask: with everything else the same, should the answer go up or down? Up means multiply by a fraction bigger than 1. Down means a fraction smaller than 1."
+          },
+          {
+            "type": "example",
+            "title": "Adjusting step by step",
+            "body": "8 painters paint 24 rooms in 6 days. How long do 12 painters need for 60 rooms?\nMore painters, fewer days: 6 × 8/12 = 4\nMore rooms, more days: 4 × 60/24 = 10 days\nCheck by effort: 48 painter-days for 24 rooms is 2 for each room\n60 rooms need 120 painter-days, and 120 ÷ 12 = 10"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The usual mistake is a fraction turned upside down. After each step, look at the number: if more painters gave you more days, turn that fraction over."
+          },
+          {
+            "type": "check",
+            "questionId": "direct-inverse-proportion-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Behind schedule: how many extra workers?",
+            "body": "Thirty workers must finish a road in 50 days. After 20 days only a quarter is done.\n\nThat quarter took 30 × 20 = 600 worker-days. The other three quarters need 1,800 worker-days, and only 30 days are left. So 1,800 ÷ 30 = 60 workers are needed, which is 30 more than now.\n\nThe work already done tells you the real speed of the crew. The original plan does not."
+          },
+          {
+            "type": "check",
+            "questionId": "direct-inverse-proportion-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "direct-inverse-proportion-level-4",
+      "topicId": "direct-inverse-proportion",
+      "order": 5,
       "title": "Compound Proportion",
       "description": "Men, hours, days and output together.",
       "type": "complex_practice",
@@ -285,7 +347,7 @@
     {
       "id": "direct-inverse-proportion-level-5",
       "topicId": "direct-inverse-proportion",
-      "order": 5,
+      "order": 6,
       "title": "Mixed Proportion Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -386,6 +448,7 @@
         "unit": "litres"
       },
       "explanation": "12 ÷ 150 = 0.08 litres per km, so 400 km needs 400 × 0.08 = 32 litres. Or scale: 400 ÷ 150 × 12 = 32.",
+      "examWay": "400 km is 8/3 of 150 km, and 8/3 of 12 litres is 32.",
       "solutionSteps": [
         "12 ÷ 150 = 0.08 litres per km.",
         "400 × 0.08 = 32."
@@ -442,6 +505,7 @@
         "d"
       ],
       "explanation": "Total work = 6 × 10 = 60 worker-days. 12 workers need 60 ÷ 12 = 5 days: twice the workers, half the time.",
+      "examWay": "Twice the workers need half the days: 5.",
       "solutionSteps": [
         "6 × 10 = 60 worker-days.",
         "60 ÷ 12 = 5."
@@ -594,6 +658,7 @@
         "unit": "hours"
       },
       "explanation": "Distance = 60 × 5 = 300 km. At 75 km/hr the time is 300 ÷ 75 = 4 hours.",
+      "examWay": "The speed becomes 5/4 of the old one, so the time becomes 4/5 of 5 hours: 4.",
       "solutionSteps": [
         "Distance = 300 km.",
         "300 ÷ 75 = 4."
@@ -690,6 +755,7 @@
         "unit": "days"
       },
       "explanation": "Man-days = 15 × 24 = 360. 18 men need 360 ÷ 18 = 20 days.",
+      "examWay": "18 men are 6/5 of 15 men, so they need 5/6 of 24 days: 20.",
       "solutionSteps": [
         "15 × 24 = 360.",
         "360 ÷ 18 = 20."
@@ -746,6 +812,7 @@
         "c"
       ],
       "explanation": "After 20 days the food left is 300 soldiers × 40 days = 12,000 soldier-days. With 200 soldiers it lasts 12,000 ÷ 200 = 60 more days.",
+      "examWay": "For 300 soldiers the food left would last 40 days. Only 2/3 of them remain, so it lasts 3/2 times as long: 60 days.",
       "solutionSteps": [
         "Days already used: 20; food left = 300 × 40.",
         "12,000 ÷ 200 = 60."
@@ -827,6 +894,7 @@
         "unit": "days"
       },
       "explanation": "Total work = 12 × 8 × 15 = 1,440 man-hours. The second crew works 10 × 9 = 90 man-hours a day, so 1,440 ÷ 90 = 16 days.",
+      "examWay": "Adjust 15 days once for each change: 15 × 12/10 × 8/9 = 16.",
       "solutionSteps": [
         "12 × 8 × 15 = 1,440 man-hours.",
         "10 × 9 = 90 per day.",
@@ -930,6 +998,7 @@
         "c"
       ],
       "explanation": "One worker builds 180 ÷ (15 × 12) = 1 m per day. 300 m in 10 days needs 30 m per day, so 30 workers.",
+      "examWay": "More road needs more workers, and so does less time: 15 × 300/180 × 12/10 = 30.",
       "solutionSteps": [
         "Rate per worker = 1 m/day.",
         "Needed per day = 300 ÷ 10 = 30 m.",
@@ -952,6 +1021,117 @@
         "multi-step"
       ],
       "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "direct-inverse-proportion-q-014",
+      "topicId": "direct-inverse-proportion",
+      "conceptId": "dp-compound",
+      "levelId": "direct-inverse-proportion-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "9 weavers working 8 hours a day weave 36 sarees in 10 days. In how many days will 6 weavers working 10 hours a day weave 24 sarees?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 days"
+        },
+        {
+          "id": "b",
+          "text": "12 days"
+        },
+        {
+          "id": "c",
+          "text": "8 days"
+        },
+        {
+          "id": "d",
+          "text": "18 days"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The first crew uses 9 × 8 × 10 = 720 hours for 36 sarees, or 20 hours each. 24 sarees need 480 hours, and the new crew gives 60 hours a day: 8 days. 10 days ignores the longer hours. 12 days forgets that there are fewer sarees. 18 days turns the sarees fraction upside down.",
+      "examWay": "Adjust 10 days once for each change: 10 × 9/6 × 8/10 × 24/36 = 8 days.",
+      "solutionSteps": [
+        "Hours for one saree = 9 × 8 × 10 ÷ 36 = 20.",
+        "24 sarees need 24 × 20 = 480 hours.",
+        "New crew per day = 6 × 10 = 60 hours.",
+        "Days = 480 ÷ 60 = 8."
+      ],
+      "formulaIds": [
+        "dp-compound-f"
+      ],
+      "method": "Find the effort for one unit, then scale.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many weaver-hours does one saree take?"
+        },
+        {
+          "level": 2,
+          "text": "The new crew gives 60 weaver-hours each day."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving out the hours per day.",
+        "Turning a fraction upside down."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "direct-inverse-proportion-q-015",
+      "topicId": "direct-inverse-proportion",
+      "conceptId": "dp-compound",
+      "levelId": "direct-inverse-proportion-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "40 men must finish a wall in 30 days. After 18 days only half of it is built. How many more men are needed to finish on time?",
+      "answer": {
+        "value": 20,
+        "tolerance": 0,
+        "unit": "men"
+      },
+      "explanation": "Half the wall took 40 × 18 = 720 man-days, so the other half also needs 720. Only 12 days are left: 720 ÷ 12 = 60 men. There are already 40, so 20 more are needed.",
+      "examWay": "Same work in 12 days instead of 18, so the men go up by 18/12: 40 becomes 60, which is 20 more.",
+      "solutionSteps": [
+        "Half the wall = 40 × 18 = 720 man-days.",
+        "Days left = 30 − 18 = 12.",
+        "Men needed = 720 ÷ 12 = 60.",
+        "Extra men = 60 − 40 = 20."
+      ],
+      "formulaIds": [
+        "dp-compound-f"
+      ],
+      "method": "Use the work already done to find the effort still needed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many man-days did the first half take?"
+        },
+        {
+          "level": 2,
+          "text": "The second half needs the same effort in only 12 days."
+        }
+      ],
+      "commonMistakes": [
+        "Answering 60, the total number of men instead of the extra men."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
       "source": "original",
       "version": 1,
       "active": true

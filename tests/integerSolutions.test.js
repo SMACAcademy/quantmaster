@@ -145,6 +145,9 @@ describe('hand-written integer-solutions questions', () => {
     expect(keyed(byId(21))).toEqual([String(Math.max(...pos(3, 5, 71).map(([x, y]) => x + y)))]);
     expect(keyed(byId(22))).toEqual([range(12, 60).every((m) => nonneg(3, 7, m).length > 0) ? 'True' : 'False']);
     expect(keyed(byId(23))).toEqual([String(tripleCount(1, 1, 1, 15, 2))]);
+    // 24 and 25: the checks inside the lessons on counting and on purchases.
+    expect(keyed(byId(24))).toEqual([String(pos(3, 4, 60).length)]);
+    expect(keyed(byId(25))).toEqual([String(pos(4, 6, 90).length)]);
   });
 
   it('never offers a second correct answer among the wrong options', () => {

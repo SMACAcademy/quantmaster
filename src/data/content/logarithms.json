@@ -135,6 +135,8 @@
       "explanation": "A number with d digits lies from 10^(d − 1) up to 10^d, so its log lies from d − 1 up to d.",
       "example": "2¹⁰⁰: log = 100 × 0.30103 = 30.1, so 31 digits.",
       "commonMistake": "Forgetting to add 1.",
+      "useWhen": "The question asks how many digits a large power such as 2⁵⁰ has, and gives log values.",
+      "avoidWhen": "The number is less than 1, or the last digit is asked. For the last digit, use the cycle of units digits.",
       "applicationPrompt": "How many digits are there in 3⁵⁰? (log 3 ≈ 0.4771)",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "Bring the power of the number down as a multiplier, and the power of the base down as a divisor.",
       "example": "log₈ 32 = log_(2³) 2⁵ = 5/3.",
       "commonMistake": "Multiplying by m instead of dividing.",
+      "useWhen": "The base and the number are both powers of the same small number, such as 8 and 32.",
+      "avoidWhen": "They are not powers of one number, as in log_4(27). Use log 27 ÷ log 4 with the given values.",
       "applicationPrompt": "Find log₂₇ 81.",
       "tags": [
         "shortcut"
@@ -171,6 +175,8 @@
       "explanation": "Every whole number up to 10 is a product of 2, 3, 5 and 7, so its log is a sum of these.",
       "example": "log 6 = log 2 + log 3 ≈ 0.7781. log 0.125 = −3 log 2 ≈ −0.9031.",
       "commonMistake": "Writing log 5 = log 10 ÷ log 2 instead of log 10 − log 2.",
+      "useWhen": "The number is built only from 2, 3, 5 and 7, and the question gives or expects decimal values.",
+      "avoidWhen": "The logs combine into an exact value, such as log 4 + log 25 = 2. Join them first and use no decimals.",
       "applicationPrompt": "Find log 72 using log 2 and log 3.",
       "tags": [
         "shortcut"
@@ -258,9 +264,60 @@
       "xpReward": 25
     },
     {
-      "id": "logarithms-level-2",
+      "id": "logarithms-level-6",
       "topicId": "logarithms",
       "order": 2,
+      "title": "Why Logs Turn × into +",
+      "description": "The three laws of logarithms, read straight from what powers do.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "logarithms-level-1"
+      ],
+      "conceptIds": [
+        "lg-laws"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A log is a power, and powers add",
+            "body": "4 × 8 = 32. Write each number as a power of 2: 2² × 2³ = 2⁵. The numbers were multiplied, but the powers were added.\n\nA logarithm is that power. So log_2(4) is 2, log_2(8) is 3 and log_2(32) is 5, and 2 + 3 makes 5. The log of a product is the sum of the logs."
+          },
+          {
+            "type": "text",
+            "title": "The other two laws",
+            "body": "Dividing takes powers away: 32 ÷ 8 = 4, and 5 − 3 = 2. So the log of a quotient is a difference.\n\nA power is repeated multiplying: 8² is 8 × 8, so its log is 3 + 3, that is 2 × 3. The power comes down to the front."
+          },
+          {
+            "type": "formula",
+            "title": "The three laws",
+            "body": "log(mn) = log m + log n\nlog(m ÷ n) = log m − log n\nlog(mᵏ) = k × log m",
+            "caption": "All logs in one line must have the same base. When no base is written, take it as 10."
+          },
+          {
+            "type": "example",
+            "title": "Many logs into one",
+            "body": "Find 2 log 5 + log 4\nTake the 2 up as a power: log 25 + log 4\nAdding logs multiplies the numbers: log 100\n100 is 10², so the value is 2"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The laws are for × and ÷ inside the bracket. log(10 + 10) is log 20, about 1.3. It is not log 10 + log 10, which is 2. And log 100 ÷ log 10 is 2, but log(100 ÷ 10) is 1."
+          },
+          {
+            "type": "check",
+            "questionId": "logarithms-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "logarithms-level-2",
+      "topicId": "logarithms",
+      "order": 3,
       "title": "Direct Evaluation",
       "description": "Evaluating logarithms directly from the definition.",
       "type": "easy_practice",
@@ -288,9 +345,70 @@
       "xpReward": 35
     },
     {
+      "id": "logarithms-level-7",
+      "topicId": "logarithms",
+      "order": 4,
+      "title": "Unknown Powers and Changing the Base",
+      "description": "Solve equations with x in the power or inside a log, and move between bases.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "logarithms-level-2"
+      ],
+      "conceptIds": [
+        "lg-solve",
+        "lg-changebase"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Make the bases match",
+            "body": "Solve 4ˣ = 32. No whole number works, since 4² = 16 and 4³ = 64. But both sides are powers of 2: 4 is 2² and 32 is 2⁵. So 2x = 5 and x = 2.5.\n\nOnce the bases match, the powers must match too, because powers of 2 keep growing and never give the same value twice."
+          },
+          {
+            "type": "text",
+            "title": "When x is inside the log",
+            "body": "Turn the log back into a power. log_3(x) = 4 says 3⁴ = x, so x = 81. If there are two logs, use the laws to join them into one first."
+          },
+          {
+            "type": "example",
+            "title": "Two logs, one answer",
+            "body": "Solve log_2(x) + log_2(x − 2) = 3\nJoin them: x(x − 2) = 2³, which is 8\nx² − 2x − 8 = 0, so (x − 4)(x + 2) = 0\nx = 4 or x = −2\nA log needs a positive number, so −2 is out\nx = 4. Check: log_2(4) is 2, log_2(2) is 1, and together they make 3"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Always put your answers back into the original logs. Any value that puts zero or a negative number inside a log must go."
+          },
+          {
+            "type": "check",
+            "questionId": "logarithms-q-015"
+          },
+          {
+            "type": "text",
+            "title": "Two small steps for one big step",
+            "body": "What is log_9(27)? Multiplying by 9 once is the same as multiplying by 3 twice. To reach 27 you need 3 steps of × 3, and each step of × 9 is worth two of them. So you need 3 ÷ 2 = 1.5 steps of × 9.\n\nThat is log_3(27) ÷ log_3(9). You may measure both numbers in any base you like, then divide."
+          },
+          {
+            "type": "formula",
+            "title": "Change of base",
+            "body": "log_b(a) = log a ÷ log b\nlog_b(a) × log_a(b) = 1",
+            "caption": "The old base goes below. The second line follows because the two fractions are upside-down copies of each other."
+          },
+          {
+            "type": "check",
+            "questionId": "logarithms-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "logarithms-level-3",
       "topicId": "logarithms",
-      "order": 3,
+      "order": 5,
       "title": "Laws and Simple Equations",
       "description": "Combining logarithms with the laws, and solving for an exponent.",
       "type": "medium_practice",
@@ -320,7 +438,7 @@
     {
       "id": "logarithms-level-4",
       "topicId": "logarithms",
-      "order": 4,
+      "order": 6,
       "title": "Change of Base and Harder Equations",
       "description": "Switching bases, and solving for an unknown base.",
       "type": "complex_practice",
@@ -348,7 +466,7 @@
     {
       "id": "logarithms-level-5",
       "topicId": "logarithms",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Logarithms Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -662,6 +780,7 @@
         "tolerance": 0
       },
       "explanation": "3⁴ = 81, so log_3(81) = 4.",
+      "examWay": "81 = 9² and 9 = 3², so 81 is 3 to the power 4.",
       "solutionSteps": [
         "3¹=3, 3²=9, 3³=27, 3⁴=81.",
         "So log_3(81) = 4."
@@ -701,6 +820,7 @@
         "tolerance": 0
       },
       "explanation": "log 5 = log(10/2) = log 10 − log 2 = 1 − 0.301 = 0.699.",
+      "examWay": "log 2 and log 5 always add up to 1, because 2 × 5 = 10. So 1 − 0.301 = 0.699.",
       "solutionSteps": [
         "log 10 = 1.",
         "log 5 = log 10 − log 2 = 1 − 0.301.",
@@ -820,6 +940,7 @@
         "tolerance": 0
       },
       "explanation": "log_4(64) = log_2(64) / log_2(4) = 6 / 2 = 3.",
+      "examWay": "4 × 4 × 4 = 64, so the answer is 3. No change of base is needed.",
       "solutionSteps": [
         "log_2(64) = 6.",
         "log_2(4) = 2.",
@@ -923,6 +1044,195 @@
         "multi-step"
       ],
       "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "logarithms-q-014",
+      "topicId": "logarithms",
+      "conceptId": "lg-laws",
+      "levelId": "logarithms-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is 3 log 2 + log 5 − log 4? (The base is 10.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "log 9"
+        },
+        {
+          "id": "b",
+          "text": "log 7.5"
+        },
+        {
+          "id": "c",
+          "text": "log 160"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "3 log 2 is log 8. Adding log 5 multiplies by 5, and subtracting log 4 divides by 4: log(8 × 5 ÷ 4) = log 10 = 1. log 9 works out 8 + 5 − 4, adding the numbers themselves. log 7.5 reads 3 log 2 as log 6 instead of log 8. log 160 multiplies by 4 instead of dividing.",
+      "solutionSteps": [
+        "3 log 2 = log 2³ = log 8.",
+        "log 8 + log 5 − log 4 = log(8 × 5 ÷ 4).",
+        "= log 10 = 1."
+      ],
+      "formulaIds": [
+        "lg-laws-f"
+      ],
+      "method": "Take multipliers up as powers, then multiply for + and divide for −.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does the 3 in front of log 2 become?"
+        },
+        {
+          "level": 2,
+          "text": "A plus sign between logs means multiply."
+        }
+      ],
+      "commonMistakes": [
+        "Reading 3 log 2 as log 6.",
+        "Adding the numbers instead of multiplying them."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "logarithms-q-015",
+      "topicId": "logarithms",
+      "conceptId": "lg-solve",
+      "levelId": "logarithms-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Solve for x: log_2(x) + log_2(x + 4) = 5.",
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "28"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "4 or −8"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Join the logs: x(x + 4) = 2⁵ = 32, so x² + 4x − 32 = 0 and (x − 4)(x + 8) = 0. x = −8 would put a negative number inside a log, so x = 4. 14 adds the two inside parts: 2x + 4 = 32. 28 drops the first log and solves x + 4 = 32. “4 or −8” forgets to reject the negative value.",
+      "examWay": "Try the options. −8 cannot go inside a log. For x = 4, log_2(4) is 2 and log_2(8) is 3, and 2 + 3 makes 5. Larger x gives more than 5, so the answer is 4.",
+      "solutionSteps": [
+        "x(x + 4) = 2⁵ = 32.",
+        "(x − 4)(x + 8) = 0, so x = 4 or x = −8.",
+        "x must be positive: x = 4."
+      ],
+      "formulaIds": [
+        "lg-solve-f",
+        "lg-laws-f"
+      ],
+      "method": "Join the logs, change to a power, solve, then reject values that a log cannot take.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A sum of logs is the log of a product."
+        },
+        {
+          "level": 2,
+          "text": "Can x be negative here?"
+        }
+      ],
+      "commonMistakes": [
+        "Adding x and x + 4 instead of multiplying them.",
+        "Keeping x = −8."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "logarithms-q-016",
+      "topicId": "logarithms",
+      "conceptId": "lg-changebase",
+      "levelId": "logarithms-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is log_2(9) × log_3(8)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "3/2"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "9 = 3² and 8 = 2³, so the product is 2 × log_2(3) × 3 × log_3(2). By change of base, log_2(3) × log_3(2) = 1, so the value is 2 × 3 = 6. 1 drops the powers 2 and 3. 5 adds them. 3/2 divides them.",
+      "examWay": "Swap the bases freely: the product equals log_2(8) × log_3(9), and that is 3 × 2 = 6.",
+      "solutionSteps": [
+        "log_2(9) = 2 × log_2(3).",
+        "log_3(8) = 3 × log_3(2).",
+        "log_2(3) × log_3(2) = 1, so the value is 2 × 3 = 6."
+      ],
+      "formulaIds": [
+        "lg-changebase-f",
+        "lg-laws-f"
+      ],
+      "method": "Move the powers to the front, then cancel the pair with swapped bases.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write 9 as a power of 3 and 8 as a power of 2."
+        },
+        {
+          "level": 2,
+          "text": "What is log_2(3) × log_3(2)?"
+        }
+      ],
+      "commonMistakes": [
+        "Cancelling everything to 1 and losing the powers."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

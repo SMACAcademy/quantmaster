@@ -151,6 +151,8 @@
       "explanation": "Evenly spaced values are symmetric about their middle, so the middle value is the average. No addition needed.",
       "example": "18, 20, 22, 24, 26\nAverage = (18 + 26) ÷ 2 = 22",
       "commonMistake": "Using this on numbers that are not evenly spaced.",
+      "useWhen": "The numbers go up by equal steps: consecutive, even, odd, or multiples of a number.",
+      "avoidWhen": "The gaps differ, as in 1, 2, 4, 8 or a list of primes. Then add and divide.",
       "applicationPrompt": "You need the average of five consecutive even numbers. What is the quickest route?",
       "tags": [
         "speed",
@@ -170,6 +172,8 @@
       "explanation": "Adding the same amount to every member adds it to the average too. Multiplying every value by k multiplies the average by k.",
       "example": "Average of a set is 40\nAdd 5 to every value → new average 45",
       "commonMistake": "Dividing the shift by the number of values — the shift carries over directly.",
+      "useWhen": "The same thing is done to every value: 5 marks added to all, or every price doubled.",
+      "avoidWhen": "Only some values change. Then work out the change in the total and share it.",
       "applicationPrompt": "Every score in a class is raised by 5 marks. What happens to the class average?",
       "tags": [
         "properties"
@@ -188,6 +192,8 @@
       "explanation": "Guess a convenient middle value; only the small differences from it need adding.",
       "example": "48, 52, 55, 45 with assumed value 50: deviations −2, +2, +5, −5 sum to 0, so the average is 50.",
       "commonMistake": "Dropping the signs of the deviations.",
+      "useWhen": "The values are close together, such as 97, 102, 105, 99.",
+      "avoidWhen": "The values are spread out. The differences are then as hard to add as the numbers.",
       "applicationPrompt": "Find the average of 97, 102, 105, 99 and 107 mentally.",
       "tags": [
         "shortcut"
@@ -206,6 +212,8 @@
       "explanation": "The newcomer must bring the new average for themselves, plus k extra for each of the n existing members.",
       "example": "10 people average 40; one joins and the average becomes 41: newcomer = 41 + 10 × 1 = 51.",
       "commonMistake": "Multiplying the rise by n + 1 and adding it to the old average.",
+      "useWhen": "One person joins and you know the change in the average and the count.",
+      "avoidWhen": "Someone is replaced. The count then stays the same: use old member + n × change.",
       "applicationPrompt": "The average weight of 8 people rises by 2 kg when a ninth joins; the old average was 60 kg.",
       "tags": [
         "shortcut"
@@ -224,6 +232,8 @@
       "explanation": "Each list is evenly spaced, so its average is (first + last) ÷ 2.",
       "example": "First 20 odd numbers (1 to 39): average 20. First 20 even numbers (2 to 40): average 21.",
       "commonMistake": "Using n ÷ 2 for the natural numbers and losing the half.",
+      "useWhen": "The list starts at the very first natural, even or odd number.",
+      "avoidWhen": "The list starts later, such as even numbers from 10 to 50. Use (first + last) ÷ 2.",
       "applicationPrompt": "Find the average of the first 50 even numbers.",
       "tags": [
         "shortcut"
@@ -242,6 +252,8 @@
       "explanation": "The total is off by exactly the error, and that error is shared among all n values.",
       "example": "20 values average 50, but a 65 was read as 45: 50 + 20 ÷ 20 = 51.",
       "commonMistake": "Adding the whole error to the average without dividing by n.",
+      "useWhen": "One or more values were copied wrongly, but the count was right.",
+      "avoidWhen": "A value was left out or counted twice. The count is then wrong too, so rebuild the total.",
       "applicationPrompt": "The mean of 25 marks was 60, but one mark of 84 had been entered as 48.",
       "tags": [
         "shortcut"
@@ -339,9 +351,75 @@
       "xpReward": 25
     },
     {
-      "id": "averages-level-2",
+      "id": "averages-level-7",
       "topicId": "averages",
       "order": 2,
+      "title": "Joining Groups and Swapping Members",
+      "description": "What happens to an average when groups merge, or when someone joins, leaves or is replaced.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "averages-level-1"
+      ],
+      "conceptIds": [
+        "avg-combined",
+        "avg-replacement"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two groups do not simply meet in the middle",
+            "body": "Ten people have ₹20 each. Another forty have ₹30 each. Put them in one room: is the average ₹25?\n\nNo. There are many more people with ₹30, so the average sits nearer ₹30. Always go through the totals: ₹200 and ₹1,200 make ₹1,400, shared by 50 people. That is ₹28 each."
+          },
+          {
+            "type": "example",
+            "title": "Combining through totals",
+            "body": "10 people averaging 20: total 200\n40 people averaging 30: total 1,200\nTogether: 1,400 ÷ 50 = 28"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The halfway value is right only when the two groups are the same size. Otherwise the bigger group pulls the average towards itself."
+          },
+          {
+            "type": "check",
+            "questionId": "averages-q-033"
+          },
+          {
+            "type": "text",
+            "title": "A swap changes the total, not the count",
+            "body": "Five friends average 40 kg. One leaves and another takes their place, and the average becomes 42 kg. There are still five people, and each “share” went up by 2 kg. So the total went up by 5 × 2 = 10 kg.\n\nOnly one person changed. So the newcomer is 10 kg heavier than the one who left."
+          },
+          {
+            "type": "formula",
+            "title": "Replacing one member",
+            "body": "New member = Old member + n × (change in average)",
+            "caption": "If the average falls, the change is negative and the newcomer is smaller."
+          },
+          {
+            "type": "check",
+            "questionId": "averages-q-034"
+          },
+          {
+            "type": "text",
+            "title": "When someone joins, the count changes too",
+            "body": "Four players average 10 points. A fifth joins and the average becomes 12. The old total was 40 and the new total is 5 × 12 = 60, so the newcomer has 20.\n\nAnother way to see it: the newcomer needs 12 for themselves, and also lifts each of the other four by 2. That is 12 + 8 = 20."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Before anything else, ask: did the number of people change? In a swap it does not. When someone joins or leaves, it does."
+          }
+        ]
+      }
+    },
+    {
+      "id": "averages-level-2",
+      "topicId": "averages",
+      "order": 3,
       "title": "Identify the Pattern",
       "description": "Decide whether a question is a total, a combination or a replacement.",
       "type": "method_recognition",
@@ -366,9 +444,55 @@
       "xpReward": 30
     },
     {
+      "id": "averages-level-8",
+      "topicId": "averages",
+      "order": 4,
+      "title": "Evenly Spaced Numbers",
+      "description": "Why the average of a list like 5, 8, 11, 14 is always in the middle, with no adding.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 4,
+      "prerequisiteLevelIds": [
+        "averages-level-2"
+      ],
+      "conceptIds": [
+        "avg-sequences"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Pair the ends",
+            "body": "Look at 4, 7, 10, 13, 16. The first and last make 20. The second and fourth also make 20. Every pair balances around 10, so the average is 10: the middle number.\n\nThis works whenever the gaps are equal."
+          },
+          {
+            "type": "formula",
+            "title": "Average of an evenly spaced list",
+            "body": "Average = (First + Last) ÷ 2",
+            "caption": "With an odd count this is the middle number. With an even count it falls halfway between the middle two."
+          },
+          {
+            "type": "example",
+            "title": "Working outwards from the average",
+            "body": "Four consecutive odd numbers average 20.\nThe middle two are either side of 20: 19 and 21\nStep out by 2 each way: 17, 19, 21, 23\nCheck: (17 + 23) ÷ 2 = 20"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Check that the gaps are equal first. For 1, 2, 4, 8 the rule gives 4.5, but the true average is 3.75."
+          },
+          {
+            "type": "check",
+            "questionId": "averages-q-035"
+          }
+        ]
+      }
+    },
+    {
       "id": "averages-level-3",
       "topicId": "averages",
-      "order": 3,
+      "order": 5,
       "title": "Direct Average Questions",
       "description": "Finding averages and totals in a single step.",
       "type": "easy_practice",
@@ -397,7 +521,7 @@
     {
       "id": "averages-level-4",
       "topicId": "averages",
-      "order": 4,
+      "order": 6,
       "title": "Joining, Leaving, Replacing",
       "description": "Group changes and combined averages.",
       "type": "medium_practice",
@@ -424,9 +548,59 @@
       "xpReward": 45
     },
     {
+      "id": "averages-level-9",
+      "topicId": "averages",
+      "order": 7,
+      "title": "Innings, Overlaps and Wrong Entries",
+      "description": "Three exam favourites, all solved by keeping track of the total.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "averages-level-4"
+      ],
+      "conceptIds": [
+        "avg-applications"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "One more innings",
+            "body": "A batter averages 30 after 9 innings, then scores 70. The total was 270 and is now 340, over 10 innings: the average is 34.\n\nLook at where the score went. Of the 70, the batter “keeps” 30 to match the old average. The other 40 is shared across all 10 innings, lifting each by 4."
+          },
+          {
+            "type": "example",
+            "title": "When the old average is not given",
+            "body": "A score of 60 in the 8th innings raises the average by 2.\nThe new average needs its own share, plus 2 for each of the 7 earlier innings.\n60 − 7 × 2 = 46\nNew average 46, old average 44\nCheck: 7 × 44 + 60 = 368 = 8 × 46"
+          },
+          {
+            "type": "text",
+            "title": "Groups that overlap",
+            "body": "Five numbers average 20. The first three average 18 and the last three average 23. The third number is in both groups.\n\nAdd the two group totals: 54 + 69 = 123. The real total is 100. The extra 23 is the third number, which was counted twice."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "First six plus last six of eleven makes twelve places for eleven numbers. Whenever the counts add up to one too many, one number has been counted twice."
+          },
+          {
+            "type": "check",
+            "questionId": "averages-q-036"
+          },
+          {
+            "type": "text",
+            "title": "A wrong entry",
+            "body": "A teacher finds an average of 50 for 20 marks, then sees that a 65 was typed as 45. The total was 20 too small. Shared over 20 students, that is 1 mark each, so the correct average is 51.\n\nOnly the error matters. You never need to rebuild the whole total."
+          }
+        ]
+      }
+    },
+    {
       "id": "averages-level-5",
       "topicId": "averages",
-      "order": 5,
+      "order": 8,
       "title": "Overlapping Groups",
       "description": "The classic hard patterns: shared members, innings averages and hidden totals.",
       "type": "complex_practice",
@@ -452,7 +626,7 @@
     {
       "id": "averages-level-6",
       "topicId": "averages",
-      "order": 6,
+      "order": 9,
       "title": "Mixed Average Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -510,6 +684,7 @@
         "b"
       ],
       "explanation": "Sum = 84 and there are 4 values, so the average is 84 ÷ 4 = 21.",
+      "examWay": "Evenly spaced, so average the ends: (12 + 30) ÷ 2 = 21.",
       "solutionSteps": [
         "Add: 12 + 18 + 24 + 30 = 84.",
         "Divide by 4.",
@@ -673,6 +848,7 @@
         "b"
       ],
       "explanation": "Total = 100. Removing 40 leaves 60 across three numbers, so their average is 20.",
+      "examWay": "40 is 15 above the average, so the other three are short by 15 between them, 5 each: 20.",
       "solutionSteps": [
         "Total of all four = 25 × 4 = 100.",
         "Remaining total = 100 − 40 = 60.",
@@ -913,6 +1089,7 @@
         "b"
       ],
       "explanation": "Total = 250. After removing 34, the total is 216 across 9 numbers, giving 24.",
+      "examWay": "34 is 9 above the average. Losing it costs the other nine 1 each: 24.",
       "solutionSteps": [
         "Total = 25 × 10 = 250.",
         "Remaining total = 250 − 34 = 216.",
@@ -1039,6 +1216,7 @@
         "c"
       ],
       "explanation": "(20 × 60 + 30 × 70) ÷ 50 = (1200 + 2100) ÷ 50 = 66. The larger class pulls the average above the midpoint of 65.",
+      "examWay": "Three fifths of the students are in the second class, so go 3/5 of the way from 60 to 70: 66.",
       "solutionSteps": [
         "First class total = 20 × 60 = 1,200.",
         "Second class total = 30 × 70 = 2,100.",
@@ -1146,6 +1324,7 @@
         "c"
       ],
       "explanation": "The sixth result is counted in both groups of six, so it equals (6 × 49) + (6 × 52) − (11 × 50) = 294 + 312 − 550 = 56.",
+      "examWay": "Measure from 50: the first six are 6 below, the last six are 12 above. The sixth is 50 + 6 = 56.",
       "solutionSteps": [
         "Total of all 11 = 11 × 50 = 550.",
         "First six total = 294; last six total = 312; their sum is 606.",
@@ -1212,6 +1391,7 @@
         "b"
       ],
       "explanation": "Let the new average be x. Then 17x = 16(x − 3) + 80, giving x = 32.",
+      "examWay": "New average = 80 − 16 × 3 = 32.",
       "solutionSteps": [
         "Let the average after 17 innings be x, so the average after 16 was x − 3.",
         "Total after 17 = 17x and also 16(x − 3) + 80.",
@@ -1295,6 +1475,218 @@
         "numeric-entry"
       ],
       "estimatedSeconds": 105,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "averages-q-033",
+      "topicId": "averages",
+      "conceptId": "avg-combined",
+      "levelId": "averages-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "15 workers earn ₹400 a day on average, and 5 supervisors earn ₹600 a day on average. What is the average daily pay of all 20?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹500"
+        },
+        {
+          "id": "b",
+          "text": "₹450"
+        },
+        {
+          "id": "c",
+          "text": "₹550"
+        },
+        {
+          "id": "d",
+          "text": "₹480"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The totals are 15 × 400 = 6,000 and 5 × 600 = 3,000. Together that is 9,000 for 20 people, or ₹450. ₹500 is the halfway value, which ignores the group sizes. ₹550 gives the workers’ weight to the supervisors. ₹480 takes the supervisors as two in every five people instead of one in four.",
+      "examWay": "One person in four is a supervisor, so go a quarter of the ₹200 gap above ₹400: ₹450.",
+      "solutionSteps": [
+        "Workers: 15 × 400 = 6,000.",
+        "Supervisors: 5 × 600 = 3,000.",
+        "Average = 9,000 ÷ 20 = 450."
+      ],
+      "formulaIds": [
+        "avg-combined-formula"
+      ],
+      "method": "Add the totals, then divide by the combined count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find what each group earns in total."
+        },
+        {
+          "level": 2,
+          "text": "There are three times as many workers, so the answer is nearer ₹400."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 400 and 600 to get ₹500."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "averages-q-034",
+      "topicId": "averages",
+      "conceptId": "avg-replacement",
+      "levelId": "averages-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "The average age of 6 people falls by 3 years when a 50-year-old is replaced. How old is the new person?",
+      "answer": {
+        "value": 32,
+        "tolerance": 0,
+        "unit": "years"
+      },
+      "explanation": "The count stays at 6, so the total falls by 6 × 3 = 18 years. All of that is the difference between the two people: 50 − 18 = 32.",
+      "solutionSteps": [
+        "Change in total = 6 × 3 = 18 years, downwards.",
+        "New person = 50 − 18 = 32 years."
+      ],
+      "formulaIds": [
+        "avg-replacement-formula"
+      ],
+      "method": "Change in total = count × change in average.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Six people, each share down by 3 years. How much did the total fall?"
+        },
+        {
+          "level": 2,
+          "text": "The newcomer is 18 years younger than the one who left."
+        }
+      ],
+      "commonMistakes": [
+        "Taking off only 3 years, to get 47.",
+        "Adding 18 when the average has fallen."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "averages-q-035",
+      "topicId": "averages",
+      "conceptId": "avg-sequences",
+      "levelId": "averages-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the average of all the multiples of 4 from 8 to 60?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30"
+        },
+        {
+          "id": "b",
+          "text": "32"
+        },
+        {
+          "id": "c",
+          "text": "34"
+        },
+        {
+          "id": "d",
+          "text": "36"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The multiples go up by 4 each time, so the average is halfway between the ends: (8 + 60) ÷ 2 = 34. 30 is half of 60, as if the list began at 0. 32 starts the list at 4, and 36 is a number in the list, not its middle.",
+      "solutionSteps": [
+        "The list 8, 12, 16, …, 60 is evenly spaced.",
+        "Average = (8 + 60) ÷ 2 = 34."
+      ],
+      "formulaIds": [
+        "avg-consecutive"
+      ],
+      "method": "Average the first and last.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Are the gaps all the same?"
+        },
+        {
+          "level": 2,
+          "text": "You need only the first and the last number."
+        }
+      ],
+      "commonMistakes": [
+        "Halving the last number and forgetting the first."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "averages-q-036",
+      "topicId": "averages",
+      "conceptId": "avg-applications",
+      "levelId": "averages-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "The average of 7 numbers is 40. The first four average 38 and the last four average 43. What is the fourth number?",
+      "answer": {
+        "value": 44,
+        "tolerance": 0
+      },
+      "explanation": "The two groups of four total 152 and 172, which is 324. All seven total 280. The fourth number is in both groups, so it is the extra: 324 − 280 = 44.",
+      "examWay": "Measure from 40: the first four are 8 below and the last four are 12 above, so the fourth number is 40 + 4 = 44.",
+      "solutionSteps": [
+        "First four: 4 × 38 = 152. Last four: 4 × 43 = 172.",
+        "All seven: 7 × 40 = 280.",
+        "Counted twice: 152 + 172 − 280 = 44."
+      ],
+      "formulaIds": [
+        "avg-sum"
+      ],
+      "method": "Add the overlapping totals and take away the real total.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Four and four make eight places, but there are only seven numbers."
+        },
+        {
+          "level": 2,
+          "text": "Compare the two group totals together with the total of all seven."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 38 and 43 to get 40.5."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

@@ -128,6 +128,8 @@
       "explanation": "Each fraction is 1 minus (gap ÷ denominator); a bigger denominator makes the missing piece smaller.",
       "example": "7/9 and 11/13 both have a gap of 2: 11/13 is larger.",
       "commonMistake": "Assuming the fraction with smaller numbers is larger.",
+      "useWhen": "All the fractions are below 1 and each bottom is bigger than its top by the same number: 7/9, 11/13, 15/17.",
+      "avoidWhen": "The gaps differ, as in 5/8 and 9/11: cross-multiply. For fractions above 1 the rule turns around.",
       "applicationPrompt": "Arrange 5/8, 9/12 and 14/17 in ascending order.",
       "tags": [
         "shortcut"
@@ -146,6 +148,8 @@
       "explanation": "Written as differences, every middle term cancels with its neighbour.",
       "example": "1/2 + 1/6 + 1/12 + 1/20 = 1 − 1/5 = 4/5.",
       "commonMistake": "Finding a common denominator for all the terms.",
+      "useWhen": "Each bottom number is a product of two neighbours (2, 6, 12, 20, 30) and every top is 1.",
+      "avoidWhen": "The factors are further apart, as in 1/(1 × 3) + 1/(3 × 5). Each piece must then also be divided by the gap, 2.",
       "applicationPrompt": "Find 1/(1 × 2) + 1/(2 × 3) + … + 1/(9 × 10).",
       "tags": [
         "shortcut"
@@ -233,9 +237,60 @@
       "xpReward": 25
     },
     {
-      "id": "fractions-level-2",
+      "id": "fractions-level-6",
       "topicId": "fractions",
       "order": 2,
+      "title": "Mixed Numbers",
+      "description": "Turn wholes and parts into one fraction, and see why you must do it before multiplying.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "fractions-level-1"
+      ],
+      "conceptIds": [
+        "fr-mixed"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Cut the wholes to match the part",
+            "body": "You have 2 3/4 rotis. Cut the two whole rotis into quarters as well. Each gives 4 quarters, so you have 4 + 4 + 3 = 11 quarters. That is 11/4.\n\nTo go back, ask how many full rotis 11 quarters make: 11 ÷ 4 is 2 with 3 left over, so 2 3/4."
+          },
+          {
+            "type": "formula",
+            "title": "Mixed to improper",
+            "body": "a b/c = (a × c + b) ÷ c",
+            "caption": "a × c counts the pieces in the wholes. The denominator stays the same, because the pieces stay the same size."
+          },
+          {
+            "type": "text",
+            "title": "Why you convert before multiplying",
+            "body": "A mat is 3 1/3 m long and 1 1/2 m wide. Multiplying wholes with wholes and parts with parts gives 3 + 1/6, or 3 1/6 m².\n\nThat leaves out two strips: 3 × 1/2, which is 1 1/2, and 1 × 1/3, which is 1/3. Add them and the area is 5 m². Converting first catches everything at once: 10/3 × 3/2 = 5.\n\nAdding is different. In 2 1/3 + 1 1/2 you may add the wholes and the parts separately: 3 5/6."
+          },
+          {
+            "type": "example",
+            "title": "Dividing mixed numbers",
+            "body": "4 1/2 ÷ 1 1/5\nConvert both: 9/2 ÷ 6/5\nFlip the divisor: 9/2 × 5/6\n45/12 = 15/4\nBack to a mixed number: 3 3/4"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "3 2/5 means 3 + 2/5, not 3 × 2/5. There is a hidden plus sign inside every mixed number."
+          },
+          {
+            "type": "check",
+            "questionId": "fractions-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fractions-level-2",
+      "topicId": "fractions",
+      "order": 3,
       "title": "Direct Fraction Questions",
       "description": "Compare and operate on simple fractions.",
       "type": "easy_practice",
@@ -263,9 +318,65 @@
       "xpReward": 35
     },
     {
+      "id": "fractions-level-7",
+      "topicId": "fractions",
+      "order": 4,
+      "title": "A Fraction of What Is Left",
+      "description": "Follow the part that stays, forwards and backwards.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "fractions-level-2"
+      ],
+      "conceptIds": [
+        "fr-word"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Always ask: a fraction of what?",
+            "body": "Anita has ₹600, spends 2/5 of it on shoes, and then 1/3 of the remainder on lunch.\n\nShoes: ₹240, so ₹360 is left. Lunch is 1/3 of that ₹360, which is ₹120. Now ₹240 is left.\n\nTaking lunch as 1/3 of the first ₹600 would give ₹200, and a wrong answer. The words “of the remainder” changed the whole that you share out."
+          },
+          {
+            "type": "text",
+            "title": "Follow what stays",
+            "body": "There is a shorter way. After spending 2/5, the part that stays is 3/5. After spending 1/3 of that, 2/3 of it stays. So 3/5 × 2/3 = 2/5 of the money is left, and 2/5 of ₹600 is ₹240.\n\nYou never needed the price of the shoes or the lunch."
+          },
+          {
+            "type": "formula",
+            "title": "What is left",
+            "body": "Left = Total × (1 − first fraction) × (1 − second fraction)",
+            "caption": "Use this when each fraction is taken from what remained. If both are fractions of the original, add them and take them away from 1."
+          },
+          {
+            "type": "example",
+            "title": "Working backwards to the start",
+            "body": "Ravi reads 1/4 of a book on Monday and 2/3 of the rest on Tuesday. 50 pages are left.\nStays after Monday: 3/4\nStays after Tuesday: 3/4 × 1/3 = 1/4\nA quarter of the book is 50 pages, so the book has 200.\nCheck: 200 − 50 = 150, and 150 − 100 = 50"
+          },
+          {
+            "type": "check",
+            "questionId": "fractions-q-015"
+          },
+          {
+            "type": "text",
+            "title": "When only the level changes",
+            "body": "A tank is 1/4 full. After 45 litres are poured in, it is 5/8 full. How much does it hold?\n\nThe 45 litres lifted the level from 2/8 to 5/8, which is 3/8 of the tank. So 1/8 is 15 litres, and the full tank is 120 litres. Match the change in the fraction with the change in the amount."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Two phrases to watch for: “of the total” keeps the original whole, while “of the rest” or “of the remainder” starts a new, smaller whole."
+          }
+        ]
+      }
+    },
+    {
       "id": "fractions-level-3",
       "topicId": "fractions",
-      "order": 3,
+      "order": 5,
       "title": "Mixed Numbers and Remainders",
       "description": "Subtracting, mixed numbers and \"of the rest\".",
       "type": "medium_practice",
@@ -296,7 +407,7 @@
     {
       "id": "fractions-level-4",
       "topicId": "fractions",
-      "order": 4,
+      "order": 6,
       "title": "Layered Fraction Problems",
       "description": "Multiple brackets, chained changes and difference reasoning.",
       "type": "complex_practice",
@@ -323,7 +434,7 @@
     {
       "id": "fractions-level-5",
       "topicId": "fractions",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Fractions Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -385,6 +496,7 @@
         "c"
       ],
       "explanation": "Decimals: 5/8 = 0.625, 2/3 ≈ 0.667, 3/4 = 0.75, 7/10 = 0.7. The largest is 3/4.",
+      "examWay": "See what each lacks to make 1: 3/8, 1/3, 1/4 and 3/10. The smallest gap is 1/4, so the largest is 3/4.",
       "solutionSteps": [
         "Convert each to a decimal, or cross-multiply in pairs.",
         "0.75 is the greatest."
@@ -441,6 +553,7 @@
         "b"
       ],
       "explanation": "Common denominator 6: 3/6 + 2/6 = 5/6. Adding tops and bottoms (2/5) is wrong.",
+      "examWay": "You start at 1/2 and add something, so the answer is above 1/2. Only 5/6 is.",
       "solutionSteps": [
         "1/2 = 3/6; 1/3 = 2/6.",
         "3/6 + 2/6 = 5/6."
@@ -498,6 +611,7 @@
         "d"
       ],
       "explanation": "2/3 × 9/10 = 18/30 = 3/5. Cancelling first: the 3 and 9 reduce to 1 and 3, and the 2 and 10 reduce to 1 and 5, giving 3/5.",
+      "examWay": "Multiplying by 9/10 makes 2/3 a little smaller. The other three options are bigger than 2/3, so it is 3/5.",
       "solutionSteps": [
         "Cancel: 2/3 × 9/10 = 1/1 × 3/5.",
         "= 3/5."
@@ -649,6 +763,7 @@
         "b"
       ],
       "explanation": "Common denominator 20: 15/20 − 8/20 = 7/20.",
+      "examWay": "In decimals: 0.75 − 0.4 = 0.35, which is 7/20.",
       "solutionSteps": [
         "3/4 = 15/20; 2/5 = 8/20.",
         "15 − 8 = 7 → 7/20."
@@ -747,6 +862,7 @@
         "b"
       ],
       "explanation": "Convert to improper fractions: 5/2 × 8/5 = 40/10 = 4. (Multiplying wholes and fractions separately, 2 × 1 + 1/2 × 3/5 = 2 3/10, is wrong.)",
+      "examWay": "In decimals: 2.5 × 1.6 = 4.",
       "solutionSteps": [
         "2 1/2 = 5/2; 1 3/5 = 8/5.",
         "5/2 × 8/5 = 4."
@@ -788,6 +904,7 @@
         "tolerance": 0
       },
       "explanation": "3/4 of 96 = 72. Then 5/6 of 72 = 60.",
+      "examWay": "Join the fractions: 5/6 × 3/4 = 5/8. Then 96 ÷ 8 × 5 = 60.",
       "solutionSteps": [
         "96 × 3/4 = 72.",
         "72 × 5/6 = 60."
@@ -982,6 +1099,7 @@
         "unit": "kg"
       },
       "explanation": "The extra 1/3 of water weighs 18 − 14 = 4 kg, so a full bucket of water is 12 kg. The empty bucket weighs 14 − 4 = 10 kg. Full = 10 + 12 = 22 kg.",
+      "examWay": "One third of the water weighs 4 kg, and full is just one more third than 2/3: 18 + 4 = 22.",
       "solutionSteps": [
         "1/3 of the water = 4 kg.",
         "All the water = 12 kg.",
@@ -1005,6 +1123,130 @@
         "multi-step"
       ],
       "estimatedSeconds": 85,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "fractions-q-014",
+      "topicId": "fractions",
+      "conceptId": "fr-mixed",
+      "levelId": "fractions-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is 3 1/3 ÷ 1 1/9?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "1/3"
+        },
+        {
+          "id": "d",
+          "text": "3 19/27"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Convert both: 10/3 ÷ 10/9 is 10/3 × 9/10, which is 3. 6 divides wholes by wholes and parts by parts (3 and 3) and adds. 1/3 flips the first fraction instead of the second. 3 19/27 multiplies by 10/9 without flipping it.",
+      "solutionSteps": [
+        "3 1/3 is 10/3 and 1 1/9 is 10/9.",
+        "Flip the divisor: 10/3 × 9/10.",
+        "The 10s cancel: 9/3 = 3."
+      ],
+      "formulaIds": [
+        "fr-mixed-f",
+        "fr-muldiv-f"
+      ],
+      "method": "Convert to improper fractions, then multiply by the flipped divisor.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many thirds are in 3 1/3?"
+        },
+        {
+          "level": 2,
+          "text": "After converting, both fractions have the same top number."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing the wholes and the parts separately."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "fractions-q-015",
+      "topicId": "fractions",
+      "conceptId": "fr-word",
+      "levelId": "fractions-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Farhan spends 3/8 of their savings on a cycle and 2/5 of the remainder on books. ₹2,700 is left. How much were the savings?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹12,000"
+        },
+        {
+          "id": "b",
+          "text": "₹7,200"
+        },
+        {
+          "id": "c",
+          "text": "₹10,800"
+        },
+        {
+          "id": "d",
+          "text": "₹4,500"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "After the cycle 5/8 stays, and after the books 3/5 of that stays: 5/8 × 3/5 = 3/8. So 3/8 is ₹2,700, 1/8 is ₹900 and the savings were ₹7,200. ₹12,000 adds 3/8 and 2/5 as if both came from the original. ₹10,800 keeps the 2/5 that was spent instead of the 3/5 that stayed. ₹4,500 is only the amount left after the cycle.",
+      "solutionSteps": [
+        "Stays after the cycle: 5/8.",
+        "Stays after the books: 5/8 × 3/5 = 3/8.",
+        "3/8 is 2,700, so 1/8 is 900 and the whole is 900 × 8 = 7,200."
+      ],
+      "formulaIds": [
+        "fr-remaining-f"
+      ],
+      "method": "Multiply the parts that stay, then scale up to the whole.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What fraction stays after the cycle?"
+        },
+        {
+          "level": 2,
+          "text": "The 2/5 is taken from the remainder, so 3/5 of the remainder stays."
+        }
+      ],
+      "commonMistakes": [
+        "Adding 3/8 and 2/5.",
+        "Stopping at the amount left after the cycle."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

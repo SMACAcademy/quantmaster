@@ -120,6 +120,8 @@
       "explanation": "Evenly spaced terms are symmetric about their middle, so the average is the midpoint — and the sum is that average times the count.",
       "example": "7, 11, …, 99\nAverage = (7 + 99) ÷ 2 = 53",
       "commonMistake": "Applying this to sequences that are not evenly spaced.",
+      "useWhen": "You know the first and last terms of an evenly spaced list and want its average or its sum.",
+      "avoidWhen": "The gaps are not equal, or the last term is unknown. Find the last term first with a + (n − 1)d.",
       "applicationPrompt": "You need the average of a long evenly spaced list. What is the shortcut?",
       "tags": [
         "shortcut",
@@ -216,9 +218,65 @@
       "xpReward": 25
     },
     {
-      "id": "arithmetic-progression-level-2",
+      "id": "arithmetic-progression-level-6",
       "topicId": "arithmetic-progression",
       "order": 2,
+      "title": "Adding and Counting Long Lists",
+      "description": "Why the sum formula works, and how to count multiples in any range.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "arithmetic-progression-level-1"
+      ],
+      "conceptIds": [
+        "ap-sum",
+        "ap-count"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Write the list twice",
+            "body": "Add 4, 7, 10, 13, 16. Write the same list backwards below it:\n\n4, 7, 10, 13, 16\n16, 13, 10, 7, 4\n\nEvery column adds up to 20. Going right, the top number rises by 3 and the bottom one falls by 3, so the total cannot change. Five columns of 20 make 100. That is the list counted twice, so the sum is 50."
+          },
+          {
+            "type": "formula",
+            "title": "Sum of an AP",
+            "body": "Sum = n × (first + last) ÷ 2",
+            "caption": "If the last term is not given, find it first: last = a + (n − 1)d."
+          },
+          {
+            "type": "example",
+            "title": "Savings that grow",
+            "body": "Kavya saves ₹50 in week 1 and ₹10 more each week after that. How much in 12 weeks?\nWeek 12 is 11 steps after week 1: 50 + 11 × 10 = 160\nSum = 12 × (50 + 160) ÷ 2\n= 6 × 210 = 1,260\nKavya saves ₹1,260."
+          },
+          {
+            "type": "check",
+            "questionId": "arithmetic-progression-q-034"
+          },
+          {
+            "type": "text",
+            "title": "Counting multiples in a range",
+            "body": "How many multiples of 8 are there from 100 to 300? The limits are not multiples of 8, so first step inside: 104 is the first and 296 is the last. Then (296 − 104) ÷ 8 + 1 = 25.\n\nThere is also a way without finding them. 300 ÷ 8 is 37 and a bit, so 37 multiples go up to 300. 100 ÷ 8 is 12 and a bit, so 12 of those are below 100. That leaves 37 − 12 = 25."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "If the range starts on a multiple, do not throw that one away. For multiples of 8 from 104 to 300, take off the ones up to 103, not the ones up to 104."
+          },
+          {
+            "type": "check",
+            "questionId": "arithmetic-progression-q-035"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arithmetic-progression-level-2",
+      "topicId": "arithmetic-progression",
+      "order": 3,
       "title": "Direct AP Questions",
       "description": "Common differences, specific terms and short sums.",
       "type": "easy_practice",
@@ -248,7 +306,7 @@
     {
       "id": "arithmetic-progression-level-3",
       "topicId": "arithmetic-progression",
-      "order": 3,
+      "order": 4,
       "title": "Counting and Summing",
       "description": "How many terms, and what they add up to.",
       "type": "medium_practice",
@@ -274,9 +332,64 @@
       "xpReward": 45
     },
     {
+      "id": "arithmetic-progression-level-7",
+      "topicId": "arithmetic-progression",
+      "order": 5,
+      "title": "Working Back from What You Know",
+      "description": "Use two known terms, or a known total, to find the rest of the progression.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "arithmetic-progression-level-3"
+      ],
+      "conceptIds": [
+        "ap-applications"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two terms give you everything",
+            "body": "The 4th term of an AP is 21 and the 10th term is 45. From the 4th to the 10th there are 6 steps, and the value rises by 24. All steps are equal, so each step is 4.\n\nNow walk anywhere. The first term is 3 steps back: 21 − 12 = 9. You do not need two equations."
+          },
+          {
+            "type": "formula",
+            "title": "Step from two terms",
+            "body": "d = (difference of the terms) ÷ (difference of the positions)",
+            "caption": "From the 4th term to the 10th is 10 − 4 = 6 steps, not 7."
+          },
+          {
+            "type": "check",
+            "questionId": "arithmetic-progression-q-036"
+          },
+          {
+            "type": "text",
+            "title": "The middle term carries the sum",
+            "body": "In an AP with 9 terms, the 5th is in the middle. The terms on its two sides balance, so it is the average. If the 5th term is 12, the sum of all 9 is 9 × 12 = 108. You do not need a or d.\n\nFor the same reason, when a question gives three unknown numbers in AP, call them a − d, a and a + d. They add up to 3a, and d disappears."
+          },
+          {
+            "type": "example",
+            "title": "Payments that rise",
+            "body": "Arun clears a loan of ₹6,000 in 8 monthly payments. Each is ₹100 more than the one before. What is the first?\nAverage payment: 6,000 ÷ 8 = 750\nFrom the first to the last is 7 steps: ₹700\nThe average is halfway, so the first is 350 below it: 750 − 350 = 400\nCheck: the last is 1,100, and 8 × (400 + 1,100) ÷ 2 = 6,000"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "8 payments have 7 steps between them. Using 8 steps here would make the first payment ₹350, and the total would no longer be ₹6,000."
+          },
+          {
+            "type": "check",
+            "questionId": "arithmetic-progression-q-037"
+          }
+        ]
+      }
+    },
+    {
       "id": "arithmetic-progression-level-4",
       "topicId": "arithmetic-progression",
-      "order": 4,
+      "order": 6,
       "title": "Working Backwards in an AP",
       "description": "Recovering a and d from two given terms, and summing a filtered list.",
       "type": "complex_practice",
@@ -303,7 +416,7 @@
     {
       "id": "arithmetic-progression-level-5",
       "topicId": "arithmetic-progression",
-      "order": 5,
+      "order": 7,
       "title": "Mixed AP Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -462,6 +575,7 @@
         "tolerance": 0
       },
       "explanation": "The 10th term is 20, so the sum is 10/2 × (2 + 20) = 110.",
+      "examWay": "The first n even numbers add up to n × (n + 1). Here 10 × 11 = 110.",
       "solutionSteps": [
         "The 10th term = 2 + 9 × 2 = 20.",
         "Sum = 10/2 × (first + last) = 5 × 22.",
@@ -783,6 +897,7 @@
         "tolerance": 0
       },
       "explanation": "The three-digit multiples of 6 run 102, 108, …, 996, an AP with d = 6. Number of terms = (996 − 102) ÷ 6 + 1 = 149 + 1 = 150.",
+      "examWay": "999 ÷ 6 gives 166 multiples, and 99 ÷ 6 gives 16 that are below 100. 166 − 16 = 150.",
       "solutionSteps": [
         "First three-digit multiple of 6: 102.",
         "Last three-digit multiple of 6: 996.",
@@ -852,6 +967,7 @@
         "b"
       ],
       "explanation": "Four steps separate the 5th and 9th terms, so 4d = 12 and d = 3. Then a = 17 − 4 × 3 = 5.",
+      "examWay": "From the 9th term back to the 5th is 4 steps and a fall of 12. From the 5th back to the 1st is 4 more steps: 17 − 12 = 5.",
       "solutionSteps": [
         "a₉ − a₅ = (29 − 17) = 12, spread over 9 − 5 = 4 steps.",
         "d = 12 ÷ 4 = 3.",
@@ -902,6 +1018,7 @@
         "tolerance": 0
       },
       "explanation": "The multiples run 14, 21, …, 98 — 13 terms — and their sum is 13/2 × (14 + 98) = 728.",
+      "examWay": "7 × (1 + 2 + … + 14) = 7 × 105 = 735. Take away the one-digit 7: 728.",
       "solutionSteps": [
         "The first two-digit multiple of 7 is 14; the last is 98.",
         "Number of terms = (98 − 14) ÷ 7 + 1 = 13.",
@@ -970,6 +1087,7 @@
         "a"
       ],
       "explanation": "From the 3rd term to the 7th term is 4 steps: 4d = 28 − 12 = 16, so d = 4. Then a = 12 − 2 × 4 = 4. S₁₅ = 15/2 × [2 × 4 + 14 × 4] = 15/2 × 64 = 480.",
+      "examWay": "The 8th term is the middle of 15. Each step is 16 ÷ 4 = 4, so the 8th term is 28 + 4 = 32, and 15 × 32 = 480.",
       "solutionSteps": [
         "a₇ − a₃ = 4d, so 4d = 16 and d = 4.",
         "a = a₃ − 2d = 12 − 8 = 4.",
@@ -1023,6 +1141,7 @@
         "tolerance": 0
       },
       "explanation": "Here a = 3 and d = 4, so Sₙ = n/2 × [6 + 4(n − 1)] = n(2n + 1). Setting n(2n + 1) = 210 gives 2n² + n − 210 = 0, which factorises as (n − 10)(2n + 21) = 0. The number of terms must be positive, so n = 10. Check: 10 × 21 = 210.",
+      "examWay": "The sum is a little over 2n², and 2 × 10² = 200, so try n = 10. The 10th term is 39, the average is 21, and 10 × 21 = 210.",
       "solutionSteps": [
         "a = 3, d = 4.",
         "Sₙ = n/2 × [6 + 4(n − 1)] = n(2n + 1).",
@@ -1059,6 +1178,224 @@
         "numeric-entry"
       ],
       "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "arithmetic-progression-q-034",
+      "topicId": "arithmetic-progression",
+      "conceptId": "ap-sum",
+      "levelId": "arithmetic-progression-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A hall has 15 rows. The first row has 20 seats, and each row has 2 more seats than the row in front of it. How many seats are there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "525"
+        },
+        {
+          "id": "b",
+          "text": "300"
+        },
+        {
+          "id": "c",
+          "text": "510"
+        },
+        {
+          "id": "d",
+          "text": "1,020"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The last row is 14 steps after the first: 20 + 14 × 2 = 48 seats. The sum is 15 × (20 + 48) ÷ 2 = 510. 525 takes 15 steps instead of 14, so the last row becomes 50. 300 gives every row 20 seats. 1,020 forgets to halve.",
+      "examWay": "The middle row, the 8th, has 20 + 7 × 2 = 34 seats, and that is the average. 15 × 34 = 510.",
+      "solutionSteps": [
+        "Last row = 20 + 14 × 2 = 48.",
+        "Average row = (20 + 48) ÷ 2 = 34.",
+        "Seats = 15 × 34 = 510."
+      ],
+      "formulaIds": [
+        "ap-sum-formula",
+        "ap-nth"
+      ],
+      "method": "Find the last term, then average the ends and multiply by the count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many steps are there from row 1 to row 15?"
+        },
+        {
+          "level": 2,
+          "text": "What is the average of the first and last rows?"
+        }
+      ],
+      "commonMistakes": [
+        "Using 15 steps instead of 14 to reach the last row."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "arithmetic-progression-q-035",
+      "topicId": "arithmetic-progression",
+      "conceptId": "ap-count",
+      "levelId": "arithmetic-progression-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "How many numbers from 60 to 200 are divisible by 9?",
+      "answer": {
+        "value": 16,
+        "tolerance": 0
+      },
+      "explanation": "The first is 63 and the last is 198. From 63 to 198 there are 135 ÷ 9 = 15 steps, so there are 16 numbers.",
+      "examWay": "200 ÷ 9 gives 22 whole multiples, and 6 of them (up to 54) are below 60. 22 − 6 = 16.",
+      "solutionSteps": [
+        "First multiple of 9 in the range: 63. Last: 198.",
+        "Steps = (198 − 63) ÷ 9 = 15.",
+        "Numbers = 15 + 1 = 16."
+      ],
+      "formulaIds": [
+        "ap-count-formula"
+      ],
+      "method": "Step inside the range at both ends, count the steps, then add one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which multiple of 9 comes first after 60?"
+        },
+        {
+          "level": 2,
+          "text": "Counting the steps leaves out one number."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at 15 steps and forgetting to add 1.",
+        "Counting all 22 multiples up to 200."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "arithmetic-progression-q-036",
+      "topicId": "arithmetic-progression",
+      "conceptId": "ap-applications",
+      "levelId": "arithmetic-progression-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The 4th term of an AP is 11 and the 12th term is 51. What is the 20th term?",
+      "options": [
+        {
+          "id": "a",
+          "text": "86"
+        },
+        {
+          "id": "b",
+          "text": "91"
+        },
+        {
+          "id": "c",
+          "text": "96"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "From the 4th to the 12th is 8 steps for a rise of 40, so d = 5. From the 12th to the 20th is 8 more steps: 51 + 40 = 91. 86 takes 7 steps and 96 takes 9 steps. 100 is 20 × 5, which takes the nth term to be n × d.",
+      "examWay": "Positions 4, 12 and 20 are equally spaced, so the terms are too: 11, 51, 91.",
+      "solutionSteps": [
+        "8 steps cover 51 − 11 = 40, so d = 5.",
+        "From the 12th to the 20th is 8 steps.",
+        "51 + 8 × 5 = 91."
+      ],
+      "formulaIds": [
+        "ap-nth"
+      ],
+      "method": "Find the size of one step, then count the steps to the term you want.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many steps are there from the 4th term to the 12th?"
+        },
+        {
+          "level": 2,
+          "text": "How many more to the 20th?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting the terms instead of the steps between them."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "arithmetic-progression-q-037",
+      "topicId": "arithmetic-progression",
+      "conceptId": "ap-applications",
+      "levelId": "arithmetic-progression-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "Sunita repays ₹7,500 in 10 monthly payments. Each payment is ₹50 more than the one before. What is the first payment, in ₹?",
+      "answer": {
+        "value": 525,
+        "tolerance": 0
+      },
+      "explanation": "The average payment is ₹750. The last payment is 9 steps, or ₹450, above the first, and the average is halfway between them. So the first is 225 below the average: 750 − 225 = 525.",
+      "solutionSteps": [
+        "Average = 7,500 ÷ 10 = 750.",
+        "First to last: 9 × 50 = 450, and half of that is 225.",
+        "First = 750 − 225 = 525.",
+        "Check: the last is 975, and 10 × (525 + 975) ÷ 2 = 7,500."
+      ],
+      "formulaIds": [
+        "ap-sum-formula",
+        "ap-average"
+      ],
+      "method": "Go from the total to the average, then step down to the first.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is the average payment?"
+        },
+        {
+          "level": 2,
+          "text": "How far apart are the first and the last payment?"
+        }
+      ],
+      "commonMistakes": [
+        "Using 10 steps instead of 9, to get 500.",
+        "Giving the average, 750, as the first payment."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
       "source": "original",
       "version": 1,
       "active": true

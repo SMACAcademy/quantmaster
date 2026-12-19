@@ -261,6 +261,8 @@
       "explanation": "Divide everything by b and keep remainders: the by term vanishes, leaving a small equation for x.",
       "example": "7x + 5y = 96 → mod 5: 2x ≡ 1 → x ≡ 3. So x = 3, 8, 13 → (3, 15), (8, 8), (13, 1).",
       "commonMistake": "Reducing by the wrong coefficient, so the unknown does not vanish.",
+      "useWhen": "The coefficients are large, such as 13x + 9y = 500, so trying x = 1, 2, 3 … one by one would be slow.",
+      "avoidWhen": "One coefficient is 2 or 5, or it divides c. Odd or even, or the last digit, gives x at once.",
       "applicationPrompt": "Use remainders to find x in 4x + 9y = 100.",
       "tags": [
         "shortcut"
@@ -284,6 +286,8 @@
       "explanation": "Find the first x that works and the last x before y drops below 1, then count the arithmetic progression.",
       "example": "13x + 9y = 500: x = 8, 17, 26, 35 → (35 − 8) ÷ 9 + 1 = 4.",
       "commonMistake": "Dividing c by a coefficient and calling it the count.",
+      "useWhen": "You need only how many solutions there are, and you can find the smallest x that works.",
+      "avoidWhen": "The question adds a condition, such as more pens than books. Then list the solutions and pick.",
       "applicationPrompt": "Count the positive solutions of 2x + 7y = 80.",
       "tags": [
         "shortcut"
@@ -311,6 +315,8 @@
       "explanation": "Putting x = X − 1 and y = Y − 1 turns x, y ≥ 0 into X, Y ≥ 1 and adds a + b to the right side.",
       "example": "2x + 3y = 12 has 3 non-negative solutions; 2X + 3Y = 17 has 3 positive ones: (1, 5), (4, 3), (7, 1).",
       "commonMistake": "Adding 1 to c instead of a + b.",
+      "useWhen": "0 is allowed, and you would like to use a method that works for positive integers.",
+      "avoidWhen": "One end is easy to see, such as y = 0 when a divides c. Count from that end directly.",
       "applicationPrompt": "Turn 4x + 7y = 200 (x, y ≥ 0) into a positive-solution count.",
       "tags": [
         "shortcut"
@@ -334,6 +340,8 @@
       "explanation": "After the minimum is handed out, what is left can be shared with no restriction.",
       "example": "x + y + z = 15, each ≥ 2: 15 − 6 = 9 → C(11, 2) = 55.",
       "commonMistake": "Subtracting k only once instead of three times.",
+      "useWhen": "Identical things are shared among three, and each must get at least a fixed number.",
+      "avoidWhen": "There is an upper limit, such as at most 5 each, or a coefficient other than 1 as in 2x + y + z. Then count case by case.",
       "applicationPrompt": "x + y + z = 20 with each at least 3: how many solutions?",
       "tags": [
         "shortcut"
@@ -428,9 +436,59 @@
       "xpReward": 25
     },
     {
-      "id": "integer-solutions-level-2",
+      "id": "integer-solutions-level-8",
       "topicId": "integer-solutions",
       "order": 2,
+      "title": "Counting Every Solution",
+      "description": "Find the two ends, count the steps between them, and decide whether 0 is allowed.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "integer-solutions-level-1"
+      ],
+      "conceptIds": [
+        "is-count"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "List a small one first",
+            "body": "Take 3x + 2y = 20. Both 2y and 20 are even, so 3x must be even, and x must be even.\n\nx = 0 gives y = 10, x = 2 gives 7, x = 4 gives 4, x = 6 gives 1. The next one, x = 8, would need a negative y.\n\nThat is 4 solutions if 0 is allowed, and 3 if both numbers must be positive."
+          },
+          {
+            "type": "text",
+            "title": "Why we add 1",
+            "body": "From x = 2 to x = 6 in steps of 2 there are two jumps, but three stops: 2, 4 and 6. The stops are the solutions. So divide the distance by the step to get the jumps, then add 1.\n\nWith this you need only the first solution, the last one and the step. You can skip the ones between."
+          },
+          {
+            "type": "example",
+            "title": "Counting without a list",
+            "body": "4x + 5y = 90, positive integers\n5y and 90 are multiples of 5, so x is a multiple of 5\nFirst: x = 5, y = 14\nLast: x = 20, y = 2 (x = 25 is too big)\nJumps: (20 − 5) ÷ 5 = 3\nSolutions: 3 + 1 = 4\nIf 0 is allowed, x = 0, y = 18 also counts, making 5"
+          },
+          {
+            "type": "text",
+            "title": "Cancel a shared factor first",
+            "body": "In 6x + 4y = 50 every number is even, so it is the same as 3x + 2y = 25. Now x goes up by 2 each time: x = 1, 3, 5, 7 give y = 11, 8, 5, 2. Four solutions.\n\nIf you leave the equation as it was and step x by 4, you miss half of them."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Look at both ends every time. “Positive” drops an end where x or y is 0. “Non-negative” keeps it. Some equations lose one end, some lose two, and some lose none."
+          },
+          {
+            "type": "check",
+            "questionId": "integer-solutions-q-024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "integer-solutions-level-2",
+      "topicId": "integer-solutions",
+      "order": 3,
       "title": "Direct Integer Solutions",
       "description": "Decide whether solutions exist, find one, and take one step.",
       "type": "easy_practice",
@@ -459,9 +517,54 @@
       "xpReward": 35
     },
     {
+      "id": "integer-solutions-level-9",
+      "topicId": "integer-solutions",
+      "order": 4,
+      "title": "Coins, Stamps and Shopping Bills",
+      "description": "Turn a payment into an equation, and read the words that decide which solutions count.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "integer-solutions-level-2"
+      ],
+      "conceptIds": [
+        "is-word"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The equation is about money",
+            "body": "Rohan spends exactly ₹47 on ₹5 pens and ₹6 pencils. If there are x pens and y pencils, the pens cost 5x and the pencils cost 6y. So 5x + 6y = 47.\n\nx and y must be whole numbers, since nobody buys half a pen. That is why one equation is enough to give a short list of answers."
+          },
+          {
+            "type": "example",
+            "title": "Solving Rohan’s bill",
+            "body": "Try values for the dearer item, because there are fewer to test.\n47 − 6y must be a multiple of 5\ny = 1 leaves 41, y = 2 leaves 35, which works: x = 7\nStep: 5 more pencils, 6 fewer pens: y = 7, x = 1\nOne more step makes x negative\nTwo ways: 7 pens and 2 pencils, or 1 pen and 7 pencils"
+          },
+          {
+            "type": "text",
+            "title": "Words that decide the count",
+            "body": "“At least one of each” means x and y start from 1.\n\n“Using ₹2 and ₹5 coins, any number of each” lets x or y be 0.\n\n“More pens than pencils” or “as few coins as possible” comes last. Make the list first, then pick from it. In Rohan’s case, more pens than pencils leaves only 7 pens and 2 pencils."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "One step swaps items of the same total value: 6 pens at ₹5 cost the same as 5 pencils at ₹6. That is why the bill does not change."
+          },
+          {
+            "type": "check",
+            "questionId": "integer-solutions-q-025"
+          }
+        ]
+      }
+    },
+    {
       "id": "integer-solutions-level-3",
       "topicId": "integer-solutions",
-      "order": 3,
+      "order": 5,
       "title": "Counting and Coins",
       "description": "Count positive and non-negative solutions and set up coin and stamp problems.",
       "type": "medium_practice",
@@ -493,7 +596,7 @@
     {
       "id": "integer-solutions-level-4",
       "topicId": "integer-solutions",
-      "order": 4,
+      "order": 6,
       "title": "Ranges, Counts and Purchases",
       "description": "Multi-step counting, purchases with an extra condition, and the full method in order.",
       "type": "complex_practice",
@@ -525,7 +628,7 @@
     {
       "id": "integer-solutions-level-5",
       "topicId": "integer-solutions",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Integer Solutions Practice",
       "description": "All the core patterns, shuffled.",
       "type": "mixed_practice",
@@ -564,7 +667,7 @@
     {
       "id": "integer-solutions-level-6",
       "topicId": "integer-solutions",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Three Unknowns and Extremes",
       "description": "Share n things among three people, count ax + y + z = n, find the most or fewest items, and the largest amount two coins cannot pay.",
       "type": "concept",
@@ -615,7 +718,7 @@
     {
       "id": "integer-solutions-level-7",
       "topicId": "integer-solutions",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Sharing, Coins and Extremes",
       "description": "Three-variable counts, the largest unpayable amount, and the most or fewest items.",
       "type": "challenge",
@@ -676,6 +779,7 @@
         "a"
       ],
       "explanation": "4x + 6y = 2(2x + 3y) is even for every pair of integers, and 15 is odd, so it can never hold. The others work: 3(−1) + 5(2) = 7, 6(2) + 9(1) = 21 and 2(2) + 7(1) = 11.",
+      "examWay": "Look for a left side that is always even with an odd right side: 4x + 6y = 15. No pair can fit it.",
       "solutionSteps": [
         "gcd(4, 6) = 2, and 2 does not divide 15.",
         "gcd(3, 5) = 1, gcd(6, 9) = 3 divides 21, gcd(2, 7) = 1.",
@@ -944,6 +1048,7 @@
         "tolerance": 0
       },
       "explanation": "100 − 3x must be a multiple of 5, so x is a multiple of 5: x = 5, 10, 15, 20, 25, 30 give y = 17, 14, 11, 8, 5, 2. x = 35 would give y = −1. That is 6 solutions.",
+      "examWay": "x must be a multiple of 5, say 5k. Then 15k is less than 100, so k goes from 1 to 6: 6 solutions.",
       "solutionSteps": [
         "100 and 5y are multiples of 5, so 3x is too: x = 5k.",
         "y = (100 − 15k)/5 = 20 − 3k ≥ 1 → k ≤ 6.",
@@ -1007,6 +1112,7 @@
         "a"
       ],
       "explanation": "2x + 5y = 60 with x, y ≥ 1. 5y must be even, so y = 2, 4, 6, 8, 10, giving x = 25, 20, 15, 10, 5. y = 12 would leave x = 0. So 5 ways.",
+      "examWay": "Two ₹5 coins or five ₹2 coins make ₹10, and ₹60 is six such tens. With both kinds used, from 1 to 5 of the tens are in ₹5 coins: 5 ways.",
       "solutionSteps": [
         "2x + 5y = 60, x, y ≥ 1.",
         "y even: 2, 4, 6, 8, 10.",
@@ -1052,6 +1158,7 @@
         "tolerance": 0
       },
       "explanation": "7y must be a multiple of 4, so y = 0, 4, 8, …, 28, giving x = 50, 43, 36, …, 1. y = 32 would make x negative. That is 28 ÷ 4 + 1 = 8 pairs.",
+      "examWay": "Start at (50, 0). Each step takes 7 from x, and 50 allows 7 steps. With the start, that is 8 pairs.",
       "solutionSteps": [
         "200 − 7y divisible by 4 → y a multiple of 4.",
         "y = 0, 4, …, 28 (7 × 28 = 196 ≤ 200).",
@@ -1107,6 +1214,7 @@
         "b"
       ],
       "explanation": "gcd(9, 12) = 3 and 102 = 3 × 34, so solutions exist: x = 2, y = 7 gives 18 + 84 = 102. Coefficients that share a factor only matter when that factor does not divide c: false.",
+      "examWay": "The shared factor is 3, and 3 divides 102 since its digits add to 3. So solutions exist: False.",
       "solutionSteps": [
         "gcd(9, 12) = 3.",
         "3 divides 102.",
@@ -1152,6 +1260,7 @@
         "tolerance": 0
       },
       "explanation": "3x + 5y = 71 with x, y ≥ 1. 71 − 5y must be a multiple of 3: y = 1, 4, 7, 10, 13 give x = 22, 17, 12, 7, 2. y = 16 would need 80 > 71. So 5 combinations.",
+      "examWay": "One ₹5 stamp leaves ₹66, which is 22 stamps of ₹3. Each step takes away 5 of them: 22, 17, 12, 7, 2. That is 5.",
       "solutionSteps": [
         "3x + 5y = 71.",
         "y = 1 works (x = 22); y steps by 3.",
@@ -1323,6 +1432,7 @@
         "a"
       ],
       "explanation": "200 − 8y must be a multiple of 5, so y is a multiple of 5: y = 0, 5, 10, 15, 20, 25 give x = 40, 32, 24, 16, 8, 0. That is 6 pairs; the 4 with both values positive leave out the two ends.",
+      "examWay": "The ends are (40, 0) and (0, 25), and both are allowed. x moves by 8, so there are 40 ÷ 8 = 5 steps and 6 pairs.",
       "solutionSteps": [
         "y must be a multiple of 5.",
         "y = 0 to 25 in steps of 5: x = 40 down to 0.",
@@ -1609,6 +1719,7 @@
         "tolerance": 0
       },
       "explanation": "Give each child one laddoo first; 7 remain to be shared with no limit. x + y + z = 7 in non-negative integers has C(7 + 2, 2) = C(9, 2) = 36 solutions. (Directly: C(10 − 1, 2) = 36.)",
+      "examWay": "Put the 10 laddoos in a row. There are 9 gaps, and 2 dividers go in different gaps: 9 × 8 ÷ 2 = 36.",
       "solutionSteps": [
         "x + y + z = 10, each ≥ 1.",
         "Hand out 1 each: x′ + y′ + z′ = 7, each ≥ 0.",
@@ -1700,6 +1811,7 @@
         "tolerance": 0
       },
       "explanation": "x can be 0 to 6. For each x, y + z = 12 − 2x has 13 − 2x non-negative solutions: 13 + 11 + 9 + 7 + 5 + 3 + 1 = 49.",
+      "examWay": "The counts are the odd numbers 1, 3, 5, …, 13. The first 7 odd numbers add to 7 × 7 = 49.",
       "solutionSteps": [
         "x = 0, 1, …, 6.",
         "y + z = 12 − 2x has 13 − 2x solutions.",
@@ -1762,6 +1874,7 @@
         "a"
       ],
       "explanation": "3x + 5y = 71 has positive solutions (2, 13), (7, 10), (12, 7), (17, 4), (22, 1), with x three-rupee stamps. Each step swaps 3 five-rupee stamps for 5 three-rupee ones, adding 2 stamps. So the most is 22 + 1 = 23.",
+      "examWay": "Use as few ₹5 stamps as you can. One of them leaves ₹66 = 22 × ₹3, which works: 22 + 1 = 23.",
       "solutionSteps": [
         "Solutions: (2, 13), (7, 10), (12, 7), (17, 4), (22, 1).",
         "Totals: 15, 17, 19, 21, 23.",
@@ -1818,6 +1931,7 @@
         "a"
       ],
       "explanation": "gcd(3, 7) = 1, so the largest amount that cannot be paid is 3 × 7 − 3 − 7 = 11. ₹12 = 4 × 3, ₹13 = 2 × 3 + 7, ₹14 = 2 × 7, and adding ₹3 coins reaches everything after: true.",
+      "examWay": "₹12, ₹13 and ₹14 can all be paid: four 3s, two 3s and a 7, two 7s. Adding ₹3 coins to these three reaches every later amount: True.",
       "solutionSteps": [
         "3 × 7 − 3 − 7 = 11.",
         "12, 13 and 14 are payable.",
@@ -1908,6 +2022,134 @@
         "three-variables"
       ],
       "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "integer-solutions-q-024",
+      "topicId": "integer-solutions",
+      "conceptId": "is-count",
+      "levelId": "integer-solutions-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many solutions in positive integers does 3x + 4y = 60 have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "x must be a multiple of 4: x = 4, 8, 12, 16 give y = 12, 9, 6, 3. That is 4 solutions. 3 counts the jumps and forgets to add 1. 5 lets in one end with a 0, and 6 lets in both: x = 0, y = 15 and x = 20, y = 0.",
+      "examWay": "The line runs from (0, 15) to (20, 0), with x moving by 4: 5 jumps. Both ends have a 0, so only the points between count: 5 − 1 = 4.",
+      "solutionSteps": [
+        "4y and 60 are multiples of 4, so x is a multiple of 4.",
+        "First x = 4 (y = 12), last x = 16 (y = 3).",
+        "(16 − 4) ÷ 4 + 1 = 4."
+      ],
+      "formulaIds": [
+        "is-count-f",
+        "is-sc-ends"
+      ],
+      "method": "Find the first and last positive x, then count in steps of 4.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which values of x make 60 − 3x a multiple of 4?"
+        },
+        {
+          "level": 2,
+          "text": "Is y = 0 allowed here?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting the ends where x or y is 0.",
+        "Forgetting to add 1."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "integer-solutions-q-025",
+      "topicId": "integer-solutions",
+      "conceptId": "is-word",
+      "levelId": "integer-solutions-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A canteen sells ₹4 and ₹6 tokens. In how many ways can you buy tokens worth exactly ₹90, with at least one of each kind?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "4x + 6y = 90 is the same as 2x + 3y = 45, so y must be odd: 1, 3, 5, 7, 9, 11, 13, with x = 21, 18, 15, 12, 9, 6, 3. That is 7 ways. 8 also counts y = 15, which leaves no ₹4 tokens. 6 counts the jumps and forgets to add 1. 4 steps y by 4 because the shared factor 2 was not cancelled.",
+      "examWay": "Halve it: 2x + 3y = 45, so y is odd and 3y is less than 45. The odd numbers below 15 are 1, 3, 5, 7, 9, 11, 13: 7 ways.",
+      "solutionSteps": [
+        "4x + 6y = 90, so 2x + 3y = 45.",
+        "45 is odd and 2x is even, so y is odd.",
+        "y = 1, 3, …, 13 keep x at least 1: (13 − 1) ÷ 2 + 1 = 7."
+      ],
+      "formulaIds": [
+        "is-word-f",
+        "is-count-f"
+      ],
+      "method": "Write the value equation, cancel the common factor, then count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Can you divide the whole equation by something?"
+        },
+        {
+          "level": 2,
+          "text": "In 2x + 3y = 45, can y be even?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting 15 tokens of ₹6 and none of ₹4.",
+        "Stepping by 4 and 6 without cancelling the 2."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

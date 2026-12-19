@@ -135,6 +135,8 @@
       "explanation": "Adding and subtracting give two very simple equations, which together give x and y at once.",
       "example": "3x + 2y = 12 and 2x + 3y = 13: x + y = 5 and x − y = −1, so x = 2, y = 3.",
       "commonMistake": "Multiplying to eliminate one variable as usual, which takes three times as long.",
+      "useWhen": "The x and y coefficients change places in the second equation, as in 37x + 43y and 43x + 37y.",
+      "avoidWhen": "The numbers do not change places, as in 2x + 3y and 2x + 5y. Then eliminate as usual.",
       "applicationPrompt": "37x + 43y = 123 and 43x + 37y = 117.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "This is elimination done once in general. D = 0 means the lines are parallel or the same.",
       "example": "2x + y = 7, x − y = 2: D = −2 − 1 = −3, x = (−7 − 2) ÷ −3 = 3, y = (4 − 7) ÷ −3 = 1.",
       "commonMistake": "Mixing up the order in the numerators, which flips the sign.",
+      "useWhen": "The coefficients are awkward, so that elimination means multiplying both equations, and only x or only y is asked.",
+      "avoidWhen": "A coefficient is 1, or two already match. Substituting or subtracting is faster. If D = 0, compare the ratios.",
       "applicationPrompt": "Solve 5x − 3y = 11 and 2x + y = 11.",
       "tags": [
         "shortcut"
@@ -240,9 +244,64 @@
       "xpReward": 25
     },
     {
-      "id": "simultaneous-equations-level-2",
+      "id": "simultaneous-equations-level-6",
       "topicId": "simultaneous-equations",
       "order": 2,
+      "title": "Two Facts, Two Equations",
+      "description": "Build a pair of equations from a story, and test a pair of values in both.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "simultaneous-equations-level-1"
+      ],
+      "conceptIds": [
+        "se-word",
+        "se-check"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A bill at the tea stall",
+            "body": "3 samosas and 1 tea cost ₹55. 1 samosa and 1 tea cost ₹25. What is different between the bills? Two samosas, and ₹30. So a samosa is ₹15 and a tea is ₹10.\n\nIn letters: let a samosa cost s rupees and a tea cost t rupees. The bills are 3s + t = 55 and s + t = 25. Note that s is a price, not “samosas”. Being clear about this stops most mistakes."
+          },
+          {
+            "type": "text",
+            "title": "Finding the second fact",
+            "body": "Many stories hide one equation about how many and another about how much. For coins, one equation counts the coins and the other adds their value. For animals, one counts heads and the other counts legs.\n\nFor a two-digit number, use a letter for each digit. 47 is 4 × 10 + 7, so digits x and y make 10x + y. With the digits reversed, they make 10y + x."
+          },
+          {
+            "type": "example",
+            "title": "A bag of coins",
+            "body": "20 coins, all ₹2 or ₹5, are worth ₹64.\nLet x be the number of ₹2 coins and y the number of ₹5 coins.\nHow many: x + y = 20\nHow much: 2x + 5y = 64\nDouble the first: 2x + 2y = 40. Subtract: 3y = 24\ny = 8 and x = 12. Check: 24 + 40 = 64"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The two facts must be different. “2 samosas and 2 teas cost ₹50” only repeats that one of each costs ₹25. It is true, but it does not help."
+          },
+          {
+            "type": "check",
+            "questionId": "simultaneous-equations-q-014"
+          },
+          {
+            "type": "text",
+            "title": "A pair must pass both tests",
+            "body": "Take x + 2y = 11 and 3x − y = 5. The pair x = 5, y = 3 fits the first, since 5 + 6 = 11. But 15 − 3 = 12, not 5, so it fails the second. The pair x = 3, y = 4 passes both: 3 + 8 = 11 and 9 − 4 = 5.\n\nOne equation alone accepts many pairs. Only the second one tells you which of them is right. So when the options are pairs, you can test them in place of solving."
+          },
+          {
+            "type": "check",
+            "questionId": "simultaneous-equations-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "simultaneous-equations-level-2",
+      "topicId": "simultaneous-equations",
+      "order": 3,
       "title": "Direct Elimination and Substitution",
       "description": "Solving equations already given in standard form.",
       "type": "easy_practice",
@@ -270,9 +329,60 @@
       "xpReward": 35
     },
     {
+      "id": "simultaneous-equations-level-7",
+      "topicId": "simultaneous-equations",
+      "order": 4,
+      "title": "No Solution, or Endless Solutions",
+      "description": "What it means when both letters vanish, and how to see it coming.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "simultaneous-equations-level-2"
+      ],
+      "conceptIds": [
+        "se-special"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Facts that clash, and facts that repeat",
+            "body": "Two numbers add up to 10. The same two numbers add up to 12. That cannot be, so no pair works.\n\nNow: two numbers add up to 10, and twice their sum is 20. The second fact is the first one again. Every pair that adds up to 10 works, and there is no end of them."
+          },
+          {
+            "type": "text",
+            "title": "What you see while solving",
+            "body": "Subtract x + y = 10 from x + y = 12. Both letters vanish and you get 0 = 2. That is false for every pair: no solution.\n\nTake x + y = 10 and 2x + 2y = 20. Double the first and subtract: 0 = 0. That is always true: infinitely many solutions.\n\nOn a graph, the first pair is two parallel lines, which never meet. The second pair is one line drawn twice."
+          },
+          {
+            "type": "formula",
+            "title": "Compare the ratios",
+            "body": "x ratio = y ratio ≠ constant ratio → none\nall three ratios equal → infinitely many\nx ratio ≠ y ratio → exactly one",
+            "caption": "Each ratio is a number from the first equation over the matching number from the second."
+          },
+          {
+            "type": "example",
+            "title": "Finding a missing coefficient",
+            "body": "For which k do 3x + ky = 7 and 6x + 10y = 9 have no solution?\nThe x coefficients are 3 and 6, so the second is twice the first\nThe y coefficients must do the same: 10 = 2k, so k = 5\nConstants: twice 7 is 14, not 9, so there is no solution"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Write both equations in the same order first. x = 5 − 2y has to become x + 2y = 5 before you compare anything."
+          },
+          {
+            "type": "check",
+            "questionId": "simultaneous-equations-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "simultaneous-equations-level-3",
       "topicId": "simultaneous-equations",
-      "order": 3,
+      "order": 5,
       "title": "Scaling and Word Problems",
       "description": "Scaling equations before eliminating, and setting up from words.",
       "type": "medium_practice",
@@ -303,7 +413,7 @@
     {
       "id": "simultaneous-equations-level-4",
       "topicId": "simultaneous-equations",
-      "order": 4,
+      "order": 6,
       "title": "Applied Simultaneous Equations",
       "description": "Boats, digits, and equations that need care to set up.",
       "type": "complex_practice",
@@ -330,7 +440,7 @@
     {
       "id": "simultaneous-equations-level-5",
       "topicId": "simultaneous-equations",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Simultaneous Linear Equations Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -414,6 +524,7 @@
         "tolerance": 0
       },
       "explanation": "From the first equation, y = 10 − x. Substitute: 2x + 10 − x = 16, so x + 10 = 16, x = 6.",
+      "examWay": "The second equation has one more x and nothing else new: x = 16 − 10 = 6.",
       "solutionSteps": [
         "y = 10 − x.",
         "2x + (10 − x) = 16.",
@@ -682,6 +793,7 @@
         "tolerance": 0
       },
       "explanation": "Let pen = p, pencil = q: 2p + q = 25, p + 2q = 20. Multiply the second by 2: 2p + 4q = 40. Subtract the first: 3q = 15, q = 5. Then p = 20 − 10 = 10.",
+      "examWay": "Add the bills: 3 pens and 3 pencils cost ₹45, so one of each costs ₹15. The first bill has one more pen: 25 − 15 = 10.",
       "solutionSteps": [
         "2p + q = 25; p + 2q = 20.",
         "Double the second: 2p + 4q = 40.",
@@ -781,6 +893,7 @@
         "b"
       ],
       "explanation": "The coefficient ratios 2/4 = 3/6 = 1/2 are equal but 6/10 ≠ 1/2, so the lines are parallel and distinct: no solution.",
+      "examWay": "Double the first equation: 4x + 6y = 12. The second says the same left side is 10. Both cannot be true, so the number of solutions is: None.",
       "solutionSteps": [
         "a1/a2 = 1/2; b1/b2 = 1/2; c1/c2 = 3/5.",
         "a/a = b/b ≠ c/c → no solution."
@@ -820,6 +933,7 @@
         "tolerance": 0
       },
       "explanation": "Upstream speed = 30/3 = 10 = b − s. Downstream speed = 30/2 = 15 = b + s. Adding: 2b = 25, so b = 12.5 km/hr.",
+      "examWay": "Still-water speed is halfway between the two speeds. They are 10 and 15, so it is 12.5.",
       "solutionSteps": [
         "Upstream: b − s = 10.",
         "Downstream: b + s = 15.",
@@ -900,6 +1014,7 @@
         "tolerance": 0
       },
       "explanation": "Let tens digit = x, units digit = y: x + y = 9. Original = 10x + y; reversed = 10y + x. Reversed − original = 9(y − x) = 27, so y − x = 3. With x + y = 9: y = 6, x = 3. Number = 36.",
+      "examWay": "Reversing changes a number by 9 × the gap between its digits, so the gap is 3. Digits that add to 9 with gap 3 are 3 and 6. Reversing makes it bigger, so it is 36.",
       "solutionSteps": [
         "x + y = 9.",
         "9(y − x) = 27 → y − x = 3.",
@@ -923,6 +1038,175 @@
         "multi-step"
       ],
       "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simultaneous-equations-q-014",
+      "topicId": "simultaneous-equations",
+      "conceptId": "se-word",
+      "levelId": "simultaneous-equations-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A parking area has 30 vehicles, all cars (4 wheels) or autos (3 wheels). There are 104 wheels in all. How many autos are there?",
+      "answer": {
+        "value": 16,
+        "tolerance": 0
+      },
+      "explanation": "Let there be c cars and a autos. Then c + a = 30 and 4c + 3a = 104. Four times the first is 4c + 4a = 120, and subtracting the second gives a = 16. Check: 14 cars and 16 autos have 56 + 48 = 104 wheels.",
+      "examWay": "If all 30 were cars there would be 120 wheels. That is 16 too many, and each auto has one wheel fewer, so there are 16 autos.",
+      "solutionSteps": [
+        "How many: c + a = 30.",
+        "Wheels: 4c + 3a = 104.",
+        "Multiply the first by 4: 4c + 4a = 120. Subtract: a = 16."
+      ],
+      "formulaIds": [
+        "se-word-f"
+      ],
+      "method": "One equation for the vehicles, one for the wheels.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What does the number 30 count? What does 104 count?"
+        },
+        {
+          "level": 2,
+          "text": "Match the number of cars in both equations, then subtract."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the number of cars, 14."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simultaneous-equations-q-015",
+      "topicId": "simultaneous-equations",
+      "conceptId": "se-check",
+      "levelId": "simultaneous-equations-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which pair satisfies both 2x + 5y = 26 and 4x − y = 8?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x = 8, y = 2"
+        },
+        {
+          "id": "b",
+          "text": "x = 2, y = 0"
+        },
+        {
+          "id": "c",
+          "text": "x = 4, y = 3"
+        },
+        {
+          "id": "d",
+          "text": "x = 3, y = 4"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "x = 3, y = 4 gives 6 + 20 = 26 and 12 − 4 = 8, so both hold. x = 8, y = 2 fits only the first equation. x = 2, y = 0 fits only the second. x = 4, y = 3 has the two values the wrong way round.",
+      "examWay": "Start with the easier equation, 4x − y = 8. It leaves two pairs. In the other equation 6 + 20 = 26, so it is x = 3, y = 4.",
+      "solutionSteps": [
+        "Test 4x − y = 8: only x = 2, y = 0 and x = 3, y = 4 pass.",
+        "Test 2x + 5y = 26 on those two: 4 + 0 = 4 fails and 6 + 20 = 26 passes.",
+        "So x = 3, y = 4."
+      ],
+      "formulaIds": [
+        "se-check-f"
+      ],
+      "method": "Put each pair into both equations.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Begin with the equation that is easier to work out."
+        },
+        {
+          "level": 2,
+          "text": "A pair that fits one equation still has to pass the other."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping after one equation works."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simultaneous-equations-q-016",
+      "topicId": "simultaneous-equations",
+      "conceptId": "se-special",
+      "levelId": "simultaneous-equations-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "For what value of k do 4x + ky = 14 and 6x + 9y = 21 have infinitely many solutions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "13.5"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The second equation must be the first one multiplied by a number. 6 is 1.5 times 4, and 21 is 1.5 times 14, so 9 must be 1.5 times k: k = 6. 7 takes 2 off the 9 because 4 is 2 less than 6. 9 copies the other equation. 13.5 multiplies 9 by 1.5 when it should divide.",
+      "examWay": "Divide the second equation by 3: 2x + 3y = 7. Double it: 4x + 6y = 14, so k = 6.",
+      "solutionSteps": [
+        "All three ratios must be equal: 4/6 = k/9 = 14/21.",
+        "4/6 and 14/21 are both 2/3.",
+        "k = 9 × 2/3 = 6."
+      ],
+      "formulaIds": [
+        "se-special-f"
+      ],
+      "method": "Make one equation a multiple of the other.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What turns 6 into 4, and 21 into 14?"
+        },
+        {
+          "level": 2,
+          "text": "Do the same thing to the 9."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting the same number in place of using the same ratio."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

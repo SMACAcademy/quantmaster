@@ -111,6 +111,8 @@
       "explanation": "When A finishes, C is behind B by y scaled down to B's distance, so less than x + y.",
       "example": "100 m race, A beats B by 10 m and B beats C by 10 m: A beats C by 19 m (not 20).",
       "commonMistake": "Adding the two margins.",
+      "useWhen": "Two races of the same length share a runner: A beats B, and B beats C.",
+      "avoidWhen": "The two races have different lengths. Then multiply the speed ratios A : B and B : C.",
       "applicationPrompt": "In a km race A beats B by 100 m and B beats C by 100 m. By how much does A beat C?",
       "tags": [
         "shortcut"
@@ -129,6 +131,8 @@
       "explanation": "In the time A runs L, B runs L × b/a; the rest is the start B needs.",
       "example": "Speeds 5 : 4, 500 m race: start = 500 × 1/5 = 100 m.",
       "commonMistake": "Dividing by b instead of a.",
+      "useWhen": "You know the speeds or their ratio and the race length, and want the start that makes a tie.",
+      "avoidWhen": "The length of the race is what you must find. Then set the two running times equal.",
       "applicationPrompt": "A runs 1.5 times as fast as B. On a 300 m course, what start should B get?",
       "tags": [
         "shortcut"
@@ -279,9 +283,69 @@
       "xpReward": 45
     },
     {
-      "id": "races-level-4",
+      "id": "races-level-6",
       "topicId": "races",
       "order": 4,
+      "title": "Running in Circles",
+      "description": "When runners on a loop meet, and when they are back at the start together.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "races-level-3"
+      ],
+      "conceptIds": [
+        "rc-circular"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Catching up from behind",
+            "body": "Two friends start together on a 360 m loop and run the same way, one at 7 m/s and the other at 5 m/s.\n\nThe faster one pulls ahead by 2 m every second. On a straight road they would never meet again. On a loop, pulling ahead also brings you round behind the other person. When the lead is one whole lap, 360 m, they are side by side again. That takes 360 ÷ 2 = 180 seconds."
+          },
+          {
+            "type": "text",
+            "title": "Running towards each other",
+            "body": "Now they start together but run opposite ways. They move apart, and then meet somewhere else on the loop. By then, the two have covered the loop exactly once between them.\n\nTogether they cover 7 + 5 = 12 m each second, so they meet after 360 ÷ 12 = 30 seconds."
+          },
+          {
+            "type": "formula",
+            "title": "First meeting anywhere on the loop",
+            "body": "Same direction: Lap ÷ (difference of speeds)\nOpposite directions: Lap ÷ (sum of speeds)",
+            "caption": "After that they meet again every time the same number of seconds passes."
+          },
+          {
+            "type": "check",
+            "questionId": "races-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Back at the starting point",
+            "body": "Meeting somewhere on the loop is one question. Being at the starting point together is another.\n\nA runner is at the start only after a whole number of laps. So find each person’s lap time, and look for the first moment that is a multiple of both. That is the LCM."
+          },
+          {
+            "type": "example",
+            "title": "The two answers can differ",
+            "body": "On the 360 m loop, one person jogs at 6 m/s and one walks at 2 m/s, the same way.\nFirst meeting: 360 ÷ (6 − 2) = 90 seconds\nBy then the jogger has done 540 m and the walker 180 m: they are on the far side\nLap times: 360 ÷ 6 = 60 and 360 ÷ 2 = 180 seconds\nAt the start together: LCM of 60 and 180 = 180 seconds"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Read the last words of the question. “Meet” needs the speeds. “At the starting point” needs the lap times and their LCM, and then the direction makes no difference."
+          },
+          {
+            "type": "check",
+            "questionId": "races-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "races-level-4",
+      "topicId": "races",
+      "order": 5,
       "title": "Chains and Circles",
       "description": "Three runners and circular tracks.",
       "type": "complex_practice",
@@ -309,7 +373,7 @@
     {
       "id": "races-level-5",
       "topicId": "races",
-      "order": 5,
+      "order": 6,
       "title": "Mixed Races Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -472,6 +536,7 @@
         "unit": "m/s"
       },
       "explanation": "B ran 90 m in the same 20 seconds, so his speed is 90 ÷ 20 = 4.5 m/s.",
+      "examWay": "A runs at 5 m/s. B covers 90% as much in the same time: 4.5.",
       "solutionSteps": [
         "B ran 100 − 10 = 90 m.",
         "Time = 20 s.",
@@ -574,6 +639,7 @@
         "unit": "m"
       },
       "explanation": "When A runs 500 m, B runs 4/5 of that: 400 m. A wins by 500 − 400 = 100 m.",
+      "examWay": "B covers 4/5 of A’s distance, so B is 1/5 of the race behind: 100.",
       "solutionSteps": [
         "B's distance = 500 × 4/5 = 400 m.",
         "Beaten by 500 − 400 = 100 m."
@@ -614,6 +680,7 @@
         "unit": "m"
       },
       "explanation": "B takes 250 s for 1000 m, so B runs at 4 m/s. In the last 50 seconds B would cover 4 × 50 = 200 m. A wins by 200 m.",
+      "examWay": "B still has 50 of their 250 seconds to run. That is 1/5 of the race: 200.",
       "solutionSteps": [
         "B's time = 200 + 50 = 250 s.",
         "B's speed = 1000 ÷ 250 = 4 m/s.",
@@ -676,6 +743,7 @@
         "b"
       ],
       "explanation": "Same time: L ÷ 8 = (L − 40) ÷ 6. So 6L = 8L − 320 and L = 160 m. Check: 160 ÷ 8 = 20 s; 120 ÷ 6 = 20 s.",
+      "examWay": "B covers 6/8 = 3/4 of A’s distance, so the 40 m start is 1/4 of the race: 160 m.",
       "solutionSteps": [
         "Time for A = L ÷ 8; time for B = (L − 40) ÷ 6.",
         "Set equal: 6L = 8L − 320.",
@@ -721,6 +789,7 @@
         "unit": "m/s"
       },
       "explanation": "A runs 1000 m in 200 s. In that time B runs 900 m, so B's speed is 900 ÷ 200 = 4.5 m/s.",
+      "examWay": "In the same time B runs 900 m for A’s 1000 m, so B has 90% of A’s speed: 4.5.",
       "solutionSteps": [
         "A's time = 1000 ÷ 5 = 200 s.",
         "B ran 900 m in 200 s.",
@@ -766,6 +835,7 @@
         "unit": "m"
       },
       "explanation": "When A runs 100 m, B runs 80 m. When B runs 100 m, C runs 90 m, so when B runs 80 m, C runs 80 × 90/100 = 72 m. A beats C by 100 − 72 = 28 m.",
+      "examWay": "20 + 10 − (20 × 10)/100 = 28.",
       "solutionSteps": [
         "A : B = 100 : 80.",
         "B : C = 100 : 90, so in 80 m B-distance C runs 72 m.",
@@ -828,6 +898,7 @@
         "b"
       ],
       "explanation": "When A has run 1000 m, B has run 900 m. When B runs 1000 m, C runs 900, so when B has run 900 m, C has run 810 m. A beats C by 1000 − 810 = 190 m.",
+      "examWay": "100 + 100 − (100 × 100)/1000 = 190, so 190 m.",
       "solutionSteps": [
         "A : B = 1000 : 900.",
         "B : C = 1000 : 900, so C runs 900 × 0.9 = 810 m when B runs 900 m.",
@@ -920,6 +991,7 @@
         "unit": "m"
       },
       "explanation": "A takes 3 min 10 s = 190 s for 1 km and B takes 3 min 20 s = 200 s. For a dead heat B may run only for A's 190 s. B's speed is 1000 ÷ 200 = 5 m/s, so in 190 s B covers 950 m. B must start 1000 − 950 = 50 m ahead.",
+      "examWay": "B needs 10 seconds more than A out of B’s 200 seconds. That is 1/20 of the race: 50.",
       "solutionSteps": [
         "A: 190 s for 1000 m. B: 200 s for 1000 m.",
         "B's speed = 1000 ÷ 200 = 5 m/s.",
@@ -1023,6 +1095,113 @@
         "circular-track"
       ],
       "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "races-q-014",
+      "topicId": "races",
+      "conceptId": "rc-circular",
+      "levelId": "races-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Two cyclists start together on a 480 m circular track and ride in the same direction at 10 m/s and 6 m/s. After how long do they first meet again, anywhere on the track?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 seconds"
+        },
+        {
+          "id": "b",
+          "text": "48 seconds"
+        },
+        {
+          "id": "c",
+          "text": "240 seconds"
+        },
+        {
+          "id": "d",
+          "text": "120 seconds"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The faster cyclist gains 4 m each second and must gain one lap: 480 ÷ 4 = 120 seconds. 30 seconds adds the speeds, which is for opposite directions. 48 seconds is one lap of the faster cyclist. 240 seconds is when both are back at the starting point.",
+      "solutionSteps": [
+        "Gain each second = 10 − 6 = 4 m.",
+        "Gain needed = one lap = 480 m.",
+        "Time = 480 ÷ 4 = 120 seconds."
+      ],
+      "formulaIds": [
+        "rc-circular-f"
+      ],
+      "method": "One lap divided by the difference of speeds.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much does the faster cyclist gain each second?"
+        },
+        {
+          "level": 2,
+          "text": "They meet when the gain is one full lap."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the speeds although both go the same way."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "races-q-015",
+      "topicId": "races",
+      "conceptId": "rc-circular",
+      "levelId": "races-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "Three joggers leave the park gate together and go round the same path. They take 4, 6 and 10 minutes for one round. After how many minutes are all three at the gate together again?",
+      "answer": {
+        "value": 60,
+        "tolerance": 0,
+        "unit": "minutes"
+      },
+      "explanation": "Each jogger is at the gate at multiples of their own time. The first number that is a multiple of 4, 6 and 10 is their LCM, 60.",
+      "examWay": "Go up in tens: 10, 20, 30, 40, 50, 60. The first that both 4 and 6 divide is 60.",
+      "solutionSteps": [
+        "4 = 2 × 2, 6 = 2 × 3, 10 = 2 × 5.",
+        "LCM = 2 × 2 × 3 × 5 = 60.",
+        "They are together at the gate after 60 minutes."
+      ],
+      "formulaIds": [
+        "rc-circular-f"
+      ],
+      "method": "LCM of the lap times.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "When is the first jogger at the gate? And the second?"
+        },
+        {
+          "level": 2,
+          "text": "Find the smallest number that 4, 6 and 10 all divide."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying 4 × 6 × 10 to get 240, which is a common multiple but not the first."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

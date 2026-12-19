@@ -103,6 +103,8 @@
       "explanation": "Equal distances mean the average is weighted by time, so the harmonic form applies.",
       "example": "D = 12, U = 6\n2·12·6 ÷ 18 = 8 km/hr",
       "commonMistake": "Taking (D + U) ÷ 2, which overweights the fast leg.",
+      "useWhen": "The distance is the same both ways and the average speed is asked. You do not need the distance.",
+      "avoidWhen": "The two legs have different lengths, or last equal times. For equal times, (D + U) ÷ 2 is right.",
       "applicationPrompt": "D = 12 and U = 6 km/hr. What is the round-trip average speed?",
       "tags": [
         "core"
@@ -121,6 +123,8 @@
       "explanation": "It is d/(b + s) + d/(b − s) = T, already solved for d.",
       "example": "b = 10 km/h, s = 2 km/h, T = 5 hours: 5 × 96 ÷ 20 = 24 km (2 hours down, 3 hours up).",
       "commonMistake": "Using the still-water speed for the whole trip, which gives 25 km.",
+      "useWhen": "You know the boat’s speed, the stream’s speed and the total time there and back, and want the distance.",
+      "avoidWhen": "Only one leg is timed. Then distance = that leg’s speed × its time.",
       "applicationPrompt": "A boat rows at 8 km/h in still water in a 2 km/h current and returns in 4 hours.",
       "tags": [
         "shortcut"
@@ -139,6 +143,8 @@
       "explanation": "Downstream speed is n times upstream speed: b + s = n(b − s).",
       "example": "Upstream takes twice as long: b : s = 3 : 1.",
       "commonMistake": "Giving n : 1, the ratio of the two speeds along the river, not of boat to stream.",
+      "useWhen": "Same distance both ways, and upstream takes a stated number of times as long, such as twice.",
+      "avoidWhen": "The clue is a number of extra hours, like 2 hours more. Then write d/U − d/D = 2 and solve.",
       "applicationPrompt": "A swimmer takes three times as long against the current as with it.",
       "tags": [
         "shortcut"
@@ -252,9 +258,114 @@
       "xpReward": 35
     },
     {
-      "id": "boats-streams-level-3",
+      "id": "boats-streams-level-6",
       "topicId": "boats-streams",
       "order": 3,
+      "title": "There and Back",
+      "description": "Why the stream costs more than it gives back on a round trip.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "boats-streams-level-2"
+      ],
+      "conceptIds": [
+        "bs-roundtrip"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The stream does not cancel out",
+            "body": "A boat does 10 km/hr in still water. The stream flows at 5 km/hr. The boat goes 30 km downstream and comes back.\n\nDown: 30 ÷ 15 = 2 hours. Back: 30 ÷ 5 = 6 hours. That is 8 hours in all, but in still water it would take only 6.\n\nThe stream helps and then hurts by the same 5 km/hr. But the help lasts 2 hours and the hurt lasts 6. You always spend longer on the slow part."
+          },
+          {
+            "type": "formula",
+            "title": "Round trip",
+            "body": "Total time = d ÷ D + d ÷ U\nAverage speed = 2DU ÷ (D + U)",
+            "caption": "D and U are the downstream and upstream speeds. The distance d cancels in the average, so any distance gives the same average speed."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The average speed for the round trip is not the still-water speed. It is always lower when the stream is moving. In the story it is 60 ÷ 8 = 7.5 km/hr, not 10."
+          },
+          {
+            "type": "text",
+            "title": "Try an easy distance",
+            "body": "When the total time is given and the distance is asked, pick a distance that both speeds divide exactly. See how long it takes. Then scale it, because twice the distance takes twice the time."
+          },
+          {
+            "type": "example",
+            "title": "Finding the distance",
+            "body": "A boat does 7 km/hr in still water, and the stream flows at 1 km/hr. A round trip takes 10.5 hours.\nDownstream 8 km/hr, upstream 6 km/hr\nTry 24 km: 24 ÷ 8 + 24 ÷ 6 = 3 + 4 = 7 hours\n10.5 hours is 1.5 times as long\nDistance = 24 × 1.5 = 36 km each way\nCheck: 36 ÷ 8 + 36 ÷ 6 = 4.5 + 6 = 10.5"
+          },
+          {
+            "type": "check",
+            "questionId": "boats-streams-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boats-streams-level-7",
+      "topicId": "boats-streams",
+      "order": 4,
+      "title": "Equal Times and Equal Distances",
+      "description": "Turn a clue about times or distances into a ratio of speeds.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "boats-streams-level-2"
+      ],
+      "conceptIds": [
+        "bs-apps"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Same time: distances show the speeds",
+            "body": "In the time a boat goes 9 km downstream, it can go only 5 km upstream. The time is the same, so the speeds are in the ratio 9 : 5.\n\nCall them 9 parts and 5 parts. The boat’s own speed is halfway between: 7 parts. The stream is half the gap: 2 parts. So boat : stream = 7 : 2, and one real speed is enough to find everything."
+          },
+          {
+            "type": "text",
+            "title": "Same distance: the times turn round",
+            "body": "Going upstream takes 3 hours and coming back takes 2 hours. It is the same distance, so the quicker direction has the higher speed. The speeds are in the ratio 3 : 2, downstream first. The upstream time gives the downstream number.\n\nHalfway between 3 and 2 is 2.5, and half the gap is 0.5. So boat : stream = 2.5 : 0.5 = 5 : 1."
+          },
+          {
+            "type": "formula",
+            "title": "From a clue to the boat",
+            "body": "Same time → D : U = distance down : distance up\nSame distance → D : U = time up : time down\nBoat : Stream = (D + U) : (D − U)"
+          },
+          {
+            "type": "example",
+            "title": "One real speed finishes it",
+            "body": "A trip takes 5 hours upstream and 3 hours downstream. The stream is 2 km/hr.\nSame distance, so D : U = 5 : 3\nBoat : stream = (5 + 3) : (5 − 3) = 8 : 2 = 4 : 1\nBoat = 4 × 2 = 8 km/hr\nCheck: up 6 × 5 = 30 km, down 10 × 3 = 30 km"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The gap between downstream and upstream is twice the stream, not the stream itself. If D and U are 5 parts and 3 parts, the stream is 1 part."
+          },
+          {
+            "type": "check",
+            "questionId": "boats-streams-q-015"
+          },
+          {
+            "type": "check",
+            "questionId": "boats-streams-q-016"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boats-streams-level-3",
+      "topicId": "boats-streams",
+      "order": 5,
       "title": "Times and Distances",
       "description": "Use times and distances to find speeds.",
       "type": "medium_practice",
@@ -284,7 +395,7 @@
     {
       "id": "boats-streams-level-4",
       "topicId": "boats-streams",
-      "order": 4,
+      "order": 6,
       "title": "Round Trips and Equal Times",
       "description": "Average speeds and equations.",
       "type": "complex_practice",
@@ -312,7 +423,7 @@
     {
       "id": "boats-streams-level-5",
       "topicId": "boats-streams",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Boats Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -470,6 +581,7 @@
         "a"
       ],
       "explanation": "Still-water speed is the average of the two: (18 + 10) ÷ 2 = 14 km/hr.",
+      "examWay": "The still-water speed is halfway between 10 and 18: 14 km/hr.",
       "solutionSteps": [
         "D + U = 2b.",
         "b = 28 ÷ 2 = 14 km/hr."
@@ -674,6 +786,7 @@
         "unit": "km/hr"
       },
       "explanation": "Same distance, twice the time upstream means the upstream speed is half the downstream speed: b − 5 = (b + 5) ÷ 2. So 2b − 10 = b + 5 and b = 15.",
+      "examWay": "Twice as long upstream means boat : stream = 3 : 1, so the boat does 3 × 5 = 15.",
       "solutionSteps": [
         "Twice the time → half the speed: U = D ÷ 2.",
         "b − 5 = (b + 5) ÷ 2.",
@@ -795,6 +908,7 @@
         "c"
       ],
       "explanation": "Test 15 km/hr: 36 ÷ 12 + 36 ÷ 18 = 3 + 2 = 5 hours. ✓",
+      "examWay": "5 hours could be 3 + 2. 36 km in 3 hours is 12 km/hr and in 2 hours is 18 km/hr. They differ by 6, twice the stream, so it fits: the boat does 15 km/hr.",
       "solutionSteps": [
         "Try b = 15: upstream 12, downstream 18.",
         "Times: 36 ÷ 12 = 3 and 36 ÷ 18 = 2.",
@@ -857,6 +971,7 @@
         "a"
       ],
       "explanation": "Speeds are 12 and 6. Average = 2 × 12 × 6 ÷ (12 + 6) = 144 ÷ 18 = 8 km/hr — lower than 9 because more time is spent on the slow leg.",
+      "examWay": "The average must lie between the upstream speed 6 and the still-water speed 9, and equal neither. Only 8 km/hr does.",
       "solutionSteps": [
         "D = 12, U = 6.",
         "Average = 2DU ÷ (D + U) = 144 ÷ 18 = 8."
@@ -917,6 +1032,7 @@
         "b"
       ],
       "explanation": "Equal times: 28 ÷ (b + 3) = 20 ÷ (b − 3). So 28b − 84 = 20b + 60, giving b = 18 km/hr. Check: 28 ÷ 21 = 20 ÷ 15 = 4/3 hr.",
+      "examWay": "Equal times, so the speeds are 28 : 20 = 7 : 5. The gap of 2 parts is twice the stream, 6 km/hr, so one part is 3. The boat is 6 parts: 18 km/hr.",
       "solutionSteps": [
         "28(b − 3) = 20(b + 3).",
         "28b − 84 = 20b + 60.",
@@ -978,6 +1094,7 @@
         "c"
       ],
       "explanation": "Upstream speed = 45 ÷ 5 = 9 km/hr. If the stream is s, the boat is 4s, so upstream = 4s − s = 3s = 9 and s = 3 km/hr. The boat is 12 km/hr, so downstream = 12 + 3 = 15 km/hr. Time for 60 km = 60 ÷ 15 = 4 hours.",
+      "examWay": "Boat 4 parts, stream 1 part: upstream is 3 parts and downstream is 5. Upstream is 9 km/hr, so downstream is 15, and 60 km takes 4 hours.",
       "solutionSteps": [
         "Upstream speed = 45 ÷ 5 = 9 km/hr.",
         "Upstream = 4s − s = 3s, so s = 3 km/hr.",
@@ -1029,6 +1146,7 @@
         "unit": "km/hr"
       },
       "explanation": "Rowing 4 km downstream takes as long as 3 km upstream, so downstream : upstream speed = 4 : 3. Write them as 4k and 3k. The round trip: 48/(4k) + 48/(3k) = 12/k + 16/k = 28/k = 14, so k = 2. Downstream = 8 km/hr, upstream = 6 km/hr, and the stream = (8 − 6) ÷ 2 = 1 km/hr.",
+      "examWay": "At 4 and 3 km/hr the trip would take 12 + 16 = 28 hours. It takes half that, so the speeds are 8 and 6, and the stream is half the gap: 1.",
       "solutionSteps": [
         "Equal times: downstream : upstream = 4 : 3, so speeds 4k and 3k.",
         "Round trip: 48/(4k) + 48/(3k) = 14.",
@@ -1063,6 +1181,177 @@
         "round-trip"
       ],
       "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "boats-streams-q-014",
+      "topicId": "boats-streams",
+      "conceptId": "bs-roundtrip",
+      "levelId": "boats-streams-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A boat does 15 km/hr in still water and the stream flows at 3 km/hr. The boat goes to a village and comes back in 10 hours. How far away is the village?",
+      "options": [
+        {
+          "id": "a",
+          "text": "75 km"
+        },
+        {
+          "id": "b",
+          "text": "90 km"
+        },
+        {
+          "id": "c",
+          "text": "72 km"
+        },
+        {
+          "id": "d",
+          "text": "144 km"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The speeds are 18 km/hr one way and 12 km/hr the other. 72 km takes 72 ÷ 18 = 4 hours and 72 ÷ 12 = 6 hours: 10 hours. 75 km ignores the stream (15 × 5). 90 km takes half the time, 5 hours, at 18 km/hr. 144 km is the distance there and back together.",
+      "examWay": "Try 36 km, which 18 and 12 both divide: 2 + 3 = 5 hours. The trip is 10 hours, so double it: 72 km.",
+      "solutionSteps": [
+        "Downstream = 15 + 3 = 18 km/hr, upstream = 15 − 3 = 12 km/hr.",
+        "d/18 + d/12 = 10, so 5d/36 = 10.",
+        "d = 10 × 36 ÷ 5 = 72 km."
+      ],
+      "formulaIds": [
+        "bs-roundtrip-f"
+      ],
+      "method": "Time each leg at its own speed and add.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the two speeds first."
+        },
+        {
+          "level": 2,
+          "text": "How long would a village 36 km away take?"
+        }
+      ],
+      "commonMistakes": [
+        "Splitting the 10 hours into two equal halves."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "boats-streams-q-015",
+      "topicId": "boats-streams",
+      "conceptId": "bs-apps",
+      "levelId": "boats-streams-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A boat takes 7 hours to go upstream to a town and 5 hours to come back. The stream flows at 2 km/hr. What is the boat’s speed in still water?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14 km/hr"
+        },
+        {
+          "id": "b",
+          "text": "12 km/hr"
+        },
+        {
+          "id": "c",
+          "text": "10 km/hr"
+        },
+        {
+          "id": "d",
+          "text": "6 km/hr"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "It is the same distance, so downstream : upstream = 7 : 5. Then boat : stream = 12 : 2 = 6 : 1, and the boat does 6 × 2 = 12 km/hr. 14 is the downstream speed and 10 is the upstream speed. 6 takes the whole gap of 2 parts as the stream, when it is twice the stream.",
+      "solutionSteps": [
+        "Same distance: D : U = 7 : 5.",
+        "Boat : stream = (7 + 5) : (7 − 5) = 6 : 1.",
+        "Boat = 6 × 2 = 12 km/hr.",
+        "Check: up 10 × 7 = 70 km, down 14 × 5 = 70 km."
+      ],
+      "formulaIds": [
+        "bs-solve-f"
+      ],
+      "method": "Turn the times round to get the speeds, then add and subtract.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The distance is the same. Which direction is quicker?"
+        },
+        {
+          "level": 2,
+          "text": "D and U are 7 parts and 5 parts. The stream is half their gap."
+        }
+      ],
+      "commonMistakes": [
+        "Taking D : U as 5 : 7.",
+        "Taking the gap between D and U as the stream."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "boats-streams-q-016",
+      "topicId": "boats-streams",
+      "conceptId": "bs-apps",
+      "levelId": "boats-streams-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A boat can go 11 km downstream in the same time as 7 km upstream. Its speed in still water is 18 km/hr. What is the speed of the stream, in km/hr?",
+      "answer": {
+        "value": 4,
+        "tolerance": 0,
+        "unit": "km/hr"
+      },
+      "explanation": "The times are equal, so downstream : upstream = 11 : 7. The boat is halfway, 9 parts, and the stream is half the gap, 2 parts. 9 parts are 18 km/hr, so one part is 2 and the stream is 4 km/hr.",
+      "solutionSteps": [
+        "Same time: D : U = 11 : 7.",
+        "Boat = (11 + 7) ÷ 2 = 9 parts, stream = (11 − 7) ÷ 2 = 2 parts.",
+        "9 parts = 18, so one part = 2.",
+        "Stream = 2 × 2 = 4 km/hr. Check: 22 : 14 = 11 : 7."
+      ],
+      "formulaIds": [
+        "bs-solve-f"
+      ],
+      "method": "Read the speed ratio from the distances, then split it into boat and stream.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The times are equal, so the distances are in the same ratio as the speeds."
+        },
+        {
+          "level": 2,
+          "text": "The boat’s own speed is halfway between D and U."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the gap between the speeds, 8, as the stream."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

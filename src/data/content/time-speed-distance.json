@@ -203,6 +203,8 @@
       "explanation": "For a fixed distance, time is inversely proportional to speed.",
       "example": "At 3/4 of the usual speed, 20 minutes late: the time becomes 4/3, so 1/3 of the usual time is 20 minutes and the usual time is 60 minutes.",
       "commonMistake": "Taking 3/4 of the time instead of 4/3.",
+      "useWhen": "The speed is given as a fraction of the usual speed, with how late or early the person is.",
+      "avoidWhen": "Two actual speeds are given in km/hr. Then use the time saved on each kilometre, or the late-early card.",
       "applicationPrompt": "Walking at 5/6 of his usual speed, a man is 10 minutes late.",
       "tags": [
         "shortcut"
@@ -221,6 +223,8 @@
       "explanation": "It is d/s₁ − d/s₂ = gap, already solved for d. Add the late and early times to get the gap, in hours.",
       "example": "4 km/h is 10 minutes late, 5 km/h is 5 minutes early: gap 15 minutes = 1/4 hour, so d = 4 × 5 × 1/4 ÷ 1 = 5 km.",
       "commonMistake": "Subtracting the late and early minutes instead of adding them, or leaving the gap in minutes.",
+      "useWhen": "The same journey is made at two known speeds, with one arrival late and the other early.",
+      "avoidWhen": "Both arrivals are late, or both early. Adding the minutes is then wrong: use the difference as the gap.",
       "applicationPrompt": "At 30 km/h a rider is 6 minutes late; at 40 km/h, 3 minutes early.",
       "tags": [
         "shortcut"
@@ -239,6 +243,8 @@
       "explanation": "Each 18 km/h is 5 m/s, so multiples of 18 convert cleanly.",
       "example": "72 km/h = 4 × 18 km/h = 4 × 5 = 20 m/s.",
       "commonMistake": "Multiplying by 18/5 when going from km/h to m/s. The m/s number is always the smaller one.",
+      "useWhen": "The speed is a multiple of 18 km/hr, or of 5 m/s the other way, as in most train questions.",
+      "avoidWhen": "The speed is not a multiple of 18, such as 50 km/hr. Multiply by 5/18 and keep the fraction.",
       "applicationPrompt": "A train runs at 54 km/h. How many metres does it cover in 12 seconds?",
       "tags": [
         "shortcut"
@@ -257,6 +263,8 @@
       "explanation": "The distance lost in an hour would have taken that long to cover at the running speed.",
       "example": "60 km/h without stops, 45 km/h with: 15 ÷ 60 × 60 = 15 minutes per hour.",
       "commonMistake": "Dividing by the speed with stops.",
+      "useWhen": "You have the average speed with stops and without stops, and need the minutes stopped in each hour.",
+      "avoidWhen": "You need the total stopping time of a whole trip. Then subtract the running time from the total time.",
       "applicationPrompt": "A train does 80 km/h excluding halts and 64 km/h including them.",
       "tags": [
         "shortcut"
@@ -373,9 +381,69 @@
       "xpReward": 35
     },
     {
-      "id": "time-speed-distance-level-3",
+      "id": "time-speed-distance-level-8",
       "topicId": "time-speed-distance",
       "order": 3,
+      "title": "Average Speed and the Closing Gap",
+      "description": "See why equal distances and equal times give different averages, and turn two moving things into one gap.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "time-speed-distance-level-2"
+      ],
+      "conceptIds": [
+        "tsd-average",
+        "tsd-relative"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Equal times or equal distances?",
+            "body": "Drive for 1 hour at 30 km/hr and 1 hour at 50 km/hr. You cover 80 km in 2 hours, so the average is 40 km/hr, exactly halfway.\n\nNow drive 150 km at 30 km/hr and 150 km at 50 km/hr. That takes 5 hours and 3 hours: 300 km in 8 hours, or 37.5 km/hr. The slow part took longer, so it counts for more."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Halfway is right only when the times are equal. A trip there and back has equal distances, so with two different speeds its average is always below halfway. If no distance is given, choose one that both speeds divide into."
+          },
+          {
+            "type": "example",
+            "title": "Three equal parts",
+            "body": "A third of the way at 20, a third at 30 and a third at 60 km/hr\nChoose 60 km for each part\nTimes: 3 + 2 + 1 = 6 hours\nDistance: 180 km\nAverage: 180 ÷ 6 = 30 km/hr"
+          },
+          {
+            "type": "check",
+            "questionId": "time-speed-distance-q-032"
+          },
+          {
+            "type": "text",
+            "title": "Watch the gap, not the people",
+            "body": "Two friends are 20 km apart and walk towards each other, one at 4 km/hr and the other at 6. In an hour the gap shrinks by 4 from one side and by 6 from the other, 10 km in all. They meet in 2 hours.\n\nIf they walk the same way, with the faster one behind, the one in front keeps adding to the gap while the other eats into it. Now it shrinks by only 6 − 4 = 2 km each hour."
+          },
+          {
+            "type": "text",
+            "title": "When one starts early",
+            "body": "Ravi cycles off at 12 km/hr. Meena follows an hour later at 18 km/hr. When Meena starts, Ravi is already 12 km ahead. The gap closes by 6 km each hour, so Meena catches up in 2 hours, 36 km from the start.\n\nCheck with Ravi: 3 hours at 12 km/hr is also 36 km."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "First find the gap at the moment both are moving. Then divide by the relative speed. The time you get is counted from that moment, not from when the first one left."
+          },
+          {
+            "type": "check",
+            "questionId": "time-speed-distance-q-033"
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-speed-distance-level-3",
+      "topicId": "time-speed-distance",
+      "order": 4,
       "title": "Average and Relative Speed",
       "description": "Round trips, approaching objects and trains crossing poles.",
       "type": "medium_practice",
@@ -401,9 +469,64 @@
       "xpReward": 45
     },
     {
+      "id": "time-speed-distance-level-9",
+      "topicId": "time-speed-distance",
+      "order": 5,
+      "title": "Late, Early and the Usual Time",
+      "description": "Compare the same journey at two speeds by looking at one kilometre.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "time-speed-distance-level-3"
+      ],
+      "conceptIds": [
+        "tsd-applications"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Look at one kilometre",
+            "body": "Priya walks to school at 4 km/hr and is 8 minutes late. At 6 km/hr she is 12 minutes early. How far is the school?\n\nAt 4 km/hr each kilometre takes 15 minutes. At 6 km/hr it takes 10. So the faster speed saves 5 minutes on every kilometre. From 8 minutes late to 12 minutes early is a saving of 20 minutes. At 5 minutes for each kilometre, the school is 4 km away."
+          },
+          {
+            "type": "formula",
+            "title": "The same idea as a rule",
+            "body": "Distance = time gap ÷ time saved on each km",
+            "caption": "Keep both times in minutes, or both in hours."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Late and early lie on opposite sides of the right time, so add them. If both trips are late, or both are early, they lie on the same side, so subtract."
+          },
+          {
+            "type": "check",
+            "questionId": "time-speed-distance-q-034"
+          },
+          {
+            "type": "text",
+            "title": "A fraction of the usual speed",
+            "body": "Walk at 4/5 of your usual speed and the same road takes 5/4 of the usual time. The fraction turns over, because the distance has not changed.\n\nSo you are late by 1/4 of your usual time. If you are 15 minutes late, your usual time is 60 minutes."
+          },
+          {
+            "type": "example",
+            "title": "Going faster",
+            "body": "At 3/2 of the usual speed, Arun arrives 10 minutes early.\nNew time: 2/3 of the usual time\nTime saved: 1/3 of the usual time, which is 10 minutes\nUsual time: 3 × 10 = 30 minutes\nCheck: 2/3 of 30 is 20 minutes, which is 10 less."
+          },
+          {
+            "type": "check",
+            "questionId": "time-speed-distance-q-035"
+          }
+        ]
+      }
+    },
+    {
       "id": "time-speed-distance-level-4",
       "topicId": "time-speed-distance",
-      "order": 4,
+      "order": 6,
       "title": "Two-Speed Journeys",
       "description": "Late-and-early problems and multi-stage journeys.",
       "type": "complex_practice",
@@ -428,7 +551,7 @@
     {
       "id": "time-speed-distance-level-5",
       "topicId": "time-speed-distance",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Motion Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -463,7 +586,7 @@
     {
       "id": "time-speed-distance-level-6",
       "topicId": "time-speed-distance",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Circular Tracks and Meeting Points",
       "description": "Runners on circular tracks, meeting points, and journeys in stages.",
       "type": "concept",
@@ -513,7 +636,7 @@
     {
       "id": "time-speed-distance-level-7",
       "topicId": "time-speed-distance",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Circular Tracks and Meeting Points",
       "description": "Laps and overtaking, meeting points, speed ratios and multi-stage averages.",
       "type": "challenge",
@@ -630,6 +753,7 @@
         "a"
       ],
       "explanation": "72 × 5/18 = 20 m/s.",
+      "examWay": "Every 18 km/hr is 5 m/s, and 72 is 4 × 18. So 4 × 5 = 20 m/s.",
       "solutionSteps": [
         "To go from km/hr to m/s, multiply by 5/18.",
         "72 × 5/18 = 360/18.",
@@ -781,6 +905,7 @@
         "b"
       ],
       "explanation": "The average is 2 × 40 × 60 ÷ 100 = 48 km/hr. More time is spent at the slower speed, so the average is pulled below 50.",
+      "examWay": "With equal distances the slower speed takes longer, so the average must be below the halfway 50. The statement is False.",
       "solutionSteps": [
         "Take the one-way distance as 120 km.",
         "Out: 3 hours. Back: 2 hours. Total 240 km in 5 hours.",
@@ -820,7 +945,7 @@
       "difficulty": "medium",
       "learningStage": "independent",
       "type": "single_choice",
-      "question": "A man walks to work at 40 km/hr and returns by the same route at 60 km/hr. What is his average speed for the round trip?",
+      "question": "A man drives to work at 40 km/hr and returns by the same route at 60 km/hr. What is his average speed for the round trip?",
       "options": [
         {
           "id": "a",
@@ -843,6 +968,7 @@
         "b"
       ],
       "explanation": "For equal distances, average = 2xy/(x + y) = (2 × 40 × 60) ÷ 100 = 48 km/hr.",
+      "examWay": "The speeds are 2 : 3, so the times are 3 : 2. Go 2/5 of the way from 40 to 60: 48 km/hr.",
       "solutionSteps": [
         "The distances are equal, so use 2xy ÷ (x + y).",
         "= (2 × 40 × 60) ÷ (40 + 60).",
@@ -948,6 +1074,7 @@
         "tolerance": 0.5
       },
       "explanation": "Crossing a pole means covering its own length: 150 ÷ 9 = 16.67 m/s, and 16.67 × 18/5 = 60 km/hr.",
+      "examWay": "An hour has 3,600 ÷ 9 = 400 lots of 9 seconds. 400 × 150 = 60,000 m, so 60 km/hr.",
       "solutionSteps": [
         "Crossing a pole means travelling the train's own length: 150 m.",
         "Speed = 150 ÷ 9 = 50/3 m/s.",
@@ -1016,6 +1143,7 @@
         "c"
       ],
       "explanation": "The time difference is 15 minutes = 1/4 hour, so d/5 − d/6 = 1/4, giving d/30 = 1/4 and d = 7.5 km.",
+      "examWay": "One kilometre takes 12 minutes or 10, a saving of 2. The gap is 15 minutes: 15 ÷ 2 = 7.5 km.",
       "solutionSteps": [
         "Total time difference = 10 late + 5 early = 15 minutes = 1/4 hour.",
         "d/5 − d/6 = 1/4.",
@@ -1083,6 +1211,7 @@
         "b"
       ],
       "explanation": "Times are 2 hours and 1 hour, so 120 km in 3 hours gives 40 km/hr.",
+      "examWay": "Equal distances at speeds 1 : 2 take times 2 : 1. Go 1/3 of the way from 30 to 60: 40 km/hr.",
       "solutionSteps": [
         "First leg: 60 ÷ 30 = 2 hours.",
         "Second leg: 60 ÷ 60 = 1 hour.",
@@ -1173,6 +1302,7 @@
         "unit": "km"
       },
       "explanation": "They close the gap at 150 km/h and meet after 300 ÷ 150 = 2 h. The slower train has gone 60 × 2 = 120 km.",
+      "examWay": "Speeds 60 : 90 = 2 : 3, so the slower train covers 2 of the 5 parts of 300 km: 120 km.",
       "solutionSteps": [
         "Closing speed = 150 km/h.",
         "Time = 2 h.",
@@ -1439,6 +1569,238 @@
         "advanced"
       ],
       "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "time-speed-distance-q-032",
+      "topicId": "time-speed-distance",
+      "conceptId": "tsd-average",
+      "levelId": "time-speed-distance-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A bus goes to a temple town at 36 km/hr and returns by the same road at 45 km/hr. What is its average speed for the whole trip?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40.5 km/hr"
+        },
+        {
+          "id": "b",
+          "text": "40 km/hr"
+        },
+        {
+          "id": "c",
+          "text": "41 km/hr"
+        },
+        {
+          "id": "d",
+          "text": "20 km/hr"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Take the road as 180 km. The times are 5 hours and 4 hours, so the bus covers 360 km in 9 hours: 40 km/hr. 40.5 is halfway between the speeds, which needs equal times. 41 gives the longer time to the faster speed. 20 counts the distance only one way.",
+      "examWay": "The speeds are 4 : 5, so the times are 5 : 4. Go 4/9 of the 9 km/hr gap above 36: 40 km/hr.",
+      "solutionSteps": [
+        "Choose 180 km each way.",
+        "Out: 180 ÷ 36 = 5 hours. Back: 180 ÷ 45 = 4 hours.",
+        "Average = 360 ÷ 9 = 40 km/hr."
+      ],
+      "formulaIds": [
+        "tsd-average-speed"
+      ],
+      "method": "Choose a handy distance, then total distance ÷ total time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Choose a distance that both 36 and 45 divide into."
+        },
+        {
+          "level": 2,
+          "text": "Add the two times."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 36 and 45 to get 40.5."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "time-speed-distance-q-033",
+      "topicId": "time-speed-distance",
+      "conceptId": "tsd-relative",
+      "levelId": "time-speed-distance-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A lorry leaves Salem at 7:00 am at 40 km/hr. A car leaves Salem at 9:00 am on the same road at 60 km/hr. When does the car catch the lorry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11:00 am"
+        },
+        {
+          "id": "b",
+          "text": "9:48 am"
+        },
+        {
+          "id": "c",
+          "text": "10:20 am"
+        },
+        {
+          "id": "d",
+          "text": "1:00 pm"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "By 9:00 am the lorry is 80 km ahead. The gap closes at 60 − 40 = 20 km/hr, so it takes 4 hours: 1:00 pm. 11:00 am counts those 4 hours from 7:00 am. 9:48 am adds the speeds. 10:20 am is when the car has gone 80 km, but the lorry has moved on.",
+      "solutionSteps": [
+        "Head start: 2 × 40 = 80 km.",
+        "Closing speed: 60 − 40 = 20 km/hr.",
+        "Time: 80 ÷ 20 = 4 hours after 9:00 am, which is 1:00 pm.",
+        "Check: the lorry goes 6 × 40 = 240 km and the car 4 × 60 = 240 km."
+      ],
+      "formulaIds": [
+        "tsd-relative-speed"
+      ],
+      "method": "Gap when both are moving ÷ difference in speeds.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where is the lorry at 9:00 am?"
+        },
+        {
+          "level": 2,
+          "text": "How much of the gap does the car close each hour?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting the 4 hours from 7:00 am.",
+        "Adding the speeds in a chase."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "time-speed-distance-q-034",
+      "topicId": "time-speed-distance",
+      "conceptId": "tsd-applications",
+      "levelId": "time-speed-distance-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A cyclist riding at 12 km/hr reaches the station 9 minutes late. At 15 km/hr the cyclist is still 3 minutes late. How far is the station?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 km"
+        },
+        {
+          "id": "b",
+          "text": "9 km"
+        },
+        {
+          "id": "c",
+          "text": "6 km"
+        },
+        {
+          "id": "d",
+          "text": "3 km"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Both trips are late, so the gap is 9 − 3 = 6 minutes. One kilometre takes 5 minutes at 12 km/hr and 4 at 15 km/hr, which saves 1 minute. So the distance is 6 km. 12 km adds 9 and 3. 9 km and 3 km each use only one of the two late times.",
+      "solutionSteps": [
+        "Time gap = 9 − 3 = 6 minutes.",
+        "One kilometre: 60 ÷ 12 = 5 minutes, and 60 ÷ 15 = 4 minutes.",
+        "Saving: 1 minute per km, so the distance is 6 km.",
+        "Check: 6 km takes 30 and 24 minutes, a gap of 6."
+      ],
+      "formulaIds": [
+        "tsd-late-early"
+      ],
+      "method": "Time gap ÷ minutes saved on each kilometre.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Are the two arrivals on the same side of the right time?"
+        },
+        {
+          "level": 2,
+          "text": "How long does 1 km take at each speed?"
+        }
+      ],
+      "commonMistakes": [
+        "Adding 9 and 3 when both trips are late."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "time-speed-distance-q-035",
+      "topicId": "time-speed-distance",
+      "conceptId": "tsd-applications",
+      "levelId": "time-speed-distance-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "Walking at 5/7 of the usual speed, Farah reaches work 16 minutes late. How many minutes does the walk usually take?",
+      "answer": {
+        "value": 40,
+        "tolerance": 0,
+        "unit": "minutes"
+      },
+      "explanation": "At 5/7 of the speed the walk takes 7/5 of the usual time, which is 2/5 extra. So 2/5 of the usual time is 16 minutes, and the usual time is 40 minutes.",
+      "solutionSteps": [
+        "New time = 7/5 of the usual time.",
+        "The extra is 7/5 − 1 = 2/5 of the usual time, and that is 16 minutes.",
+        "Usual time = 16 × 5/2 = 40 minutes."
+      ],
+      "formulaIds": [
+        "tsd-sc-speed-fraction"
+      ],
+      "method": "Turn the speed fraction over, then match the extra time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Slower speed, longer time: turn 5/7 over."
+        },
+        {
+          "level": 2,
+          "text": "Which fraction of the usual time is the 16 minutes?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking 16 minutes as 2/7 of the usual time, to get 56."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

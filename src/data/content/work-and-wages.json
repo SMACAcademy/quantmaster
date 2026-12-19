@@ -88,7 +88,7 @@
       "conceptId": "ww-stages",
       "title": "Changing crews",
       "prompt": "Workers join or leave part-way through. How is pay divided?",
-      "formula": "Share of A = (A's fraction of the whole job) ÷ 1\nFraction = rate × days worked",
+      "formula": "Share of A = (A’s fraction of the whole job) × total payment\nFraction = rate × days worked",
       "variables": [],
       "explanation": "Work out the fraction of the job each person completed, checking that the fractions total 1.",
       "example": "A does 1/10 per day for 5 days = 1/2",
@@ -111,6 +111,8 @@
       "explanation": "In t days A does t/a of the job and B does t/b; C did the rest and is paid for it.",
       "example": "A 6 days, B 8 days, with C 3 days, wage ₹3,200: C does 1 − 1/2 − 3/8 = 1/8, so ₹400.",
       "commonMistake": "Splitting the wage equally among the three.",
+      "useWhen": "You know how long A and B take alone but not C, and all three work from start to finish.",
+      "avoidWhen": "Someone joins late or leaves early. Then use each person’s own days over their days alone.",
       "applicationPrompt": "A and B take 10 and 15 days; with C they take 5 days. Out of ₹1,500, what does C get?",
       "tags": [
         "shortcut"
@@ -201,9 +203,60 @@
       "xpReward": 25
     },
     {
-      "id": "work-and-wages-level-2",
+      "id": "work-and-wages-level-6",
       "topicId": "work-and-wages",
       "order": 2,
+      "title": "Counting Days of Pay",
+      "description": "Turn any crew into man-days, and the wage bill becomes one multiplication.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "work-and-wages-level-1"
+      ],
+      "conceptIds": [
+        "ww-mandays"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "One person, one day, one wage",
+            "body": "Three helpers work for 4 days at ₹250 a day each. How many daily wages must be paid? Each day there are 3, and there are 4 days, so 12. The bill is 12 × 250 = ₹3,000.\n\nOne person working for one day is called a man-day, whoever the person is. Count the man-days and you have counted the wages."
+          },
+          {
+            "type": "formula",
+            "title": "The wage bill",
+            "body": "Total wages = Workers × Days × Daily wage",
+            "caption": "If people are paid by the hour, count worker-hours: workers × days × hours a day."
+          },
+          {
+            "type": "example",
+            "title": "Find the daily wage, then use it",
+            "body": "7 masons earn ₹21,000 in 6 days. For how many days can ₹36,000 pay 9 masons?\nMan-days = 7 × 6 = 42\nDaily wage = 21,000 ÷ 42 = ₹500\n₹36,000 buys 36,000 ÷ 500 = 72 man-days\n9 masons: 72 ÷ 9 = 8 days"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Twice the workers for twice the days is four times the bill, not twice. Each change multiplies."
+          },
+          {
+            "type": "text",
+            "title": "When the wages differ",
+            "body": "A mason earns as much as 2 helpers. On one day, 4 masons and 6 helpers are paid ₹4,200 in all.\n\nCount everyone as helpers. The 4 masons are worth 8 helpers, so the pay is for 14 helpers: ₹300 each. A mason gets twice that, ₹600."
+          },
+          {
+            "type": "check",
+            "questionId": "work-and-wages-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "work-and-wages-level-2",
+      "topicId": "work-and-wages",
+      "order": 3,
       "title": "Direct Wage Questions",
       "description": "Ratio splits and wage bills.",
       "type": "easy_practice",
@@ -233,7 +286,7 @@
     {
       "id": "work-and-wages-level-3",
       "topicId": "work-and-wages",
-      "order": 3,
+      "order": 4,
       "title": "Rates, Efficiency and Man-Days",
       "description": "Split the pay by rates and man-days.",
       "type": "medium_practice",
@@ -261,9 +314,59 @@
       "xpReward": 45
     },
     {
+      "id": "work-and-wages-level-7",
+      "topicId": "work-and-wages",
+      "order": 5,
+      "title": "When the Crew Changes",
+      "description": "People join and leave. Pay each one for the part of the job they did.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "work-and-wages-level-3"
+      ],
+      "conceptIds": [
+        "ww-stages"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Pay for the part done, not the days spent",
+            "body": "Arun can do a job in 10 days. They work for 4 days and stop. Then Bala, who would need 15 days alone, finishes it in 9 days. How should they share the pay?\n\nArun did 4/10 of the job, which is 2/5. Bala did the rest, 3/5. So the pay is split 2 : 3.\n\nThe days were 4 and 9, but that is not the ratio. A slow day earns less than a quick day."
+          },
+          {
+            "type": "formula",
+            "title": "Each person’s part",
+            "body": "Part of the job = Days worked ÷ Days needed alone\nPay = Part of the job × Total payment"
+          },
+          {
+            "type": "example",
+            "title": "A third person finishes",
+            "body": "A needs 12 days alone and B needs 20. They work together for 3 days, and C finishes the job. The payment is ₹6,000.\nA did 3/12 = 1/4\nB did 3/20\nC did 1 − 1/4 − 3/20 = 3/5\nPay: ₹1,500, ₹900 and ₹3,600\nCheck: 1,500 + 900 + 3,600 = 6,000"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "All the parts add up to 1. So the last person needs no working out: they did whatever is left, even if you never learn how fast they are."
+          },
+          {
+            "type": "text",
+            "title": "When someone joins late",
+            "body": "Go stage by stage. First find what was done before the newcomer came. Then see how the rest was shared while both worked. If someone worked in both stages, add their two parts together."
+          },
+          {
+            "type": "check",
+            "questionId": "work-and-wages-q-015"
+          }
+        ]
+      }
+    },
+    {
       "id": "work-and-wages-level-4",
       "topicId": "work-and-wages",
-      "order": 4,
+      "order": 6,
       "title": "Crews That Change",
       "description": "Third workers, leaving workers and hour totals.",
       "type": "complex_practice",
@@ -290,7 +393,7 @@
     {
       "id": "work-and-wages-level-5",
       "topicId": "work-and-wages",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Wages Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -449,6 +552,7 @@
         "a"
       ],
       "explanation": "Daily rates: A = 1/10, B = 1/15, which is 3/30 : 2/30 = 3 : 2. The quicker worker does more and earns more.",
+      "examWay": "Work goes the opposite way to days, so turn the days round: 15 : 10 = 3 : 2.",
       "solutionSteps": [
         "A: 1/10 = 3/30 per day.",
         "B: 1/15 = 2/30 per day.",
@@ -589,6 +693,7 @@
         "unit": "₹"
       },
       "explanation": "Rates: 1/12 : 1/24 = 2 : 1. A gets 2/3 of ₹1,800 = ₹1,200.",
+      "examWay": "B needs twice as many days, so A does twice as much work: 2/3 of ₹1,800 = ₹1,200.",
       "solutionSteps": [
         "Ratio of rates = 2 : 1.",
         "A = 1800 × 2/3 = ₹1,200."
@@ -746,6 +851,7 @@
         "c"
       ],
       "explanation": "Man-days = 12 × 20 = 240. Daily wage = 48,000 ÷ 240 = ₹200.",
+      "examWay": "One man gets 48,000 ÷ 12 = ₹4,000 for 20 days, which is ₹200 a day.",
       "solutionSteps": [
         "Man-days = 240.",
         "48,000 ÷ 240 = ₹200."
@@ -827,6 +933,7 @@
         "unit": "₹"
       },
       "explanation": "In 5 days A does 5/10 = 1/2 and B does 5/15 = 1/3. C does 1 − 1/2 − 1/3 = 1/6. C's share is 1/6 of ₹3,600 = ₹600.",
+      "examWay": "A and B together need 10 × 15 ÷ 25 = 6 days, so in 5 days they do 5/6. C does 1/6: ₹600.",
       "solutionSteps": [
         "A: 5 × 1/10 = 1/2.",
         "B: 5 × 1/15 = 1/3.",
@@ -874,6 +981,7 @@
         "unit": "₹"
       },
       "explanation": "A works 6 days: 6/24 = 1/4 of the job. So B does the remaining 3/4. B gets 3/4 of ₹4,800 = ₹3,600. Check: B works 6 days (3/8) then 6 more days (3/8): 3/4 ✓.",
+      "examWay": "A worked 6 of the 24 days needed: a quarter of the job, ₹1,200. B gets the rest: ₹3,600.",
       "solutionSteps": [
         "A's work = 6 × 1/24 = 1/4.",
         "B's work = 1 − 1/4 = 3/4.",
@@ -958,6 +1066,132 @@
         "multi-step"
       ],
       "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "work-and-wages-q-014",
+      "topicId": "work-and-wages",
+      "conceptId": "ww-mandays",
+      "levelId": "work-and-wages-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "8 workers earn ₹14,000 in 5 days. At the same daily wage, how much will 6 workers earn in 10 days?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹10,500"
+        },
+        {
+          "id": "b",
+          "text": "₹28,000"
+        },
+        {
+          "id": "c",
+          "text": "₹5,250"
+        },
+        {
+          "id": "d",
+          "text": "₹21,000"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The first crew works 40 man-days, so the daily wage is ₹350. The second crew works 60 man-days: 60 × 350 = ₹21,000. ₹10,500 changes the workers but forgets the extra days. ₹28,000 changes the days but forgets that there are fewer workers. ₹5,250 halves for the days instead of doubling.",
+      "examWay": "60 man-days against 40 is one and a half times as many, so one and a half times ₹14,000: ₹21,000.",
+      "solutionSteps": [
+        "First crew: 8 × 5 = 40 man-days.",
+        "Daily wage = 14,000 ÷ 40 = ₹350.",
+        "Second crew: 6 × 10 = 60 man-days.",
+        "Pay = 60 × 350 = ₹21,000."
+      ],
+      "formulaIds": [
+        "ww-mandays-f"
+      ],
+      "method": "Count man-days in both cases.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many man-days did the first crew work?"
+        },
+        {
+          "level": 2,
+          "text": "Compare 60 man-days with 40."
+        }
+      ],
+      "commonMistakes": [
+        "Changing only the workers or only the days."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "work-and-wages-q-015",
+      "topicId": "work-and-wages",
+      "conceptId": "ww-stages",
+      "levelId": "work-and-wages-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A can do a job in 20 days and B in 30 days. A works alone for 5 days, then B joins and they finish it together. The payment is ₹5,000. How much does B get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹2,000"
+        },
+        {
+          "id": "b",
+          "text": "₹1,500"
+        },
+        {
+          "id": "c",
+          "text": "₹2,500"
+        },
+        {
+          "id": "d",
+          "text": "₹3,500"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "A does 5/20 = 1/4 alone. The other 3/4 goes at 1/20 + 1/30 = 1/12 a day, so it takes 9 days. B works 9 of the 30 days needed: 3/10 of the job, or ₹1,500. ₹2,000 splits all the pay 3 : 2 and forgets A’s first 5 days. ₹2,500 splits it equally. ₹3,500 is A’s pay.",
+      "examWay": "Together they share the last 3/4 of the job in the ratio 3 : 2, so B does 2/5 of 3/4, which is 3/10 of it: ₹1,500.",
+      "solutionSteps": [
+        "A alone: 5/20 = 1/4, so 3/4 is left.",
+        "Together each day: 1/20 + 1/30 = 1/12.",
+        "Days together = 3/4 × 12 = 9.",
+        "B’s part = 9/30 = 3/10, and 5,000 × 3/10 = ₹1,500."
+      ],
+      "formulaIds": [
+        "ww-stages-f"
+      ],
+      "method": "Find the part left when B joins, then B’s part of that.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much is left after A’s 5 days?"
+        },
+        {
+          "level": 2,
+          "text": "For how many days do they work together?"
+        }
+      ],
+      "commonMistakes": [
+        "Splitting the whole payment by their speeds, although A worked longer."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 80,
       "source": "original",
       "version": 1,
       "active": true

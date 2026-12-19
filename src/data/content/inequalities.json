@@ -149,6 +149,8 @@
       "explanation": "An upward parabola dips below the x-axis only between its two roots.",
       "example": "x² − 5x + 6 < 0 means 2 < x < 3; x² − 5x + 6 > 0 means x < 2 or x > 3.",
       "commonMistake": "Writing x < 2 and x < 3 by treating each factor separately.",
+      "useWhen": "One side is 0, x² has a positive coefficient, and you can find two different roots.",
+      "avoidWhen": "x² has a minus sign: multiply by −1 and flip first. If there are no real roots, the sign never changes, so test one value.",
       "applicationPrompt": "Solve x² − x − 12 ≥ 0.",
       "tags": [
         "shortcut"
@@ -167,6 +169,8 @@
       "explanation": "The average of two positive numbers is never less than their geometric mean, and they are equal only when the numbers are equal.",
       "example": "x + 9/x for x > 0 is at least 2√9 = 6, reached at x = 3 (at x = 2 it is 6.5).",
       "commonMistake": "Using it when x can be negative.",
+      "useWhen": "The least value of x plus a number over x is asked, and x is positive.",
+      "avoidWhen": "x can be negative, or the range leaves out x = √k. For x ≥ 5, x + 9/x is least at the end x = 5.",
       "applicationPrompt": "Find the least value of 4x + 25/x for x > 0.",
       "tags": [
         "shortcut"
@@ -219,6 +223,8 @@
       "explanation": "Write x as m equal parts x/m and y as n equal parts y/n. These m + n positive parts have the fixed sum S, so by AM ≥ GM their product is largest when they are all equal.",
       "example": "x + y = 10, maximise x²y³: x = 4, y = 6, giving 16 × 216 = 3,456.",
       "commonMistake": "Splitting equally as if the powers were the same: 5² × 5³ = 3,125, which is smaller.",
+      "useWhen": "x + y is fixed, and you want the largest product of different powers, such as x²y³.",
+      "avoidWhen": "The sum has coefficients, as in 2x + y = 12. Split the fixed sum between the terms 2x and y, then find x.",
       "applicationPrompt": "a + b = 12 with a and b positive. What is the largest value of ab²?",
       "tags": [
         "shortcut"
@@ -237,6 +243,8 @@
       "explanation": "Without a wall, length + breadth = L/2 is fixed, so equal sides win. With a wall, the area x(L − 2x) is a quadratic that peaks at x = L/4.",
       "example": "40 m of fencing: 10 × 10 = 100 m² on its own; against a wall, sides 10, 20 and 10 enclose 200 m².",
       "commonMistake": "Making all three fenced sides equal (L/3 each) when there is a wall: that gives L² ÷ 9, less than L² ÷ 8.",
+      "useWhen": "The length of fencing is fixed and the largest rectangle is asked, with or without one wall.",
+      "avoidWhen": "The area is fixed and the least fencing is asked, or the wall is shorter than half the fencing. Then work from the area formula.",
       "applicationPrompt": "A field beside a river is fenced on the other three sides with 200 m of fencing. What is the largest area?",
       "tags": [
         "shortcut"
@@ -344,9 +352,75 @@
       "xpReward": 25
     },
     {
-      "id": "inequalities-level-2",
+      "id": "inequalities-level-8",
       "topicId": "inequalities",
       "order": 2,
+      "title": "Between Two Limits, and Limits in Words",
+      "description": "Solve a three-part inequality in one go, and turn “at least” or “at most” into the right sign.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "inequalities-level-1"
+      ],
+      "conceptIds": [
+        "in-compound",
+        "in-word"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "One number between two limits",
+            "body": "You add 4 to a number, and the result is more than 9 but less than 15. What can the number be? Take the 4 off again: it is more than 5 but less than 11.\n\nWritten down, 9 < x + 4 < 15 becomes 5 < x < 11. The line holds two facts, 9 < x + 4 and x + 4 < 15. Both need the same step, so you do it to all three parts at once."
+          },
+          {
+            "type": "formula",
+            "title": "Same step, all three parts",
+            "body": "a < x + k < b  →  a − k < x < b − k",
+            "caption": "Multiplying or dividing all three parts by a positive number is safe too."
+          },
+          {
+            "type": "example",
+            "title": "When x has a minus sign",
+            "body": "Solve −5 < 3 − 2x ≤ 7\nSubtract 3 from every part: −8 < −2x ≤ 4\nDivide by −2 and flip both signs: 4 > x ≥ −2\nWrite it from small to large: −2 ≤ x < 4\nCheck the ends: x = −2 gives 7, which is allowed. x = 4 gives −5, which is not."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "After a flip the two ends change places, and each “or equal to” travels with its own number. Put each end back into the question to see whether it is allowed."
+          },
+          {
+            "type": "check",
+            "questionId": "inequalities-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Does the limit itself count?",
+            "body": "You must be at least 18 to vote. A person who is exactly 18 can vote, so “at least 18” is age ≥ 18. A lift holds at most 6 people. Six is fine, so “at most 6” is n ≤ 6.\n\n≥ : at least, not less than, minimum\n≤ : at most, not more than, up to, maximum\n> : more than, above\n< : less than, below, under\n\nIf you are unsure, ask: is the limit itself allowed? If yes, the sign has the extra line under it."
+          },
+          {
+            "type": "example",
+            "title": "Notebooks on a budget",
+            "body": "Priya has ₹500. The auto costs ₹80 and each notebook costs ₹45.\nMoney spent is at most 500: 80 + 45n ≤ 500\n45n ≤ 420, so n ≤ 9.33…\nOnly whole notebooks: n = 9\nCheck: 9 cost ₹485 with the auto, and 10 would cost ₹530."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Round towards the allowed side, not to the nearest whole number. With ≤ round down. With ≥ round up."
+          },
+          {
+            "type": "check",
+            "questionId": "inequalities-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inequalities-level-2",
+      "topicId": "inequalities",
+      "order": 3,
       "title": "Direct Inequalities",
       "description": "Solving one-step and compound inequalities.",
       "type": "easy_practice",
@@ -373,9 +447,64 @@
       "xpReward": 35
     },
     {
+      "id": "inequalities-level-9",
+      "topicId": "inequalities",
+      "order": 4,
+      "title": "Quadratic Inequalities",
+      "description": "Use the roots to cut the number line into parts, then decide which parts fit.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "inequalities-level-2"
+      ],
+      "conceptIds": [
+        "in-quadratic"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Watch the signs of the two brackets",
+            "body": "Take (x − 1)(x − 4) and try a few values.\n\nx = 0: (−1) × (−4) = 4, positive\nx = 2: 1 × (−2) = −2, negative\nx = 5: 4 × 1 = 4, positive\n\nTwo minus signs make a plus, and one minus sign makes a minus. A bracket can change its sign only by passing through 0. That happens at x = 1 and at x = 4 and nowhere else. So the roots cut the line into three parts, and inside each part the sign never changes."
+          },
+          {
+            "type": "formula",
+            "title": "For p < q",
+            "body": "(x − p)(x − q) < 0  →  p < x < q\n(x − p)(x − q) > 0  →  x < p or x > q",
+            "caption": "Negative between the roots, positive outside them. With ≤ or ≥ the roots themselves are included."
+          },
+          {
+            "type": "example",
+            "title": "From start to finish",
+            "body": "Solve x² − 2x − 15 ≤ 0\nFactorise: (x − 5)(x + 3) ≤ 0\nRoots: −3 and 5\nTest x = 0: the value is −15, negative, so the part between the roots fits\nThe sign is ≤, so keep the ends: −3 ≤ x ≤ 5"
+          },
+          {
+            "type": "check",
+            "questionId": "inequalities-q-016"
+          },
+          {
+            "type": "text",
+            "title": "When x² has a minus sign",
+            "body": "For 8 + 2x − x² > 0, multiply every term by −1 so that x² is positive. That flips the sign: x² − 2x − 8 < 0. Now factorise: (x − 4)(x + 2) < 0, so −2 < x < 4.\n\nTest x = 0 in the original: 8 > 0 is true, and 0 is inside the range."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "x² < 16 does not mean only x < 4. Try x = −5: its square is 25. The answer is −4 < x < 4. And never divide both sides by x: you do not know if x is negative. Move everything to one side instead."
+          },
+          {
+            "type": "check",
+            "questionId": "inequalities-q-017"
+          }
+        ]
+      }
+    },
+    {
       "id": "inequalities-level-3",
       "topicId": "inequalities",
-      "order": 3,
+      "order": 5,
       "title": "Word Problems and Quadratic Inequalities",
       "description": "Translating phrases, and a first look at quadratic inequalities.",
       "type": "medium_practice",
@@ -406,7 +535,7 @@
     {
       "id": "inequalities-level-4",
       "topicId": "inequalities",
-      "order": 4,
+      "order": 6,
       "title": "Combined Inequalities",
       "description": "Quadratic inequalities and systems of two inequalities together.",
       "type": "complex_practice",
@@ -434,7 +563,7 @@
     {
       "id": "inequalities-level-5",
       "topicId": "inequalities",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Inequalities Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -474,7 +603,7 @@
     {
       "id": "inequalities-level-6",
       "topicId": "inequalities",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: AM ≥ GM and Maximum Values",
       "description": "Equal parts give the biggest product, and a parabola turns at x = −b/2a.",
       "type": "concept",
@@ -554,7 +683,7 @@
     {
       "id": "inequalities-level-7",
       "topicId": "inequalities",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: AM ≥ GM and Maximum Values",
       "description": "Fixed sums and products, fencing against a wall, and the best price to charge.",
       "type": "challenge",
@@ -990,6 +1119,7 @@
         "a"
       ],
       "explanation": "The roots are 2 and 5. Testing a point outside, x = 0: (−2)(−5) = 10 > 0. So the product is positive outside the roots: x < 2 or x > 5.",
+      "examWay": "x² is positive and the sign is >, so take the parts outside the roots: x < 2 or x > 5.",
       "solutionSteps": [
         "Roots at x = 2 and x = 5.",
         "Test x = 0: positive.",
@@ -1047,6 +1177,7 @@
         "a"
       ],
       "explanation": "Add 1 to all parts: 4 < 2x < 12. Divide by 2: 2 < x < 6.",
+      "examWay": "Only the ends matter. 2x − 1 is 3 when x = 2 and 11 when x = 6, so 2 < x < 6.",
       "solutionSteps": [
         "Add 1: 4 < 2x < 12.",
         "Divide by 2: 2 < x < 6."
@@ -1143,6 +1274,7 @@
         "a"
       ],
       "explanation": "Factorise: (x − 2)(x − 3) < 0. Testing x = 2.5 (between the roots): (0.5)(−0.5) = −0.25 < 0. So the solution is between the roots: 2 < x < 3.",
+      "examWay": "2 and 3 add to 5 and multiply to 6, so they are the roots. “Less than 0” means between them: 2 < x < 3.",
       "solutionSteps": [
         "Factorise: (x−2)(x−3) < 0.",
         "Test a point between the roots: negative.",
@@ -1183,6 +1315,7 @@
         "tolerance": 0
       },
       "explanation": "From 2x − 3 ≤ 7: x ≤ 5. From x + 4 > 1: x > −3. Combined: −3 < x ≤ 5. The smallest integer greater than −3 is −2.",
+      "examWay": "Only x + 4 > 1 limits x from below: x > −3. The next integer is −2, and 2 × (−2) − 3 is far below 7, so it passes.",
       "solutionSteps": [
         "2x − 3 ≤ 7 → x ≤ 5.",
         "x + 4 > 1 → x > −3.",
@@ -1328,6 +1461,7 @@
         "a"
       ],
       "explanation": "For x > 0 both terms are positive, and their product 4x × 9/x = 36 is fixed. By AM ≥ GM, 4x + 9/x ≥ 2√36 = 12, with equality when 4x = 9/x, that is x = 1.5. Check: 6 + 6 = 12.",
+      "examWay": "The two terms multiply to 4 × 9 = 36, whatever x is. The least sum is 2√36 = 12.",
       "solutionSteps": [
         "Product of the terms: 4x × 9/x = 36, a constant.",
         "AM ≥ GM: sum ≥ 2√36 = 12.",
@@ -1374,6 +1508,7 @@
         "tolerance": 0
       },
       "explanation": "Here a = −1, b = 6 and c = 7. Since a < 0 the parabola opens downwards, so it has a maximum at x = −b ÷ 2a = −6 ÷ (−2) = 3. The value there is 7 + 18 − 9 = 16.",
+      "examWay": "Halve the 6: the top is at x = 3, and it adds 3² to the 7. So 7 + 9 = 16.",
       "solutionSteps": [
         "a = −1, b = 6, c = 7; a < 0, so a maximum.",
         "x = −6 ÷ (−2) = 3.",
@@ -1436,6 +1571,7 @@
         "a"
       ],
       "explanation": "The perimeter is 2(l + b) = 120, so l + b = 60 is fixed. The area l × b is largest when l = b = 30, a square: 30 × 30 = 900 m².",
+      "examWay": "The best rectangle is a square: 120 ÷ 4 = 30 a side, so 30 × 30 = 900 m².",
       "solutionSteps": [
         "2(l + b) = 120, so l + b = 60.",
         "Fixed sum → equal sides: l = b = 30.",
@@ -1483,6 +1619,7 @@
         "unit": "m²"
       },
       "explanation": "Let each side at right angles to the wall be x m. The side along the wall is then 80 − 2x, so the area is x(80 − 2x) = 80x − 2x². This peaks at x = −80 ÷ (2 × −2) = 20, giving 20 × 40 = 800 m².",
+      "examWay": "Use half the fencing along the wall (40) and a quarter on each side (20): 40 × 20 = 800 m².",
       "solutionSteps": [
         "Sides x, x and 80 − 2x.",
         "Area = 80x − 2x², a = −2, b = 80.",
@@ -1546,6 +1683,7 @@
         "a"
       ],
       "explanation": "Divide each term by x: x + 3 + 9/x. For x > 0, x and 9/x are positive with a fixed product 9, so x + 9/x ≥ 2√9 = 6, with equality at x = 3. The least value is 6 + 3 = 9.",
+      "examWay": "x² and 9 balance at x = 3, so put x = 3 in: (9 + 9 + 9) ÷ 3 = 9.",
       "solutionSteps": [
         "(x² + 3x + 9) ÷ x = x + 9/x + 3.",
         "x + 9/x ≥ 2√9 = 6 for x > 0, equal at x = 3.",
@@ -1592,6 +1730,7 @@
         "tolerance": 0
       },
       "explanation": "Split x into two equal parts x/2 and y into three equal parts y/3. These five positive parts add up to 10, so by AM ≥ GM their product (x/2)²(y/3)³ is largest when all five are equal: x/2 = y/3 = 2. So x = 4, y = 6 and x²y³ = 16 × 216 = 3,456.",
+      "examWay": "Split 10 in the ratio of the powers, 2 : 3. So x = 4, y = 6 and the product is 16 × 216 = 3,456.",
       "solutionSteps": [
         "Use parts x/2, x/2, y/3, y/3, y/3, which add up to 10.",
         "All equal: each = 10 ÷ 5 = 2, so x = 4 and y = 6.",
@@ -1655,6 +1794,7 @@
         "a"
       ],
       "explanation": "Raise the price by ₹p. Revenue = (50 + p)(200 − 2p) = 10,000 + 100p − 2p². This quadratic has a = −2 and b = 100, so it peaks at p = −100 ÷ (2 × −2) = 25. The best price is ₹50 + ₹25 = ₹75, when it sells 150 pens for ₹11,250.",
+      "examWay": "Sales drop to 0 after a rise of ₹100, at ₹150. Revenue is 0 at ₹0 and at ₹150, so it is largest midway: ₹75.",
       "solutionSteps": [
         "Revenue = (50 + p)(200 − 2p) = 10,000 + 100p − 2p².",
         "p = −100 ÷ (−4) = 25.",
@@ -1682,6 +1822,241 @@
         "advanced"
       ],
       "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "inequalities-q-014",
+      "topicId": "inequalities",
+      "conceptId": "in-compound",
+      "levelId": "inequalities-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Solve for x: 1 ≤ 7 − 3x < 13.",
+      "options": [
+        {
+          "id": "a",
+          "text": "−2 ≤ x < 2"
+        },
+        {
+          "id": "b",
+          "text": "−2 < x ≤ 2"
+        },
+        {
+          "id": "c",
+          "text": "−2 < x ≤ −1/3"
+        },
+        {
+          "id": "d",
+          "text": "−6 < x ≤ 6"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Subtract 7 from every part: −6 ≤ −3x < 6. Divide by −3 and flip both signs: 2 ≥ x > −2, which is −2 < x ≤ 2. −2 ≤ x < 2 puts the “or equal to” at the wrong end. −2 < x ≤ −1/3 takes 7 off the middle and the right but not off the 1. −6 < x ≤ 6 changes the signs but never divides by 3.",
+      "solutionSteps": [
+        "Subtract 7: −6 ≤ −3x < 6.",
+        "Divide by −3 and flip: 2 ≥ x > −2.",
+        "From small to large: −2 < x ≤ 2."
+      ],
+      "formulaIds": [
+        "in-compound-f",
+        "in-flip-f"
+      ],
+      "method": "Do the same step to all three parts, and flip both signs when dividing by a negative.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Remove the 7 from all three parts first."
+        },
+        {
+          "level": 2,
+          "text": "You divide by −3. What happens to the signs?"
+        }
+      ],
+      "commonMistakes": [
+        "Leaving the “or equal to” at the wrong end after the flip.",
+        "Taking 7 off only two of the three parts."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "inequalities-q-015",
+      "topicId": "inequalities",
+      "conceptId": "in-word",
+      "levelId": "inequalities-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A taxi charges ₹70 to start and ₹18 for each km. Ravi wants to spend not more than ₹350. What is the greatest whole number of km they can travel?",
+      "answer": {
+        "value": 15,
+        "tolerance": 0,
+        "unit": "km"
+      },
+      "explanation": "“Not more than 350” means 70 + 18k ≤ 350, so 18k ≤ 280 and k ≤ 15.55…. The km must be a whole number that stays inside the limit, so round down to 15. The fare is then ₹340. For 16 km it would be ₹358.",
+      "solutionSteps": [
+        "70 + 18k ≤ 350.",
+        "18k ≤ 280, so k ≤ 15.55….",
+        "Round down: 15 km."
+      ],
+      "formulaIds": [
+        "in-word-f"
+      ],
+      "method": "Write the limit as ≤, solve, then round towards the allowed side.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Is spending exactly ₹350 allowed?"
+        },
+        {
+          "level": 2,
+          "text": "How much is left for the distance after the starting charge?"
+        }
+      ],
+      "commonMistakes": [
+        "Rounding 15.55… to the nearest whole number, 16, which costs ₹358.",
+        "Forgetting the starting charge: 350 ÷ 18 gives 19."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "inequalities-q-016",
+      "topicId": "inequalities",
+      "conceptId": "in-quadratic",
+      "levelId": "inequalities-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many integers satisfy x² + x − 12 < 0?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Factorise: (x + 4)(x − 3) < 0, so −4 < x < 3. The integers are −3, −2, −1, 0, 1, 2, which is 6. 8 includes both roots, but at a root the value is 0, not less than 0. 2 counts only the positive integers. 7 is 3 − (−4), the distance between the roots, not the count.",
+      "solutionSteps": [
+        "(x + 4)(x − 3) < 0.",
+        "Between the roots: −4 < x < 3.",
+        "Integers −3, −2, −1, 0, 1, 2: six of them."
+      ],
+      "formulaIds": [
+        "in-quadratic-f",
+        "in-sc-between-outside"
+      ],
+      "method": "Find the roots, take the part between them, then list the integers.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which two numbers multiply to −12 and add to 1?"
+        },
+        {
+          "level": 2,
+          "text": "Is the value less than 0 at the roots themselves?"
+        }
+      ],
+      "commonMistakes": [
+        "Counting the roots −4 and 3.",
+        "Forgetting 0 and the negative integers."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "inequalities-q-017",
+      "topicId": "inequalities",
+      "conceptId": "in-quadratic",
+      "levelId": "inequalities-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Solve: 10 + 3x − x² > 0.",
+      "options": [
+        {
+          "id": "a",
+          "text": "−2 < x < 5"
+        },
+        {
+          "id": "b",
+          "text": "x < −2 or x > 5"
+        },
+        {
+          "id": "c",
+          "text": "−5 < x < 2"
+        },
+        {
+          "id": "d",
+          "text": "x < 5"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Multiply by −1 and flip: x² − 3x − 10 < 0, so (x − 5)(x + 2) < 0 and −2 < x < 5. “x < −2 or x > 5” forgets to flip the sign. −5 < x < 2 gives the roots the wrong signs. “x < 5” uses one bracket only, but x = −3 gives 10 − 9 − 9 = −8.",
+      "examWay": "Test values in the options. x = 4 gives 10 + 12 − 16 = 6, so 4 is allowed. x = −3 gives 10 − 9 − 9 = −8, so it is not. Only −2 < x < 5 fits both.",
+      "solutionSteps": [
+        "Multiply by −1 and flip: x² − 3x − 10 < 0.",
+        "(x − 5)(x + 2) < 0.",
+        "Between the roots: −2 < x < 5."
+      ],
+      "formulaIds": [
+        "in-quadratic-f",
+        "in-flip-f"
+      ],
+      "method": "Make x² positive, flipping the sign, then use the roots.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Multiply every term by −1. What happens to the sign?"
+        },
+        {
+          "level": 2,
+          "text": "Is the new expression negative between the roots or outside them?"
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying by −1 without flipping the sign."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

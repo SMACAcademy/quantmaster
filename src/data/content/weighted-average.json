@@ -111,7 +111,9 @@
       "explanation": "The old total minus the new total is exactly what left.",
       "example": "10 members average 30; one leaves and the average falls to 29: 300 − 261 = 39.",
       "commonMistake": "Using n for the new group as well.",
-      "applicationPrompt": "The average age of 25 students is 15; when the teacher is included it rises by 1. Find the teacher's age.",
+      "useWhen": "One member leaves, and you know the count and both averages.",
+      "avoidWhen": "A member joins. Then it is (n + 1) × new average − n × old average, with n members before.",
+      "applicationPrompt": "The average age of 25 students is 15. One student leaves and the average falls to 14.75. How old was the student who left?",
       "tags": [
         "shortcut"
       ],
@@ -197,9 +199,60 @@
       "xpReward": 25
     },
     {
-      "id": "weighted-average-level-2",
+      "id": "weighted-average-level-6",
       "topicId": "weighted-average",
       "order": 2,
+      "title": "When the Group Changes",
+      "description": "Someone joins or leaves: follow the total, and the average looks after itself.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "weighted-average-level-1"
+      ],
+      "conceptIds": [
+        "wa-change"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "One more parcel",
+            "body": "Six parcels average 5 kg. A 12 kg parcel is added. What is the average now?\n\nYou cannot combine 5 and 12 directly. Go to the totals: 6 × 5 = 30 kg, and with the new parcel 42 kg. There are now 7 parcels, so the average is 6 kg.\n\nHere is why it moved by exactly 1. The new parcel is 7 kg heavier than the old average. That extra 7 kg is shared by all 7 parcels, 1 kg each."
+          },
+          {
+            "type": "formula",
+            "title": "Follow the totals",
+            "body": "Joiner = New total − Old total\nLeaver = Old total − New total",
+            "caption": "Each total is average × count, with the count at that moment."
+          },
+          {
+            "type": "example",
+            "title": "Who left?",
+            "body": "9 players average 26 years. One leaves, and the other 8 average 25.\nOld total = 9 × 26 = 234\nNew total = 8 × 25 = 200\nThe one who left = 234 − 200 = 34 years"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The count changes too. After one of 9 leaves, multiply the new average by 8, not by 9. Using the old count twice is the most common slip here."
+          },
+          {
+            "type": "text",
+            "title": "Several at once",
+            "body": "The same idea works for a whole group. Twenty boxes average 45 kg, and 5 boxes averaging 60 kg are taken away. The total falls from 900 kg to 900 − 300 = 600 kg. Fifteen boxes are left, so they average 40 kg."
+          },
+          {
+            "type": "check",
+            "questionId": "weighted-average-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "weighted-average-level-2",
+      "topicId": "weighted-average",
+      "order": 3,
       "title": "Direct Weighted Averages",
       "description": "Combine two groups and add one member.",
       "type": "easy_practice",
@@ -228,7 +281,7 @@
     {
       "id": "weighted-average-level-3",
       "topicId": "weighted-average",
-      "order": 3,
+      "order": 4,
       "title": "Totals and the Seesaw",
       "description": "Joiners, leavers and size ratios.",
       "type": "medium_practice",
@@ -255,9 +308,69 @@
       "xpReward": 45
     },
     {
+      "id": "weighted-average-level-7",
+      "topicId": "weighted-average",
+      "order": 5,
+      "title": "What Does Each Number Weigh?",
+      "description": "Speeds, prices and marks: how to tell which weights to use.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "weighted-average-level-3"
+      ],
+      "conceptIds": [
+        "wa-weights"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Hours can be the members",
+            "body": "A bus runs at 30 km/hr for 3 hours and at 50 km/hr for 1 hour. Treat each hour like a person in a group: three of them “scored” 30 and one scored 50.\n\nThe bus covers 90 + 50 = 140 km in 4 hours, an average of 35 km/hr. It is nearer 30 because more hours were spent at 30."
+          },
+          {
+            "type": "text",
+            "title": "Equal distances are not equal times",
+            "body": "Now a car goes 120 km at 40 km/hr and comes back 120 km at 60 km/hr. The halfway value is 50, but it is wrong.\n\nGoing takes 3 hours and coming back takes 2. In all, 240 km in 5 hours is 48 km/hr. The slow part lasts longer, so it pulls the average down."
+          },
+          {
+            "type": "formula",
+            "title": "Average speed",
+            "body": "Average speed = Total distance ÷ Total time",
+            "caption": "For two equal distances at speeds x and y this becomes 2xy ÷ (x + y)."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Look at the word after “per”. Kilometres per hour are weighted by hours. Rupees per kg are weighted by kg. The distance covered or the rupees spent are not the weights."
+          },
+          {
+            "type": "check",
+            "questionId": "weighted-average-q-015"
+          },
+          {
+            "type": "example",
+            "title": "Weights that are given to you",
+            "body": "A test counts once, and two exams count twice each. The marks are 50, 65 and 80.\nWeighted total = 1 × 50 + 2 × 65 + 2 × 80 = 340\nSum of the weights = 1 + 2 + 2 = 5\nWeighted average = 340 ÷ 5 = 68"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Divide by the sum of the weights, not by how many numbers there are. Here that is 5, not 3."
+          },
+          {
+            "type": "check",
+            "questionId": "weighted-average-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "weighted-average-level-4",
       "topicId": "weighted-average",
-      "order": 4,
+      "order": 6,
       "title": "Three Groups and Time Weights",
       "description": "Multi-group averages and average speed.",
       "type": "complex_practice",
@@ -285,7 +398,7 @@
     {
       "id": "weighted-average-level-5",
       "topicId": "weighted-average",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Weighted Average Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -348,6 +461,7 @@
         "b"
       ],
       "explanation": "Totals: 20 × 60 = 1,200 and 30 × 70 = 2,100. Combined = 3,300 ÷ 50 = 66. It is closer to 70 because the larger group scored 70.",
+      "examWay": "30 of the 50 students, or 3/5, average 70. Go 3/5 of the way from 60 to 70: 66.",
       "solutionSteps": [
         "Total of group 1 = 1,200.",
         "Total of group 2 = 2,100.",
@@ -394,6 +508,7 @@
         "unit": "kg"
       },
       "explanation": "Total = 10 × 40 + 15 × 30 = 400 + 450 = 850 kg. Average = 850 ÷ 25 = 34 kg.",
+      "examWay": "Girls are 3/5 of the group, so go 3/5 of the way down from 40 to 30: 34.",
       "solutionSteps": [
         "Boys: 400 kg.",
         "Girls: 450 kg.",
@@ -546,6 +661,7 @@
         "tolerance": 0
       },
       "explanation": "Old total = 8 × 15 = 120. New total = 120 + 24 = 144. New average = 144 ÷ 9 = 16.",
+      "examWay": "24 is 9 above the average. Shared by all 9 numbers, that lifts it by 1: 16.",
       "solutionSteps": [
         "Old total = 120.",
         "New total = 144.",
@@ -587,6 +703,7 @@
         "unit": "years"
       },
       "explanation": "Total with teacher = 31 × 15 = 465. Total of students = 30 × 14 = 420. Teacher = 465 − 420 = 45.",
+      "examWay": "The teacher has 15 for themselves and 1 for each of the 30 students: 45.",
       "solutionSteps": [
         "31 × 15 = 465.",
         "30 × 14 = 420.",
@@ -688,6 +805,7 @@
         "tolerance": 0
       },
       "explanation": "Total of 6 = 120. Total of remaining 5 = 90. Removed number = 120 − 90 = 30.",
+      "examWay": "The number removed held 20 for itself and 2 more for each of the other five: 30.",
       "solutionSteps": [
         "6 × 20 = 120.",
         "5 × 18 = 90.",
@@ -745,6 +863,7 @@
         "c"
       ],
       "explanation": "Total = 50 × 38 = 1,900. After removing 45 + 55 = 100, the total is 1,800 for 48 numbers. 1,800 ÷ 48 = 37.5.",
+      "examWay": "45 and 55 are 7 and 17 above 38, or 24 in all. Losing 24 costs the other 48 numbers 0.5 each: 37.5.",
       "solutionSteps": [
         "1,900 − 100 = 1,800.",
         "1,800 ÷ 48 = 37.5."
@@ -785,6 +904,7 @@
         "unit": "runs"
       },
       "explanation": "Before: 11 × 46 = 506 runs. After: 12 × 48 = 576 runs. The 12th innings = 576 − 506 = 70.",
+      "examWay": "48 for this innings, and 2 more for each of the 11 before it: 48 + 22 = 70.",
       "solutionSteps": [
         "Old average = 46 → 506 runs.",
         "New average = 48 → 576 runs.",
@@ -867,6 +987,7 @@
         "tolerance": 0
       },
       "explanation": "Total of all = 60 × 50 = 3,000. Groups 1 and 2 contribute 300 + 900 = 1,200. So group 3's total is 1,800 and x = 1,800 ÷ 30 = 60.",
+      "examWay": "Measure from 50: ten people are 20 below and twenty are 5 below, 300 in all. The last thirty must be 10 above: 60.",
       "solutionSteps": [
         "3,000 − 300 − 900 = 1,800.",
         "x = 1,800 ÷ 30 = 60."
@@ -954,6 +1075,177 @@
         "trap"
       ],
       "estimatedSeconds": 80,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "weighted-average-q-014",
+      "topicId": "weighted-average",
+      "conceptId": "wa-change",
+      "levelId": "weighted-average-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "12 crates have an average weight of 35 kg. When 3 crates are taken away, the average of the rest is 32 kg. What is the average weight of the 3 crates taken away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "44 kg"
+        },
+        {
+          "id": "b",
+          "text": "38 kg"
+        },
+        {
+          "id": "c",
+          "text": "33.5 kg"
+        },
+        {
+          "id": "d",
+          "text": "132 kg"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The total falls from 12 × 35 = 420 to 9 × 32 = 288. The 3 crates weigh 132 kg together, or 44 kg each on average. 38 kg just adds the 3 kg change to 35. 33.5 kg is halfway between 35 and 32. 132 kg is the total of the three, not their average.",
+      "examWay": "The 9 crates left are each 3 kg below 35, so the 3 taken held 27 kg extra, 9 kg each: 44 kg.",
+      "solutionSteps": [
+        "Old total = 12 × 35 = 420 kg.",
+        "New total = 9 × 32 = 288 kg.",
+        "Taken away = 420 − 288 = 132 kg.",
+        "Average = 132 ÷ 3 = 44 kg."
+      ],
+      "formulaIds": [
+        "wa-total-f"
+      ],
+      "method": "Subtract the totals, then divide by the number taken.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the total before and after."
+        },
+        {
+          "level": 2,
+          "text": "After 3 crates go, 9 are left."
+        }
+      ],
+      "commonMistakes": [
+        "Using 12 for both totals.",
+        "Forgetting to divide 132 by 3."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "weighted-average-q-015",
+      "topicId": "weighted-average",
+      "conceptId": "wa-weights",
+      "levelId": "weighted-average-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A van covers 90 km at 45 km/hr and the next 90 km at 30 km/hr. What is its average speed for the whole trip?",
+      "options": [
+        {
+          "id": "a",
+          "text": "37.5 km/hr"
+        },
+        {
+          "id": "b",
+          "text": "39 km/hr"
+        },
+        {
+          "id": "c",
+          "text": "36 km/hr"
+        },
+        {
+          "id": "d",
+          "text": "35 km/hr"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The times are 2 hours and 3 hours, so it covers 180 km in 5 hours: 36 km/hr. 37.5 is the halfway value, right only for equal times. 39 gives the 3 hours to the faster speed. 35 counts the slow speed twice and the fast one once, but the times are 3 and 2.",
+      "examWay": "The times are 2 and 3 hours, so 2 of every 5 hours are at the faster speed. Go 2/5 of the way from 30 to 45: 36 km/hr.",
+      "solutionSteps": [
+        "First part: 90 ÷ 45 = 2 hours.",
+        "Second part: 90 ÷ 30 = 3 hours.",
+        "Average = 180 ÷ 5 = 36 km/hr."
+      ],
+      "formulaIds": [
+        "wa-weights-f"
+      ],
+      "method": "Total distance over total time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How long does each part take?"
+        },
+        {
+          "level": 2,
+          "text": "The slow part takes more time, so expect less than 37.5."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging the two speeds although the times differ."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "weighted-average-q-016",
+      "topicId": "weighted-average",
+      "conceptId": "wa-weights",
+      "levelId": "weighted-average-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A shopkeeper spends ₹600 on rice at ₹60 per kg and another ₹600 on rice at ₹40 per kg. What is the average cost per kg?",
+      "answer": {
+        "value": 48,
+        "tolerance": 0,
+        "unit": "₹"
+      },
+      "explanation": "The price per kg is weighted by kg. ₹600 buys 10 kg at ₹60 and 15 kg at ₹40, so ₹1,200 buys 25 kg: ₹48 per kg. It is below ₹50 because the same money buys more of the cheaper rice.",
+      "solutionSteps": [
+        "600 ÷ 60 = 10 kg and 600 ÷ 40 = 15 kg.",
+        "Total: ₹1,200 for 25 kg.",
+        "Average = 1,200 ÷ 25 = ₹48 per kg."
+      ],
+      "formulaIds": [
+        "wa-combine-f"
+      ],
+      "method": "Total cost over total weight.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many kg does each ₹600 buy?"
+        },
+        {
+          "level": 2,
+          "text": "Divide all the money by all the rice."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 60 and 40 to get ₹50."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

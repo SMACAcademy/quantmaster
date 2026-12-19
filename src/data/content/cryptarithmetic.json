@@ -98,6 +98,8 @@
       "explanation": "Two numbers below 10ⁿ add to less than 2 × 10ⁿ, so the answer is between 10ⁿ and 2 × 10ⁿ − 2. It starts with 1.",
       "example": "TABLA + TABLA = BANYAN ⇒ B = 1 (87137 + 87137 = 174274).",
       "commonMistake": "Applying it when the answer has the same number of digits as the longer word.",
+      "useWhen": "Two numbers are added and the answer has one more digit than the longer of them.",
+      "avoidWhen": "Three or more numbers are added: the first digit can then be 2. In a product it can be anything up to 8.",
       "applicationPrompt": "In RAKHI + RAKHI = BIHAR, what is B?",
       "tags": [
         "shortcut"
@@ -133,6 +135,8 @@
       "explanation": "Adding B left A unchanged in that column, so B + carry is 0 or 10.",
       "example": "DAL + DAL = BALL: L + L ends in L in the units column (no carry in), so L = 0.",
       "commonMistake": "Ruling out 9 by forgetting that a carry of 1 can come in.",
+      "useWhen": "In one column, a letter of the sum is written again as the answer of that same column.",
+      "avoidWhen": "The letter comes back in a different column, or three numbers are added. Write the column equation with its carry instead.",
       "applicationPrompt": "In a sum, the tens column reads E + R = E with a carry in of 1. What is R?",
       "tags": [
         "shortcut"
@@ -185,6 +189,8 @@
       "explanation": "0² = 0, 1² = 1, 5² = 25, 6² = 36: only these four keep their own last digit.",
       "example": "If a product reads …B × B = …B, then B is 0, 1, 5 or 6; as a multiplier B = 0 or 1 is useless, so B = 5 or 6.",
       "commonMistake": "Including 4 or 9 because 4² = 16 and 9² = 81 \"look close\".",
+      "useWhen": "A number ending in a letter is multiplied by that same letter, and the answer ends in it too.",
+      "avoidWhen": "The two last letters differ, as in B × C ending in B. Then C could be 1 or 6, or B could be 0 or 5.",
       "applicationPrompt": "In AB × B = CDB, which values can B take?",
       "tags": [
         "shortcut"
@@ -313,9 +319,109 @@
       "xpReward": 25
     },
     {
-      "id": "cryptarithmetic-level-2",
+      "id": "cryptarithmetic-level-8",
       "topicId": "cryptarithmetic",
       "order": 2,
+      "title": "Solving a Whole Letter Sum",
+      "description": "A calm order of work that turns a letter sum into a few small choices, with a check at the end.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "cryptarithmetic-level-1"
+      ],
+      "conceptIds": [
+        "cr-addition"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Start where there is no choice",
+            "body": "Solve MA + MA = ALL. Two 2-digit numbers make a 3-digit answer, so the first digit is the carry: A = 1.\n\nNow the units column: A + A = 1 + 1 = 2, so L = 2 with no carry. The tens column must write L again: M + M ends in 2, and it must carry 1. So M + M = 12 and M = 6. Check: 61 + 61 = 122. Each step used only what was already known."
+          },
+          {
+            "type": "text",
+            "title": "Ask what the carry must be",
+            "body": "In most puzzles one column does not give a digit at once. Then do not guess a digit. Ask about the carry, because it has only two values, 0 and 1. Try both, and one of them usually breaks a rule very soon."
+          },
+          {
+            "type": "example",
+            "title": "NO + SO = SUN",
+            "body": "The answer is longer, so S = 1\nUnits: O + O ends in N, so N is even\nTens: N + 1 + carry must be 10 or more, so N is 8 or 9\nN is even, so N = 8, and the carry must be 1\nTens: 8 + 1 + 1 = 10, so U = 0\nUnits: O + O = 18, so O = 9\nCheck: 89 + 19 = 108"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "A digit added to itself gives an even number. So if a column is X + X with no carry coming in, its answer is even. If the answer is odd, a carry of 1 came in."
+          },
+          {
+            "type": "check",
+            "questionId": "cryptarithmetic-q-023"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Finish with two checks: does the whole sum add up, and does every letter have its own digit? Many wrong options pass the first check and fail the second."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cryptarithmetic-level-9",
+      "topicId": "cryptarithmetic",
+      "order": 3,
+      "title": "Letters in a Multiplication",
+      "description": "Use the size of the answer and its last digit together, and only a few cases are left.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "cryptarithmetic-level-1"
+      ],
+      "conceptIds": [
+        "cr-multiplication"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two clues: size and last digit",
+            "body": "Solve AB × 4 = CA, where CA has two digits.\n\nSize: the answer is below 100, so AB is below 25. A is 1 or 2.\nLast digit: 4 × B ends in A, and 4 times anything is even. So A = 2.\n\nNow 4 × B ends in 2, so B is 3 or 8. But AB must be below 25, so B = 3. Check: 23 × 4 = 92, and C = 9."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Always ask the size question first. A two-digit answer keeps the first digit small, and a three-digit answer keeps it large."
+          },
+          {
+            "type": "check",
+            "questionId": "cryptarithmetic-q-024"
+          },
+          {
+            "type": "example",
+            "title": "An answer with three equal digits",
+            "body": "AB × A = CCC\nCCC is C × 111, and 111 = 3 × 37\nSo AB must be 37 or 74, the two-digit multiples of 37\nAB = 37: A = 3, and 37 × 3 = 111. This works, with C = 1\nAB = 74: A = 7, and 74 × 7 = 518. This fails\nSo AB = 37"
+          },
+          {
+            "type": "text",
+            "title": "A digit that keeps itself",
+            "body": "Suppose B × B ends in B. Try each digit: 0, 1, 25 and 36 come from 0, 1, 5 and 6. No other digit works: 4 × 4 = 16 and 7 × 7 = 49 do not end in themselves.\n\nMultiplying by 0 makes everything 0, and multiplying by 1 changes nothing. So if the answer is a new number, only 5 and 6 are left."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The last digit of the answer tells you about the last digits only. Use it to find B. For A, use the size of the answer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cryptarithmetic-level-2",
+      "topicId": "cryptarithmetic",
+      "order": 4,
       "title": "First Letter Sums",
       "description": "The rules, the leading 1, one column at a time and a first full puzzle.",
       "type": "easy_practice",
@@ -347,7 +453,7 @@
     {
       "id": "cryptarithmetic-level-3",
       "topicId": "cryptarithmetic",
-      "order": 3,
+      "order": 5,
       "title": "Solving and Counting",
       "description": "Full letter sums, how many solutions a puzzle has, carries and a first product.",
       "type": "medium_practice",
@@ -380,7 +486,7 @@
     {
       "id": "cryptarithmetic-level-4",
       "topicId": "cryptarithmetic",
-      "order": 4,
+      "order": 6,
       "title": "Longer Puzzles and Products",
       "description": "Five-letter words, matching letters to digits, the order of a solution and repeated-digit products.",
       "type": "complex_practice",
@@ -410,7 +516,7 @@
     {
       "id": "cryptarithmetic-level-5",
       "topicId": "cryptarithmetic",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Cryptarithmetic Practice",
       "description": "All the core patterns, shuffled.",
       "type": "mixed_practice",
@@ -449,7 +555,7 @@
     {
       "id": "cryptarithmetic-level-6",
       "topicId": "cryptarithmetic",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Differences and Three-Word Sums",
       "description": "Turn a letter difference into a sum, and handle carries of 2 when three words are added.",
       "type": "concept",
@@ -500,7 +606,7 @@
     {
       "id": "cryptarithmetic-level-7",
       "topicId": "cryptarithmetic",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Differences, Triples and Counts",
       "description": "Letter differences, three-word sums and counting the solutions of a puzzle, against the clock.",
       "type": "challenge",
@@ -662,7 +768,7 @@
       "correctAnswer": [
         "a"
       ],
-      "explanation": "The units column reads L + L = L (with a carry out). So L + L − L = L must be 0 or 10; L = 0 gives 0 + 0 = 0 with no carry. L = 5 gives 5 + 5 = 10, which writes 0, not 5. The puzzle solves as 750 + 750 = 1500.",
+      "explanation": "The units column says that L + L ends in L. Only 0 does this: 0 + 0 = 0, with no carry. For example, 5 + 5 = 10 ends in 0, not in 5. The puzzle solves as 750 + 750 = 1500.",
       "solutionSteps": [
         "Units: L + L ends in L.",
         "So L itself ends in 0: L = 0.",
@@ -770,6 +876,7 @@
         "tolerance": 0
       },
       "explanation": "R = 1 (two 3-digit numbers make a 4-digit one). Hundreds: D + D + carry = 1A, and tens A + A + carry gives G while units L + L gives A. Trying A even from the units column, A = 4 with L = 2 gives tens 4 + 4 = 8 = G and hundreds 7 + 7 = 14, so D = 7: 742 + 742 = 1484.",
+      "examWay": "L + L makes A even, so no carry reaches the hundreds and A is 0, 2 or 4. A = 0 gives D = 5 = L. A = 2 gives D = 6 and L = 6, or L = 1 = R. So A = 4, D = 7, L = 2 and G = 8: 1484.",
       "solutionSteps": [
         "R = 1.",
         "Units: L + L = A (A is even).",
@@ -817,6 +924,7 @@
         "tolerance": 0
       },
       "explanation": "A appears in the tens and the units of VADA. Units: I + I = A; tens: L + L + carry = D. Hundreds: D + D + carry = A, and thousands I + I + carry = V, a single digit, so I ≤ 4. Trying I = 3 gives A = 6, then D = 8 from 2D + carry = 16 (carry 0, D = 8), L = 4 from 2L = 8: 3843 + 3843 = 7686, V = 7.",
+      "examWay": "V is not A, so the hundreds carry 1: V = A + 1 and D = I + 5. The tens give D = 2 × L, so D is even and I is 1 or 3. I = 1 gives V = 3 and L = 3. So I = 3, A = 6, D = 8, V = 7: 7686.",
       "solutionSteps": [
         "I ≤ 4 since VADA has 4 digits.",
         "Units: A = 2I (no carry if I ≤ 4).",
@@ -864,6 +972,7 @@
         "tolerance": 0
       },
       "explanation": "AB + AB = 2 × AB must be the two-digit number CA, so AB ≤ 49 and the units digit of 2B is A, so A is even: A = 2 or 4. A = 2: B = 1 (21 + 21 = 42) or B = 6 (26 + 26 = 52). A = 4: B = 2 (42 + 42 = 84) or B = 7 (47 + 47 = 94). Each has distinct digits, so there are 4 solutions.",
+      "examWay": "A is even and 2 × AB is below 100, so A is 2 or 4. Each A allows two values of B, A ÷ 2 and A ÷ 2 + 5. That is 2 × 2 = 4.",
       "solutionSteps": [
         "2 × AB < 100, so A ≤ 4.",
         "Units of 2B is A, so A is even: 2 or 4.",
@@ -967,6 +1076,7 @@
         "tolerance": 0
       },
       "explanation": "The product starts and ends with A. B × B ends in A. If A = 1, B × B ends in 1, so B = 9 (B = 1 would equal A): 19 × 9 = 171, and C = 7 fits. A larger A fails: A = 4 needs B = 2 or 8, but 42 × 2 = 84 has 2 digits and 48 × 8 = 384 does not start with 4; A = 6 needs B = 4 or 6 (64 × 4 = 256, no); A = 9 needs B = 3 or 7 (93 × 3 = 279, 97 × 7 = 679, no).",
+      "examWay": "The answer starts with A, so AB × B is at least 100 × A and B must be close to 10. Try B = 9: 9 × 9 = 81 makes A = 1, and 19 × 9 = 171 fits. So 19.",
       "solutionSteps": [
         "B × B ends in A.",
         "Try A = 1: B = 9 → 19 × 9 = 171 = ACA with C = 7.",
@@ -1399,6 +1509,7 @@
         "a"
       ],
       "explanation": "BBB = B × 111 = B × 3 × 37, so AB × C is a multiple of 37: AB = 37 or 74 (two-digit multiples). AB = 37 needs B = 7, but 37 × C = 777 gives C = 21, not a digit. AB = 74 needs B = 4: 74 × C = 444 gives C = 6. So AB = 74, C = 6.",
+      "examWay": "BBB is B × 3 × 37, so AB is 37 or 74. For 37 the answer would be 777, but 37 × 9 is only 333. So AB is 74.",
       "solutionSteps": [
         "BBB = 111 × B = 3 × 37 × B.",
         "So 37 divides AB: AB = 37 or 74.",
@@ -1492,6 +1603,7 @@
         "tolerance": 0
       },
       "explanation": "TEA + TEA + TEA = 3 × TEA, and EAR still has 3 digits, so TEA ≤ 333 and T is 1, 2 or 3. Hundreds: 3T + carry = E. Units: 3A ends in R; tens: 3E + carry ends in A. T = 1, E = 4, A = 2, R = 6 fits: 3 × 142 = 426.",
+      "examWay": "Compare place values: 300 × T = 7 × EA + R, where EA is a two-digit number. T = 1 gives 300 = 7 × 42 + 6, so E = 4, A = 2, R = 6. TEA = 142.",
       "solutionSteps": [
         "3 × TEA has 3 digits, so T ≤ 3.",
         "Hundreds: E = 3T + carry.",
@@ -1555,6 +1667,7 @@
         "a"
       ],
       "explanation": "As a sum: TEA + TREE = READ. READ has the same number of digits as TREE, so R is not forced to be 1. The thousands column gives R = T + carry. Solving gives T = 5, E = 1, A = 2, D = 3 and R = 6: 512 + 5611 = 6123, so 6123 − 512 = 5611.",
+      "examWay": "R = T + 1 and E = 2 × T − 9 + carry. T = 4 gives E = 0, but then no carry comes. T = 6 gives E = 3, and A = 6 or 7 is taken. So T = 5 and R is 6.",
       "solutionSteps": [
         "READ − TEA = TREE ⇔ TEA + TREE = READ.",
         "Thousands: R = T + carry.",
@@ -1702,6 +1815,7 @@
         "tolerance": 0
       },
       "explanation": "AB + BA = 11 × (A + B) and CC = 11 × C, so A + B = C. Since C is a digit, A + B ≤ 9, with A ≠ B and both at least 1 (C is then different from both automatically). Ordered pairs with A + B = 3, 4, 5, 6, 7, 8, 9: 2, 2, 4, 4, 6, 6, 8. Total 32.",
+      "examWay": "Pairs with A + B up to 9: 8 + 7 + … + 1 = 36. Remove the 4 pairs with A = B: 32.",
       "solutionSteps": [
         "AB + BA = 11(A + B); CC = 11C.",
         "So A + B = C ≤ 9, A ≠ B, A, B ≥ 1.",
@@ -1730,6 +1844,115 @@
         "numeric-entry"
       ],
       "estimatedSeconds": 150,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "cryptarithmetic-q-023",
+      "topicId": "cryptarithmetic",
+      "conceptId": "cr-addition",
+      "levelId": "cryptarithmetic-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "NO + SO = SEE, where each letter is a different digit and no number starts with 0. What number is NO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "95"
+        },
+        {
+          "id": "b",
+          "text": "90"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "85"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "S = 1. The tens column, N + 1 + carry, writes E and carries 1, so E is 0 or 1. S is already 1, so E = 0. Then O + O ends in 0, so O = 5 and the carry is 1. N + 1 + 1 = 10 gives N = 8: 85 + 15 = 100. 95 forgets the carry from the units. 90 takes O = 0, but E is already 0. 15 is SO, not NO.",
+      "examWay": "S = 1, so SEE is at most 98 + 19 = 117: it is 100 or 111. In 111, E = S, so SEE = 100. O + O ends in 0 and O is not 0, so SO = 15 and NO = 85.",
+      "solutionSteps": [
+        "S = 1, the final carry.",
+        "Tens: N + 1 + carry is 10 or 11. E cannot be 1, so E = 0.",
+        "Units: O + O ends in 0 and O is not 0, so O = 5 and the carry is 1.",
+        "N + 1 + 1 = 10, so N = 8 and NO = 85."
+      ],
+      "formulaIds": [
+        "cr-addition-f"
+      ],
+      "method": "Leading 1 first, then the tens column, then the units.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What must S be?"
+        },
+        {
+          "level": 2,
+          "text": "The tens column can reach only 10 or 11. Which of these lets E differ from S?"
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the carry from 5 + 5.",
+        "Letting O and E both be 0."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "cryptarithmetic-q-024",
+      "topicId": "cryptarithmetic",
+      "conceptId": "cr-multiplication",
+      "levelId": "cryptarithmetic-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "AB × 7 = CA, where each letter is a different digit and both AB and CA are two-digit numbers. What number is AB?",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "explanation": "CA is below 100, so AB is at most 14 and A = 1. Then 7 × B must end in 1, and 7 × 3 = 21 does. So AB = 13, and 13 × 7 = 91 gives C = 9.",
+      "solutionSteps": [
+        "7 × 15 = 105 is too big, so AB is 14 or less and A = 1.",
+        "7 × B ends in 1. With B up to 4, only B = 3 works, since 7 × 3 = 21.",
+        "13 × 7 = 91, so AB = 13 and C = 9."
+      ],
+      "formulaIds": [
+        "cr-mult-f"
+      ],
+      "method": "Use the size to find A, then the last digit to find B.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is the biggest number that stays below 100 when multiplied by 7?"
+        },
+        {
+          "level": 2,
+          "text": "Now A is known. What must 7 × B end in?"
+        }
+      ],
+      "commonMistakes": [
+        "Choosing 14 because 98 is the biggest two-digit answer, but 98 does not end in 1.",
+        "Choosing 11, where A and B are the same digit."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

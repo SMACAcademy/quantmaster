@@ -135,6 +135,8 @@
       "explanation": "The extra t₂ − t₁ seconds are spent covering the platform alone, which gives the speed.",
       "example": "Pole in 10 s, 300 m platform in 25 s: 300 × 10 ÷ 15 = 200 m.",
       "commonMistake": "Dividing by t₂ instead of the difference in times.",
+      "useWhen": "One train passes a pole and also a platform of known length, and you have both times but no speed.",
+      "avoidWhen": "Two platforms are given and no pole. Then speed = extra length ÷ extra time, and work back from there.",
       "applicationPrompt": "A train crosses a signal in 8 seconds and a 180 m bridge in 20 seconds.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "The same total length is covered at the sum of speeds in t₁ and at the difference in t₂.",
       "example": "10 s opposite, 30 s same direction: (30 + 10) : (30 − 10) = 2 : 1.",
       "commonMistake": "Writing the ratio as t₂ : t₁.",
+      "useWhen": "The same two trains cross once in opposite directions and once in the same direction, with both times given.",
+      "avoidWhen": "The speeds themselves are asked. Use total length ÷ each time to get their sum and difference.",
       "applicationPrompt": "Two trains take 12 s to cross when opposed and 60 s when one overtakes the other.",
       "tags": [
         "shortcut"
@@ -247,9 +251,74 @@
       "xpReward": 25
     },
     {
-      "id": "trains-level-2",
+      "id": "trains-level-6",
       "topicId": "trains",
       "order": 2,
+      "title": "Two Trains Passing",
+      "description": "Sit in one train and watch the other: why speeds add or subtract, and why both lengths count.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "trains-level-1"
+      ],
+      "conceptIds": [
+        "tr-opposite",
+        "tr-same"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Look out of the window",
+            "body": "You sit in a train moving at 15 m/s. Another train comes towards you at 10 m/s. Every second you move 15 m towards it and it moves 10 m towards you. From your seat it rushes past at 25 m/s.\n\nSo pretend your train is standing still, like a platform, and give all the speed to the other one: 15 + 10 = 25 m/s."
+          },
+          {
+            "type": "text",
+            "title": "Why both lengths count",
+            "body": "Crossing starts when the two fronts meet and ends when the two backs part. Your train is now the platform. The other train must travel the length of your train, and then its own length to clear it.\n\nIf the trains are 130 m and 120 m long, that is 250 m. At 25 m/s it takes 10 seconds."
+          },
+          {
+            "type": "formula",
+            "title": "Time to cross completely",
+            "body": "Opposite directions: (L₁ + L₂) ÷ (S₁ + S₂)\nSame direction: (L₁ + L₂) ÷ (S₁ − S₂)"
+          },
+          {
+            "type": "check",
+            "questionId": "trains-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Overtaking is slow",
+            "body": "Now both trains go the same way, at 25 m/s and 15 m/s. Each second the faster one moves 25 m, but the slower one runs on 15 m. The faster train gains only 10 m.\n\nFor the same 250 m of train, overtaking takes 250 ÷ 10 = 25 seconds. The distance to clear is the same. Only the speed at which it is cleared has changed."
+          },
+          {
+            "type": "example",
+            "title": "Trains, or a passenger?",
+            "body": "A 200 m train at 20 m/s overtakes a 160 m train at 12 m/s. The gain is 8 m/s.\nThe trains pass completely: (200 + 160) ÷ 8 = 45 seconds\nA passenger in the slow train sees the fast train go by: 200 ÷ 8 = 25 seconds\nA passenger in the fast train passes the slow train: 160 ÷ 8 = 20 seconds"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A person has no length, so only the train that goes past them counts. But the speed of the train they sit in still matters."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Add or subtract in km/hr first, then convert once. Remember that 18 km/hr is 5 m/s: so 36 is 10, 54 is 15, 72 is 20 and 90 is 25."
+          },
+          {
+            "type": "check",
+            "questionId": "trains-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trains-level-2",
+      "topicId": "trains",
+      "order": 3,
       "title": "Direct Train Questions",
       "description": "One-step length, speed and time.",
       "type": "easy_practice",
@@ -280,7 +349,7 @@
     {
       "id": "trains-level-3",
       "topicId": "trains",
-      "order": 3,
+      "order": 4,
       "title": "Crossing and Overtaking",
       "description": "Relative speed with unit conversion.",
       "type": "medium_practice",
@@ -310,7 +379,7 @@
     {
       "id": "trains-level-4",
       "topicId": "trains",
-      "order": 4,
+      "order": 5,
       "title": "Missing Lengths",
       "description": "Work back from crossing times to lengths.",
       "type": "complex_practice",
@@ -338,7 +407,7 @@
     {
       "id": "trains-level-5",
       "topicId": "trains",
-      "order": 5,
+      "order": 6,
       "title": "Mixed Trains Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -666,6 +735,7 @@
         "unit": "m"
       },
       "explanation": "The extra 10 seconds are spent covering the 300 m platform, so speed = 300 ÷ 10 = 30 m/s. Length = 30 × 20 = 600 m.",
+      "examWay": "The platform’s 300 m takes 10 extra seconds. The train’s own length takes 20 seconds, twice as long, so it is twice 300: 600.",
       "solutionSteps": [
         "Extra time for the platform = 30 − 20 = 10 s.",
         "Speed = 300 ÷ 10 = 30 m/s.",
@@ -820,6 +890,7 @@
         "unit": "s"
       },
       "explanation": "Relative speed = 60 km/hr = 50/3 m/s. Time = 150 ÷ (50/3) = 9 s. The man has no length, so only the train's length counts.",
+      "examWay": "The train gains 60 km/hr, which is 1 km a minute. 150 m is 0.15 of a minute: 9.",
       "solutionSteps": [
         "Relative speed = 63 − 3 = 60 km/hr.",
         "60 × 5/18 = 50/3 m/s.",
@@ -928,6 +999,7 @@
         "unit": "m"
       },
       "explanation": "The extra 150 m of bridge takes 15 extra seconds, so speed = 10 m/s. Crossing the first bridge covers 250 m, so the train is 250 − 200 = 50 m long.",
+      "examWay": "The speed is 150 m in 15 s, or 10 m/s. The 200 m bridge alone would take 20 s, so the last 5 s are the train itself: 50.",
       "solutionSteps": [
         "Extra bridge = 150 m in 15 s → speed = 10 m/s.",
         "Distance for first bridge = 10 × 25 = 250 m.",
@@ -1062,6 +1134,117 @@
         "multi-step"
       ],
       "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "trains-q-014",
+      "topicId": "trains",
+      "conceptId": "tr-opposite",
+      "levelId": "trains-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Two trains, 210 m and 190 m long, run towards each other at 80 km/hr and 64 km/hr. How long do they take to cross each other completely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 seconds"
+        },
+        {
+          "id": "b",
+          "text": "90 seconds"
+        },
+        {
+          "id": "c",
+          "text": "5.25 seconds"
+        },
+        {
+          "id": "d",
+          "text": "About 2.8 seconds"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The speeds add to 144 km/hr, which is 40 m/s. The distance is 210 + 190 = 400 m, so it takes 10 seconds. 90 seconds subtracts the speeds. 5.25 seconds uses only the 210 m train. About 2.8 seconds divides 400 by 144 without changing km/hr into m/s.",
+      "solutionSteps": [
+        "Relative speed = 80 + 64 = 144 km/hr.",
+        "144 × 5/18 = 40 m/s.",
+        "Distance = 210 + 190 = 400 m.",
+        "Time = 400 ÷ 40 = 10 seconds."
+      ],
+      "formulaIds": [
+        "tr-opposite-f",
+        "tr-convert-f"
+      ],
+      "method": "Add the lengths, add the speeds, convert once, divide.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "They run towards each other. Do the speeds add or subtract?"
+        },
+        {
+          "level": 2,
+          "text": "144 km/hr is 8 times 18 km/hr, and 18 km/hr is 5 m/s."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting the speeds.",
+        "Forgetting to change km/hr into m/s."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "trains-q-015",
+      "topicId": "trains",
+      "conceptId": "tr-same",
+      "levelId": "trains-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A 230 m long express at 90 km/hr overtakes a 220 m long goods train at 36 km/hr on the next track. How many seconds does it take to pass it completely?",
+      "answer": {
+        "value": 30,
+        "tolerance": 0,
+        "unit": "s"
+      },
+      "explanation": "Both go the same way, so the express gains 90 − 36 = 54 km/hr, which is 15 m/s. It must gain 230 + 220 = 450 m: 450 ÷ 15 = 30 seconds.",
+      "solutionSteps": [
+        "Relative speed = 90 − 36 = 54 km/hr = 15 m/s.",
+        "Distance = 230 + 220 = 450 m.",
+        "Time = 450 ÷ 15 = 30 s."
+      ],
+      "formulaIds": [
+        "tr-same-f",
+        "tr-convert-f"
+      ],
+      "method": "Add the lengths, subtract the speeds, convert once, divide.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How fast does the express gain on the goods train?"
+        },
+        {
+          "level": 2,
+          "text": "54 km/hr is 15 m/s."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the speeds, which gives about 12.9 seconds.",
+        "Using only the length of the express."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

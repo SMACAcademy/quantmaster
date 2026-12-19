@@ -229,6 +229,8 @@
       "explanation": "At x = 1 every power is 1; at x = −1 odd powers become −1.",
       "example": "3x⁵ − 2x² + x + 4 ÷ (x + 1): p(−1) = −3 − 2 − 1 + 4 = −2",
       "commonMistake": "Making even powers of −1 negative.",
+      "useWhen": "The divisor is x − 1 or x + 1, above all with large powers such as x²⁰ + 3x¹⁵ − 2.",
+      "avoidWhen": "The divisor is anything else, such as x − 2. Work out p(2) instead. For x² − 1, use both p(1) and p(−1).",
       "applicationPrompt": "Find the remainder when x²⁰ + 3x¹⁵ − 2 is divided by x + 1.",
       "tags": [
         "shortcut"
@@ -247,6 +249,8 @@
       "explanation": "Each step is one multiplication and one addition, so a cubic takes three steps.",
       "example": "2x³ − 3x² + 5 ÷ (x − 2): 2 | −3 | 0 | 5 → 2, 1, 2, 9: quotient 2x² + x + 2, remainder 9",
       "commonMistake": "Skipping the 0 for a missing power, which shifts every later number.",
+      "useWhen": "You need the quotient, or one of its coefficients, and the divisor is x − a or x + a.",
+      "avoidWhen": "Only the remainder is asked: p(a) may be quicker. For a divisor such as x² + 1, use long division.",
       "applicationPrompt": "Divide x³ + 2x² − 5x + 7 by x − 2 synthetically.",
       "tags": [
         "shortcut"
@@ -265,6 +269,8 @@
       "explanation": "Squaring the sum adds twice every product, so subtract it back.",
       "example": "x³ − 6x² + 11x − 6: 6² − 2 × 11 = 14 (and 1 + 4 + 9 = 14)",
       "commonMistake": "Adding 2αβ instead of subtracting it.",
+      "useWhen": "The question asks for α² + β² or the sum of the squares of all the roots, and the roots are not whole numbers.",
+      "avoidWhen": "The roots are easy to see, as in x² − 5x + 6. Just square and add them.",
       "applicationPrompt": "Find α² + β² for x² − 4x + 1 = 0.",
       "tags": [
         "shortcut"
@@ -283,6 +289,8 @@
       "explanation": "If r is a root then r(r² + br + c) = −d, so r divides d. Test only those divisors.",
       "example": "x³ − 7x + 6: try ±1, ±2, ±3, ±6; p(1) = 0, p(2) = 0, p(−3) = 0",
       "commonMistake": "Testing numbers that do not divide the constant term.",
+      "useWhen": "You must factorise a cubic with whole-number coefficients and no root is given. Try 1 and −1 first.",
+      "avoidWhen": "The coefficient of x³ is not 1. Roots can then be fractions: a factor of the constant over a factor of that coefficient.",
       "applicationPrompt": "List the candidates for an integer root of x³ + 2x² − x − 2.",
       "tags": [
         "shortcut"
@@ -417,9 +425,104 @@
       "xpReward": 35
     },
     {
-      "id": "polynomials-level-3",
+      "id": "polynomials-level-8",
       "topicId": "polynomials",
       "order": 3,
+      "title": "Dividing Polynomials",
+      "description": "The quotient and remainder rule, and a one-row method for dividing by x − a.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "polynomials-level-2"
+      ],
+      "conceptIds": [
+        "py-division"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Just like dividing numbers",
+            "body": "47 ÷ 5 is 9 with 2 left over, so 47 = 5 × 9 + 2. The remainder is smaller than 5; if it were not, you could divide again.\n\nPolynomials follow the same rule. Multiply (x + 2)(x + 3) and add 4: you get x² + 5x + 10. So x² + 5x + 10 divided by x + 2 gives x + 3, remainder 4. Here “smaller” means a lower power of x."
+          },
+          {
+            "type": "text",
+            "title": "The one-row method",
+            "body": "To divide by x − 3, write only the coefficients. Bring down the first. Then keep repeating: multiply by 3, add the next coefficient.\n\nWhy add, when division is about taking away? Divide x³ − 4x² + x + 10 by x − 3. The first piece of the quotient is x². Take away x²(x − 3), which is x³ − 3x². Taking away −3x² is the same as adding 3x², so the −4 becomes −4 + 3 = −1. Each step is this same move."
+          },
+          {
+            "type": "example",
+            "title": "x³ − 4x² + x + 10 divided by x − 3",
+            "body": "Coefficients: 1, −4, 1, 10. Multiply by 3 each time.\nBring down 1\n1 × 3 − 4 = −1\n−1 × 3 + 1 = −2\n−2 × 3 + 10 = 4\nQuotient x² − x − 2, remainder 4\nCheck with p(3): 27 − 36 + 3 + 10 = 4"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A missing power still needs its place. x³ − 7 has coefficients 1, 0, 0, −7. And to divide by x + 2 you multiply by −2, because x + 2 is zero at x = −2."
+          },
+          {
+            "type": "text",
+            "title": "Reading the row",
+            "body": "The last number is the remainder. The others are the quotient, which starts one power lower than the polynomial you divided. A cubic divided by x − a gives a quadratic."
+          },
+          {
+            "type": "check",
+            "questionId": "polynomials-q-025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polynomials-level-9",
+      "topicId": "polynomials",
+      "order": 4,
+      "title": "Seeing Roots on a Graph",
+      "description": "What crossings, touches and sign changes tell you about the real roots.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "polynomials-level-2"
+      ],
+      "conceptIds": [
+        "py-graphs"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A root is where the height is zero",
+            "body": "The graph of p(x) shows its value as a height. Above the x-axis the value is positive, below it is negative. A real root is a point where the height is exactly 0, on the axis.\n\nThe curve may cross the axis there, or only touch it and turn back, as (x − 5)² does at x = 5.\n\nSuppose p(1) = −2 and p(2) = 3. The curve is below the axis at 1 and above it at 2, and it has no breaks. So it must cross somewhere between 1 and 2. A change of sign traps a root."
+          },
+          {
+            "type": "example",
+            "title": "Trapping a root of x³ − x − 4",
+            "body": "p(1) = 1 − 1 − 4 = −4, below the axis\np(2) = 8 − 2 − 4 = 2, above the axis\nSo there is a root between 1 and 2\np(1.5) = 3.375 − 1.5 − 4 = −2.125, still below\nSo the root is between 1.5 and 2"
+          },
+          {
+            "type": "text",
+            "title": "How many roots can there be?",
+            "body": "Each root gives a factor x − a, and the powers add up when factors are multiplied. So a polynomial of degree n has at most n real roots. To cross 3 times a curve must turn twice between the crossings, and in general there are at most n − 1 turns.\n\nCan there be none? With an even degree, yes: x² + 1 is never 0. With an odd degree, no. For very large x the term x³ is huge and positive, and for very negative x it is huge and negative. The curve goes from one side of the axis to the other, so it must cross."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The same sign at both ends does not prove that there is no root. x² − 4x + 3 is 3 at x = 0 and 3 at x = 4, yet it has roots at 1 and 3. The curve went down and came back."
+          },
+          {
+            "type": "check",
+            "questionId": "polynomials-q-026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polynomials-level-3",
+      "topicId": "polynomials",
+      "order": 5,
       "title": "Missing Coefficients and Division",
       "description": "Find a coefficient from a factor or a remainder, divide synthetically, and use the roots of a cubic.",
       "type": "medium_practice",
@@ -453,7 +556,7 @@
     {
       "id": "polynomials-level-4",
       "topicId": "polynomials",
-      "order": 4,
+      "order": 6,
       "title": "Two Conditions and Graphs",
       "description": "Two factors at once, fractional divisors, rebuilding a dividend, and counting where a graph meets the axis.",
       "type": "complex_practice",
@@ -485,7 +588,7 @@
     {
       "id": "polynomials-level-5",
       "topicId": "polynomials",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Polynomials Practice",
       "description": "All the core patterns, shuffled.",
       "type": "mixed_practice",
@@ -525,7 +628,7 @@
     {
       "id": "polynomials-level-6",
       "topicId": "polynomials",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Quadratic Divisors and New Roots",
       "description": "The linear remainder left by a quadratic divisor, and equations whose roots are changed versions of the old ones.",
       "type": "concept",
@@ -576,7 +679,7 @@
     {
       "id": "polynomials-level-7",
       "topicId": "polynomials",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Remainders and Roots",
       "description": "Quadratic divisors, changed roots, products of roots and roots read from a table.",
       "type": "challenge",
@@ -638,6 +741,7 @@
         "a"
       ],
       "explanation": "Put 2 for every x: 2 × 8 − 5 × 4 + 3 × 2 − 7 = 16 − 20 + 6 − 7 = −5.",
+      "examWay": "Work from the left, multiplying by 2 and adding the next number: 2, then 4 − 5 = −1, then −2 + 3 = 1, then 2 − 7 = −5.",
       "solutionSteps": [
         "2x³ = 2 × 8 = 16 and 5x² = 5 × 4 = 20.",
         "3x = 6.",
@@ -684,6 +788,7 @@
         "tolerance": 0
       },
       "explanation": "By the remainder theorem the remainder is p(3) = 27 − 36 + 6 + 9 = 6. No long division is needed.",
+      "examWay": "Work from the left, multiplying by 3 and adding the next number: 1, then 3 − 4 = −1, then −3 + 2 = −1, then −3 + 9 = 6.",
       "solutionSteps": [
         "The divisor x − 3 is zero at x = 3.",
         "p(3) = 27 − 36 + 6 + 9.",
@@ -1146,6 +1251,7 @@
         "a"
       ],
       "explanation": "Σα = 6 and Σαβ = 11, so α² + β² + γ² = 6² − 2 × 11 = 36 − 22 = 14. Check: the roots are 1, 2, 3 and 1 + 4 + 9 = 14.",
+      "examWay": "The coefficients add to 0, so 1 is a root. The other two add to 5 and multiply to 6: 2 and 3. Then 1 + 4 + 9 = 14.",
       "solutionSteps": [
         "Σα = −(−6)/1 = 6.",
         "Σαβ = 11/1 = 11.",
@@ -1309,6 +1415,7 @@
         "tolerance": 0
       },
       "explanation": "p(2) = 8 + 4a + 2b − 12 = 0 gives 2a + b = 2. p(−3) = −27 + 9a − 3b − 12 = 0 gives 3a − b = 13. Adding, 5a = 15, so a = 3 and b = −4; a − b = 7. Check: (x − 2)(x + 3)(x + 2) = x³ + 3x² − 4x − 12.",
+      "examWay": "The three roots multiply to 12, so the third is 12 ÷ (−6) = −2. The roots add to −3, so a = 3. Their products in pairs give b = −6 − 4 + 6 = −4. So a − b = 7.",
       "solutionSteps": [
         "p(2) = 0 → 2a + b = 2.",
         "p(−3) = 0 → 3a − b = 13.",
@@ -1372,6 +1479,7 @@
         "a"
       ],
       "explanation": "2x − 1 is zero at x = 1/2. p(1/2) = 4/8 − 2/4 + 1/2 − 5 = 1/2 − 1/2 + 1/2 − 5 = −9/2.",
+      "examWay": "4x³ − 2x² is 2x²(2x − 1), which divides exactly. Only x − 5 is left, and at x = 1/2 it is −9/2.",
       "solutionSteps": [
         "Zero of the divisor: x = 1/2.",
         "p(1/2) = 1/2 − 1/2 + 1/2 − 5.",
@@ -1418,6 +1526,7 @@
         "tolerance": 0
       },
       "explanation": "Dividend = (x² + 1)(2x − 3) + (x + 4) = 2x³ − 3x² + 2x − 3 + x + 4 = 2x³ − 3x² + 3x + 1. The coefficient of x is 3.",
+      "examWay": "Only the x terms matter: 1 × 2x from the product and x from the remainder. 2 + 1 = 3.",
       "solutionSteps": [
         "(x² + 1)(2x − 3) = 2x³ − 3x² + 2x − 3.",
         "Add x + 4.",
@@ -1602,6 +1711,7 @@
         "a"
       ],
       "explanation": "The remainder is rx + s with r + s = p(1) = 5 and 3r + s = p(3) = 11. Subtracting, 2r = 6, so r = 3 and s = 2: the remainder is 3x + 2.",
+      "examWay": "Test the options. The remainder must be 5 at x = 1 and 11 at x = 3. Only 3x + 2 gives both.",
       "solutionSteps": [
         "p(x) = (x − 1)(x − 3)q(x) + rx + s.",
         "x = 1: r + s = 5; x = 3: 3r + s = 11.",
@@ -1711,6 +1821,7 @@
         "tolerance": 0
       },
       "explanation": "1/α + 1/β = (α + β)/(αβ). Here α + β = 6/2 = 3 and αβ = 1/2, so the value is 3 ÷ 1/2 = 6.",
+      "examWay": "Reverse the coefficients: x² − 6x + 2 = 0 has the roots 1/α and 1/β. They add to 6.",
       "solutionSteps": [
         "α + β = 3, αβ = 1/2.",
         "1/α + 1/β = (α + β)/αβ.",
@@ -1757,6 +1868,7 @@
         "tolerance": 0
       },
       "explanation": "x² − 1 = (x − 1)(x + 1). p(1) = 1 + 2 = 3 gives r + s = 3; p(−1) = −1 + 2 = 1 gives −r + s = 1. Adding, 2s = 4, so s = 2 (and r = 1): the remainder is x + 2.",
+      "examWay": "On division by x² − 1 you may replace x² by 1. Then x¹⁰¹ is just x, so the remainder is x + 2 and s = 2.",
       "solutionSteps": [
         "x² − 1 = (x − 1)(x + 1).",
         "r + s = p(1) = 3, −r + s = p(−1) = 1.",
@@ -1873,6 +1985,7 @@
         "a"
       ],
       "explanation": "1/α + 1/β + 1/γ = (βγ + γα + αβ)/(αβγ). Σαβ = c/a = 2 and αβγ = −d/a = 1, so the value is 2/1 = 2.",
+      "examWay": "Reverse the coefficients: −x³ + 2x² − 3x + 1 = 0 has roots 1/α, 1/β, 1/γ. Their sum is −2/(−1), which is 2.",
       "solutionSteps": [
         "Σαβ = 2.",
         "αβγ = −(−1)/1 = 1.",
@@ -1986,6 +2099,130 @@
         "table"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "polynomials-q-025",
+      "topicId": "polynomials",
+      "conceptId": "py-division",
+      "levelId": "polynomials-level-8",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the quotient when 2x³ + x² − 8 is divided by x + 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2x² + 5x + 10"
+        },
+        {
+          "id": "b",
+          "text": "2x² − 3x + 6"
+        },
+        {
+          "id": "c",
+          "text": "2x − 3"
+        },
+        {
+          "id": "d",
+          "text": "2x³ − 3x² + 6x"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The coefficients are 2, 1, 0, −8, and we multiply by −2: the row is 2, −3, 6, −20. So the quotient is 2x² − 3x + 6 and the remainder is −20. 2x² + 5x + 10 multiplies by 2 in place of −2. 2x − 3 leaves out the 0 for the missing x term. 2x³ − 3x² + 6x has the right numbers but starts one power too high.",
+      "solutionSteps": [
+        "Coefficients 2, 1, 0, −8; multiply by −2.",
+        "Row: 2, then −4 + 1 = −3, then 6 + 0 = 6, then −12 − 8 = −20.",
+        "Quotient 2x² − 3x + 6, remainder −20."
+      ],
+      "formulaIds": [
+        "py-sc-synthetic",
+        "py-division-f"
+      ],
+      "method": "Synthetic division with −2, keeping a 0 for the missing x term.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "There is no x term. What goes in its place?"
+        },
+        {
+          "level": 2,
+          "text": "Which number makes x + 2 zero?"
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying by 2 for the divisor x + 2.",
+        "Leaving out the 0."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "polynomials-q-026",
+      "topicId": "polynomials",
+      "conceptId": "py-graphs",
+      "levelId": "polynomials-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "p(x) is a polynomial of degree 5 with real coefficients. How many different real roots can it have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly 5"
+        },
+        {
+          "id": "b",
+          "text": "At least 0 and at most 5"
+        },
+        {
+          "id": "c",
+          "text": "At least 1 and at most 5"
+        },
+        {
+          "id": "d",
+          "text": "At least 1 and at most 4"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Degree 5 allows at most 5 roots. The degree is odd, so the graph must cross the axis at least once. “Exactly 5” takes the limit as the count: x⁵ + x has only one real root. “At least 0” forgets that an odd degree must cross. “At most 4” is the limit for turning points, not for roots.",
+      "solutionSteps": [
+        "Degree 5: at most 5 real roots.",
+        "Odd degree: the two ends of the graph are on opposite sides of the axis, so there is at least 1.",
+        "So it has at least 1 and at most 5."
+      ],
+      "formulaIds": [
+        "py-graph-f"
+      ],
+      "method": "The degree gives the most; an odd degree gives at least one.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Where are the far left and the far right of the graph?"
+        },
+        {
+          "level": 2,
+          "text": "Each root uses up one factor."
+        }
+      ],
+      "commonMistakes": [
+        "Thinking the number of real roots always equals the degree."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
       "source": "original",
       "version": 1,
       "active": true

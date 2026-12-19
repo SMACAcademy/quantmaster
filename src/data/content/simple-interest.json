@@ -162,6 +162,8 @@
       "explanation": "Doubling needs interest equal to the principal; tripling needs twice the principal. Under simple interest the time is directly proportional.",
       "example": "A sum doubles in 8 years → R = 100 ÷ 8 = 12.5%\nTripling needs SI = 2P → T = 16 years",
       "commonMistake": "Assuming tripling takes 1.5 times as long as doubling.",
+      "useWhen": "A sum becomes 2, 3 or n times itself at simple interest, and you need the time or the rate.",
+      "avoidWhen": "The interest is compound. The sum then doubles again and again, so use powers: 8 times is three doublings.",
       "applicationPrompt": "A sum doubles in 8 years under simple interest. How long to triple?",
       "tags": [
         "applications",
@@ -199,6 +201,8 @@
       "explanation": "Simple interest adds the same amount every year, so the gap between the two amounts is pure interest.",
       "example": "₹1,160 after 2 years and ₹1,400 after 5 years: yearly interest = 240 ÷ 3 = ₹80, so P = 1,160 − 160 = ₹1,000.",
       "commonMistake": "Setting up two equations in P and R when a subtraction gives the yearly interest directly.",
+      "useWhen": "The same sum has two amounts after two different times, such as ₹2,300 in 3 years and ₹2,700 in 5.",
+      "avoidWhen": "The interest is compound, or the two amounts come from different rates. The yearly interest is then not equal.",
       "applicationPrompt": "A sum becomes ₹2,300 in 3 years and ₹2,700 in 5 years at simple interest.",
       "tags": [
         "shortcut"
@@ -217,6 +221,8 @@
       "explanation": "SI = P × R × T ÷ 100 with R = T gives R² = 100 × SI ÷ P.",
       "example": "Interest is 16/25 of the principal: R = T = √64 = 8, so 8% for 8 years.",
       "commonMistake": "Taking the square root of k alone and forgetting the 100.",
+      "useWhen": "The question says the rate and the number of years are the same number, and gives SI as a fraction of P.",
+      "avoidWhen": "The rate is only a multiple of the time, such as twice it. Then write R = 2T and solve R × T = 100k.",
       "applicationPrompt": "The interest on a sum is 4/9 of the sum, and the number of years equals the rate percent.",
       "tags": [
         "shortcut"
@@ -235,6 +241,8 @@
       "explanation": "Everything else is common, so only the gap in the rates earns the extra interest.",
       "example": "₹5,000 for 2 years at rates 1% apart: 5,000 × 1 × 2 ÷ 100 = ₹100.",
       "commonMistake": "Computing both interests in full and then subtracting.",
+      "useWhen": "The same sum runs for the same time at two rates and you know, or want, the extra interest.",
+      "avoidWhen": "The sum or the time also changes between the two loans. Then work out each interest separately.",
       "applicationPrompt": "A sum earns ₹360 more over 3 years at 11% than at 8%. Find the sum.",
       "tags": [
         "shortcut"
@@ -317,6 +325,8 @@
       "explanation": "BD is interest on the sum and TD is the same interest on the present worth, so BD ÷ TD = Sum ÷ PW. With PW = Sum − TD, this rearranges to Sum = BD × TD ÷ BG.",
       "example": "BD = ₹159, TD = ₹150: Sum = 159 × 150 ÷ 9 = ₹2,650.",
       "commonMistake": "Dividing by BD + TD instead of by BD − TD.",
+      "useWhen": "You have both the banker’s discount and the true discount, and neither the rate nor the time.",
+      "avoidWhen": "One of the two figures is the banker’s gain. Find the missing discount first, from BG = BD − TD.",
       "applicationPrompt": "The banker's discount and the true discount on a bill are ₹660 and ₹600.",
       "tags": [
         "shortcut"
@@ -335,6 +345,8 @@
       "explanation": "BG is interest on TD at the same rate and time, and TD ÷ PW is exactly that rate-times-time fraction, so BG = TD × TD ÷ PW.",
       "example": "PW = ₹2,500, TD = ₹150: BG = 22,500 ÷ 2,500 = ₹9.",
       "commonMistake": "Dividing TD² by the face value instead of by the present worth.",
+      "useWhen": "You know two of these and need the third, without rate or time: true discount, present worth, banker’s gain.",
+      "avoidWhen": "You are given the face value. Take off the true discount first to get the present worth.",
       "applicationPrompt": "The present worth of a bill is ₹1,600 and the banker's gain is ₹4. Find the true discount.",
       "tags": [
         "shortcut"
@@ -432,9 +444,69 @@
       "xpReward": 25
     },
     {
-      "id": "simple-interest-level-2",
+      "id": "simple-interest-level-9",
       "topicId": "simple-interest",
       "order": 2,
+      "title": "One Year First, Then All the Years",
+      "description": "See what the formula is doing, handle time given in days, and reach the amount in one step.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "simple-interest-level-1"
+      ],
+      "conceptIds": [
+        "si-apply",
+        "si-amount"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "What the formula is really doing",
+            "body": "Lend ₹700 at 9% a year. One year earns 9% of 700, which is ₹63. The next year earns ₹63 again, and so does every other year. Over 5 years that is 5 × 63 = ₹315.\n\nThat is all the formula says. P × R ÷ 100 is one year’s interest, and multiplying by T repeats it."
+          },
+          {
+            "type": "text",
+            "title": "Or add the percentages",
+            "body": "Each year adds 9% of the same ₹700. So 5 years add 45% of 700, again ₹315. Multiply rate by time first whenever the product is a friendly number."
+          },
+          {
+            "type": "example",
+            "title": "Time given as dates",
+            "body": "₹3,600 at 10%, from 5 March to 17 May\nMarch: 31 − 5 = 26 days\nApril: 30 days\nMay: 17 days\nTotal: 26 + 30 + 17 = 73 days, and 73/365 = 1/5 year\nOne year’s interest: ₹360\nInterest: 360 ÷ 5 = ₹72"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Exam questions in days often use 73, 146, 219 or 292 days. These are 1/5, 2/5, 3/5 and 4/5 of a 365-day year. Count the last day but not the first."
+          },
+          {
+            "type": "check",
+            "questionId": "simple-interest-q-033"
+          },
+          {
+            "type": "text",
+            "title": "Straight to the amount",
+            "body": "The borrower returns the sum and the interest together. At 9% for 5 years the interest is 45% of the sum, so the amount is 145% of it: 700 × 1.45 = ₹1,015.\n\nOne multiplication gives the amount. If the question wants only the interest, use 45% and not 145%."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not multiply by 1.09 five times. That charges interest on the interest, which is compound interest. Under simple interest, add the percentages first and multiply once."
+          },
+          {
+            "type": "check",
+            "questionId": "simple-interest-q-034"
+          }
+        ]
+      }
+    },
+    {
+      "id": "simple-interest-level-2",
+      "topicId": "simple-interest",
+      "order": 3,
       "title": "Identify, Convert, Substitute",
       "description": "The method-first drill: spot the concept, check the units, then calculate.",
       "type": "method_recognition",
@@ -462,7 +534,7 @@
     {
       "id": "simple-interest-level-3",
       "topicId": "simple-interest",
-      "order": 3,
+      "order": 4,
       "title": "Direct Interest Calculations",
       "description": "Substituting into the formula, including one with months.",
       "type": "easy_practice",
@@ -489,9 +561,69 @@
       "xpReward": 35
     },
     {
+      "id": "simple-interest-level-10",
+      "topicId": "simple-interest",
+      "order": 5,
+      "title": "Working Backwards and Splitting a Sum",
+      "description": "Find the rate, time or principal, see how sums multiply, and share money between two rates.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "simple-interest-level-3"
+      ],
+      "conceptIds": [
+        "si-reverse",
+        "si-applications"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Finding the rate or the time",
+            "body": "₹800 becomes ₹1,040 in 5 years. The interest is ₹240, which is ₹48 for each year. And ₹48 is 6% of ₹800, so the rate is 6%.\n\nFor the time, turn the last step round. If each year adds ₹48 and the total is ₹240, it took 5 years. One year’s interest is the bridge in both cases."
+          },
+          {
+            "type": "example",
+            "title": "Finding the principal",
+            "body": "A sum at 6% for 3 years\nThe interest is 18% of the sum, because 6 × 3 = 18\n\nIf the interest is ₹270: sum = 270 ÷ 0.18 = ₹1,500\nIf the amount is ₹1,770: sum = 1,770 ÷ 1.18 = ₹1,500"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "“Amounts to ₹1,770” already includes the sum, so it is 118% of it. Taking 18% off ₹1,770 gives ₹1,451.40, which is wrong: the 18% was a share of the smaller, original sum."
+          },
+          {
+            "type": "check",
+            "questionId": "simple-interest-q-035"
+          },
+          {
+            "type": "text",
+            "title": "A sum that doubles, then triples",
+            "body": "A sum P doubles in 6 years. Those 6 years added one more P. Simple interest never speeds up, so the next 6 years add one more P, and so do the 6 after that. The sum is 3P after 12 years and 4P after 18.\n\nCount the P’s that were added, not the total. To become 4 times, a sum must add 3 of them."
+          },
+          {
+            "type": "text",
+            "title": "One sum, two rates",
+            "body": "Part of ₹10,000 is lent at 5% and the rest at 8%. Together they earn ₹620 in a year. How much is at 8%?\n\nPretend all of it is at 5%. That earns ₹500, which is ₹120 short. Every ₹100 moved to 8% earns ₹3 more, so ₹120 needs 40 such hundreds: ₹4,000.\n\nCheck: 5% of 6,000 is 300, 8% of 4,000 is 320, and 300 + 320 = 620."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "If the total interest covers several years, divide it by the years first. Then every figure you compare is for one year."
+          },
+          {
+            "type": "check",
+            "questionId": "simple-interest-q-036"
+          }
+        ]
+      }
+    },
+    {
       "id": "simple-interest-level-4",
       "topicId": "simple-interest",
-      "order": 4,
+      "order": 6,
       "title": "Finding the Missing Quantity",
       "description": "When the unknown is the rate, the time or the principal.",
       "type": "medium_practice",
@@ -519,7 +651,7 @@
     {
       "id": "simple-interest-level-5",
       "topicId": "simple-interest",
-      "order": 5,
+      "order": 7,
       "title": "Split Sums and Growth Multiples",
       "description": "Two rates at once, and sums that double or triple.",
       "type": "complex_practice",
@@ -545,7 +677,7 @@
     {
       "id": "simple-interest-level-6",
       "topicId": "simple-interest",
-      "order": 6,
+      "order": 8,
       "title": "Mixed Interest Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -581,7 +713,7 @@
     {
       "id": "simple-interest-level-7",
       "topicId": "simple-interest",
-      "order": 7,
+      "order": 9,
       "title": "Advanced: True Discount and Banker's Discount",
       "description": "What a sum due later is worth today, and what a banker deducts for paying early.",
       "type": "concept",
@@ -643,7 +775,7 @@
     {
       "id": "simple-interest-level-8",
       "topicId": "simple-interest",
-      "order": 8,
+      "order": 10,
       "title": "Challenge: True Discount and Banker's Discount",
       "description": "Months as years, true discount over a longer term, and finding the sum from BD, TD or the gain.",
       "type": "challenge",
@@ -764,6 +896,7 @@
         "b"
       ],
       "explanation": "SI = (5000 × 8 × 3) ÷ 100 = ₹1,200.",
+      "examWay": "8% for 3 years is 24%, and 24% of 5,000 is ₹1,200.",
       "solutionSteps": [
         "Interest per year = 8% of 5,000 = ₹400.",
         "Over 3 years: 3 × 400.",
@@ -1111,6 +1244,7 @@
         "c"
       ],
       "explanation": "T = 2.5 years, so SI = (8000 × 12 × 2.5) ÷ 100 = ₹2,400.",
+      "examWay": "12% × 2.5 = 30%, and 30% of 8,000 is ₹2,400.",
       "solutionSteps": [
         "2 years 6 months = 2.5 years.",
         "Interest per year = 12% of 8,000 = ₹960.",
@@ -1173,6 +1307,7 @@
         "b"
       ],
       "explanation": "R = (100 × 1440) ÷ (6000 × 4) = 6%.",
+      "examWay": "1,440 is 24% of 6,000. Spread over 4 years, that is 6%.",
       "solutionSteps": [
         "Interest per year = 1440 ÷ 4 = ₹360.",
         "₹360 as a percentage of ₹6,000 = 6%.",
@@ -1234,6 +1369,7 @@
         "b"
       ],
       "explanation": "SI = 6,500 − 5,000 = ₹1,500. Interest per year is ₹500, so it takes 3 years.",
+      "examWay": "The gain of 1,500 is 30% of 5,000. At 10% a year that takes 3 years.",
       "solutionSteps": [
         "Interest earned = 6500 − 5000 = ₹1,500.",
         "One year's interest = 10% of 5,000 = ₹500.",
@@ -1280,6 +1416,7 @@
         "unit": "%"
       },
       "explanation": "Tripling means the interest equals twice the principal, so 2P = (P × R × 20)/100, giving R = 10%.",
+      "examWay": "Tripling adds 200%. Over 20 years that is 200 ÷ 20 = 10% a year.",
       "solutionSteps": [
         "To triple, the interest earned must be 2 × principal.",
         "2P = (P × R × 20) ÷ 100.",
@@ -1342,6 +1479,7 @@
         "c"
       ],
       "explanation": "Let x be lent at 12%. Then 2[0.12x + 0.10(12000 − x)] = 2640, which gives 0.04x = 240 and x = ₹6,000.",
+      "examWay": "One year’s interest is 1,320, which is 11% of 12,000. That is halfway between 10% and 12%, so half the money is at 12%: ₹6,000.",
       "solutionSteps": [
         "Let ₹x be at 12%, so ₹(12,000 − x) is at 10%.",
         "Interest over 2 years: 0.24x + 0.20(12000 − x) = 2640.",
@@ -1460,6 +1598,7 @@
         "unit": "₹"
       },
       "explanation": "T = 2 + 4/12 = 7/3 years, so SI = (4000 × 9 × 7/3) ÷ 100 = ₹840.",
+      "examWay": "9% × 7/3 = 21%, and 21% of 4,000 is ₹840.",
       "solutionSteps": [
         "Convert: 2 years 4 months = 2⅓ = 7/3 years.",
         "Interest per year = 9% of 4,000 = ₹360.",
@@ -1573,6 +1712,7 @@
         "b"
       ],
       "explanation": "BD = simple interest on the face value = 3,600 × 10 × 2 ÷ 100 = ₹720. TD = 3,600 × 20 ÷ 120 = ₹600. BG = 720 − 600 = ₹120, which is also the interest on ₹600 for 2 years at 10%.",
+      "examWay": "20% is 1/5, so the bill is 6 parts: PW 5 and TD 1. TD = 600, and the banker’s gain is 20% of that: ₹120.",
       "solutionSteps": [
         "BD = 3,600 × 20 ÷ 100 = ₹720.",
         "PW = 3,600 × 100 ÷ 120 = ₹3,000, so TD = ₹600.",
@@ -1620,6 +1760,7 @@
         "unit": "₹"
       },
       "explanation": "9 months = 9/12 = 3/4 year, so RT = 8 × 3/4 = 6. TD = 5,300 × 6 ÷ 106 = ₹300. (PW = ₹5,000, and 6% of ₹5,000 is ₹300.)",
+      "examWay": "RT = 6, so the bill is 106 parts and the discount is 6 of them. One part is 5,300 ÷ 106 = 50, so TD = ₹300.",
       "solutionSteps": [
         "T = 9 ÷ 12 = 3/4 year, so RT = 6.",
         "PW = 5,300 × 100 ÷ 106 = ₹5,000.",
@@ -1683,6 +1824,7 @@
         "c"
       ],
       "explanation": "PW = 1,320 − 120 = ₹1,200, and ₹120 is 10% of ₹1,200, so R = 10%. Over 2 years RT = 20, so TD = 1,320 × 20 ÷ 120 = ₹220.",
+      "examWay": "120 on a present worth of 1,200 is 10% a year. Two years make 20%, so the discount is 1/6 of the bill: 1,320 ÷ 6 = ₹220.",
       "solutionSteps": [
         "PW = ₹1,200; ₹120 interest in 1 year → R = 10%.",
         "For 2 years, RT = 20, so PW = 1,320 × 100 ÷ 120 = ₹1,100.",
@@ -1729,6 +1871,7 @@
         "unit": "₹"
       },
       "explanation": "9 months = 3/4 year, so RT = 9. BD = 9% of ₹10,900 = ₹981. PW = 10,900 × 100 ÷ 109 = ₹10,000, so TD = ₹900. BG = 981 − 900 = ₹81, which is 9% of the true discount.",
+      "examWay": "RT = 9, so 10,900 is 109 parts of 100 and TD = 900. The gain is 9% of that: ₹81.",
       "solutionSteps": [
         "RT = 12 × 3/4 = 9.",
         "BD = 10,900 × 9 ÷ 100 = ₹981.",
@@ -1841,6 +1984,7 @@
         "unit": "₹"
       },
       "explanation": "The banker's gain is the interest on the true discount: 30% of TD = ₹36, so TD = ₹120 and BD = 120 + 36 = ₹156. Face value = BD × TD ÷ BG = 156 × 120 ÷ 36 = ₹520.",
+      "examWay": "RT is 30%. TD = 36 ÷ 0.3 = 120, so BD = 156. BD is 30% of the face value: 156 ÷ 0.3 = ₹520.",
       "solutionSteps": [
         "RT = 30, so TD = 36 × 100 ÷ 30 = ₹120.",
         "BD = TD + BG = ₹156.",
@@ -1870,6 +2014,257 @@
         "advanced"
       ],
       "estimatedSeconds": 150,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simple-interest-q-033",
+      "topicId": "simple-interest",
+      "conceptId": "si-apply",
+      "levelId": "simple-interest-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Kavya borrows ₹6,000 at 15% per annum simple interest for 146 days. Take a year as 365 days. How much interest is due?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹900"
+        },
+        {
+          "id": "b",
+          "text": "₹1,314"
+        },
+        {
+          "id": "c",
+          "text": "₹360"
+        },
+        {
+          "id": "d",
+          "text": "₹365"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "One year’s interest is 15% of 6,000 = ₹900, and 146 days is 2/5 of a year, so the interest is ₹360. ₹900 is for a full year. ₹1,314 writes 146 days as 1.46 years. ₹365 divides the days by 360 instead of 365.",
+      "examWay": "146 days is 2/5 of a year, and 2/5 of 15% is 6%. So the interest is 6% of 6,000 = ₹360.",
+      "solutionSteps": [
+        "One year: 15% of 6,000 = ₹900.",
+        "Time: 146 ÷ 365 = 2/5 of a year.",
+        "Interest = 900 × 2/5 = ₹360."
+      ],
+      "formulaIds": [
+        "si-basic"
+      ],
+      "method": "Find one year’s interest, then take the part of the year.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much would a full year cost?"
+        },
+        {
+          "level": 2,
+          "text": "73 days is one fifth of a year."
+        }
+      ],
+      "commonMistakes": [
+        "Treating 146 days as 1.46 years."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simple-interest-q-034",
+      "topicId": "simple-interest",
+      "conceptId": "si-amount",
+      "levelId": "simple-interest-level-9",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "₹2,500 is lent at 9% per annum simple interest for 4 years. What amount is returned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹900"
+        },
+        {
+          "id": "b",
+          "text": "₹3,400"
+        },
+        {
+          "id": "c",
+          "text": "₹2,725"
+        },
+        {
+          "id": "d",
+          "text": "₹3,528.95"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Four years at 9% add 36%, so the amount is 2,500 × 1.36 = ₹3,400. ₹900 is only the interest. ₹2,725 adds one year of interest instead of four. ₹3,528.95 compounds the interest each year.",
+      "solutionSteps": [
+        "Total percentage: 9 × 4 = 36%.",
+        "Interest = 36% of 2,500 = ₹900.",
+        "Amount = 2,500 + 900 = ₹3,400."
+      ],
+      "formulaIds": [
+        "si-amount-formula"
+      ],
+      "method": "Add up the yearly percentages, then add the interest to the sum.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What percentage do four years add?"
+        },
+        {
+          "level": 2,
+          "text": "The amount includes the ₹2,500."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at the interest, ₹900."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simple-interest-q-035",
+      "topicId": "simple-interest",
+      "conceptId": "si-reverse",
+      "levelId": "simple-interest-level-10",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A sum amounts to ₹5,670 in 4 years at 6.5% per annum simple interest. What was the sum?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹1,170"
+        },
+        {
+          "id": "b",
+          "text": "₹4,195.80"
+        },
+        {
+          "id": "c",
+          "text": "₹5,323.94"
+        },
+        {
+          "id": "d",
+          "text": "₹4,500"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Four years add 26%, so ₹5,670 is 126% of the sum, and the sum is 5,670 ÷ 1.26 = ₹4,500. ₹1,170 is the interest. ₹4,195.80 takes 26% off the amount. ₹5,323.94 undoes only one year of interest.",
+      "solutionSteps": [
+        "Interest over 4 years: 6.5 × 4 = 26% of the sum.",
+        "₹5,670 = 126% of the sum.",
+        "Sum = 5,670 ÷ 1.26 = ₹4,500.",
+        "Check: 26% of 4,500 is 1,170, and 4,500 + 1,170 = 5,670."
+      ],
+      "formulaIds": [
+        "si-amount-formula"
+      ],
+      "method": "Write the amount as a percentage of the sum, then divide.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What percentage do four years add in all?"
+        },
+        {
+          "level": 2,
+          "text": "₹5,670 is 126% of the sum you want."
+        }
+      ],
+      "commonMistakes": [
+        "Taking 26% of ₹5,670, which is the amount and not the sum."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simple-interest-q-036",
+      "topicId": "simple-interest",
+      "conceptId": "si-applications",
+      "levelId": "simple-interest-level-10",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "₹9,000 is lent in two parts, one at 7% and the other at 10% per annum simple interest. The total interest after 2 years is ₹1,440. How much was lent at 10%?",
+      "options": [
+        {
+          "id": "a",
+          "text": "₹3,000"
+        },
+        {
+          "id": "b",
+          "text": "₹6,000"
+        },
+        {
+          "id": "c",
+          "text": "₹4,500"
+        },
+        {
+          "id": "d",
+          "text": "₹900"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "One year’s interest is ₹720. All at 7% would earn ₹630, so ₹90 is extra. Each rupee at 10% earns 3 paise more, so the part is 90 ÷ 0.03 = ₹3,000. ₹6,000 is the part at 7%. ₹4,500 assumes equal parts. ₹900 divides by the full 10% instead of the 3% gap.",
+      "examWay": "₹720 a year on ₹9,000 is 8%. That is 1/3 of the way from 7% to 10%, so 1/3 of the money is at 10%: ₹3,000.",
+      "solutionSteps": [
+        "One year’s interest = 1,440 ÷ 2 = ₹720.",
+        "All at 7%: 7% of 9,000 = ₹630.",
+        "Extra = 720 − 630 = ₹90, earned by the 3% gap.",
+        "At 10%: 90 ÷ 0.03 = ₹3,000.",
+        "Check: 420 + 300 = 720."
+      ],
+      "formulaIds": [
+        "si-basic",
+        "si-sc-rate-gap"
+      ],
+      "method": "Pretend it is all at the lower rate, then explain the extra.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work with one year’s interest."
+        },
+        {
+          "level": 2,
+          "text": "What would it earn if it were all at 7%?"
+        }
+      ],
+      "commonMistakes": [
+        "Comparing two years of interest with one year at 7%.",
+        "Giving the part lent at 7%."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 75,
       "source": "original",
       "version": 1,
       "active": true
