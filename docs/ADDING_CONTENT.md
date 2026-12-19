@@ -119,6 +119,19 @@ Append to the topic's `levels` array with a unique id (convention `<topicId>-lev
 
 For a timed challenge add `"timerSecondsPerQuestion": 60` — learners get an optional timed toggle.
 
+## Teach a concept in full
+
+Every concept should have a lesson: a `concept` level whose `conceptIds` include it. `npm run validate-data` prints how many do. `percentages` is the model to copy:
+
+- Put the lesson just before the first level that practises it, with the same prerequisite as that level. Renumber `order`; never change an id, and never make an existing level wait for the new lesson.
+- Teach from a small worked case before the rule, name the trap, and end each idea with a quick check (a new question whose `levelId` is the lesson).
+- Give every shortcut a `useWhen` and an `avoidWhen`.
+- Give a question an `examWay` when there is a faster route than its steps: one or two lines that end in the answer. The validator refuses one that does not state the keyed answer. Leave it out when the steps are already the quickest way.
+
+When a topic is complete, add its id to `DONE` in `tests/teachingDepth.test.js`.
+
+Exam words in plain English, Hindi and Tamil are in `src/data/glossary.js`.
+
 ## Add a formula
 
 ```json

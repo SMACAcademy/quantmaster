@@ -117,6 +117,8 @@ Already covered, so not gaps: typed answers (TITA), Quantity A/B, quadratic comp
 18. "Use when" and "Don't use when" on all shortcut cards, and a "long way and exam way" solution on questions.
 19. Fix topic prerequisites (percentages after fractions and decimals; time and work after HCF and LCM; caselets after percentages, averages and ratio), complete the fraction-to-percentage card (1/7, 1/9, 1/11, 1/12), and add a glossary for learners who studied in an Indian language.
 
+*Wave 5a (done):* the groundwork, with **Percentages** as the finished model. Its 11 untaught concepts now have lessons (parts, wholes and changes; successive and reverse changes; comparisons, marks, votes and growth), placed just before the levels that practise them, so no level a learner has opened is locked again. All 11 of its shortcuts say when to use them and when not to, and 48 questions show an **exam way** beside the long way; the validator refuses an exam way that does not reach the keyed answer. Item 19 is done: prerequisites are corrected and, for the first time, shown on topic pages ("Builds on"); the fraction card has 1/7, 1/9, 1/11 and 1/12; and a searchable, printable **glossary** (`#/glossary`) gives 110 exam words in plain English, Hindi and Tamil. The Hindi and Tamil words have not yet been checked by a native-speaking teacher. Still to do in Wave 5: lessons for 217 concepts, 307 shortcuts and exam ways in the other topics.
+
 ### Wave 6: reach
 
 20. Teacher mode: one shared paper for a whole batch through a link; students send back a short score code and the teacher gets a batch rank, all computed on the device; a printable test with an answer key.

@@ -27,6 +27,7 @@ import { TopicDetailView } from './views/TopicDetailView.js';
 import { LevelView } from './views/LevelView.js';
 import { FormulaRevisionView } from './views/FormulaRevisionView.js';
 import { QuickSheetView } from './views/QuickSheetView.js';
+import { GlossaryView } from './views/GlossaryView.js';
 import { TablesView } from './views/TablesView.js';
 import { PRINT_ROUTES } from './views/PrintView.js';
 import { DrillView } from './views/DrillView.js';
@@ -110,6 +111,7 @@ function registerRoutes() {
   route('/sheet', QuickSheetView);
   route('/sheet/:topicId', QuickSheetView);
   route('/tables', TablesView);
+  route('/glossary', GlossaryView);
   for (const [path, view] of PRINT_ROUTES) route(path, view);
   route('/drill/:tableId', DrillView);
   route('/mock', MockTestsView);

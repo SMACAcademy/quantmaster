@@ -22,6 +22,15 @@ function frontFace(formula, topic, concept) {
   ]);
 }
 
+/** When a shortcut applies and when it does not; null for cards that do not say. */
+export function shortcutFit(card) {
+  if (!card.useWhen && !card.avoidWhen) return null;
+  return el('dl.shortcut-fit', {}, [
+    ...(card.useWhen ? [el('dt', { text: 'Use when' }), el('dd', { text: card.useWhen })] : []),
+    ...(card.avoidWhen ? [el('dt.shortcut-fit__avoid', { text: 'Don’t use when' }), el('dd', { text: card.avoidWhen })] : [])
+  ]);
+}
+
 function backFace(formula) {
   return el('div.flashcard__face.flashcard__face--back', {}, [
     el('div.flashcard__eyebrow', { text: formula.title }),
@@ -45,6 +54,7 @@ function backFace(formula) {
         ])
       : null,
     formula.example ? el('div.flashcard__example', { text: formula.example }) : null,
+    shortcutFit(formula),
     formula.commonMistake
       ? el('div.flashcard__mistake', { text: `Common mistake: ${formula.commonMistake}` })
       : null

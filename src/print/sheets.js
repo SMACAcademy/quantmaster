@@ -55,6 +55,7 @@ export function paperQuestion(question) {
     answer: letters.length ? `(${letters.join(', ')}) ${options.filter((o) => correct.has(o.id)).map((o) => o.text).join(', ')}` : text,
     steps: question.solutionSteps || [],
     method: question.method || '',
+    examWay: question.examWay || '',
     explanation: question.explanation || ''
   };
 }

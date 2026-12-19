@@ -99,7 +99,9 @@ function sheetQuestionNodes(pqs) {
 function workedAnswer(pq, { steps = true } = {}) {
   return [
     steps && pq.steps.length ? el('ol.pw__steps', {}, pq.steps.map((step) => el('li', { text: step }))) : null,
-    pq.method ? el('p.pw__method', {}, [el('strong', { text: 'Quick method: ' }), pq.method]) : null,
+    pq.examWay || pq.method
+      ? el('p.pw__method', {}, [el('strong', { text: pq.examWay ? 'Exam way: ' : 'Quick method: ' }), pq.examWay || pq.method])
+      : null,
     el('p.pw__answer', {}, [el('strong', { text: 'Answer: ' }), pq.answer])
   ];
 }
@@ -122,7 +124,9 @@ function summaryBody(topicId, level) {
             {},
             s.shortcuts.flatMap((card) => [
               el('dt', { text: card.title }),
-              el('dd', {}, [cardFormula(card.formula), card.example ? el('p.pf__example', { text: `e.g. ${card.example}` }) : null])
+              el('dd', {}, [cardFormula(card.formula), card.example ? el('p.pf__example', { text: `e.g. ${card.example}` }) : null,
+                card.avoidWhen ? el('p.pf__avoid', { text: `Not when: ${card.avoidWhen}` }) : null
+              ])
             ])
           )
         ])
@@ -603,7 +607,8 @@ export async function PrintHubView(ctx) {
         hubCard('Night-before master sheet', 'Every topic on a few sides: key formulas and the commonest trap.', '/print/master'),
         hubCard('Formula index', 'Every formula and shortcut, A to Z.', '/print/formulas'),
         hubCard('Exam strategy', 'Ways to reach or check an answer faster.', '/sheet?kind=strategy'),
-        hubCard('Must-know tables', 'Squares, cubes, fractions as percentages, primes and more.', '/tables')
+        hubCard('Must-know tables', 'Squares, cubes, fractions as percentages, primes and more.', '/tables'),
+        hubCard('Glossary', 'The words exam papers use, in plain English, Hindi and Tamil.', '/glossary')
       ])
     ]),
     el('section.stack', { style: { gap: '12px' } }, [
