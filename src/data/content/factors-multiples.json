@@ -118,7 +118,7 @@
       "variables": [],
       "explanation": "Factors come in pairs (d, N ÷ d), except when d = √N. Only squares have that unpaired factor.",
       "example": "36 = 2² × 3² → 9 factors",
-      "commonMistake": "Multiplying by every odd-exponent prime twice.",
+      "commonMistake": "Multiplying by the whole number again. Only the primes with an odd power need one more: 180 = 2² × 3² × 5 needs just a 5.",
       "applicationPrompt": "What is the smallest number that 180 must be multiplied by to give a perfect square?",
       "tags": [
         "core"
@@ -137,6 +137,8 @@
       "explanation": "An odd factor cannot contain 2, so the power of 2 must be 0.",
       "example": "360 = 2³ × 3² × 5: odd factors (2 + 1)(1 + 1) = 6, all factors 24, so 18 even.",
       "commonMistake": "Halving the total number of factors.",
+      "useWhen": "The question asks for odd factors or even factors only.",
+      "avoidWhen": "It asks for factors that are multiples of something else, such as 6. Then fix a smallest power for each prime it needs.",
       "applicationPrompt": "How many even factors does 720 have?",
       "tags": [
         "shortcut"
@@ -155,6 +157,8 @@
       "explanation": "A square factor uses only even powers of each prime.",
       "example": "360 = 2³ × 3² × 5: (1 + 1)(1 + 1)(0 + 1) = 4 square factors: 1, 4, 9, 36.",
       "commonMistake": "Counting the odd exponents as well.",
+      "useWhen": "The question asks how many factors are perfect squares.",
+      "avoidWhen": "It asks whether the number itself is a square, or for all factors. For perfect cubes use powers 0, 3, 6 instead.",
       "applicationPrompt": "How many factors of 2⁴ × 3⁵ × 7² are perfect squares?",
       "tags": [
         "shortcut"
@@ -242,9 +246,65 @@
       "xpReward": 25
     },
     {
-      "id": "factors-multiples-level-2",
+      "id": "factors-multiples-level-6",
       "topicId": "factors-multiples",
       "order": 2,
+      "title": "Counting Multiples Without Listing",
+      "description": "Why dividing counts the multiples, and how to count numbers that divide by either, only one, or neither.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "factors-multiples-level-1"
+      ],
+      "conceptIds": [
+        "fm-multiples"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Every full block gives one",
+            "body": "Houses on a street are numbered 1 to 40. Every sixth house is painted blue: 6, 12, 18 and so on. How many are blue?\n\nCut the street into blocks of 6. Each full block ends in one blue house. 40 = 6 × 6 + 4, so there are 6 full blocks and 4 houses left over. The last 4 houses are not enough to reach another blue one. So 6 are blue."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "This is why you always drop the decimal and never round up. The part of a block left at the end has no multiple in it."
+          },
+          {
+            "type": "text",
+            "title": "When two lists overlap",
+            "body": "On the same street, every 4th house has a lamp and every 10th house has a tree. That is 10 lamps and 4 trees. But houses 20 and 40 have both, so they are in both counts.\n\nHouses with a lamp or a tree: 10 + 4 − 2 = 12. Houses with exactly one of them: 12 − 2 = 10."
+          },
+          {
+            "type": "formula",
+            "title": "Either and neither",
+            "body": "Either = A + B − Both\nNeither = Total − Either",
+            "caption": "Both = the number of multiples of LCM(a, b)."
+          },
+          {
+            "type": "example",
+            "title": "Divisible by neither",
+            "body": "From 1 to 90, how many divide by neither 6 nor 9?\nMultiples of 6: 15. Multiples of 9: 10\nLCM(6, 9) is 18, so both: 5\nEither: 15 + 10 − 5 = 20\nNeither: 90 − 20 = 70"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "For the overlap use the LCM, not the product. 6 × 9 = 54 would miss 18, 36, 72 and 90, which divide by both."
+          },
+          {
+            "type": "check",
+            "questionId": "factors-multiples-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "factors-multiples-level-2",
+      "topicId": "factors-multiples",
+      "order": 3,
       "title": "Direct Factor Questions",
       "description": "One-step factorising, counting and multiples.",
       "type": "easy_practice",
@@ -272,9 +332,63 @@
       "xpReward": 35
     },
     {
+      "id": "factors-multiples-level-7",
+      "topicId": "factors-multiples",
+      "order": 4,
+      "title": "What Makes a Perfect Square",
+      "description": "See squares in prime factors: how to make one, how to count them, and why they have an odd number of factors.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "factors-multiples-level-2"
+      ],
+      "conceptIds": [
+        "fm-squares"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Squaring doubles every power",
+            "body": "12 = 2² × 3. Multiply 12 by 12 and you get two copies of everything: 144 = 2⁴ × 3².\n\nSo in a perfect square every prime has an even power. It works the other way too: if every power is even, share the primes into two equal groups, and each group is the square root."
+          },
+          {
+            "type": "text",
+            "title": "Find the primes without a partner",
+            "body": "96 = 2⁵ × 3. Pair up the primes: two pairs of 2s, then one 2 alone and one 3 alone.\n\nGive each lonely prime a partner: multiply by 2 × 3 = 6 to get 576 = 24². Or send the lonely primes away: divide by 6 to get 16 = 4². The same number, 6, does both jobs."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A lonely prime needs only one partner. To fix 2⁵ multiply by 2 once, not by 2⁵."
+          },
+          {
+            "type": "check",
+            "questionId": "factors-multiples-q-015"
+          },
+          {
+            "type": "text",
+            "title": "Why squares have an odd number of factors",
+            "body": "Factors come in pairs that multiply to the number. For 100: 1 and 100, 2 and 50, 4 and 25, 5 and 20. Then comes 10 × 10, where the partner is the same number. So there are 4 × 2 + 1 = 9 factors.\n\nOnly a square has such a middle factor. With exactly 3 factors, the list is 1, p, p²: the square of a prime."
+          },
+          {
+            "type": "example",
+            "title": "Counting the factors that are squares",
+            "body": "How many factors of 2⁵ × 3² are perfect squares?\nPower of 2 must be even: 0, 2 or 4, so 3 choices\nPower of 3 must be even: 0 or 2, so 2 choices\n3 × 2 = 6\nThey are 1, 4, 16, 9, 36 and 144"
+          },
+          {
+            "type": "check",
+            "questionId": "factors-multiples-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "factors-multiples-level-3",
       "topicId": "factors-multiples",
-      "order": 3,
+      "order": 5,
       "title": "Counting with Restrictions",
       "description": "Sums, odd factors, overlaps and squares.",
       "type": "medium_practice",
@@ -304,7 +418,7 @@
     {
       "id": "factors-multiples-level-4",
       "topicId": "factors-multiples",
-      "order": 4,
+      "order": 6,
       "title": "Structured Factor Problems",
       "description": "Restricted exponent ranges and square factors.",
       "type": "complex_practice",
@@ -331,7 +445,7 @@
     {
       "id": "factors-multiples-level-5",
       "topicId": "factors-multiples",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Factors Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -610,6 +724,7 @@
         "c"
       ],
       "explanation": "51 = 3 × 17, 57 = 3 × 19 and 91 = 7 × 13. Only 59 has no factor other than 1 and itself.",
+      "examWay": "51 and 57 have digit sums 6 and 12, so 3 divides both. 91 = 7 × 13. Only 59 is left.",
       "solutionSteps": [
         "Test primes up to √59 ≈ 7.7: 2, 3, 5, 7.",
         "None divides 59."
@@ -692,6 +807,7 @@
         "tolerance": 0
       },
       "explanation": "28 = 2² × 7, so the sum is (1 + 2 + 4)(1 + 7) = 7 × 8 = 56. Check: 1 + 2 + 4 + 7 + 14 + 28 = 56.",
+      "examWay": "28 is a “perfect” number: its smaller factors 1 + 2 + 4 + 7 + 14 add to 28. With 28 itself that makes 56.",
       "solutionSteps": [
         "28 = 2² × 7.",
         "(1 + 2 + 4) = 7 and (1 + 7) = 8.",
@@ -753,6 +869,7 @@
         "a"
       ],
       "explanation": "360 = 2³ × 3² × 5. An odd factor cannot use any 2, so the exponent of 2 is fixed at 0: (2 + 1)(1 + 1) = 6.",
+      "examWay": "Remove the 2s: 360 ÷ 8 = 45 = 3² × 5. Every factor of 45 is odd, and there are 3 × 2 = 6.",
       "solutionSteps": [
         "360 = 2³ × 3² × 5.",
         "Odd factors: ignore the 2s.",
@@ -797,6 +914,7 @@
         "tolerance": 0
       },
       "explanation": "Multiples of 4: 25. Multiples of 6: 16. Multiples of both are multiples of 12: 8. Total = 25 + 16 − 8 = 33.",
+      "examWay": "In every 12 numbers, four work: 4, 6, 8 and 12. Up to 96 there are 8 blocks, so 32. Then 100 also works: 33.",
       "solutionSteps": [
         "⌊100 ÷ 4⌋ = 25, ⌊100 ÷ 6⌋ = 16.",
         "Common: multiples of LCM(4, 6) = 12 → 8.",
@@ -859,6 +977,7 @@
         "d"
       ],
       "explanation": "180 = 2² × 3² × 5. Only the 5 has an odd exponent, so one more 5 makes every exponent even: 180 × 5 = 900 = 30².",
+      "examWay": "180 = 36 × 5, and 36 is already a square. So only the 5 needs a partner: 5.",
       "solutionSteps": [
         "180 = 2² × 3² × 5.",
         "Find primes with odd exponents: 5.",
@@ -903,6 +1022,7 @@
         "tolerance": 0
       },
       "explanation": "A multiple of 6 needs at least one 2 and one 3. Exponent of 2: 1 to 4 (4 choices); of 3: 1 to 3 (3 choices); of 5: 0 to 2 (3 choices). 4 × 3 × 3 = 36.",
+      "examWay": "Take one 6 out of the number: 2³ × 3² × 5² is left. Each of its factors, times 6, is one we want: 4 × 3 × 3 = 36.",
       "solutionSteps": [
         "2: exponent 1–4 → 4 choices.",
         "3: exponent 1–3 → 3 choices.",
@@ -965,6 +1085,7 @@
         "b"
       ],
       "explanation": "720 = 2⁴ × 3² × 5. A square factor needs even exponents: 2 can use 0, 2, 4 (3 choices), 3 can use 0, 2 (2 choices), 5 must use 0 (1 choice). 3 × 2 × 1 = 6.",
+      "examWay": "720 = 144 × 5 = 12² × 5. Each square factor is the square of a factor of 12, and 12 has 6 factors: 6.",
       "solutionSteps": [
         "720 = 2⁴ × 3² × 5.",
         "2: exponents 0, 2, 4 → 3.",
@@ -1029,6 +1150,7 @@
         "b"
       ],
       "explanation": "Exactly three factors means the form p². 49 = 7² has factors 1, 7, 49. 36 has 9, 50 has 6 and 64 has 7.",
+      "examWay": "Exactly three factors means the square of a prime. 50 is not a square, and 36 = 6² and 64 = 8² are not squares of primes. So 49.",
       "solutionSteps": [
         "(a + 1) = 3 gives a = 2 for a single prime.",
         "So the number is the square of a prime.",
@@ -1056,6 +1178,175 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "factors-multiples-q-014",
+      "topicId": "factors-multiples",
+      "conceptId": "fm-multiples",
+      "levelId": "factors-multiples-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many numbers from 1 to 150 are divisible by 6 or 10?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40"
+        },
+        {
+          "id": "b",
+          "text": "38"
+        },
+        {
+          "id": "c",
+          "text": "35"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "There are 25 multiples of 6, 15 multiples of 10, and 5 multiples of 30, which are in both lists. So 25 + 15 − 5 = 35. 40 forgets the overlap. 38 uses 60 for the overlap instead of the LCM, 30. 30 takes the overlap away twice, which counts numbers that divide by only one of them.",
+      "examWay": "In every 30 numbers there are 5 + 3 − 1 = 7 that work. 150 is 5 such blocks: 35.",
+      "solutionSteps": [
+        "150 ÷ 6 = 25 and 150 ÷ 10 = 15.",
+        "The LCM of 6 and 10 is 30, and 150 ÷ 30 = 5.",
+        "25 + 15 − 5 = 35."
+      ],
+      "formulaIds": [
+        "fm-multiples-f"
+      ],
+      "method": "Add the two counts and take away the overlap once.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Count the multiples of each number first."
+        },
+        {
+          "level": 2,
+          "text": "The overlap is the multiples of 30, not of 60."
+        }
+      ],
+      "commonMistakes": [
+        "Using 6 × 10 = 60 for the overlap."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "factors-multiples-q-015",
+      "topicId": "factors-multiples",
+      "conceptId": "fm-squares",
+      "levelId": "factors-multiples-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the smallest number by which 504 must be multiplied to get a perfect square?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "42"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "504 = 2³ × 3² × 7. The 2 and the 7 have odd powers, so multiply by 2 × 7 = 14. Check: 504 × 14 = 7056 = 84². 7 misses the third 2, and 2 misses the 7. 42 uses every prime once, but the 3s are already in a pair.",
+      "examWay": "Take out the biggest square you can: 504 = 36 × 14, and 14 = 2 × 7 has no square inside it. So multiply by 14.",
+      "solutionSteps": [
+        "504 = 8 × 63 = 2³ × 3² × 7.",
+        "Odd powers: 2 and 7.",
+        "2 × 7 = 14, and 504 × 14 = 84²."
+      ],
+      "formulaIds": [
+        "fm-square-f"
+      ],
+      "method": "Factorise and give every unpaired prime a partner.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "504 = 8 × 63."
+        },
+        {
+          "level": 2,
+          "text": "Which primes have an odd power?"
+        }
+      ],
+      "commonMistakes": [
+        "Looking only at primes that appear once and missing 2³."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "factors-multiples-q-016",
+      "topicId": "factors-multiples",
+      "conceptId": "fm-squares",
+      "levelId": "factors-multiples-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "How many factors of 2⁶ × 5³ are perfect squares?",
+      "answer": {
+        "value": 8,
+        "tolerance": 0
+      },
+      "explanation": "The power of 2 can be 0, 2, 4 or 6, which is 4 choices. The power of 5 can be 0 or 2, which is 2 choices. So 4 × 2 = 8.",
+      "solutionSteps": [
+        "Even powers of 2 up to 6: 0, 2, 4, 6.",
+        "Even powers of 5 up to 3: 0, 2.",
+        "4 × 2 = 8."
+      ],
+      "formulaIds": [
+        "fm-sc-square-factors"
+      ],
+      "method": "Count the even powers allowed for each prime and multiply.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "A square uses only even powers."
+        },
+        {
+          "level": 2,
+          "text": "Zero is an even power too."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the power 0, which gives 3 × 1 = 3.",
+        "Counting all the factors: 7 × 4 = 28."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

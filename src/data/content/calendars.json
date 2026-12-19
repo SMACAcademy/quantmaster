@@ -135,6 +135,8 @@
       "explanation": "A year of 365 days is 52 weeks and 1 day; a leap day adds one more.",
       "example": "15 August 2023 was a Tuesday. 29 February 2024 lies in between, so 15 August 2024 was a Thursday.",
       "commonMistake": "Adding two days just because one of the years is a leap year, without checking that 29 February is actually crossed.",
+      "useWhen": "The same date one year later or earlier is asked, and you know one of the two weekdays.",
+      "avoidWhen": "The day or month also changes, or many years pass. Then add up the odd days. Never add 2 unless a 29 February is really passed.",
       "applicationPrompt": "1 January 2025 was a Wednesday. What day was 1 January 2026?",
       "tags": [
         "shortcut"
@@ -223,9 +225,54 @@
       "xpReward": 25
     },
     {
-      "id": "calendars-level-2",
+      "id": "calendars-level-6",
       "topicId": "calendars",
       "order": 2,
+      "title": "Jumping Over Centuries",
+      "description": "Where the numbers 5, 3, 1 and 0 come from, and how they let you skip hundreds of years at once.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "calendars-level-1"
+      ],
+      "conceptIds": [
+        "cal-century"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "One hundred years",
+            "body": "Every year moves the weekday on by 1, and every leap year by 1 more. So for any stretch of years, add the number of years and the number of leap years.\n\nIn the years 1 to 100, the years 4, 8, 12, …, 96 are leap years. That is 24, because year 100 is not one. So 100 + 24 = 124 = 17 × 7 + 5. One hundred years move the weekday by 5."
+          },
+          {
+            "type": "text",
+            "title": "Two, three and four hundred",
+            "body": "200 years: 5 + 5 = 10, which leaves 3.\n300 years: 5 + 5 + 5 = 15, which leaves 1.\n400 years: 20, but year 400 is a leap year and adds one more. 21 leaves 0.\n\nSo after 400 years the calendar is exactly the same again. The calendar of 1626 was the calendar of 2026."
+          },
+          {
+            "type": "example",
+            "title": "Odd days in 1,800 years",
+            "body": "Take out the 400s: 1,800 = 1,600 + 200\n1,600 years leave 0\n200 years leave 3\nTotal: 3 odd days"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not multiply 5 by the number of centuries when there are four or more. Every 400th year adds an extra day, so take out the 400s first."
+          },
+          {
+            "type": "check",
+            "questionId": "calendars-q-014"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calendars-level-2",
+      "topicId": "calendars",
+      "order": 3,
       "title": "Direct Calendar Questions",
       "description": "Leap years and odd days.",
       "type": "easy_practice",
@@ -253,9 +300,69 @@
       "xpReward": 35
     },
     {
+      "id": "calendars-level-7",
+      "topicId": "calendars",
+      "order": 4,
+      "title": "From a Known Day to Any Day",
+      "description": "Count odd days through months and years to find a weekday, and see which weekdays come five times in a month.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "calendars-level-2"
+      ],
+      "conceptIds": [
+        "cal-dow",
+        "cal-count"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Inside one year",
+            "body": "10 March 2025 was a Monday. What day was 25 June 2025?\n\nGo month by month and keep only what is left after full weeks. The rest of March is 21 days: 0 odd days. April has 30: 2. May has 31: 3. Then 25 days of June: 4. Total 0 + 2 + 3 + 4 = 9, which leaves 2. Monday + 2 is Wednesday."
+          },
+          {
+            "type": "formula",
+            "title": "Odd days of a month",
+            "body": "31 days → 3 · 30 days → 2 · 29 days → 1 · 28 days → 0"
+          },
+          {
+            "type": "text",
+            "title": "Over several years",
+            "body": "For the same date in a later year, add 1 for each year and 1 more for each 29 February you pass on the way. The date matters: going from 10 January 2024 to 10 January 2025 you pass 29 February 2024, but from 10 May 2024 to 10 May 2025 you do not.\n\nTo go back in time, count the same way and step backwards."
+          },
+          {
+            "type": "check",
+            "questionId": "calendars-q-015"
+          },
+          {
+            "type": "example",
+            "title": "With no day given: 2 October 1869",
+            "body": "Use the 1868 full years before it, then the days of 1869.\n1,600 years leave 0, and 200 years leave 3\n68 years with 17 leap years: 68 + 17 = 85, which leaves 1\nJanuary to September 1869: 3 + 0 + 3 + 2 + 3 + 2 + 3 + 3 + 2 = 21, which leaves 0\n2 days of October: 2\nTotal 3 + 1 + 0 + 2 = 6: Saturday"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Count completed years only. For a date in 1869 use 1868 years, because 1869 is not over. Then 1 means Monday, 2 means Tuesday, and 0 means Sunday."
+          },
+          {
+            "type": "text",
+            "title": "Which days come five times?",
+            "body": "The first 28 days of any month hold each weekday four times. Anything after that starts the week again: the 29th is the same weekday as the 1st, the 30th as the 2nd, and the 31st as the 3rd.\n\nSo in a 31-day month that starts on Saturday, the three days Saturday, Sunday and Monday come five times. An ordinary February has every weekday exactly four times."
+          },
+          {
+            "type": "check",
+            "questionId": "calendars-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "calendars-level-3",
       "topicId": "calendars",
-      "order": 3,
+      "order": 5,
       "title": "From a Known Date",
       "description": "Shift the weekday and count within a month.",
       "type": "medium_practice",
@@ -286,7 +393,7 @@
     {
       "id": "calendars-level-4",
       "topicId": "calendars",
-      "order": 4,
+      "order": 6,
       "title": "Historical Dates",
       "description": "Long spans and leap-year traps.",
       "type": "complex_practice",
@@ -312,7 +419,7 @@
     {
       "id": "calendars-level-5",
       "topicId": "calendars",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Calendars Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -451,6 +558,7 @@
         "tolerance": 0
       },
       "explanation": "100 years contain 24 leap years, so 24 × 366 + 76 × 365 = 36,524 days = 5217 weeks + 5 days. Equivalently 100 + 24 = 124 = 17 weeks + 5 odd days.",
+      "examWay": "100 years give 100, and the 24 leap years give 24 more. 124 = 119 + 5, so 5.",
       "solutionSteps": [
         "76 ordinary years → 76 odd days.",
         "24 leap years → 48 odd days.",
@@ -663,6 +771,7 @@
         "tolerance": 0
       },
       "explanation": "2001, 2002 and 2003 are ordinary (1 odd day each = 3), and 2004 is a leap year (2 odd days). Total = 5 odd days.",
+      "examWay": "Four years with one leap year in them: 4 + 1 = 5.",
       "solutionSteps": [
         "3 × 1 = 3.",
         "2004 is leap: +2.",
@@ -720,6 +829,7 @@
         "c"
       ],
       "explanation": "Odd days: 1600 years → 0; 300 years (1601–1900) → 1; 46 years (1901–1946) with 11 leap years → 57 mod 7 = 1; 15 August 1947 is day 227 of the year → 227 mod 7 = 3. Total 0 + 1 + 1 + 3 = 5 → Friday.",
+      "examWay": "From 1901 to 2099 the calendar repeats every 28 years, so 1947 is like 2031. 15 August 2023 was a Tuesday. Eight years and 2 leap days add 10, which is 3 days: Friday.",
       "solutionSteps": [
         "1600 years → 0.",
         "300 years → 1.",
@@ -880,6 +990,7 @@
         "b"
       ],
       "explanation": "Up to 31 December 1999: 1600 years → 0; 300 years → 1; 99 years (1901–1999) with 24 leap years → 99 + 24 = 123 → 4. Total 5 → Friday. So 1 January 2000 was a Saturday.",
+      "examWay": "Go back from a day you know: 1 January 2023 was a Sunday. 23 years and 6 leap days make 29, which is 1 day back: Saturday.",
       "solutionSteps": [
         "1600 + 300 years → 0 + 1.",
         "1901–1999: 123 → 4 odd days.",
@@ -939,6 +1050,7 @@
         "c"
       ],
       "explanation": "Up to 31 December 1900: 1600 years → 0 and 300 years → 1, so 31 December 1900 was a Monday. Then 1 January 1901 was a Tuesday.",
+      "examWay": "The 1,600 years drop out and 300 years leave 1. So the calendar starts one day after Monday, the weekday of 1 January in year 1: Tuesday.",
       "solutionSteps": [
         "1600 years → 0.",
         "1601–1900 (300 years) → 1.",
@@ -1021,6 +1133,174 @@
         "trap"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "calendars-q-014",
+      "topicId": "calendars",
+      "conceptId": "cal-century",
+      "levelId": "calendars-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many odd days are there in the first 1,500 years of the calendar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "1,500 = 1,200 + 300. The 1,200 years leave 0, and 300 years leave 1. 5 comes from 15 × 5 = 75, which forgets the extra leap days of the years 400, 800 and 1200. 2 is the remainder of 1,500 by 7, which forgets leap years. 3 is the value for 200 years.",
+      "solutionSteps": [
+        "1,500 = 3 × 400 + 300.",
+        "Each 400 years leaves 0.",
+        "300 years: 3 × 5 = 15, which leaves 1."
+      ],
+      "formulaIds": [
+        "cal-century-f"
+      ],
+      "method": "Take out the 400s, then use the value for what is left.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many full 400s are there in 1,500?"
+        },
+        {
+          "level": 2,
+          "text": "What do 300 years leave?"
+        }
+      ],
+      "commonMistakes": [
+        "Using 5 for every century, even past 400 years."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "calendars-q-015",
+      "topicId": "calendars",
+      "conceptId": "cal-dow",
+      "levelId": "calendars-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "14 November 2022 was a Monday. What day of the week was 14 November 2025?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tuesday"
+        },
+        {
+          "id": "b",
+          "text": "Thursday"
+        },
+        {
+          "id": "c",
+          "text": "Friday"
+        },
+        {
+          "id": "d",
+          "text": "Saturday"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Three years add 3 days, and 29 February 2024 lies in between, so add 1 more. Monday + 4 is Friday. Thursday misses the leap day. Saturday counts two leap days. Tuesday moves only one day for all three years.",
+      "solutionSteps": [
+        "2022 to 2025 is 3 years: 3 odd days.",
+        "29 February 2024 is passed on the way: 1 more.",
+        "Monday + 4 = Friday."
+      ],
+      "formulaIds": [
+        "cal-dow-f"
+      ],
+      "method": "One day per year, plus one for each 29 February passed.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many years pass?"
+        },
+        {
+          "level": 2,
+          "text": "Is there a 29 February between the two dates?"
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting 29 February 2024."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "calendars-q-016",
+      "topicId": "calendars",
+      "conceptId": "cal-count",
+      "levelId": "calendars-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "A 30-day month begins on a Friday. How many of its days are Saturdays or Sundays?",
+      "answer": {
+        "value": 9,
+        "tolerance": 0
+      },
+      "explanation": "In the first 28 days there are 4 Saturdays and 4 Sundays. The 29th and 30th are a Friday and a Saturday. So there are 5 Saturdays and 4 Sundays: 9 days.",
+      "examWay": "Four full weeks hold 8 weekend days. The two extra days repeat the 1st and 2nd: Friday and Saturday. Only one is a weekend day: 9.",
+      "solutionSteps": [
+        "First 28 days: 4 Saturdays and 4 Sundays, 8 in all.",
+        "The 29th is a Friday, like the 1st. The 30th is a Saturday, like the 2nd.",
+        "8 + 1 = 9."
+      ],
+      "formulaIds": [
+        "cal-count-f"
+      ],
+      "method": "Count four full weeks, then look at the extra days.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many weekend days are there in four full weeks?"
+        },
+        {
+          "level": 2,
+          "text": "Which weekdays are the 29th and 30th?"
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at 8 and forgetting the two extra days.",
+        "Counting both extra days as weekend days, to get 10."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

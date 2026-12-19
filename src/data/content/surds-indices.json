@@ -135,6 +135,8 @@
       "explanation": "Once the bases are equal, the exponents must be equal.",
       "example": "4ˣ = 8: 2^(2x) = 2³, so x = 3/2.",
       "commonMistake": "Equating exponents while the bases are still different.",
+      "useWhen": "The unknown is in a power and the numbers come from one family: 4, 8, 16, 32 or 9, 27, 81.",
+      "avoidWhen": "Powers are added or subtracted, as in 2^(x+2) − 2^x = 96. Take out the common power first.",
       "applicationPrompt": "Solve 9^(x + 1) = 27^x.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "Raising positive numbers to the same power keeps their order and removes the roots.",
       "example": "∛4 and √3: raise to the 6th power: 4² = 16 and 3³ = 27, so √3 is larger.",
       "commonMistake": "Comparing 4 and 3 directly and ignoring the different roots.",
+      "useWhen": "You must order roots of different kinds, such as √3, ∛4 and ∜6, and the numbers are small.",
+      "avoidWhen": "All the roots are of one kind. Then compare the numbers inside directly: √7 is more than √5.",
       "applicationPrompt": "Arrange ∜5, √2 and ∛3 in order.",
       "tags": [
         "shortcut"
@@ -171,6 +175,8 @@
       "explanation": "(√x + √y)² = x + y + 2√(xy), so match the two parts.",
       "example": "√(7 + 2√10): numbers adding to 7 and multiplying to 10 are 5 and 2, so it is √5 + √2.",
       "commonMistake": "Forgetting to make the middle term 2√b first, for example 8 + √60 = 8 + 2√15.",
+      "useWhen": "There is a root inside a root, with whole numbers: √(8 + 2√15) or √(7 − 2√10).",
+      "avoidWhen": "No two whole numbers add to a and multiply to b, as in √(5 + 2√3). Then leave it as it is.",
       "applicationPrompt": "Simplify √(8 + 2√15).",
       "tags": [
         "shortcut"
@@ -288,9 +294,69 @@
       "xpReward": 35
     },
     {
-      "id": "surds-indices-level-3",
+      "id": "surds-indices-level-6",
       "topicId": "surds-indices",
       "order": 3,
+      "title": "Simplifying Surds and Matching Bases",
+      "description": "Pull squares out of a root, add only what matches, and solve for an unknown power.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "surds-indices-level-2"
+      ],
+      "conceptIds": [
+        "si-surds",
+        "si-equations"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A square cut into four",
+            "body": "A square has area 20, so its side is √20. Cut it into four equal squares. Each has area 5 and side √5. Two of them fit along one side of the big square, so √20 = 2√5.\n\nThis is what “taking out a square factor” means: 20 is 4 × 5, and the 4 comes out of the root as 2."
+          },
+          {
+            "type": "text",
+            "title": "Add only matching surds",
+            "body": "Think of √5 as a stick of one fixed length. Two such sticks and three more make five: 2√5 + 3√5 = 5√5.\n\nA √2 stick has a different length, so √5 + √2 cannot be joined into one surd. It is not √7: √5 is about 2.24 and √2 about 1.41, which makes 3.65, while √7 is only about 2.65."
+          },
+          {
+            "type": "example",
+            "title": "Make them match first",
+            "body": "√48 + √27 − √12\n48 is 16 × 3, so √48 = 4√3\n27 is 9 × 3, so √27 = 3√3\n12 is 4 × 3, so √12 = 2√3\nNow they match: 4 + 3 − 2 = 5, giving 5√3"
+          },
+          {
+            "type": "check",
+            "questionId": "surds-indices-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Same base, same power",
+            "body": "Solve 2^x = 32. Keep doubling from 2: 2, 4, 8, 16, 32. That is five 2s, so x = 5. No other power of 2 gives 32. So if two powers of the same base are equal, their exponents must be equal.\n\nFor 4^x = 32, count in 2s. Each 4 is two 2s, so 4^x is 2x twos multiplied together. 32 is five of them. So 2x = 5 and x = 5/2."
+          },
+          {
+            "type": "text",
+            "title": "When powers are added",
+            "body": "3^(x+1) + 3^x = 108. You cannot match exponents across a plus sign. But 3^(x+1) is 3 lots of 3^x, so the left side is 4 lots of 3^x.\n\nThen 3^x = 108 ÷ 4 = 27, and x = 3."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Changing the base multiplies the whole exponent. 9^(x+2) is 3^(2x+4), not 3^(2x+2)."
+          },
+          {
+            "type": "check",
+            "questionId": "surds-indices-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "surds-indices-level-3",
+      "topicId": "surds-indices",
+      "order": 4,
       "title": "Surds and Equal Bases",
       "description": "Simplify surds, fractional powers and simple equations.",
       "type": "medium_practice",
@@ -318,9 +384,59 @@
       "xpReward": 45
     },
     {
+      "id": "surds-indices-level-7",
+      "topicId": "surds-indices",
+      "order": 5,
+      "title": "Clearing Surds From the Bottom",
+      "description": "Why multiplying by the conjugate works, and how to undo a root inside a root.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "surds-indices-level-3"
+      ],
+      "conceptIds": [
+        "si-rationalise"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Why anyone bothers",
+            "body": "Work out 1 ÷ √2 by hand: 1 ÷ 1.414… is unpleasant. Multiply top and bottom by √2 and it becomes √2/2, half of 1.414…, which is about 0.707.\n\nThe value has not changed, because √2/√2 is 1. Only the form is easier."
+          },
+          {
+            "type": "text",
+            "title": "Two terms need the opposite sign",
+            "body": "For 1/(√3 + 1), try multiplying by √3 + 1 again. The bottom becomes 4 + 2√3, and the surd is still there.\n\nNow use √3 − 1 instead. The bottom is (√3 + 1)(√3 − 1) = 3 − √3 + √3 − 1. The two middle terms cancel and only 2 is left. The same two terms with the opposite sign between them are called the conjugate."
+          },
+          {
+            "type": "example",
+            "title": "Simplify 4/(√7 − √3)",
+            "body": "The conjugate is √7 + √3. Multiply top and bottom by it.\nBottom: 7 − 3 = 4\nTop: 4(√7 + √3)\nThe 4s cancel: √7 + √3\nCheck in decimals: 4 ÷ 0.914 is about 4.38, and 2.646 + 1.732 is about 4.38"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The bottom is always a subtraction of the two squares, whichever sign you began with. 1/(√5 + √2) also has 5 − 2 at the bottom, not 5 + 2."
+          },
+          {
+            "type": "check",
+            "questionId": "surds-indices-q-016"
+          },
+          {
+            "type": "text",
+            "title": "A root inside a root",
+            "body": "Square √5 + 1 and you get 5 + 1 + 2√5, or 6 + 2√5. So √(6 + 2√5) must be √5 + 1.\n\nTo go backwards, look for two numbers that add to 6 and multiply to 5: they are 5 and 1. This needs a 2 in front of the inner root. If it is missing, make one: √(4 + √12) is √(4 + 2√3), and 3 and 1 fit, so it is √3 + 1."
+          }
+        ]
+      }
+    },
+    {
       "id": "surds-indices-level-4",
       "topicId": "surds-indices",
-      "order": 4,
+      "order": 6,
       "title": "Rationalising and Exponent Equations",
       "description": "Conjugates, factoring powers and prime bases.",
       "type": "complex_practice",
@@ -348,7 +464,7 @@
     {
       "id": "surds-indices-level-5",
       "topicId": "surds-indices",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Surds & Indices Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -411,6 +527,7 @@
         "c"
       ],
       "explanation": "Same base, so add the exponents: 2³ × 2⁴ = 2⁷ = 128. (Multiplying the exponents would wrongly give 2¹² = 4,096.)",
+      "examWay": "The numbers are small, so multiply them: 8 × 16 = 128.",
       "solutionSteps": [
         "Add the exponents: 3 + 4 = 7.",
         "2⁷ = 128."
@@ -451,6 +568,7 @@
         "tolerance": 0
       },
       "explanation": "A power of a power multiplies the exponents: (3²)³ = 3⁶ = 729.",
+      "examWay": "Do the inside first: 3² = 9, and 9³ = 81 × 9 = 729.",
       "solutionSteps": [
         "2 × 3 = 6.",
         "3⁶ = 729."
@@ -660,6 +778,7 @@
         "b"
       ],
       "explanation": "√50 = √(25 × 2) = √25 × √2 = 5√2.",
+      "examWay": "7² = 49, so √50 is just over 7. With √2 ≈ 1.4 and √5 ≈ 2.2, the options are about 35, 7, 4.5 and 22: 5√2.",
       "solutionSteps": [
         "50 = 25 × 2.",
         "√25 = 5.",
@@ -910,6 +1029,7 @@
         "c"
       ],
       "explanation": "Multiply top and bottom by the conjugate √5 + √2: the denominator becomes 5 − 2 = 3, so the result is (√5 + √2)/3.",
+      "examWay": "Change the sign and put it over the difference of the numbers, 5 − 2: (√5 + √2)/3.",
       "solutionSteps": [
         "Multiply by (√5 + √2)/(√5 + √2).",
         "Denominator: (√5)² − (√2)² = 3.",
@@ -950,6 +1070,7 @@
         "tolerance": 0
       },
       "explanation": "2^(x+2) = 4 × 2^x, so 4 × 2^x − 2^x = 3 × 2^x = 96. Then 2^x = 32 and x = 5.",
+      "examWay": "Which powers of 2 are 96 apart? 128 − 32 = 96. The smaller one is 2^x, and 32 = 2⁵, so x = 5.",
       "solutionSteps": [
         "2^(x+2) = 4 · 2^x.",
         "3 · 2^x = 96.",
@@ -991,6 +1112,7 @@
         "tolerance": 0
       },
       "explanation": "Write in primes: numerator = 2⁵ × 3³ × 2⁴ = 2⁹ × 3³; denominator = (2³ × 3³) × 2² = 2⁵ × 3³. Dividing, 2⁴ = 16.",
+      "examWay": "2⁵ × 3³ ÷ 6³ is 2⁵ ÷ 2³ = 2², which cancels the other 2². Only 4² is left: 16.",
       "solutionSteps": [
         "4² = 2⁴; 6³ = 2³ × 3³.",
         "Numerator 2⁹ × 3³; denominator 2⁵ × 3³.",
@@ -1017,6 +1139,172 @@
         "multi-step"
       ],
       "estimatedSeconds": 85,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "surds-indices-q-014",
+      "topicId": "surds-indices",
+      "conceptId": "si-surds",
+      "levelId": "surds-indices-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Simplify √98 − √32 + √8.",
+      "options": [
+        {
+          "id": "a",
+          "text": "5√2"
+        },
+        {
+          "id": "b",
+          "text": "√74"
+        },
+        {
+          "id": "c",
+          "text": "√2"
+        },
+        {
+          "id": "d",
+          "text": "13√2"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "98 is 49 × 2, 32 is 16 × 2 and 8 is 4 × 2. So it is 7√2 − 4√2 + 2√2 = 5√2. √74 does the sum under one root. √2 takes away the last term as well (7 − 4 − 2). 13√2 adds all three.",
+      "solutionSteps": [
+        "√98 = 7√2, √32 = 4√2 and √8 = 2√2.",
+        "7 − 4 + 2 = 5.",
+        "The result is 5√2."
+      ],
+      "formulaIds": [
+        "si-surd-f"
+      ],
+      "method": "Take the square factor out of each root, then combine.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Find the largest square that divides 98."
+        },
+        {
+          "level": 2,
+          "text": "All three become multiples of √2."
+        }
+      ],
+      "commonMistakes": [
+        "Working out 98 − 32 + 8 under one root."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "surds-indices-q-015",
+      "topicId": "surds-indices",
+      "conceptId": "si-equations",
+      "levelId": "surds-indices-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "If 8^(x−1) = 4^(x+2), what is x?",
+      "answer": {
+        "value": 7,
+        "tolerance": 0
+      },
+      "explanation": "In base 2, the left side is 2^(3x−3) and the right side is 2^(2x+4). So 3x − 3 = 2x + 4 and x = 7. Check: 8⁶ and 4⁹ are both 2¹⁸.",
+      "solutionSteps": [
+        "8 = 2³ and 4 = 2².",
+        "3(x − 1) = 2(x + 2), so 3x − 3 = 2x + 4.",
+        "x = 7."
+      ],
+      "formulaIds": [
+        "si-equation-f"
+      ],
+      "method": "Write both sides in base 2 and match the exponents.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which number are both 8 and 4 powers of?"
+        },
+        {
+          "level": 2,
+          "text": "Multiply the whole exponent: 3 × (x − 1) and 2 × (x + 2)."
+        }
+      ],
+      "commonMistakes": [
+        "Writing 3x − 1 = 2x + 2, which gives 3."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "surds-indices-q-016",
+      "topicId": "surds-indices",
+      "conceptId": "si-rationalise",
+      "levelId": "surds-indices-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Simplify 6/(√10 + 2).",
+      "options": [
+        {
+          "id": "a",
+          "text": "√10 + 2"
+        },
+        {
+          "id": "b",
+          "text": "3(√10 − 2)/7"
+        },
+        {
+          "id": "c",
+          "text": "√10 − 2"
+        },
+        {
+          "id": "d",
+          "text": "(√10 − 2)/6"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Multiply top and bottom by √10 − 2. The bottom is 10 − 4 = 6, which cancels the 6 on top and leaves √10 − 2. √10 + 2 forgets to change the sign. 3(√10 − 2)/7 adds 10 and 4 to get 14. (√10 − 2)/6 loses the 6 on top.",
+      "solutionSteps": [
+        "The conjugate of √10 + 2 is √10 − 2.",
+        "Bottom: 10 − 4 = 6.",
+        "Top: 6(√10 − 2). Cancel the 6: √10 − 2."
+      ],
+      "formulaIds": [
+        "si-rationalise-f"
+      ],
+      "method": "Multiply top and bottom by the conjugate.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Keep both terms but change the sign between them."
+        },
+        {
+          "level": 2,
+          "text": "2² is 4, so the bottom is 10 − 4."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the squares at the bottom instead of subtracting."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
       "source": "original",
       "version": 1,
       "active": true

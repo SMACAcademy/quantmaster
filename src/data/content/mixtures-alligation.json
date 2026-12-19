@@ -183,6 +183,8 @@
       "explanation": "The amount of the active part stays fixed; only the total grows.",
       "example": "60 litres at 40% down to 30%: 60 × 10 ÷ 30 = 20 litres (24 litres in 80 is 30%).",
       "commonMistake": "Dividing by c₁ instead of the target strength c₂.",
+      "useWhen": "Only water is added, and you know the old strength, the new strength and the starting quantity.",
+      "avoidWhen": "Something pure is added to make it stronger. Then the water stays fixed, so use the water’s percentages.",
       "applicationPrompt": "How much water must be added to 45 litres of 20% acid to make it 15%?",
       "tags": [
         "shortcut"
@@ -201,6 +203,8 @@
       "explanation": "The water costs nothing, so every litre of it sold is pure gain on the money spent on milk.",
       "example": "1 litre of water added to 4 litres of milk: profit = 1 ÷ 4 × 100 = 25%.",
       "commonMistake": "Dividing by the total mixture (5 litres) instead of the milk.",
+      "useWhen": "Free water is added and the mixture is sold at exactly the cost price of pure milk.",
+      "avoidWhen": "The selling price differs from the cost price. Then compare total money received with money spent on milk.",
       "applicationPrompt": "A dairy mixes 2 litres of water with every 10 litres of milk and sells at cost.",
       "tags": [
         "shortcut"
@@ -219,6 +223,8 @@
       "explanation": "The overall figure is a weighted average, so the cross-difference rule applies to profit, speed, strength or marks alike.",
       "example": "Part at 10% profit, part at 25%, overall 15%: (25 − 15) : (15 − 10) = 2 : 1.",
       "commonMistake": "Reading the ratio the wrong way round. The larger share belongs to the value nearer the overall figure.",
+      "useWhen": "Two groups have known rates (profit %, marks, strength), the overall rate is known, and you want their sizes.",
+      "avoidWhen": "There are three groups, or the two profits are percentages of different things. Work with totals.",
       "applicationPrompt": "A trader makes 8% on some goods and 18% on the rest, 14% overall.",
       "tags": [
         "shortcut"
@@ -340,9 +346,64 @@
       "xpReward": 35
     },
     {
-      "id": "mixtures-alligation-level-3",
+      "id": "mixtures-alligation-level-8",
       "topicId": "mixtures-alligation",
       "order": 3,
+      "title": "Adding Water: Hold On to What Stays",
+      "description": "When one part of a mixture changes, the other part gives you the answer.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "mixtures-alligation-level-2"
+      ],
+      "conceptIds": [
+        "mix-adding"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The syrup is still there",
+            "body": "You have 30 litres of sherbet that is 20% syrup. That is 6 litres of syrup. Now pour in 10 litres of water.\n\nThe drink is weaker, but no syrup has gone anywhere. There are still 6 litres, now in 40 litres of drink: 15%.\n\nSo do not chase the percentages. Find the part that did not change, and build the new mixture around it."
+          },
+          {
+            "type": "example",
+            "title": "Changing a ratio by adding water",
+            "body": "35 litres of milk and water in the ratio 4 : 1. How much water makes it 4 : 3?\nMilk = 28 litres, water = 7 litres\nMilk stays at 28, and it is 4 parts, so one part = 7 litres\nWater must be 3 parts = 21 litres\nWater to add = 21 − 7 = 14 litres"
+          },
+          {
+            "type": "formula",
+            "title": "Only water added or removed",
+            "body": "Old strength × Old quantity = New strength × New quantity",
+            "caption": "Both sides are the amount of syrup, salt or acid, and water does not change that amount."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "To bring the strength down to half, you must double the whole quantity. Adding half as much again is not enough."
+          },
+          {
+            "type": "check",
+            "questionId": "mixtures-alligation-q-032"
+          },
+          {
+            "type": "text",
+            "title": "Water can leave too",
+            "body": "Boil 50 kg of salt water that is 6% salt. Only water leaves as steam, so the 3 kg of salt stays. When the salt is 10% of what is left, the whole is 3 ÷ 0.1 = 30 kg. So 20 kg of water has boiled away.\n\nIt is the same rule, run in the other direction."
+          },
+          {
+            "type": "check",
+            "questionId": "mixtures-alligation-q-033"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixtures-alligation-level-3",
+      "topicId": "mixtures-alligation",
+      "order": 4,
       "title": "Alligation in Action",
       "description": "Mixing to a target price, and adjusting an existing mixture.",
       "type": "medium_practice",
@@ -368,9 +429,60 @@
       "xpReward": 45
     },
     {
+      "id": "mixtures-alligation-level-9",
+      "topicId": "mixtures-alligation",
+      "order": 5,
+      "title": "Take Some Out, Top It Up",
+      "description": "Why repeated replacement multiplies by the same fraction each time.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "mixtures-alligation-level-3"
+      ],
+      "conceptIds": [
+        "mix-replacement"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "The second jug is not all juice",
+            "body": "A pot holds 20 litres of pure juice. Take out 5 litres and fill up with water. There are 15 litres of juice left.\n\nDo it again. This time the 5 litres you take out are a mix of juice and water. You take a quarter of the pot, so you take a quarter of the juice: 3.75 litres, not 5. Now 11.25 litres of juice are left.\n\nEach round removes a quarter of whatever juice is there, so each round keeps 3/4 of it: 20 × 3/4 × 3/4 = 11.25."
+          },
+          {
+            "type": "formula",
+            "title": "Original liquid left",
+            "body": "V × (1 − x/V)ⁿ",
+            "caption": "V is the full volume, x is what you take out each time, n is the number of rounds. The bracket is the fraction kept."
+          },
+          {
+            "type": "example",
+            "title": "Three rounds",
+            "body": "50 litres of milk, 10 litres replaced with water, three times.\nTaken out each time: 10/50 = 1/5, so 4/5 is kept\nMilk: 50 → 40 → 32 → 25.6 litres\nWater: 50 − 25.6 = 24.4 litres"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The rule counts the original liquid. If the question asks for the water, subtract from the full volume. It also needs the pot to be filled back up each time."
+          },
+          {
+            "type": "text",
+            "title": "Working backwards",
+            "body": "After two rounds a pot of pure milk has milk and water in the ratio 16 : 9. So milk is 16/25 of the pot. Two equal rounds multiplied to give 16/25, so each round kept 4/5, because 4/5 × 4/5 = 16/25. Each time, 1/5 of the pot was taken out."
+          },
+          {
+            "type": "check",
+            "questionId": "mixtures-alligation-q-034"
+          }
+        ]
+      }
+    },
+    {
       "id": "mixtures-alligation-level-4",
       "topicId": "mixtures-alligation",
-      "order": 4,
+      "order": 6,
       "title": "Replacement Problems",
       "description": "The compounding pattern that catches most students out.",
       "type": "complex_practice",
@@ -396,7 +508,7 @@
     {
       "id": "mixtures-alligation-level-5",
       "topicId": "mixtures-alligation",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Mixture Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -430,7 +542,7 @@
     {
       "id": "mixtures-alligation-level-6",
       "topicId": "mixtures-alligation",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Multi-stage Mixtures",
       "description": "Combining mixtures of different strengths, and working back to a target strength.",
       "type": "concept",
@@ -476,7 +588,7 @@
     {
       "id": "mixtures-alligation-level-7",
       "topicId": "mixtures-alligation",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Multi-stage Mixtures",
       "description": "Mixing mixtures, three-vessel problems, repeated replacement and target strengths.",
       "type": "challenge",
@@ -758,6 +870,7 @@
         "a"
       ],
       "explanation": "Alligation gives (40 − 36) : (36 − 30) = 4 : 6 = 2 : 3 for cheaper : dearer.",
+      "examWay": "₹36 is 6/10 of the way from ₹30 to ₹40, so 6/10 of the mixture is the dearer rice and 4/10 the cheaper: 2 : 3.",
       "solutionSteps": [
         "Cheaper : dearer = (40 − 36) : (36 − 30).",
         "= 4 : 6 = 2 : 3.",
@@ -885,6 +998,7 @@
         "a"
       ],
       "explanation": "Water costs ₹0, so alligation gives water : milk = (20 − 16) : (16 − 0) = 4 : 16 = 1 : 4.",
+      "examWay": "₹16 is 4/5 of ₹20, so 4/5 of the mixture is milk and 1/5 is water: 1 : 4.",
       "solutionSteps": [
         "Treat water as costing ₹0 per litre.",
         "Water : milk = (20 − 16) : (16 − 0) = 4 : 16.",
@@ -947,6 +1061,7 @@
         "b"
       ],
       "explanation": "Each operation leaves 90% of the milk: 40 × 0.9² = 40 × 0.81 = 32.4 litres.",
+      "examWay": "1/10 goes each time, so 9/10 stays: 40 → 36 → 32.4 litres.",
       "solutionSteps": [
         "First removal: 4 L of pure milk goes, leaving 36 L of milk.",
         "Now the vessel is 36 L milk and 4 L water. The second 4 L removed is only 90% milk (3.6 L).",
@@ -996,6 +1111,7 @@
         "tolerance": 0
       },
       "explanation": "Milk = 50 L and water = 10 L. For a 5 : 2 ratio with 50 L of milk, water must be 20 L, so 10 L needs to be added.",
+      "examWay": "Milk stays at 5 parts and water goes from 1 part to 2. One part is 60 ÷ 6 = 10, so add 10 litres.",
       "solutionSteps": [
         "Milk = 60 × 5/6 = 50 L; water = 10 L.",
         "Milk is unchanged, so 5 parts = 50 L and one part = 10 L.",
@@ -1125,6 +1241,7 @@
         "a"
       ],
       "explanation": "By alligation, A : B = (2/3 − 5/8) : (3/4 − 2/3) = 1/24 : 2/24 = 1 : 2.",
+      "examWay": "In 24ths, the milk is 18 in A, 15 in B and 16 in the mixture. So A : B = (16 − 15) : (18 − 16) = 1 : 2.",
       "solutionSteps": [
         "2/3 − 5/8 = 16/24 − 15/24 = 1/24.",
         "3/4 − 2/3 = 18/24 − 16/24 = 2/24.",
@@ -1187,6 +1304,7 @@
         "a"
       ],
       "explanation": "Take 105 L in each vessel (the LCM of 3, 5 and 7). Milk: 35 + 42 + 45 = 122 L out of 315 L, so water is 193 L. Ratio 122 : 193.",
+      "examWay": "Milk is about 33%, 40% and 43%, which averages below 40%. 2 : 3 is exactly 40%, and only one option is below that: 122 : 193.",
       "solutionSteps": [
         "Size each vessel at 105 L.",
         "Milk: 105 × 1/3 = 35, 105 × 2/5 = 42, 105 × 3/7 = 45 → 122 L.",
@@ -1232,6 +1350,7 @@
         "unit": "litres"
       },
       "explanation": "Acid now = 40% of 60 = 24 L. After adding a litres: (24 + a) ÷ (60 + a) = 1/2, so 48 + 2a = 60 + a and a = 12.",
+      "examWay": "The 36 litres that are not acid stay. At 50% the acid must also be 36, and there are 24 now: add 12.",
       "solutionSteps": [
         "Acid: 0.4 × 60 = 24 L.",
         "(24 + a) ÷ (60 + a) = 1/2.",
@@ -1383,6 +1502,7 @@
         "a"
       ],
       "explanation": "Start with 30 L milk and 10 L water. The 8 L removed has the same 3 : 1 ratio: 6 L milk and 2 L water. That leaves 24 : 8; adding 8 L water makes 24 : 16 = 3 : 2.",
+      "examWay": "Taking 8 of 40 litres keeps 4/5 of the milk: 24 litres. The vessel is full again, so water is 16: 24 : 16 = 3 : 2.",
       "solutionSteps": [
         "Milk 30, water 10.",
         "Remove 6 milk and 2 water → 24 : 8.",
@@ -1409,6 +1529,176 @@
         "advanced"
       ],
       "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mixtures-alligation-q-032",
+      "topicId": "mixtures-alligation",
+      "conceptId": "mix-adding",
+      "levelId": "mixtures-alligation-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How much water must be added to 36 litres of a 45% sugar solution to bring it down to 30%?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 litres"
+        },
+        {
+          "id": "b",
+          "text": "18 litres"
+        },
+        {
+          "id": "c",
+          "text": "54 litres"
+        },
+        {
+          "id": "d",
+          "text": "5.4 litres"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The sugar is 45% of 36 = 16.2 litres and stays the same. At 30% the whole must be 16.2 ÷ 0.3 = 54 litres, so 54 − 36 = 18 litres of water go in. 12 litres divides by the old strength 45 instead of the new one. 54 litres is the new total. 5.4 litres is just 15% of 36.",
+      "examWay": "The strength falls to 2/3, so the quantity grows to 3/2 of 36, which is 54. Water added = 18 litres.",
+      "solutionSteps": [
+        "Sugar = 45% of 36 = 16.2 litres.",
+        "New total = 16.2 ÷ 0.3 = 54 litres.",
+        "Water added = 54 − 36 = 18 litres."
+      ],
+      "formulaIds": [
+        "mix-sc-dilute"
+      ],
+      "method": "Keep the sugar fixed and find the new total.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much sugar is in the 36 litres?"
+        },
+        {
+          "level": 2,
+          "text": "That same sugar must be 30% of the new total."
+        }
+      ],
+      "commonMistakes": [
+        "Giving the new total instead of the water added.",
+        "Taking 15% of 36."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mixtures-alligation-q-033",
+      "topicId": "mixtures-alligation",
+      "conceptId": "mix-adding",
+      "levelId": "mixtures-alligation-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "80 kg of sea water contains 5% salt. How much water must evaporate to leave a solution with 8% salt? (Answer in kg)",
+      "answer": {
+        "value": 30,
+        "tolerance": 0,
+        "unit": "kg"
+      },
+      "explanation": "The salt is 5% of 80 = 4 kg and does not evaporate. At 8% the whole is 4 ÷ 0.08 = 50 kg, so 80 − 50 = 30 kg of water must go.",
+      "solutionSteps": [
+        "Salt = 5% of 80 = 4 kg.",
+        "New total = 4 ÷ 0.08 = 50 kg.",
+        "Water gone = 80 − 50 = 30 kg."
+      ],
+      "formulaIds": [
+        "mix-component"
+      ],
+      "method": "Keep the salt fixed and find the new total.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Salt stays behind. How much is there?"
+        },
+        {
+          "level": 2,
+          "text": "4 kg must be 8% of what is left."
+        }
+      ],
+      "commonMistakes": [
+        "Answering 50, the amount left instead of the amount gone."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "mixtures-alligation-q-034",
+      "topicId": "mixtures-alligation",
+      "conceptId": "mix-replacement",
+      "levelId": "mixtures-alligation-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A drum holds 27 litres of pure oil. 9 litres are taken out and replaced with a cheaper oil. This is done three times in all. How much of the original oil is left?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 litres"
+        },
+        {
+          "id": "b",
+          "text": "19 litres"
+        },
+        {
+          "id": "c",
+          "text": "0 litres"
+        },
+        {
+          "id": "d",
+          "text": "8 litres"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Each round takes out 9/27 = 1/3 and keeps 2/3 of the original oil: 27, then 18, 12 and 8 litres. 12 litres stops after two rounds. 19 litres is the cheaper oil in the drum. 0 litres takes away 9 each time, as if the drum still held only the original oil.",
+      "solutionSteps": [
+        "Fraction kept each time = 1 − 9/27 = 2/3.",
+        "After three rounds: 27 × 2/3 × 2/3 × 2/3.",
+        "= 8 litres."
+      ],
+      "formulaIds": [
+        "mix-replacement-formula"
+      ],
+      "method": "Multiply by the fraction kept, once for each round.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What fraction of the drum is taken out each time?"
+        },
+        {
+          "level": 2,
+          "text": "Two thirds of the original oil stays in every round."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting 9 litres each time.",
+        "Giving the new oil instead of the original."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 55,
       "source": "original",
       "version": 1,
       "active": true

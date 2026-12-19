@@ -84,6 +84,8 @@
       "explanation": "Each of these is a power of ten divided by a small number, or a round number minus one.",
       "example": "125 × 88 = 88,000 ÷ 8 = 11,000",
       "commonMistake": "Shifting the decimal point the wrong way.",
+      "useWhen": "One factor is 5, 25, 125 or 99, and for 25 or 125 the other number divides by 4 or 8.",
+      "avoidWhen": "The other number does not divide evenly, as in 125 × 37. Split it instead: 100 × 37 + 25 × 37.",
       "applicationPrompt": "Compute 125 × 88 using the shortcut.",
       "tags": [
         "core"
@@ -136,6 +138,8 @@
       "explanation": "(10n + 5)² = 100n(n + 1) + 25.",
       "example": "65²: 6 × 7 = 42, then 25, giving 4,225.",
       "commonMistake": "Squaring the leading digit (6 × 6) instead of multiplying it by the next number.",
+      "useWhen": "You must square a number whose last digit is 5, such as 35, 85 or 7.5 (read it as 75, then fix the point).",
+      "avoidWhen": "The number ends in any other digit. For 64², go from 65² or split it as (60 + 4)².",
       "applicationPrompt": "Find 85² mentally.",
       "tags": [
         "shortcut"
@@ -154,6 +158,8 @@
       "explanation": "11 × N = 10N + N, so the middle digit is the sum of the two digits.",
       "example": "53 × 11 = 5 | 8 | 3 = 583. 78 × 11: 7 | 15 | 8 becomes 858.",
       "commonMistake": "Writing 7158 for 78 × 11 by not carrying the 1.",
+      "useWhen": "A two-digit number is multiplied by 11, or by 22 or 33 (do × 11, then double or triple).",
+      "avoidWhen": "The multiplier is 111, or the number has three digits. For 234 × 11, add 2,340 and 234 instead.",
       "applicationPrompt": "Find 64 × 11 mentally.",
       "tags": [
         "shortcut"
@@ -172,6 +178,8 @@
       "explanation": "Expanding gives 100(100 − a − b) + ab.",
       "example": "97 × 94: deficits 3 and 6. 100 − 9 = 91, then 3 × 6 = 18, giving 9,118.",
       "commonMistake": "Writing a single digit for the product: 98 × 97 is 95 | 06 = 9,506, not 956.",
+      "useWhen": "Both numbers are less than 100 by 10 or so at most, such as 96 × 93.",
+      "avoidWhen": "One is above 100 (the product of the gaps is then subtracted), or the gaps are large, as in 78 × 64.",
       "applicationPrompt": "Find 96 × 92 mentally.",
       "tags": [
         "shortcut"
@@ -190,6 +198,8 @@
       "explanation": "(50 + a)² = 2,500 + 100a + a² = 100(25 + a) + a².",
       "example": "53² = 28 | 09 = 2,809. 47² = 22 | 09 = 2,209.",
       "commonMistake": "Adding a to 50 rather than to 25.",
+      "useWhen": "You must square a number from 41 to 59, such as 48 or 57.",
+      "avoidWhen": "The number is further from 50. At 38, a² is 144, so you also have to carry: (40 − 2)² is easier.",
       "applicationPrompt": "Find 56² mentally.",
       "tags": [
         "shortcut"
@@ -306,9 +316,75 @@
       "xpReward": 35
     },
     {
-      "id": "simplification-level-3",
+      "id": "simplification-level-6",
       "topicId": "simplification",
       "order": 3,
+      "title": "Fractions and Patterns Inside Expressions",
+      "description": "What “of” and “divide by a fraction” really do, and how to spot a pattern that saves the heavy multiplying.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "simplification-level-2"
+      ],
+      "conceptIds": [
+        "sp-fractions",
+        "sp-shortcuts"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "“Of” joins a fraction to its number",
+            "body": "Meena has 60 sweets and gives away 2/3 of them. Make 3 equal heaps of 20 and take 2 heaps: 40 sweets. So 2/3 of 60 is 60 × 2/3.\n\n“2/3 of 60” is one amount, 40, so find it before you divide or multiply by anything else. In 120 ÷ 2/3 of 60, you divide by the whole amount: 120 ÷ 40 = 3."
+          },
+          {
+            "type": "text",
+            "title": "Why dividing by a fraction flips it",
+            "body": "You have 6 litres of juice. How many half-litre bottles can you fill? Each litre fills 2, so 12. Dividing by 1/2 is the same as multiplying by 2.\n\nNow use bottles of 3/4 litre. A litre is 4 quarters, and a bottle takes 3 of them, so each litre fills 4/3 of a bottle. Six litres fill 6 × 4/3 = 8 bottles. That is why ÷ 3/4 becomes × 4/3."
+          },
+          {
+            "type": "example",
+            "title": "Both ideas in one expression",
+            "body": "2/5 of 45 + 5/6 ÷ 5/12\n“Of” first: 45 ÷ 5 × 2 = 18\nFlip the divisor: 5/6 × 12/5 = 2\nAdd last: 18 + 2 = 20"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Flip only the fraction after the ÷ sign. For 3/4 ÷ 1/2, work out 3/4 × 2, which is 3/2. Flipping the first one instead gives 2/3, which is upside down."
+          },
+          {
+            "type": "check",
+            "questionId": "simplification-q-014"
+          },
+          {
+            "type": "text",
+            "title": "A square with a corner cut out",
+            "body": "Take a 10 by 10 square of paper and cut a 3 by 3 square from one corner. The area left is 100 − 9 = 91.\n\nCut the L-shape that remains into two strips, each 7 wide: one is 10 long, the other is 3 long. Put them end to end and you have a rectangle 7 wide and 13 long. Its area is 7 × 13 = 91. So 10² − 3² is the same as (10 − 3) × (10 + 3)."
+          },
+          {
+            "type": "formula",
+            "title": "Difference of two squares",
+            "body": "a² − b² = (a − b)(a + b)",
+            "caption": "Two squarings become one multiplication. It is best when a + b or a − b is a round number."
+          },
+          {
+            "type": "text",
+            "title": "Look for something shared",
+            "body": "In 47 × 63 + 47 × 37, both parts are lots of 47: first 63 lots, then 37 more. That is 100 lots, so the answer is 4,700.\n\nGive every long expression one look for a shared number, a difference of squares, or a 25 or 125 before you start multiplying."
+          },
+          {
+            "type": "check",
+            "questionId": "simplification-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "simplification-level-3",
+      "topicId": "simplification",
+      "order": 4,
       "title": "Fractions and Shortcuts",
       "description": "Of, reciprocals, identities and friendly multipliers.",
       "type": "medium_practice",
@@ -335,9 +411,54 @@
       "xpReward": 45
     },
     {
+      "id": "simplification-level-7",
+      "topicId": "simplification",
+      "order": 5,
+      "title": "Powers and Roots Inside Expressions",
+      "description": "Which numbers a small ² or a √ sign belongs to, and why you settle them first.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "simplification-level-3"
+      ],
+      "conceptIds": [
+        "sp-powers"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A power belongs to the number it touches",
+            "body": "Picture a square floor, 3 tiles by 3 tiles: 9 tiles. Two such floors need 2 × 3² = 2 × 9 = 18 tiles.\n\n(2 × 3)² is a different picture: one floor, 6 tiles by 6 tiles, with 36 tiles. Without a bracket, the ² touches only the 3. So work out the power first, then multiply."
+          },
+          {
+            "type": "text",
+            "title": "The root sign is a bracket",
+            "body": "In √(9 + 16), the whole sum is under the root. Finish the inside first: √25 = 5. Taking the roots one at a time gives 3 + 4 = 7, which is too big.\n\nOnly multiplying and dividing can be split. √(9 × 16) is √144 = 12, and 3 × 4 is also 12."
+          },
+          {
+            "type": "example",
+            "title": "Powers and roots, then the usual order",
+            "body": "2³ × √25 − 6² ÷ 4\nSettle the powers and the root: 8 × 5 − 36 ÷ 4\nMultiply and divide: 40 − 9\nSubtract: 31"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "2³ is 2 × 2 × 2 = 8, not 2 × 3. And −3² is −9, because the ² touches only the 3. With a bracket, (−3)² is 9."
+          },
+          {
+            "type": "check",
+            "questionId": "simplification-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "simplification-level-4",
       "topicId": "simplification",
-      "order": 4,
+      "order": 6,
       "title": "Nested Expressions",
       "description": "Layers of brackets, fractions and powers.",
       "type": "complex_practice",
@@ -365,7 +486,7 @@
     {
       "id": "simplification-level-5",
       "topicId": "simplification",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Simplification Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -812,6 +933,7 @@
         "c"
       ],
       "explanation": "Dividing by 9/16 is multiplying by 16/9: 3/4 × 16/9 = 48/36 = 4/3.",
+      "examWay": "Write 3/4 as 12/16. Then it is 12 sixteenths ÷ 9 sixteenths = 12/9 = 4/3.",
       "solutionSteps": [
         "3/4 × 16/9.",
         "= 48/36 = 4/3."
@@ -891,6 +1013,7 @@
         "tolerance": 0
       },
       "explanation": "Inside: 8 ÷ 4 = 2, so 12 + 2 = 14. Then 14 × 3 = 42. 2² = 4, so 42 − 4 = 38. Finally 38 ÷ 2 = 19.",
+      "examWay": "Share the ÷ 2 out early: half of 14 × 3 is 21, and half of 4 is 2. So 21 − 2 = 19.",
       "solutionSteps": [
         "8 ÷ 4 = 2; 12 + 2 = 14.",
         "14 × 3 = 42.",
@@ -954,6 +1077,7 @@
         "b"
       ],
       "explanation": "Multiplication and division first, left to right: 1/3 × 3/4 = 1/4, and 1/4 ÷ 1/2 = 1/2. Then 1/2 + 1/2 = 1. (Adding first would wrongly give 5/4.)",
+      "examWay": "1/3 × 3/4 cancels to 1/4, and dividing by 1/2 doubles it to 1/2. Add the first 1/2: 1.",
       "solutionSteps": [
         "1/3 × 3/4 = 1/4.",
         "1/4 ÷ 1/2 = 1/2.",
@@ -996,6 +1120,7 @@
         "tolerance": 0
       },
       "explanation": "Evaluate the powers and roots: 8 + 9 − 8 × 4 ÷ 4. Then 8 × 4 ÷ 4 = 8. So 8 + 9 − 8 = 9.",
+      "examWay": "× √16 ÷ 4 is × 4 ÷ 4, which changes nothing. So 2³ stays 8, and 8 + 9 − 8 = 9.",
       "solutionSteps": [
         "√64 = 8, 3² = 9, 2³ = 8, √16 = 4.",
         "8 × 4 ÷ 4 = 8.",
@@ -1019,6 +1144,194 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simplification-q-014",
+      "topicId": "simplification",
+      "conceptId": "sp-fractions",
+      "levelId": "simplification-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the value of 10 + 3/5 of 40 ÷ 2/3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "26"
+        },
+        {
+          "id": "b",
+          "text": "51"
+        },
+        {
+          "id": "c",
+          "text": "46"
+        },
+        {
+          "id": "d",
+          "text": "36"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "3/5 of 40 is 24. Dividing 24 by 2/3 means 24 × 3/2 = 36, and 10 + 36 = 46. 26 multiplies by 2/3 instead of dividing. 51 adds the 10 to 24 before dividing. 36 leaves the 10 out.",
+      "examWay": "Join the fractions first: 3/5 ÷ 2/3 is 9/10, and 9/10 of 40 is 36. Add the 10: 46.",
+      "solutionSteps": [
+        "“Of” first: 3/5 of 40 is 24.",
+        "Divide by 2/3: 24 × 3/2 = 36.",
+        "Add last: 10 + 36 = 46."
+      ],
+      "formulaIds": [
+        "sp-fraction-f",
+        "sp-bodmas-f"
+      ],
+      "method": "“Of” first, then ÷ by flipping the divisor, then +.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which part is joined by “of”? Find that amount first."
+        },
+        {
+          "level": 2,
+          "text": "To divide by 2/3, multiply by 3/2."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying by 2/3 instead of by 3/2.",
+        "Adding the 10 before dividing."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simplification-q-015",
+      "topicId": "simplification",
+      "conceptId": "sp-shortcuts",
+      "levelId": "simplification-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the value of 64² − 36²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,800"
+        },
+        {
+          "id": "b",
+          "text": "784"
+        },
+        {
+          "id": "c",
+          "text": "5,392"
+        },
+        {
+          "id": "d",
+          "text": "10,000"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The difference is 64 − 36 = 28 and the sum is 64 + 36 = 100, so the answer is 28 × 100 = 2,800. 784 is 28², the square of the difference. 5,392 adds the two squares. 10,000 is 100², the square of the sum.",
+      "solutionSteps": [
+        "64 − 36 = 28.",
+        "64 + 36 = 100.",
+        "28 × 100 = 2,800."
+      ],
+      "formulaIds": [
+        "sp-identity-f"
+      ],
+      "method": "Use a² − b² = (a − b)(a + b).",
+      "hints": [
+        {
+          "level": 1,
+          "text": "You do not need to square 64 or 36."
+        },
+        {
+          "level": 2,
+          "text": "What do 64 and 36 add up to?"
+        }
+      ],
+      "commonMistakes": [
+        "Squaring the difference: 28² is 784."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "simplification-q-016",
+      "topicId": "simplification",
+      "conceptId": "sp-powers",
+      "levelId": "simplification-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the value of √(36 + 64) × 2² − 3³?",
+      "options": [
+        {
+          "id": "a",
+          "text": "29"
+        },
+        {
+          "id": "b",
+          "text": "31"
+        },
+        {
+          "id": "c",
+          "text": "373"
+        },
+        {
+          "id": "d",
+          "text": "13"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "Under the root: 36 + 64 = 100, and its root is 10. Then 10 × 4 − 27 = 13. 29 splits the root into 6 + 8 = 14. 31 takes 3³ as 3 × 3 = 9. 373 squares the whole of 10 × 2 instead of only the 2.",
+      "solutionSteps": [
+        "√(36 + 64) = √100 = 10.",
+        "2² = 4 and 3³ = 27.",
+        "10 × 4 − 27 = 13."
+      ],
+      "formulaIds": [
+        "sp-powers-f",
+        "sp-bodmas-f"
+      ],
+      "method": "Finish under the root, settle the powers, then multiply and subtract.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Add the numbers under the root before taking it."
+        },
+        {
+          "level": 2,
+          "text": "The ² belongs only to the 2."
+        }
+      ],
+      "commonMistakes": [
+        "Taking √36 + √64 = 14.",
+        "Reading 3³ as 9."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
       "source": "original",
       "version": 1,
       "active": true

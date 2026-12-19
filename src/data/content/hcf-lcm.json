@@ -135,6 +135,8 @@
       "explanation": "Put the fractions in lowest terms first. The HCF must divide every fraction a whole number of times; the LCM must be a whole multiple of each.",
       "example": "2/3, 4/9, 8/15: HCF = 2/45, LCM = 8/3.",
       "commonMistake": "Using HCF over HCF or LCM over LCM.",
+      "useWhen": "The question asks for the HCF or LCM of fractions, or runners take times like 3/4 hour per lap.",
+      "avoidWhen": "You only want to add fractions: the LCM of the denominators is enough. Never use it before reducing each fraction to lowest terms.",
       "applicationPrompt": "Find the LCM of 1/2, 3/4 and 5/6.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "A number r more than a common multiple leaves r every time; a number k short of one leaves divisor − k.",
       "example": "Divisors 5, 6, 8 with remainders 3, 4, 6: each is 2 short, so 120 − 2 = 118.",
       "commonMistake": "Adding the remainders or adding k instead of subtracting it.",
+      "useWhen": "The remainders are all equal, or every divisor minus its remainder gives the same number.",
+      "avoidWhen": "The remainders follow no such pattern, such as 2 on 5 and 3 on 7. Then list numbers for the larger divisor and test.",
       "applicationPrompt": "Find the least number that leaves 3 when divided by each of 4, 6 and 8.",
       "tags": [
         "shortcut"
@@ -171,6 +175,8 @@
       "explanation": "With a and b sharing no factor, h is everything the two numbers have in common.",
       "example": "Ratio 3 : 4, HCF 5: the numbers are 15 and 20, and the LCM is 60.",
       "commonMistake": "Giving the LCM as a × b and leaving out h.",
+      "useWhen": "You know the ratio of two numbers and also their HCF, LCM or product.",
+      "avoidWhen": "The ratio is not in lowest terms, such as 6 : 8. Reduce it first, or h will be wrong.",
       "applicationPrompt": "Two numbers are in the ratio 5 : 7 and their LCM is 315. Find their HCF.",
       "tags": [
         "shortcut"
@@ -263,9 +269,59 @@
       "xpReward": 25
     },
     {
-      "id": "hcf-lcm-level-2",
+      "id": "hcf-lcm-level-6",
       "topicId": "hcf-lcm",
       "order": 2,
+      "title": "When Things Happen Together Again",
+      "description": "Buses, bells and signals: why the LCM gives the next time together, and how to count the meetings.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "hcf-lcm-level-1"
+      ],
+      "conceptIds": [
+        "hl-lcm-apps"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Two buses",
+            "body": "Bus A leaves every 9 minutes and bus B every 12 minutes. They leave together now. When do they next leave together?\n\nA leaves at 9, 18, 27, 36. B leaves at 12, 24, 36. The first time in both lists is 36 minutes. A time works only if it is a multiple of 9 and of 12, and the first such time is the least common multiple."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "9 × 12 = 108 is also a time when they leave together, but not the first. Multiplying is right only when the two numbers share no factor."
+          },
+          {
+            "type": "example",
+            "title": "With a clock time",
+            "body": "Three signals change every 20, 30 and 45 seconds. They change together at 8:00:00.\nThe LCM of 20, 30 and 45 is 180 seconds, which is 3 minutes\nNext time together: 8:03:00"
+          },
+          {
+            "type": "check",
+            "questionId": "hcf-lcm-q-014"
+          },
+          {
+            "type": "text",
+            "title": "How many times together?",
+            "body": "Those signals change together every 3 minutes. In one hour there are 60 ÷ 3 = 20 gaps of 3 minutes.\n\nIf you count from just after 8:00, up to 9:00, that is 20 times. If you also count 8:00 itself, it is 21. It is like a fence: 20 gaps need 21 posts."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Read the words. “How many more times” leaves out the start. “How many times from 8:00 to 9:00, including both” counts it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hcf-lcm-level-2",
+      "topicId": "hcf-lcm",
+      "order": 3,
       "title": "Direct HCF and LCM",
       "description": "One-step HCF, LCM and the product relation.",
       "type": "easy_practice",
@@ -293,9 +349,69 @@
       "xpReward": 35
     },
     {
+      "id": "hcf-lcm-level-7",
+      "topicId": "hcf-lcm",
+      "order": 4,
+      "title": "Equal Shares and Left-overs",
+      "description": "Use the HCF to cut or group with nothing left, then handle questions where something is left over.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "hcf-lcm-level-2"
+      ],
+      "conceptIds": [
+        "hl-hcf-apps",
+        "hl-remainder"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "As many equal boxes as possible",
+            "body": "You have 36 laddoos and 48 barfis. You want identical boxes with nothing left. How many boxes can you make?\n\nThe number of boxes must divide 36 and must divide 48. It could be 1, 2, 3, 4, 6 or 12. The most is 12, the HCF. Each box gets 36 ÷ 12 = 3 laddoos and 48 ÷ 12 = 4 barfis."
+          },
+          {
+            "type": "example",
+            "title": "Size first, then the number of pieces",
+            "body": "Ropes of 84 m and 126 m are cut into equal pieces, as long as possible.\nLength of a piece: the HCF of 84 and 126 is 42 m\nPieces: 84 ÷ 42 = 2 and 126 ÷ 42 = 3\nTotal: 5 pieces"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Breaking things into equal parts needs a number that goes into all of them: HCF, never bigger than the smallest number. Building up to a common point needs the LCM, never smaller than the biggest number."
+          },
+          {
+            "type": "check",
+            "questionId": "hcf-lcm-q-015"
+          },
+          {
+            "type": "text",
+            "title": "Something is left over",
+            "body": "What is the largest number that divides 50 and 68 and leaves 2 each time? Put the 2 aside: 48 and 66 must divide exactly. Their HCF is 6.\n\nWhat if you are told only that the remainder is the same? Subtract the numbers from each other. 25, 43 and 70 have gaps of 18 and 27. The equal remainders cancel when you subtract, so the divisor must go into both gaps: HCF 9. Each number leaves 7."
+          },
+          {
+            "type": "text",
+            "title": "Building up with a remainder",
+            "body": "What is the smallest number above 1 that leaves 1 when divided by 4 and by 5? Take the LCM, 20, and add 1: 21.\n\nNow a harder look: a number leaves 3 when divided by 4 and leaves 4 when divided by 5. The remainders differ, but each is 1 short of the divisor. One more would divide exactly, so the smallest such number is 20 − 1 = 19."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "A remainder is always smaller than the divisor. If your HCF is not bigger than the remainder, go back and check."
+          },
+          {
+            "type": "check",
+            "questionId": "hcf-lcm-q-016"
+          }
+        ]
+      }
+    },
+    {
       "id": "hcf-lcm-level-3",
       "topicId": "hcf-lcm",
-      "order": 3,
+      "order": 5,
       "title": "Choosing HCF or LCM",
       "description": "Tiles, missing numbers and simple remainders.",
       "type": "medium_practice",
@@ -326,7 +442,7 @@
     {
       "id": "hcf-lcm-level-4",
       "topicId": "hcf-lcm",
-      "order": 4,
+      "order": 6,
       "title": "Remainders and Restrictions",
       "description": "Same-remainder problems and digit limits.",
       "type": "complex_practice",
@@ -353,7 +469,7 @@
     {
       "id": "hcf-lcm-level-5",
       "topicId": "hcf-lcm",
-      "order": 5,
+      "order": 7,
       "title": "Mixed HCF & LCM Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -628,6 +744,7 @@
         "c"
       ],
       "explanation": "The next common time is the LCM of 4, 6 and 8: 24 minutes.",
+      "examWay": "Go through the multiples of the biggest number, 8: 8, 16, 24. The first that 4 and 6 also divide is 24.",
       "solutionSteps": [
         "4 = 2², 6 = 2 × 3, 8 = 2³.",
         "LCM = 2³ × 3 = 24."
@@ -671,6 +788,7 @@
         "tolerance": 0
       },
       "explanation": "HCF × LCM = product: 12 × 180 = 2160. The other number = 2160 ÷ 36 = 60.",
+      "examWay": "Take out the HCF. The other parts multiply to 180 ÷ 12 = 15. One is 36 ÷ 12 = 3, so the other is 5: 12 × 5 = 60.",
       "solutionSteps": [
         "12 × 180 = 2160.",
         "2160 ÷ 36 = 60."
@@ -727,6 +845,7 @@
         "b"
       ],
       "explanation": "The tile side must divide both 480 and 360, so the largest is HCF(480, 360) = 120 cm.",
+      "examWay": "Try the big options first. 1,440 cm is longer than the floor, and 240 does not divide 360. 120 divides both: 120 cm.",
       "solutionSteps": [
         "480 = 2⁵ × 3 × 5; 360 = 2³ × 3² × 5.",
         "HCF = 2³ × 3 × 5 = 120."
@@ -823,6 +942,7 @@
         "b"
       ],
       "explanation": "60 = 2² × 3 × 5, 84 = 2² × 3 × 7, 108 = 2² × 3³. Common: 2² × 3 = 12.",
+      "examWay": "The gaps are 84 − 60 = 24 and 108 − 84 = 24, so the answer divides 24. 24 does not divide 60, but 12 divides all three: 12.",
       "solutionSteps": [
         "60 = 2² × 3 × 5.",
         "84 = 2² × 3 × 7.",
@@ -868,6 +988,7 @@
         "tolerance": 0
       },
       "explanation": "Write the numbers as 3k and 4k. Their HCF is k, so their LCM is 12k = 48 and k = 4. The numbers are 12 and 16, and 12 + 16 = 28.",
+      "examWay": "The LCM is 3 × 4 = 12 parts and the sum is 3 + 4 = 7 parts. One part is 48 ÷ 12 = 4, so the sum is 28.",
       "solutionSteps": [
         "Numbers are 3k and 4k, with HCF k.",
         "LCM = 3 × 4 × k = 12k = 48.",
@@ -914,6 +1035,7 @@
         "tolerance": 0
       },
       "explanation": "Differences: 91 − 43 = 48 and 183 − 91 = 92. The largest number dividing both is HCF(48, 92) = 4. Check: each of 43, 91, 183 leaves remainder 3 on division by 4.",
+      "examWay": "Keep subtracting the gaps: 92 − 48 = 44, then 48 − 44 = 4. The divisor goes into 4, and 4 divides 48 and 92. So 4.",
       "solutionSteps": [
         "Differences: 48 and 92.",
         "HCF(48, 92) = 4.",
@@ -975,6 +1097,7 @@
         "c"
       ],
       "explanation": "Subtract the remainders: 1657 − 6 = 1651 and 2037 − 5 = 2032. The largest divisor is HCF(1651, 2032) = 127 (1651 = 13 × 127, 2032 = 16 × 127).",
+      "examWay": "1657 − 6 = 1651 is odd, so 254 and 16 are out. 2037 − 5 = 2032 is 13 × 156 + 4, so 13 is out. That leaves 127.",
       "solutionSteps": [
         "1657 − 6 = 1651; 2037 − 5 = 2032.",
         "1651 = 13 × 127; 2032 = 16 × 127.",
@@ -1019,6 +1142,7 @@
         "tolerance": 0
       },
       "explanation": "LCM(12, 15, 20) = 60. Multiples of 60: 60, 120, 180, … The smallest 3-digit one is 120.",
+      "examWay": "Try multiples of 20 from 100. 100 is not a multiple of 12. 120 is a multiple of 12, 15 and 20: 120.",
       "solutionSteps": [
         "12 = 2² × 3, 15 = 3 × 5, 20 = 2² × 5.",
         "LCM = 2² × 3 × 5 = 60.",
@@ -1045,6 +1169,174 @@
         "multi-step"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "hcf-lcm-q-014",
+      "topicId": "hcf-lcm",
+      "conceptId": "hl-lcm-apps",
+      "levelId": "hcf-lcm-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Buses to three towns leave a stand every 15, 20 and 25 minutes. All three leave together at 9:00 a.m. When will all three next leave together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9:05 a.m."
+        },
+        {
+          "id": "b",
+          "text": "10:00 a.m."
+        },
+        {
+          "id": "c",
+          "text": "10:40 a.m."
+        },
+        {
+          "id": "d",
+          "text": "2:00 p.m."
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "The LCM of 15, 20 and 25 is 300 minutes, which is 5 hours, so 2:00 p.m. 9:05 uses the HCF, 5. 10:00 works only for the 15 and 20-minute buses. 10:40 works only for the 20 and 25-minute buses.",
+      "examWay": "Check the options from the earliest: 5 minutes is too soon for any bus, 60 fails for 25, and 100 fails for 15. 300 minutes works for all three: 2:00 p.m.",
+      "solutionSteps": [
+        "15 = 3 × 5, 20 = 2² × 5, 25 = 5².",
+        "LCM: 2² × 3 × 5² = 300 minutes.",
+        "300 minutes is 5 hours, so 2:00 p.m."
+      ],
+      "formulaIds": [
+        "hl-lcm-f"
+      ],
+      "method": "Find the LCM of the gaps and add it to the start time.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The time must be a multiple of all three gaps."
+        },
+        {
+          "level": 2,
+          "text": "300 minutes is how many hours?"
+        }
+      ],
+      "commonMistakes": [
+        "Stopping when only two of the three buses agree."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "hcf-lcm-q-015",
+      "topicId": "hcf-lcm",
+      "conceptId": "hl-hcf-apps",
+      "levelId": "hcf-lcm-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A dairy has 75 litres, 105 litres and 135 litres of three kinds of milk. It fills equal cans, never mixing the kinds and leaving nothing over. What is the smallest number of cans needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "21"
+        },
+        {
+          "id": "c",
+          "text": "63"
+        },
+        {
+          "id": "d",
+          "text": "105"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Fewest cans means the biggest can. The HCF of 75, 105 and 135 is 15 litres, so the cans are 5 + 7 + 9 = 21. 15 is the size of a can, not the number of cans. 63 uses 5-litre cans and 105 uses 3-litre cans, which are common factors but not the biggest.",
+      "solutionSteps": [
+        "The HCF of 75, 105 and 135 is 15, so each can holds 15 litres.",
+        "75 ÷ 15 = 5, 105 ÷ 15 = 7, 135 ÷ 15 = 9.",
+        "5 + 7 + 9 = 21 cans."
+      ],
+      "formulaIds": [
+        "hl-hcf-f"
+      ],
+      "method": "Find the biggest size with the HCF, then count.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Fewer cans means bigger cans."
+        },
+        {
+          "level": 2,
+          "text": "After finding the size, divide each amount by it."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at the HCF, which is the size and not the count."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "hcf-lcm-q-016",
+      "topicId": "hcf-lcm",
+      "conceptId": "hl-remainder",
+      "levelId": "hcf-lcm-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "What is the largest number that divides 99, 123 and 195 and leaves a remainder of 3 each time?",
+      "answer": {
+        "value": 24,
+        "tolerance": 0
+      },
+      "explanation": "Take 3 from each: 96, 120 and 192 must divide exactly. Their HCF is 24. Check: 99 = 24 × 4 + 3, 123 = 24 × 5 + 3, 195 = 24 × 8 + 3.",
+      "examWay": "The gaps are 24 and 72, so the divisor goes into 24. Try 24 itself: 99 − 96 = 3, as needed. So 24.",
+      "solutionSteps": [
+        "99 − 3 = 96, 123 − 3 = 120, 195 − 3 = 192.",
+        "96 = 24 × 4, 120 = 24 × 5, 192 = 24 × 8.",
+        "The HCF is 24, since 4, 5 and 8 share no factor."
+      ],
+      "formulaIds": [
+        "hl-remainder-f"
+      ],
+      "method": "Subtract the remainder first, then take the HCF.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is left if you put aside 3 from each number?"
+        },
+        {
+          "level": 2,
+          "text": "Find the HCF of 96, 120 and 192."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the HCF of 99, 123 and 195 themselves, which is 3."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

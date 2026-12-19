@@ -81,6 +81,8 @@
       "explanation": "Everything from (n − k) downwards cancels, leaving exactly k factors.",
       "example": "15! ÷ 12! = 15 × 14 × 13 = 2,730",
       "commonMistake": "Taking one factor too many or too few: 15! ÷ 12! has 3 factors, not 4.",
+      "useWhen": "One factorial is divided by another that is a little smaller, such as 12! ÷ 9!.",
+      "avoidWhen": "The factorials are added or subtracted, as in 8! − 7!. Nothing cancels there: take the smaller one out as a common factor.",
       "applicationPrompt": "Find 20! ÷ 18!.",
       "tags": [
         "shortcut"
@@ -116,6 +118,8 @@
       "explanation": "⌊⌊n/5⌋/5⌋ = ⌊n/25⌋, so each quotient is the next term. No need to divide by 25 or 125 directly.",
       "example": "250 → 50 → 10 → 2 → 0\nZeros = 50 + 10 + 2 = 62",
       "commonMistake": "Keeping decimals (250 ÷ 5 ÷ 5 ÷ 5 = 2, but 99 ÷ 5 = 19.8 must become 19 before dividing again).",
+      "useWhen": "You need the zeros of n!, above all for a big n such as 600.",
+      "avoidWhen": "The divisor is not a prime. Dividing again and again by 10 or 12 gives a wrong count: split into primes first.",
       "applicationPrompt": "How many zeros does 600! end in?",
       "tags": [
         "shortcut"
@@ -129,11 +133,13 @@
       "kind": "shortcut",
       "title": "Zero counts that never happen",
       "prompt": "Can n! end in any number of zeros you like?",
-      "formula": "The zero count jumps by 2 at each multiple of 25 (by 3 at multiples of 125)\nThe counts jumped over are never reached",
+      "formula": "The zero count jumps by 2 at each multiple of 25 (by 3 at multiples of 125, by 4 at multiples of 625)\nThe counts jumped over are never reached",
       "variables": [],
       "explanation": "Going from (25k − 1)! to (25k)! adds two 5s at once, so one count is skipped; at multiples of 125 two counts are skipped.",
       "example": "24! ends in 4 zeros, 25! in 6\nNo factorial ends in exactly 5 zeros",
       "commonMistake": "Answering \"5 values of n\" for every possible zero count without checking for a jump.",
+      "useWhen": "The question gives the number of zeros and asks which n, or how many values of n, have it.",
+      "avoidWhen": "n is given and you need its zeros. Then divide by 5 again and again. No jump needs checking.",
       "applicationPrompt": "For how many values of n does n! end in exactly 11 zeros?",
       "tags": [
         "shortcut"
@@ -212,6 +218,8 @@
       "explanation": "If d divides k!, it divides every later factorial too, because they are all multiples of k!.",
       "example": "÷ 6: 3! = 6, so only 1! + 2! = 3 is left → remainder 3\nLast two digits: 10! onwards end in 00 → 1! + … + 9! ends in 13",
       "commonMistake": "Stopping at d! instead of at the first factorial d divides (for d = 8 that is 4!, not 8!).",
+      "useWhen": "A long sum 1! + 2! + … is divided by a small number, or its last digits are asked.",
+      "avoidWhen": "Each factorial has a multiplier, such as 1 × 1! + 2 × 2! + …. Use n × n! = (n + 1)! − n! so that the terms cancel.",
       "applicationPrompt": "Find the remainder when 1! + 2! + … + 40! is divided by 12.",
       "tags": [
         "shortcut"
@@ -340,9 +348,54 @@
       "xpReward": 25
     },
     {
-      "id": "factorials-level-2",
+      "id": "factorials-level-8",
       "topicId": "factorials",
       "order": 2,
+      "title": "Adding Up Factorials",
+      "description": "Why a sum of a hundred factorials needs only the first few terms.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "factorials-level-1"
+      ],
+      "conceptIds": [
+        "fc-sums"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Most of the sum is zeros",
+            "body": "Write the first few factorials: 1, 2, 6, 24, 120, 720, 5,040. From 120 onwards they all end in 0. That must be so: from 5! on, every factorial has both a 2 and a 5 in it, so it is a multiple of 10.\n\nSo in a long sum that starts at 1!, the last digit comes only from 1 + 2 + 6 + 24 = 33. It is 3, however long the sum is."
+          },
+          {
+            "type": "text",
+            "title": "The same idea for any divisor",
+            "body": "What does 1! + 2! + … + 30! leave when divided by 9? Look for the first factorial that 9 divides. 5! = 120 does not work, but 6! = 720 = 9 × 80 does.\n\nEvery later factorial contains 6!, so 9 divides them all. Only 1 + 2 + 6 + 24 + 120 = 153 is left, and 153 = 9 × 17. The remainder is 0."
+          },
+          {
+            "type": "example",
+            "title": "Remainder by 20",
+            "body": "Find the remainder of 1! + 2! + … + 30! by 20.\n5! = 120 = 20 × 6, so stop before 5!\n1 + 2 + 6 + 24 = 33\n33 − 20 = 13"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The 33 is only for a sum that starts at 1!. If the sum starts at 3!, the first terms are 6 + 24 = 30, so it ends in 0."
+          },
+          {
+            "type": "check",
+            "questionId": "factorials-q-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "factorials-level-2",
+      "topicId": "factorials",
+      "order": 3,
       "title": "Direct Factorials",
       "description": "Cancel factorials, count zeros and prime powers in one step.",
       "type": "easy_practice",
@@ -371,9 +424,60 @@
       "xpReward": 35
     },
     {
+      "id": "factorials-level-9",
+      "topicId": "factorials",
+      "order": 4,
+      "title": "How Many 6s or 12s Fit in n!",
+      "description": "Split a composite number into primes, count each prime, and see which one runs out first.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "factorials-level-2"
+      ],
+      "conceptIds": [
+        "fc-composite"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Making 6s from 10!",
+            "body": "To make one 6 you need one 2 and one 3. How many 6s can you make from 10!?\n\nCount the 2s: 5 + 2 + 1 = 8. Count the 3s: 3 + 1 = 4. Eight 2s and four 3s make only four 6s, because the 3s run out. So 6⁴ divides 10!, and 6⁵ does not. It is like making pairs of shoes with 8 left shoes and 4 right shoes."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not divide 10 by 6 and then by 36. The method of layers works only for primes. It would give 1, because it misses numbers like 2 and 3 that make a 6 together."
+          },
+          {
+            "type": "text",
+            "title": "When one copy needs several of a prime",
+            "body": "24 = 2³ × 3, so each 24 uses three 2s and one 3. In 28! there are 14 + 7 + 3 + 1 = 25 twos and 9 + 3 + 1 = 13 threes.\n\nThe 2s are enough for 25 ÷ 3, which is 8 full sets. The 3s are enough for 13. So 24⁸ is the highest power. Here the smaller prime decides, because each 24 eats three of them."
+          },
+          {
+            "type": "formula",
+            "title": "Power of a composite number in n!",
+            "body": "For each prime: copies = (how many n! has) ÷ (how many one copy needs)\nAnswer = the smallest of these",
+            "caption": "Drop any decimal: half a set does not make a copy."
+          },
+          {
+            "type": "example",
+            "title": "Power of 20 in 60!",
+            "body": "20 = 2² × 5\n5s in 60!: 12 + 2 = 14, enough for 14 copies\n2s in 60!: 30 + 15 + 7 + 3 + 1 = 56, enough for 56 ÷ 2 = 28 copies\nThe smaller is 14, so 20¹⁴"
+          },
+          {
+            "type": "check",
+            "questionId": "factorials-q-024"
+          }
+        ]
+      }
+    },
+    {
       "id": "factorials-level-3",
       "topicId": "factorials",
-      "order": 3,
+      "order": 5,
       "title": "Zeros and Prime Powers",
       "description": "Bigger factorials, products of factorials, a composite divisor and a remainder.",
       "type": "medium_practice",
@@ -406,7 +510,7 @@
     {
       "id": "factorials-level-4",
       "topicId": "factorials",
-      "order": 4,
+      "order": 6,
       "title": "Composite Divisors and Sums",
       "description": "Scarce primes, skipped zero counts and the last digits of factorial sums.",
       "type": "complex_practice",
@@ -436,7 +540,7 @@
     {
       "id": "factorials-level-5",
       "topicId": "factorials",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Factorials Practice",
       "description": "All the core patterns, shuffled.",
       "type": "mixed_practice",
@@ -475,7 +579,7 @@
     {
       "id": "factorials-level-6",
       "topicId": "factorials",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: How Big, and Divisible by What?",
       "description": "Estimate the size of n!, find the first factorial a number divides, and see why factorials make runs of composite numbers.",
       "type": "concept",
@@ -526,7 +630,7 @@
     {
       "id": "factorials-level-7",
       "topicId": "factorials",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Inside a Factorial",
       "description": "Digits, growth and divisibility questions on factorials.",
       "type": "challenge",
@@ -694,6 +798,7 @@
         "a"
       ],
       "explanation": "⌊20/2⌋ + ⌊20/4⌋ + ⌊20/8⌋ + ⌊20/16⌋ = 10 + 5 + 2 + 1 = 18.",
+      "examWay": "Write n as a sum of powers of 2: 20 = 16 + 4, two of them. The count of 2s in n! is always n minus that number: 20 − 2 = 18. So 2¹⁸.",
       "solutionSteps": [
         "20 ÷ 2 = 10, 20 ÷ 4 = 5.",
         "20 ÷ 8 = 2 (drop the remainder), 20 ÷ 16 = 1.",
@@ -809,6 +914,7 @@
         "a"
       ],
       "explanation": "(n + 1)! = (n + 1) × n!, so (n + 1)! − n! = (n + 1)n! − n! = n × n!. For n = 5: 720 − 120 = 600 = 5 × 120.",
+      "examWay": "Try n = 2: 3! − 2! = 4. The options give 2 × 2! = 4, then 1, then 3 × 2! = 6, then 2. Only 2 × 2! fits: n × n!.",
       "solutionSteps": [
         "(n + 1)! = (n + 1) × n!.",
         "Take out n!: n!((n + 1) − 1).",
@@ -1008,6 +1114,7 @@
         "tolerance": 0
       },
       "explanation": "(n + 2)! ÷ n! = (n + 2)(n + 1), a product of two consecutive numbers. 132 = 12 × 11, so n + 2 = 12 and n = 10.",
+      "examWay": "132 is a little under 12² = 144, so the two neighbours are 11 and 12. n + 2 = 12, so n = 10.",
       "solutionSteps": [
         "(n + 2)! ÷ n! = (n + 2)(n + 1).",
         "132 = 11 × 12.",
@@ -1070,6 +1177,7 @@
         "a"
       ],
       "explanation": "15 = 3 × 5. 50! holds 3²² (16 + 5 + 1) and 5¹² (10 + 2). Each 15 needs one 3 and one 5, so the fives run out first: 15¹².",
+      "examWay": "Each 15 needs one 3 and one 5, and 5s are always rarer. So count only the 5s: 10 + 2 = 12. The answer is 15¹².",
       "solutionSteps": [
         "Power of 3 in 50!: 16 + 5 + 1 = 22.",
         "Power of 5 in 50!: 10 + 2 = 12.",
@@ -1133,6 +1241,7 @@
         "a"
       ],
       "explanation": "From 7! onwards every term is a multiple of 7. So only 1! + 2! + 3! + 4! + 5! + 6! = 1 + 2 + 6 + 24 + 120 + 720 = 873 matters, and 873 = 7 × 124 + 5.",
+      "examWay": "Keep only remainders by 7. Each is the last one times the next number: 1, 2, 6, 3, 1, 6. They add to 19, which leaves 5.",
       "solutionSteps": [
         "7 divides 7!, 8!, …, 50!.",
         "1! + … + 6! = 873.",
@@ -1452,6 +1561,7 @@
         "a"
       ],
       "explanation": "10! = 36,28,800. 12! = 10! × 11 × 12 = 36,28,800 × 132 = 47,90,01,600, which has 9 digits.",
+      "examWay": "10! is about 36 lakh, and × 132 makes about 48 crore. That is safely between 10 crore and 100 crore, so 9 digits.",
       "solutionSteps": [
         "10! = 36,28,800 (7 digits).",
         "× 132 ≈ × 100 adds about two digits.",
@@ -1496,6 +1606,7 @@
         "tolerance": 0
       },
       "explanation": "1,000 = 2³ × 5³. The 2s come early; the 5s are the bottleneck. 5, 10 and 15 give three 5s, so 15! is the first factorial with 5³ (14! has only 5²).",
+      "examWay": "1,000 needs three 5s, and the third multiple of 5 is 15. The three 2s come much earlier. So 15.",
       "solutionSteps": [
         "1,000 = 2³ × 5³.",
         "Three 5s first appear in 15! (from 5, 10, 15).",
@@ -1541,6 +1652,7 @@
         "tolerance": 0
       },
       "explanation": "The power of 2 in n! only rises at even n. 10! has 5 + 2 + 1 = 8 twos (so does 11!), and 12! has 6 + 3 + 1 = 10. So n = 12.",
+      "examWay": "Only even numbers bring 2s. 2, 4, 6, 8, 10, 12 bring 1, 2, 1, 3, 1, 2. The running total passes 8 and reaches 10 at 12.",
       "solutionSteps": [
         "E₂(10!) = 8.",
         "E₂(12!) = 6 + 3 + 1 = 10.",
@@ -1726,6 +1838,7 @@
         "a"
       ],
       "explanation": "990 = 2 × 3² × 5 × 11. The prime 11 appears in no factorial below 11!, and 11! already holds 2, 3², 5 and 11. So n = 11.",
+      "examWay": "990 = 9 × 10 × 11, and all three stand inside 11!. The prime 11 is in no smaller factorial. So 11.",
       "solutionSteps": [
         "990 = 2 × 3² × 5 × 11.",
         "11 first appears in 11!.",
@@ -1750,6 +1863,131 @@
       ],
       "tags": [
         "divisibility"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "factorials-q-023",
+      "topicId": "factorials",
+      "conceptId": "fc-sums",
+      "levelId": "factorials-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the remainder when 1! + 2! + 3! + … + 60! is divided by 15?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "33"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "15 divides 5! = 120, so it divides every later factorial too. The terms before it add to 1 + 2 + 6 + 24 = 33, and 33 = 30 + 3. The remainder is 3. 9 stops one term too early, at 3!. 33 is not reduced below 15. 0 forgets that 1!, 2!, 3! and 4! are not multiples of 15.",
+      "solutionSteps": [
+        "5! = 120 = 15 × 8, so 5!, 6!, …, 60! all leave 0.",
+        "1 + 2 + 6 + 24 = 33.",
+        "33 − 30 = 3."
+      ],
+      "formulaIds": [
+        "fc-sc-sum-remainder"
+      ],
+      "method": "Find the first factorial the divisor goes into, and add only the terms before it.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which is the first factorial that has both a 3 and a 5 in it?"
+        },
+        {
+          "level": 2,
+          "text": "Add only the terms before that one."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving out 4!, which 15 does not divide.",
+        "Not reducing 33."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "factorials-q-024",
+      "topicId": "factorials",
+      "conceptId": "fc-composite",
+      "levelId": "factorials-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "The highest power of 18 that divides 45! is 18ᵏ. What is k?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "41"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "18 = 2 × 3². 45! has 15 + 5 + 1 = 21 threes, enough for 10 copies, and 41 twos, enough for 41. So k = 10. 21 forgets that each 18 needs two 3s. 41 counts the 2s, which do not run out first. 2 divides 45 by 18 directly, but 18 is not prime.",
+      "examWay": "Each 18 needs two 3s but only one 2, and 2s are more common. So count only the 3s: 21 of them make 10 pairs: 10.",
+      "solutionSteps": [
+        "18 = 2 × 3².",
+        "3s: 15 + 5 + 1 = 21, and 21 ÷ 2 gives 10 full pairs.",
+        "2s: 22 + 11 + 5 + 2 + 1 = 41.",
+        "The smaller is 10, so k = 10."
+      ],
+      "formulaIds": [
+        "fc-composite-f"
+      ],
+      "method": "Count each prime, divide by what one copy needs, take the smallest.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write 18 as a product of primes."
+        },
+        {
+          "level": 2,
+          "text": "How many 3s does each 18 need?"
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to halve the number of 3s."
+      ],
+      "tags": [
+        "lesson-check"
       ],
       "estimatedSeconds": 60,
       "source": "original",

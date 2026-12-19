@@ -93,6 +93,8 @@
       "explanation": "The base has three zeros, so the right part holds three digits. Pad with zeros, and carry if d² reaches 1,000.",
       "example": "996² = 992 | 016 = 9,92,016\n1,012² = 1,024 | 144 = 10,24,144",
       "commonMistake": "Writing 16 instead of 016 and getting 99,216.",
+      "useWhen": "You must square a number within about 30 of 1,000, such as 988 or 1,012.",
+      "avoidWhen": "The gap is large, as in 940². The square of the gap then passes 999 and you must carry: use (900 + 40)².",
       "applicationPrompt": "Find 1,007².",
       "tags": [
         "shortcut"
@@ -128,6 +130,8 @@
       "explanation": "Consecutive squares differ by the sum of the two numbers: (n + 1)² − n² = 2n + 1 = n + (n + 1).",
       "example": "61² = 60² + 60 + 61 = 3,600 + 121 = 3,721",
       "commonMistake": "Adding 2n only and forgetting the extra 1.",
+      "useWhen": "The number is one away from a square you know, such as 31, 59 or 76 (from 75²).",
+      "avoidWhen": "It is two or more away. Split it instead: 62² = (60 + 2)².",
       "applicationPrompt": "Given 45² = 2,025, find 46².",
       "tags": [
         "shortcut"
@@ -144,7 +148,7 @@
       "variables": [],
       "explanation": "It is (a + b)³ = a³ + 3a²b + 3ab² + b³ laid out by place value. Each term in the row is the previous one times b ÷ a, so the row is quick to write.",
       "example": "12³: 1 | 2 | 4 | 8\nColumns 1 | 6 | 12 | 8 → 1,728",
-      "commonMistake": "Forgetting to triple the middle terms (adding the doubled row only once).",
+      "commonMistake": "Leaving out the doubled row, so the middle terms are counted once instead of three times.",
       "applicationPrompt": "Find 13³ with the row method.",
       "tags": [
         "core"
@@ -180,6 +184,8 @@
       "explanation": "d and 10 − d have squares with the same unit digit, so most square endings come from two root endings. 5 and 0 come from one each.",
       "example": "√7,396 ends in 6 → 4 or 6; 73 → k = 8\n85² = 7,225 < 7,396 → 86",
       "commonMistake": "Thinking a square ending in 6 must have a root ending in 6 (64² = 4,096).",
+      "useWhen": "The question says “perfect square”, or the options are whole numbers with different last digits.",
+      "avoidWhen": "The number may not be a perfect square. The last digit then says nothing: estimate between two squares.",
       "applicationPrompt": "Which digits can the root of 2,304 end in?",
       "tags": [
         "shortcut"
@@ -347,9 +353,54 @@
       "xpReward": 25
     },
     {
-      "id": "squares-cubes-roots-level-2",
+      "id": "squares-cubes-roots-level-8",
       "topicId": "squares-cubes-roots",
       "order": 2,
+      "title": "Cube Roots From the Two Ends",
+      "description": "Why the last digit and the front of a perfect cube are enough to name its root.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "squares-cubes-roots-level-1"
+      ],
+      "conceptIds": [
+        "scr-cbrt"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Every cube ends in its own digit",
+            "body": "Write the cubes of 1 to 9: 1, 8, 27, 64, 125, 216, 343, 512, 729.\n\nLook only at the last digits: 1, 8, 7, 4, 5, 6, 3, 2, 9. No digit comes twice. So the last digit of a cube tells you the last digit of its root, with no second choice. Square roots usually leave two candidates; cube roots never do.\n\nMost digits stay as they are. Only two pairs swap: 2 with 8, and 3 with 7. Each pair adds up to 10, which makes them easy to remember."
+          },
+          {
+            "type": "text",
+            "title": "The front gives the tens",
+            "body": "20³ is 8,000 and 30³ is 27,000. So a cube between them has a root in the twenties.\n\nMultiplying a number by 10 multiplies its cube by 1,000. That is why you can cover the last three digits and compare the rest with 1, 8, 27, 64, 125 and so on."
+          },
+          {
+            "type": "example",
+            "title": "Find ∛17,576",
+            "body": "It ends in 6, so the root ends in 6.\nCover the last three digits: 17 is left.\n17 lies between 8 and 27, the cubes of 2 and 3, so the tens digit is 2.\nThe root is 26."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "This works only for a perfect cube. For 17,000 the same steps would say 20, but 20³ is 8,000. Use it when the question says “perfect cube”, or when all the options are whole numbers."
+          },
+          {
+            "type": "check",
+            "questionId": "squares-cubes-roots-q-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "squares-cubes-roots-level-2",
+      "topicId": "squares-cubes-roots",
+      "order": 3,
       "title": "Direct Squares and Roots",
       "description": "One-step squares, roots and square tests.",
       "type": "easy_practice",
@@ -379,9 +430,55 @@
       "xpReward": 35
     },
     {
+      "id": "squares-cubes-roots-level-9",
+      "topicId": "squares-cubes-roots",
+      "order": 4,
+      "title": "Cubes of Two-Digit Numbers",
+      "description": "Cut a cube into eight blocks, then write the same thing as one quick row.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "squares-cubes-roots-level-2"
+      ],
+      "conceptIds": [
+        "scr-cube"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Eight blocks in one cube",
+            "body": "Take a cube of side 14 and cut every edge into 10 and 4. You get eight blocks:\n1 big cube, 10 × 10 × 10 = 1,000\n3 slabs, each 10 × 10 × 4 = 400\n3 bars, each 10 × 4 × 4 = 160\n1 small cube, 4 × 4 × 4 = 64\nTogether: 1,000 + 1,200 + 480 + 64 = 2,744.\n\nWhy three slabs? The thin side can face three ways: across, back, or up. In the same way, the long side of a bar can point three ways."
+          },
+          {
+            "type": "formula",
+            "title": "The row method",
+            "body": "a³ | 3a²b | 3ab² | b³",
+            "caption": "a is the tens digit and b the units digit. The columns stand for thousands, hundreds, tens and units, so each keeps one digit and carries the rest."
+          },
+          {
+            "type": "example",
+            "title": "24³ in one row",
+            "body": "Start with 2³ = 8 and multiply by 4/2 each time: 8, 16, 32, 64\nDouble the middle two and add them in: 8 | 48 | 96 | 64\n64: write 4, carry 6\n96 + 6 = 102: write 2, carry 10\n48 + 10 = 58: write 8, carry 5\n8 + 5 = 13\nAnswer: 13,824"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Carry everything except the last digit, even when that is 10 or more. Then check the size: 24³ must lie between 20³ = 8,000 and 30³ = 27,000."
+          },
+          {
+            "type": "check",
+            "questionId": "squares-cubes-roots-q-024"
+          }
+        ]
+      }
+    },
+    {
       "id": "squares-cubes-roots-level-3",
       "topicId": "squares-cubes-roots",
-      "order": 3,
+      "order": 5,
       "title": "Bigger Numbers, Same Methods",
       "description": "Five-digit roots, cubes by the row method and base 1,000.",
       "type": "medium_practice",
@@ -416,7 +513,7 @@
     {
       "id": "squares-cubes-roots-level-4",
       "topicId": "squares-cubes-roots",
-      "order": 4,
+      "order": 6,
       "title": "Roots in Problems",
       "description": "Large bases, six-digit squares and roots inside area and volume problems.",
       "type": "complex_practice",
@@ -445,7 +542,7 @@
     {
       "id": "squares-cubes-roots-level-5",
       "topicId": "squares-cubes-roots",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Squares, Cubes and Roots Practice",
       "description": "All the core methods, shuffled.",
       "type": "mixed_practice",
@@ -484,7 +581,7 @@
     {
       "id": "squares-cubes-roots-level-6",
       "topicId": "squares-cubes-roots",
-      "order": 6,
+      "order": 8,
       "title": "Advanced: Decimals, Estimates and Square Tests",
       "description": "Roots of decimals and fractions, estimating roots that are not whole, and proving a number is not a square.",
       "type": "concept",
@@ -536,7 +633,7 @@
     {
       "id": "squares-cubes-roots-level-7",
       "topicId": "squares-cubes-roots",
-      "order": 7,
+      "order": 9,
       "title": "Challenge: Roots Under Pressure",
       "description": "Decimal and fraction roots, estimates and square tests.",
       "type": "challenge",
@@ -643,6 +740,7 @@
         "a"
       ],
       "explanation": "5,476 ends in 6, so the root ends in 4 or 6. Dropping the last two digits leaves 54, and 7² = 49 ≤ 54 < 64, so the root is 74 or 76. 75² = 5,625 is more than 5,476, so the root is the smaller one: 74.",
+      "examWay": "70² = 4,900 and 75² = 5,625, so the root is between 70 and 75. Only 74 fits.",
       "solutionSteps": [
         "Ends in 6 → last digit 4 or 6.",
         "54 → tens digit 7.",
@@ -903,6 +1001,7 @@
         "tolerance": 0
       },
       "explanation": "Row for a = 2, b = 3: 8 | 12 | 18 | 27. Doubled middle terms 24 and 36 go underneath, giving columns 8 | 36 | 54 | 27. From the right: 27 → 7 carry 2; 54 + 2 = 56 → 6 carry 5; 36 + 5 = 41 → 1 carry 4; 8 + 4 = 12. So 23³ = 12,167.",
+      "examWay": "If you know 23² = 529, multiply once more: 529 × 23 = 10,580 + 1,587 = 12,167.",
       "solutionSteps": [
         "Row: 8, 12, 18, 27 (each × 3/2).",
         "Columns after adding 24 and 36: 8, 36, 54, 27.",
@@ -948,6 +1047,7 @@
         "tolerance": 0
       },
       "explanation": "It ends in 9, so the root ends in 3 or 7. Dropping two digits leaves 151, and 12² = 144 ≤ 151 < 169 = 13², so the root is 123 or 127. 125² = 15,625 > 15,129, so it is 123.",
+      "examWay": "It lies between 120² = 14,400 and 125² = 15,625. A number there whose square ends in 9 must end in 3: 123.",
       "solutionSteps": [
         "Ends in 9 → 3 or 7.",
         "151 → k = 12, so 123 or 127.",
@@ -1224,6 +1324,7 @@
         "tolerance": 0
       },
       "explanation": "It ends in 4, so the root ends in 2 or 8. Dropping two digits leaves 973, and 31² = 961 ≤ 973 < 1,024 = 32², so the root is 312 or 318. 315² = 99,225 > 97,344, so the root is 312.",
+      "examWay": "310² = 96,100 and 315² = 99,225, so the root is between them. The square ends in 4, so the root is 312.",
       "solutionSteps": [
         "Ends in 4 → 2 or 8.",
         "973 → k = 31, so 312 or 318.",
@@ -1270,6 +1371,7 @@
         "unit": "m²"
       },
       "explanation": "√1,849 = 43 (ends in 9 → 3 or 7; 18 → k = 4; 45² = 2,025 > 1,849). The new side is 50 m, so the new area is 2,500 m² and the increase is 2,500 − 1,849 = 651 m².",
+      "examWay": "The new side is 43 + 7 = 50. The increase is 50² − 43² = 7 × 93 = 651.",
       "solutionSteps": [
         "√1,849 = 43 m.",
         "New side: 43 + 7 = 50 m, area 2,500 m².",
@@ -1460,6 +1562,7 @@
         "a"
       ],
       "explanation": "0.000729 has six decimal places and 729 = 27². The root has half as many places, three: 0.027. Check: 0.027 × 0.027 = 0.000729.",
+      "examWay": "0.03² = 0.0009, a little more than 0.000729, so the root is a little under 0.03. Only 0.027 fits.",
       "solutionSteps": [
         "729 = 27².",
         "Six decimal places → three.",
@@ -1521,6 +1624,7 @@
         "a"
       ],
       "explanation": "130 is 9 more than 121 = 11². √130 ≈ 11 + 9 ÷ 22 ≈ 11.41. Check: 11.4² = 129.96.",
+      "examWay": "11.5² = 132.25, just over 130, so the root is just under 11.5. The closest option is 11.4.",
       "solutionSteps": [
         "Nearest square: 121 = 11².",
         "Correction: 9 ÷ (2 × 11) ≈ 0.41.",
@@ -1696,6 +1800,7 @@
         "a"
       ],
       "explanation": "The nearest square is 45² = 2,025, which is 25 too big. √2,000 ≈ 45 − 25 ÷ 90 ≈ 45 − 0.28 = 44.72, so 44.7. Check: 44.7² = 1,998.09 and 44.8² = 2,007.04.",
+      "examWay": "2,000 = 400 × 5, so the root is 20 × √5. With √5 ≈ 2.236, that is 44.72, or 44.7.",
       "solutionSteps": [
         "45² = 2,025 (25 above).",
         "Correction: −25 ÷ 90 ≈ −0.28.",
@@ -1757,6 +1862,7 @@
         "a"
       ],
       "explanation": "3 22/49 = (147 + 22)/49 = 169/49. √(169/49) = 13/7 = 1 6/7.",
+      "examWay": "3 22/49 is under 4, so the root is under 2, which removes 3 4/7. Since 1.5² is only 2.25, 13/49 and 1 3/7 are too small: 1 6/7.",
       "solutionSteps": [
         "Convert: 3 × 49 + 22 = 169, so 169/49.",
         "√169 = 13, √49 = 7.",
@@ -1784,6 +1890,130 @@
         "fraction-root"
       ],
       "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "squares-cubes-roots-q-023",
+      "topicId": "squares-cubes-roots",
+      "conceptId": "scr-cbrt",
+      "levelId": "squares-cubes-roots-level-8",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "2,38,328 is a perfect cube. What is its cube root?",
+      "options": [
+        {
+          "id": "a",
+          "text": "68"
+        },
+        {
+          "id": "b",
+          "text": "62"
+        },
+        {
+          "id": "c",
+          "text": "72"
+        },
+        {
+          "id": "d",
+          "text": "78"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "It ends in 8, so the root ends in 2. Covering three digits leaves 238, which lies between 216 (the cube of 6) and 343 (the cube of 7), so the tens digit is 6. The root is 62. 68 keeps the 8 without swapping it. 72 takes the ten above instead of the ten below. 78 does both.",
+      "solutionSteps": [
+        "Ends in 8, so the root ends in 2.",
+        "238 lies between 6³ = 216 and 7³ = 343, so the tens digit is 6.",
+        "The root is 62."
+      ],
+      "formulaIds": [
+        "scr-cbrt-f"
+      ],
+      "method": "Last digit from the swap rule, tens digit from the front.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Which single digit has a cube ending in 8?"
+        },
+        {
+          "level": 2,
+          "text": "Cover 328. Which two cubes is 238 between?"
+        }
+      ],
+      "commonMistakes": [
+        "Keeping the last digit 8.",
+        "Choosing the cube just above 238 instead of the one just below."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "squares-cubes-roots-q-024",
+      "topicId": "squares-cubes-roots",
+      "conceptId": "scr-cube",
+      "levelId": "squares-cubes-roots-level-9",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is 32³?",
+      "options": [
+        {
+          "id": "a",
+          "text": "32,768"
+        },
+        {
+          "id": "b",
+          "text": "28,928"
+        },
+        {
+          "id": "c",
+          "text": "30,848"
+        },
+        {
+          "id": "d",
+          "text": "27,008"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The row is 27, 18, 12, 8. With the middle two tripled, the columns are 27 | 54 | 36 | 8, which carry to 32,768. 28,928 uses the middle terms only once. 30,848 only doubles them. 27,008 leaves them out and adds 30³ and 2³.",
+      "examWay": "32 is 2⁵, so 32³ is 2¹⁵, and 2¹⁵ is 2¹⁰ × 2⁵ = 1,024 × 32 = 32,768.",
+      "solutionSteps": [
+        "Row: 27, 18, 12, 8.",
+        "Columns: 27 | 54 | 36 | 8.",
+        "Write 8; 36 gives 6, carry 3; 54 + 3 = 57 gives 7, carry 5; 27 + 5 = 32. Answer 32,768."
+      ],
+      "formulaIds": [
+        "scr-cube-f"
+      ],
+      "method": "Write the row, triple the middle two, carry from the right.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The row starts at 3³ = 27. Multiply by 2/3 each time."
+        },
+        {
+          "level": 2,
+          "text": "The middle two terms are each needed three times."
+        }
+      ],
+      "commonMistakes": [
+        "Taking 30³ + 2³ and forgetting the slabs and bars."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

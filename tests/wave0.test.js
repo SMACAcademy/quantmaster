@@ -51,6 +51,12 @@ describe('option order', () => {
     }
   });
 
+  it('keeps the written order when the solution names an option by its place, such as "the last option"', () => {
+    const named = single.filter((q) => /\bthe (first|second|third|fourth|last)( two)? options?\b/i.test([q.explanation, q.method, ...(q.solutionSteps || [])].join(' ')));
+    expect(named.length).toBeGreaterThan(10);
+    for (const q of named) expect(displayOptions(q).map((o) => o.id), q.id).toEqual(q.options.map((o) => o.id));
+  });
+
   it('is the same every time a question is shown, and keeps every option', () => {
     for (const q of single.slice(0, 200)) {
       const first = displayOptions(q).map((o) => o.id);

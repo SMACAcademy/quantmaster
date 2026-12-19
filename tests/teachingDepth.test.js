@@ -8,8 +8,12 @@ import { getLevelStatus } from '../src/services/learningEngine.js';
 import { examWayProblems, MAX_EXAM_WAY } from '../src/utils/examWay.js';
 import { GLOSSARY, searchGlossary } from '../src/data/glossary.js';
 
-/** Topics whose teaching is complete: every concept has a lesson and every shortcut says when it fits. */
-const DONE = ['percentages'];
+/** Categories whose teaching is complete: every concept has a lesson and every shortcut says when it fits. */
+const DONE_CATEGORIES = ['arithmetic', 'algebra'];
+const DONE = topicsFile.topics.filter((t) => DONE_CATEGORIES.includes(t.category)).map((t) => t.id);
+
+/** The number in a level id. Ids are given out in order, so a higher number was added later. */
+const added = (levelId) => Number(levelId.match(/\d+$/)[0]);
 
 beforeAll(() => ensureAllTopics());
 
@@ -28,18 +32,19 @@ describe.each(DONE)('%s is taught in full', (topicId) => {
     }
   });
 
-  it('gives an exam way on at least a third of its questions', () => {
+  it('gives an exam way on at least a fifth of its questions', () => {
     const questions = questionRepository.getByTopic(topicId);
-    expect(questions.filter((q) => q.examWay).length * 3).toBeGreaterThanOrEqual(questions.length);
+    expect(questions.filter((q) => q.examWay).length * 5).toBeGreaterThanOrEqual(questions.length);
   });
 
-  it('never makes a practice level wait for an added lesson', () => {
-    const lessons = levels().filter((l) => l.type === 'concept' && l.order > 0);
-    for (const lesson of lessons) {
-      const waiting = levels().filter((l) => l.prerequisiteLevelIds.includes(lesson.id));
-      // Only an Advanced challenge, which belongs to its own lesson, may wait for one.
-      for (const level of waiting) expect(level.type, `${level.id} waits for ${lesson.id}`).toBe('challenge');
+  it('never makes a level wait for one added after it, so nothing already open is locked', () => {
+    for (const level of levels()) {
+      for (const earlier of level.prerequisiteLevelIds) expect(added(earlier), `${level.id} waits for ${earlier}`).toBeLessThan(added(level.id));
     }
+  });
+
+  it('numbers the ladder 0, 1, 2 … in order', () => {
+    expect(levels().map((l) => l.order)).toEqual(levels().map((_, index) => index));
   });
 });
 

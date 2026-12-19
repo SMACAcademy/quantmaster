@@ -135,6 +135,8 @@
       "explanation": "Expanding (x − p)(x − q) gives x² − (p + q)x + pq.",
       "example": "Roots 3 and −5: sum −2, product −15, so x² + 2x − 15 = 0.",
       "commonMistake": "Writing + (sum)x: the sum goes in with a minus sign.",
+      "useWhen": "You are given the roots, or their sum and product, and asked for the equation. Best for roots with surds such as 2 + √3.",
+      "avoidWhen": "You are given the equation and asked for the roots. Then factorise, or use the formula.",
       "applicationPrompt": "Form the equation whose roots are 2 + √3 and 2 − √3.",
       "tags": [
         "shortcut"
@@ -150,9 +152,11 @@
       "prompt": "Looking only at the signs in x² + bx + c = 0, what can you say about the roots?",
       "formula": "+b, +c: both roots negative\n−b, +c: both roots positive\nc negative: one positive, one negative",
       "variables": [],
-      "explanation": "The product of the roots is c and their sum is −b. This settles bank-style \"compare x and y\" questions without solving fully.",
+      "explanation": "The product of the roots is c and their sum is −b. This settles bank-style \"compare x and y\" questions without solving fully. It holds when the roots are real, so if b² is less than 4c there are no roots to sign.",
       "example": "x² − 7x + 12 = 0: signs −, + so both roots are positive (3 and 4). y² + 9y + 20 = 0: both negative (−4, −5). So x > y.",
       "commonMistake": "Reading the root signs as the same as the signs in the equation.",
+      "useWhen": "You only need the signs of the roots: to drop options, or to compare x and y quickly.",
+      "avoidWhen": "Both sets of roots have the same sign, so signs do not decide. If x² has a minus in front, multiply by −1 before reading the signs.",
       "applicationPrompt": "Compare x and y: x² − 11x + 30 = 0 and y² + 6y + 8 = 0.",
       "tags": [
         "shortcut"
@@ -171,6 +175,8 @@
       "explanation": "Dividing ax² + bx + c = 0 by x² and putting y = 1/x gives cy² + by + a = 0.",
       "example": "2x² − 7x + 3 = 0 has roots 3 and 1/2, so 3x² − 7x + 2 = 0 has roots 1/3 and 2.",
       "commonMistake": "Changing the sign of the middle term as well.",
+      "useWhen": "Two equations have the same coefficients in reverse order, or you need an equation with roots 1/α and 1/β.",
+      "avoidWhen": "The new roots are −α, 2α or α². Reversing does not give those: find the new sum and product. It also fails if a root is 0.",
       "applicationPrompt": "The roots of 6x² − 5x + 1 = 0 are 1/2 and 1/3. Find the roots of x² − 5x + 6 = 0.",
       "tags": [
         "shortcut"
@@ -258,9 +264,120 @@
       "xpReward": 25
     },
     {
-      "id": "quadratic-equations-level-2",
+      "id": "quadratic-equations-level-6",
       "topicId": "quadratic-equations",
       "order": 2,
+      "title": "The Formula, and the Number Under the Root",
+      "description": "Where the quadratic formula comes from, how to use it, and what b² − 4ac tells you before you solve.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "quadratic-equations-level-1"
+      ],
+      "conceptIds": [
+        "qe-formula",
+        "qe-discriminant"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Make a perfect square",
+            "body": "Solve x² + 6x = 16. The left side is nearly (x + 3)², which is x² + 6x + 9. So add 9 to both sides: (x + 3)² = 25.\n\nNow x + 3 is 5 or −5, because both have the square 25. So x = 2 or x = −8.\n\nDo the same steps with a, b and c in place of numbers, and the quadratic formula comes out. The ± is there because a positive number has two square roots."
+          },
+          {
+            "type": "formula",
+            "title": "The quadratic formula",
+            "body": "x = [−b ± √(b² − 4ac)] / 2a",
+            "caption": "First write the equation as ax² + bx + c = 0, with 0 on the right."
+          },
+          {
+            "type": "example",
+            "title": "Using it on 3x² + 5x − 2 = 0",
+            "body": "a = 3, b = 5, c = −2\nUnder the root: 25 + 24 = 49, and its root is 7\nx = (−5 + 7)/6 = 1/3\nx = (−5 − 7)/6 = −2\nCheck x = −2: 12 − 10 − 2 = 0"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Three places to take care: −b changes the sign of b, a negative c turns −4ac into a plus, and 2a divides the whole top line, not just the root."
+          },
+          {
+            "type": "check",
+            "questionId": "quadratic-equations-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Change only the last number",
+            "body": "Look at b² − 4ac, the number under the root, for three equations.\n\nx² − 6x + 5 = 0: 36 − 20 = 16. Its root is 4, so there are two answers, 5 and 1.\n\nx² − 6x + 9 = 0: 36 − 36 = 0. Adding or taking away 0 makes no difference, so the only answer is 3.\n\nx² − 6x + 10 = 0: 36 − 40 = −4. No real number has a negative square, so there is no real answer.\n\nThis number is called the discriminant. Its sign alone tells you how many real roots to expect."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "If a and c have opposite signs, −4ac is positive, so the discriminant is positive too. Such an equation always has two real roots."
+          },
+          {
+            "type": "check",
+            "questionId": "quadratic-equations-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quadratic-equations-level-7",
+      "topicId": "quadratic-equations",
+      "order": 3,
+      "title": "Sum and Product Without Solving",
+      "description": "The coefficients already hold the sum and the product of the roots.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "quadratic-equations-level-1"
+      ],
+      "conceptIds": [
+        "qe-sumproduct"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Build one and look at it",
+            "body": "Start with the roots 2 and 7. The equation is (x − 2)(x − 7) = 0, which opens to x² − 9x + 14 = 0.\n\nLook at the numbers. 9 is 2 + 7, with a minus in front. 14 is 2 × 7. This happens with any two roots, because the two x terms always add, and the two plain numbers always multiply."
+          },
+          {
+            "type": "text",
+            "title": "When x² has a number in front",
+            "body": "Divide everything by that number first. 5x² − 20x + 15 = 0 is the same as x² − 4x + 3 = 0, so the roots add to 4 and multiply to 3. (They are 1 and 3.)\n\nThis is all the rule says: sum = −b/a and product = c/a."
+          },
+          {
+            "type": "example",
+            "title": "One root known",
+            "body": "One root of x² − 11x + k = 0 is 4. Find the other root and k.\nThe roots add to 11, so the other is 11 − 4 = 7\nThe product is k, so k = 4 × 7 = 28"
+          },
+          {
+            "type": "text",
+            "title": "Other questions it answers",
+            "body": "For x² − 9x + 14 = 0 with roots α and β, what is 1/α + 1/β? Over a common denominator it is (α + β)/(αβ) = 9/14. You can check with the roots: 1/2 + 1/7 = 9/14. Questions like this never need the roots themselves."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The sum has a minus sign in its rule and the product does not. With +9x in the equation, the roots add to −9."
+          },
+          {
+            "type": "check",
+            "questionId": "quadratic-equations-q-016"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quadratic-equations-level-2",
+      "topicId": "quadratic-equations",
+      "order": 4,
       "title": "Direct Factorisation and Formula",
       "description": "Solving quadratics that are already given.",
       "type": "easy_practice",
@@ -291,7 +408,7 @@
     {
       "id": "quadratic-equations-level-3",
       "topicId": "quadratic-equations",
-      "order": 3,
+      "order": 5,
       "title": "Discriminant, Roots and Word Setup",
       "description": "Reasoning about roots and building your first quadratic word problems.",
       "type": "medium_practice",
@@ -323,7 +440,7 @@
     {
       "id": "quadratic-equations-level-4",
       "topicId": "quadratic-equations",
-      "order": 4,
+      "order": 6,
       "title": "Applied Quadratics",
       "description": "Area, product and equal-roots problems that need care in setup.",
       "type": "complex_practice",
@@ -350,7 +467,7 @@
     {
       "id": "quadratic-equations-level-5",
       "topicId": "quadratic-equations",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Quadratic Equations Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -412,6 +529,7 @@
         "a"
       ],
       "explanation": "Factorise: x² − 5x + 6 = (x − 2)(x − 3) = 0, so x = 2 or x = 3.",
+      "examWay": "The signs are −, +, so both roots are positive. They must add to 5: 2 and 3.",
       "solutionSteps": [
         "Find two numbers multiplying to 6 and adding to −5: −2 and −3.",
         "(x − 2)(x − 3) = 0.",
@@ -469,6 +587,7 @@
         "a"
       ],
       "explanation": "a=1, b=−7, c=12: x = [7 ± √(49 − 48)] / 2 = [7 ± 1] / 2, giving x = 4 or x = 3.",
+      "examWay": "Skip the formula. The roots must add to 7. Only 3 and 4 do: the others add to 8, 13 and −7.",
       "solutionSteps": [
         "Discriminant = 49 − 48 = 1.",
         "x = (7 ± 1)/2.",
@@ -659,6 +778,7 @@
         "tolerance": 0
       },
       "explanation": "a=2, b=−3, c=−5: discriminant = 9 + 40 = 49. x = (3 ± 7)/4, giving x = 2.5 or x = −1. The larger root is 2.5.",
+      "examWay": "x = −1 fits, because 2 + 3 − 5 = 0. The roots multiply to −5/2, so the other one is 2.5.",
       "solutionSteps": [
         "Discriminant = 9 + 40 = 49.",
         "x = (3 ± 7)/4.",
@@ -852,6 +972,7 @@
         "tolerance": 0
       },
       "explanation": "Let the integers be x and x+1: x(x+1) = 132, so x² + x − 132 = 0. Factorise: (x − 11)(x + 12) = 0, so x = 11 (rejecting −12).",
+      "examWay": "132 lies between 11² = 121 and 12² = 144, so the numbers are 11 and 12. The smaller is 11.",
       "solutionSteps": [
         "x² + x − 132 = 0.",
         "(x − 11)(x + 12) = 0.",
@@ -893,6 +1014,7 @@
         "tolerance": 0
       },
       "explanation": "Let width = w: w(w + 3) = 40, so w² + 3w − 40 = 0. Factorise: (w − 5)(w + 8) = 0, so w = 5 (rejecting −8, a negative width).",
+      "examWay": "Look for two factors of 40 that differ by 3: 5 and 8. The width is 5.",
       "solutionSteps": [
         "w² + 3w − 40 = 0.",
         "(w − 5)(w + 8) = 0.",
@@ -923,7 +1045,7 @@
     {
       "id": "quadratic-equations-q-012",
       "topicId": "quadratic-equations",
-      "conceptId": "qe-sumproduct",
+      "conceptId": "qe-discriminant",
       "levelId": "quadratic-equations-level-4",
       "difficulty": "complex",
       "learningStage": "challenge",
@@ -934,6 +1056,7 @@
         "tolerance": 0
       },
       "explanation": "Equal roots means the discriminant is 0: k² − 4(3)(12) = 0, so k² = 144, k = 12 (taking the positive value).",
+      "examWay": "Equal roots need k² = 4 × 3 × 12. Take the root of 4 and of 36: k = 2 × 6 = 12.",
       "solutionSteps": [
         "Discriminant: k² − 144 = 0.",
         "k² = 144.",
@@ -974,6 +1097,7 @@
         "tolerance": 0
       },
       "explanation": "Let the smaller number be x: x(x + 8) = 105, so x² + 8x − 105 = 0. Factorise: (x − 7)(x + 15) = 0, so x = 7 (−15 is rejected because the numbers are positive). The larger number is x + 8 = 15.",
+      "examWay": "Look for two factors of 105 that differ by 8: 7 and 15. The larger is 15.",
       "solutionSteps": [
         "x² + 8x − 105 = 0.",
         "(x − 7)(x + 15) = 0.",
@@ -998,6 +1122,194 @@
         "trap"
       ],
       "estimatedSeconds": 70,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quadratic-equations-q-014",
+      "topicId": "quadratic-equations",
+      "conceptId": "qe-formula",
+      "levelId": "quadratic-equations-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is the larger root of 2x² − 9x + 4 = 0?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "−1/2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "1/2"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Under the root is 81 − 32 = 49, so x = (9 ± 7)/4: 4 or 1/2. The larger is 4. 8 divides by 2 in place of 2a = 4. −1/2 uses −9 for −b, which should be +9. 1/2 is the smaller root.",
+      "examWay": "The roots multiply to 4/2 = 2 and add to 4.5. 4 and 1/2 do both, so the larger root is 4.",
+      "solutionSteps": [
+        "a = 2, b = −9, c = 4.",
+        "b² − 4ac = 81 − 32 = 49.",
+        "x = (9 ± 7)/4, so x = 4 or 1/2."
+      ],
+      "formulaIds": [
+        "qe-formula-f"
+      ],
+      "method": "Find b² − 4ac, then use the formula with + for the larger root.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "b is −9, so −b is 9."
+        },
+        {
+          "level": 2,
+          "text": "The bottom line is 2a, not a."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing by a and forgetting the 2.",
+        "Starting with −9 instead of 9."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quadratic-equations-q-015",
+      "topicId": "quadratic-equations",
+      "conceptId": "qe-discriminant",
+      "levelId": "quadratic-equations-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Which of these equations has no real roots?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x² + 3x − 5 = 0"
+        },
+        {
+          "id": "b",
+          "text": "2x² − 3x + 4 = 0"
+        },
+        {
+          "id": "c",
+          "text": "x² − 8x + 16 = 0"
+        },
+        {
+          "id": "d",
+          "text": "x² − 5x + 3 = 0"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "2x² − 3x + 4 = 0 has discriminant 9 − 32 = −23, which is negative. The first gives 9 + 20 = 29; losing the minus on the 5 would wrongly give −11. The third gives 64 − 64 = 0, which means one repeated root, not none. The fourth gives 25 − 12 = 13, so its roots are real even though it does not factorise neatly.",
+      "examWay": "You need b² smaller than 4ac. With a small b and a large ac, look at 2x² − 3x + 4 = 0 first: 9 is less than 32.",
+      "solutionSteps": [
+        "x² + 3x − 5: 9 + 20 = 29. x² − 5x + 3: 25 − 12 = 13.",
+        "x² − 8x + 16: 64 − 64 = 0, one repeated root.",
+        "2x² − 3x + 4: 9 − 32 = −23, so no real roots."
+      ],
+      "formulaIds": [
+        "qe-disc-f"
+      ],
+      "method": "Find b² − 4ac for each and look for a negative.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Work out only b² − 4ac, not the roots."
+        },
+        {
+          "level": 2,
+          "text": "Zero means one root, not none."
+        }
+      ],
+      "commonMistakes": [
+        "Taking a zero discriminant to mean no roots.",
+        "Losing the sign of a negative c."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "quadratic-equations-q-016",
+      "topicId": "quadratic-equations",
+      "conceptId": "qe-sumproduct",
+      "levelId": "quadratic-equations-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What are the sum and the product of the roots of 4x² + 12x − 7 = 0?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sum −3, product −7/4"
+        },
+        {
+          "id": "b",
+          "text": "Sum 3, product −7/4"
+        },
+        {
+          "id": "c",
+          "text": "Sum −12, product −7"
+        },
+        {
+          "id": "d",
+          "text": "Sum −3, product 7/4"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "Divide by 4: x² + 3x − 7/4 = 0. The sum is −3 and the product is −7/4. Sum 3 forgets the minus in −b/a. Sum −12 and product −7 forget to divide by 4. Product 7/4 loses the sign of c.",
+      "solutionSteps": [
+        "a = 4, b = 12, c = −7.",
+        "Sum = −b/a = −12/4 = −3.",
+        "Product = c/a = −7/4."
+      ],
+      "formulaIds": [
+        "qe-sumprod-f"
+      ],
+      "method": "Sum = −b/a and product = c/a.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Divide the whole equation by 4 first."
+        },
+        {
+          "level": 2,
+          "text": "Only the sum changes sign."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting the minus sign in the sum.",
+        "Not dividing by a."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 35,
       "source": "original",
       "version": 1,
       "active": true

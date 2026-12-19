@@ -199,7 +199,19 @@ const EXPECTED = {
     for (let i = 0; i < 6; i++) carry = Math.floor((27 + carry) / 10);
     return carry === 2 ? 'True' : 'False';
   },
-  'cryptarithmetic-q-022': () => bruteForce(parse('AB + BA = CC')).length
+  'cryptarithmetic-q-022': () => bruteForce(parse('AB + BA = CC')).length,
+  'cryptarithmetic-q-023': () => String(value('NO + SO = SEE', 'NO')),
+  'cryptarithmetic-q-024': () => {
+    // AB × 7 = CA has a plain digit in it, which the solvers do not take, so try every two-digit AB.
+    const found = [];
+    for (let ab = 10; ab * 7 < 100; ab++) {
+      const [a, b] = [Math.floor(ab / 10), ab % 10];
+      const [c, last] = [Math.floor((ab * 7) / 10), (ab * 7) % 10];
+      if (last === a && new Set([a, b, c]).size === 3) found.push(ab);
+    }
+    expect(found).toHaveLength(1);
+    return found[0];
+  }
 };
 
 describe('hand-written cryptarithmetic questions', () => {

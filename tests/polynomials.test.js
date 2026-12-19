@@ -224,6 +224,23 @@ const ANSWERS = {
     const q = questionRepository.getById('polynomials-q-024');
     expect(q.table.rows[0].slice(1)).toEqual([-2, -1, 0, 1, 2].map((x) => sign(evaluate(p, x))));
     return String(realRoots(p).length);
+  },
+  // Checks inside the lessons on division and on graphs
+  'polynomials-q-025': () => {
+    const { quotient, remainder } = divide([2, 1, 0, -8], [1, 2]);
+    expect(add(multiply([1, 2], quotient), remainder)).toEqual([2, 1, 0, -8]);
+    return polyText(quotient);
+  },
+  'polynomials-q-026': () => {
+    // Quintics with a pair of complex roots, or none, show that both limits are reached.
+    const counts = [[1, 0, 0, 0, 1, 0], multiply([1, 0, 1], fromRoots([-1, 0, 2])), fromRoots([-2, -1, 0, 1, 2])].map((p) => {
+      expect(degree(p)).toBe(5);
+      // Opposite signs far out on the two sides: an odd degree must cross the axis.
+      expect(evaluate(p, 1000) * evaluate(p, -1000)).toBeLessThan(0);
+      return realRoots(p).length;
+    });
+    expect(counts).toEqual([1, 3, 5]);
+    return `At least ${Math.min(...counts)} and at most ${Math.max(...counts)}`;
   }
 };
 

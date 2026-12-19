@@ -260,6 +260,8 @@
       "explanation": "Proportional rows mean one row is a multiple of another; subtracting that multiple makes a row of zeros without changing the determinant.",
       "example": "|2, 4, 6; 1, 2, 3; 5, 0, 7| = 0, because row 1 = 2 × row 2.",
       "commonMistake": "Expanding a 3 × 3 determinant in full when two rows are visibly in proportion.",
+      "useWhen": "Before expanding any determinant: look for a row or column that is zero, or a multiple of another.",
+      "avoidWhen": "The rows are only close to proportional, as in 1, 2, 3 and 2, 4, 7. One entry that differs means you must expand.",
       "applicationPrompt": "Without expanding, find |3, −1, 2; 6, −2, 4; 1, 5, 9|.",
       "tags": [],
       "difficulty": "easy",
@@ -276,6 +278,8 @@
       "explanation": "One entry is a few multiplications; wrong options usually fail on the first entry or two.",
       "example": "A = [4, 3; 1, 1], option [1, −3; −1, 4]: 4 × 1 + 3 × (−1) = 1 and 4 × (−3) + 3 × 4 = 0, so it passes.",
       "commonMistake": "Multiplying out every option in full.",
+      "useWhen": "The options are full matrices: a product, a sum or an inverse.",
+      "avoidWhen": "The options share the entry you worked out. Pick a place where all four differ before you start.",
       "applicationPrompt": "Is [2, −1; −5, 3] the inverse of [3, 1; 5, 2]? Check one row.",
       "tags": [],
       "difficulty": "easy",
@@ -751,6 +755,7 @@
         "b"
       ],
       "explanation": "A scalar multiplies every entry: 2A = [4, −2; 6, 8]. Subtracting B entry by entry gives [4 − 1, −2 − 5; 6 − (−2), 8 − 0] = [3, −7; 8, 8]. [2, −12; 10, 8] is 2(A − B), which doubles B as well. [5, 3; 4, 8] is 2A + B, adding B instead of subtracting it. [3, −6; 5, 8] doubles only the diagonal of A before subtracting.",
+      "examWay": "The options all differ in the top right entry, so find only that: 2 × (−1) − 5 = −7. It is [3, −7; 8, 8].",
       "solutionSteps": [
         "2A = [4, −2; 6, 8].",
         "2A − B = [4 − 1, −2 − 5; 6 + 2, 8 − 0].",
@@ -1003,6 +1008,7 @@
         "b"
       ],
       "explanation": "Each entry of AB is a row of A times a column of B: row 1 · column 1 = 2 × 1 + 1 × 4 = 6, row 1 · column 2 = 2 × (−1) + 1 × 2 = 0, row 2 · column 1 = 0 × 1 + 3 × 4 = 12 and row 2 · column 2 = 0 × (−1) + 3 × 2 = 6, so AB = [6, 0; 12, 6]. [2, −1; 0, 6] multiplies matching entries, which is not matrix multiplication. [2, −2; 8, 10] is BA, the product in the other order. [1, 10; −3, 6] multiplies rows of A by rows of B.",
+      "examWay": "Find only the top left entry: 2 × 1 + 1 × 4 = 6. Just one option starts with 6: [6, 0; 12, 6].",
       "solutionSteps": [
         "Row 1 of A · column 1 of B = 2 + 4 = 6; · column 2 = −2 + 2 = 0.",
         "Row 2 of A · column 1 of B = 0 + 12 = 12; · column 2 = 0 + 6 = 6.",
@@ -1397,6 +1403,7 @@
         "d"
       ],
       "explanation": "A matrix is singular when its determinant is 0: k(k − 4) − 4 × 3 = k² − 4k − 12 = (k − 6)(k + 2) = 0, so k = 6 or k = −2. Check k = 6: [6, 4; 3, 2] has rows in the ratio 2 : 1. k = −6 or 2 comes from a sign slip when factorising. k = 0 or 4 makes a diagonal entry zero, which does not make the determinant zero. \"No real value\" comes from adding the products: k² − 4k + 12 = 0 has no real roots, but the determinant subtracts bc.",
+      "examWay": "k² − 4k − 12 = 0 has roots that add to 4 and multiply to −12. Only one option does both: k = 6 or k = −2.",
       "solutionSteps": [
         "det = k(k − 4) − 12 = k² − 4k − 12.",
         "k² − 4k − 12 = (k − 6)(k + 2).",
@@ -1601,6 +1608,7 @@
         "d"
       ],
       "explanation": "A × adj A = (det A) I. Taking determinants of this 3 × 3 equation: det A × det(adj A) = (det A)³ × det I = 125, so det(adj A) = 125 ÷ 5 = 25 = (det A)². 5 assumes the adjoint has the same determinant as A. 125 is det(5I) = (det A)³, forgetting to divide by det A. 1/5 is det(A⁻¹), mixing up the adjoint and the inverse.",
+      "examWay": "For a 3 × 3 matrix, det(adj A) is the square of det A: 5² = 25.",
       "solutionSteps": [
         "A × adj A = 5I.",
         "det A × det(adj A) = det(5I) = 5³ = 125.",
@@ -1870,6 +1878,7 @@
         "c"
       ],
       "explanation": "There is no unique solution only when D = |k, 2; 3, k − 1| = k² − k − 6 = (k − 3)(k + 2) = 0, so k = 3 or k = −2. Check each. k = 3 gives 3x + 2y = 5 twice: the same line, infinitely many solutions. k = −2 gives −2x + 2y = 5 and 3x − 3y = 5, that is x − y = −5/2 and x − y = 5/3: parallel lines, no solution. So only k = 3. \"k = −2 only\" picks the inconsistent case. \"k = 3 or k = −2\" stops at D = 0, which allows no solution as well as infinitely many. \"k = −3 or k = 2\" factorises k² − k − 6 with the wrong signs.",
+      "examWay": "Both right sides are 5, so the two equations must be exactly the same. k = 3 and k − 1 = 2 agree, so k = 3 only.",
       "solutionSteps": [
         "D = k(k − 1) − 6 = (k − 3)(k + 2); D = 0 at k = 3 or −2.",
         "k = 3: both equations are 3x + 2y = 5, so infinitely many solutions.",
@@ -1952,6 +1961,7 @@
         "d"
       ],
       "explanation": "I and A commute, so (I + A)³ = I + 3A + 3A² + A³, and A² = A³ = A make it I + 7A = [1 + 14, −14; 7, 1 − 7] = [15, −14; 7, −6]. Multiplying out agrees: I + A = [3, −2; 1, 0], (I + A)² = [7, −6; 3, −2] and (I + A)³ = [15, −14; 7, −6]. [7, −6; 3, −2] is I + 3A, keeping only the first two terms of the expansion (it is (I + A)², not the cube). [17, −16; 8, −7] is I + 8A, using 2³ where the count is 2³ − 1 = 7. [3, −2; 1, 0] is I + A, from (I + A)³ = I + A³, which drops the middle terms.",
+      "examWay": "When A² = A, (I + A)³ = I + 7A. The top left entry is 1 + 7 × 2 = 15, and only one option has it: [15, −14; 7, −6].",
       "solutionSteps": [
         "(I + A)³ = I + 3A + 3A² + A³.",
         "A² = A and A³ = A, so this is I + 7A.",
@@ -2040,6 +2050,7 @@
         "a"
       ],
       "explanation": "det A = 1 × 1 × 1 = 1 (A is triangular), so A⁻¹ = adj A. The entry in row 1, column 3 of adj A is the cofactor of the entry in row 3, column 1 (the adjoint is transposed): C₃₁ = (+1) × |2, 1; 1, 3| = 6 − 1 = 5. Check: A⁻¹ = [1, −2, 5; 0, 1, −3; 0, 0, 1], and row 1 of A times column 3 of A⁻¹ is 5 − 6 + 1 = 0, as it should be. −1 just negates the entry 1 of A, which works for 2 × 2 off-diagonal entries but not here. 0 is the cofactor C₁₃, forgetting to transpose. −5 gets the sign (−1)³⁺¹ = +1 wrong.",
+      "examWay": "For a matrix [1, a, b; 0, 1, c; 0, 0, 1], the top right entry of the inverse is ac − b. Here 2 × 3 − 1 = 5.",
       "solutionSteps": [
         "det A = 1, so A⁻¹ = adj A.",
         "(adj A) in row 1, column 3 = cofactor C₃₁.",
@@ -2182,6 +2193,7 @@
         "c"
       ],
       "explanation": "P = ½(A + Aᵀ) and Q = ½(A − Aᵀ). Aᵀ = [4, −2; 6, 3], so A + Aᵀ = [8, 4; 4, 6] and P = [4, 2; 2, 3]; Q = ½[0, 8; −8, 0] = [0, 4; −4, 0]. Check: P + Q = [4, 6; −2, 3] = A, P is symmetric and Q is skew-symmetric. [8, 4; 4, 6] is A + Aᵀ without the half. [0, 4; −4, 0] is Q, the skew-symmetric part. [4, 6; 6, 3] copies the upper entry into the lower corner; it is symmetric, but A − [4, 6; 6, 3] = [0, 0; −8, 0] is not skew-symmetric.",
+      "examWay": "The symmetric part keeps the diagonal and averages the other two entries: (6 − 2) ÷ 2 = 2. So P is [4, 2; 2, 3].",
       "solutionSteps": [
         "Aᵀ = [4, −2; 6, 3].",
         "A + Aᵀ = [8, 4; 4, 6].",

@@ -111,6 +111,8 @@
       "explanation": "With the LCM as the capacity, every pipe moves a whole number of units per minute.",
       "example": "Pipes fill in 20 and 30 minutes, an outlet empties in 15: capacity 60, net 3 + 2 − 4 = 1 a minute, so 60 minutes.",
       "commonMistake": "Adding the outlet's units instead of subtracting them.",
+      "useWhen": "Two or more pipes have whole-number times, above all when one opens or closes part-way.",
+      "avoidWhen": "Flow is given in litres. Use the real litres, or find how many litres one unit stands for.",
       "applicationPrompt": "Two inlets take 12 and 15 hours; a drain empties the tank in 20 hours. All are open.",
       "tags": [
         "shortcut"
@@ -129,6 +131,8 @@
       "explanation": "A runs for all T minutes and fills T/a of the tank; B only has to supply the rest.",
       "example": "a = 24, b = 32, T = 18: close B after 32 × (1 − 18/24) = 8 minutes.",
       "commonMistake": "Giving B the full T minutes as well.",
+      "useWhen": "Both pipes start together, one is closed early, and the total time T is given.",
+      "avoidWhen": "The closing time is given and the total time is asked. Then work in two stages with LCM units.",
       "applicationPrompt": "Pipes fill in 12 and 16 minutes. Both start; the tank must be full in exactly 9 minutes.",
       "tags": [
         "shortcut"
@@ -244,9 +248,69 @@
       "xpReward": 35
     },
     {
-      "id": "pipes-cisterns-level-3",
+      "id": "pipes-cisterns-level-6",
       "topicId": "pipes-cisterns",
       "order": 3,
+      "title": "Leaks and Changes Part-Way",
+      "description": "Find a leak from the time it wastes, and follow a tank through each stage.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 9,
+      "prerequisiteLevelIds": [
+        "pipes-cisterns-level-2"
+      ],
+      "conceptIds": [
+        "pc-leak",
+        "pc-apps"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Catching a leak",
+            "body": "A tap fills a tank in 4 hours. Today it took 5. Where did the water go?\n\nCall the tank 20 units. The tap gives 5 units an hour, but the tank gained only 4. So 1 unit an hour is leaking away. If the tap is closed, the leak empties the full 20 units in 20 hours."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The extra hour is not the leak’s time. The leak works for all 5 hours, slowly. If the tank still fills, the leak is slower than the tap, so its time must be longer than the tap’s."
+          },
+          {
+            "type": "check",
+            "questionId": "pipes-cisterns-q-014"
+          },
+          {
+            "type": "example",
+            "title": "When one rate is in litres",
+            "body": "A leak empties a full tank in 10 hours.\nWith a tap adding 5 litres a minute, it takes 15 hours.\nTank: 30 units\nLeak: 3 units an hour; the tank really loses 2\nSo the tap adds 3 − 2 = 1 unit an hour\nThe tap gives 5 × 60 = 300 litres an hour\nTank: 30 × 300 = 9,000 litres"
+          },
+          {
+            "type": "text",
+            "title": "A pipe that opens late",
+            "body": "Pipe A fills a tank in 12 minutes and pipe B in 24. A is opened first, and B is opened 3 minutes later. Call the tank 24 units: A gives 2 a minute and B gives 1.\n\nIn the first 3 minutes A gives 6 units. The other 18 come at 3 a minute, which takes 6 minutes. The tank is full 9 minutes after the start.\n\nEvery change starts a new stage. Ask what is still missing, then how fast it is coming now. If the tank is part full at the start, only the missing part counts."
+          },
+          {
+            "type": "check",
+            "questionId": "pipes-cisterns-q-015"
+          },
+          {
+            "type": "text",
+            "title": "Pipes that take turns",
+            "body": "A fills a tank in 4 hours and B in 6. They run in turn for an hour each, A first. Call the tank 12 units: A gives 3 and B gives 2, so one round of 2 hours gives 5.\n\nTwo rounds give 10 units in 4 hours, and 2 units are left. It is A’s turn. A gives 3 an hour, so 2 units take 2/3 of an hour, or 40 minutes. The total is 4 hours 40 minutes."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "With turns, stop before the round that would overfill the tank. Work out the last part on its own, and check whose turn it is."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pipes-cisterns-level-3",
+      "topicId": "pipes-cisterns",
+      "order": 4,
       "title": "Leaks, Missing Pipes and Part-Full Tanks",
       "description": "Subtracting rates to find the unknown.",
       "type": "medium_practice",
@@ -275,7 +339,7 @@
     {
       "id": "pipes-cisterns-level-4",
       "topicId": "pipes-cisterns",
-      "order": 4,
+      "order": 5,
       "title": "Pipes That Change Mid-Way",
       "description": "Multi-stage fill problems.",
       "type": "complex_practice",
@@ -302,7 +366,7 @@
     {
       "id": "pipes-cisterns-level-5",
       "topicId": "pipes-cisterns",
-      "order": 5,
+      "order": 6,
       "title": "Mixed Pipes Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -404,6 +468,7 @@
         "unit": "hours"
       },
       "explanation": "1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 per hour, so together they take 2 hours.",
+      "examWay": "Call the tank 6 units. The pipes give 1 and 2 an hour, so 6 ÷ 3 = 2 hours.",
       "solutionSteps": [
         "Rates: 1/6 and 1/3.",
         "Together: 1/2 per hour.",
@@ -465,6 +530,7 @@
         "b"
       ],
       "explanation": "Net rate = 1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6, so the tank fills in 6 hours.",
+      "examWay": "Call the tank 12 units: 3 in and 1 out each hour, a gain of 2. So 12 ÷ 2 = 6 hours.",
       "solutionSteps": [
         "Inlet +1/4, outlet −1/12.",
         "Net = 2/12 = 1/6.",
@@ -629,6 +695,7 @@
         "b"
       ],
       "explanation": "Leak rate = 1/5 − 1/6 = 6/30 − 5/30 = 1/30, so it empties a full tank in 30 hours.",
+      "examWay": "Multiply the times and divide by their gap: 5 × 6 ÷ 1 = 30 hours.",
       "solutionSteps": [
         "Without leak: 1/5 per hour.",
         "With leak: 1/6 per hour.",
@@ -675,6 +742,7 @@
         "unit": "minutes"
       },
       "explanation": "B's rate = 1/10 − 1/15 = 3/30 − 2/30 = 1/30, so B alone takes 30 minutes.",
+      "examWay": "Call the tank 30 units. Together they give 3 a minute and A gives 2, so B gives 1: 30 minutes.",
       "solutionSteps": [
         "Together: 1/10; A: 1/15.",
         "B = 1/10 − 1/15 = 1/30.",
@@ -736,6 +804,7 @@
         "a"
       ],
       "explanation": "Net rate = 1/8 − 1/24 = 3/24 − 1/24 = 1/12 per hour. Only half a tank remains, so 1/2 ÷ 1/12 = 6 hours.",
+      "examWay": "Call the tank 24 units: 3 in and 1 out, a gain of 2 an hour. Half a tank is 12 units: 6 hours.",
       "solutionSteps": [
         "Net rate = 1/12 per hour.",
         "Remaining = 1/2.",
@@ -782,6 +851,7 @@
         "unit": "hours"
       },
       "explanation": "Together: 1/10 + 1/15 = 1/6 per hour, so in 4 hours they fill 4/6 = 2/3. The remaining 1/3 at B's rate of 1/15 takes 5 hours.",
+      "examWay": "Call the tank 30 units: A gives 3, B gives 2. Four hours give 20, and B fills the other 10 in 5 hours.",
       "solutionSteps": [
         "Combined rate = 1/6; in 4 hr fill 2/3.",
         "Remaining = 1/3.",
@@ -938,6 +1008,7 @@
         "unit": "litres"
       },
       "explanation": "Let the capacity be C litres. The leak alone removes C/8 litres an hour. The inlet adds 6 × 60 = 360 litres an hour. With both open the full tank empties in 12 hours, so C/8 − 360 = C/12. Then C/8 − C/12 = C/24 = 360, giving C = 8640 litres.",
+      "examWay": "Call the tank 24 units. The leak takes 3 an hour but the loss is only 2, so the inlet adds 1 unit, 360 litres, an hour. Tank = 24 × 360 = 8,640 litres.",
       "solutionSteps": [
         "Inlet: 6 litres/min = 360 litres/hour.",
         "Leak: C/8 litres/hour; net emptying with both: C/12 litres/hour.",
@@ -1007,6 +1078,7 @@
         "b"
       ],
       "explanation": "In each 2-hour cycle A then B fill 1/6 + 1/9 = 5/18 of the tank. After 3 cycles (6 hours) 15/18 is full and 3/18 = 1/6 remains. It is A's turn, and A fills exactly 1/6 in the next hour. Total = 7 hours.",
+      "examWay": "Call the tank 18 units: A gives 3, B gives 2, so 5 in 2 hours. Six hours give 15, and A adds the last 3 in one more hour: 7 hours.",
       "solutionSteps": [
         "One cycle (A for 1 hour, then B for 1 hour) fills 1/6 + 1/9 = 5/18.",
         "After 3 cycles (6 hours): 15/18 filled.",
@@ -1042,6 +1114,131 @@
         "alternate-pipes"
       ],
       "estimatedSeconds": 120,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "pipes-cisterns-q-014",
+      "topicId": "pipes-cisterns",
+      "conceptId": "pc-leak",
+      "levelId": "pipes-cisterns-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A pump fills a tank in 8 hours, but a leak makes it take 10 hours. The pump is switched off when the tank is half full. How long does the leak take to empty it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 hours"
+        },
+        {
+          "id": "b",
+          "text": "40 hours"
+        },
+        {
+          "id": "c",
+          "text": "20 hours"
+        },
+        {
+          "id": "d",
+          "text": "1 hour"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "Call the tank 40 units. The pump gives 5 an hour and the tank gains 4, so the leak takes 1. Half a tank is 20 units, which takes 20 hours. 2 hours is only the delay. 40 hours is for a full tank. 1 hour is half of the delay.",
+      "solutionSteps": [
+        "Tank = 40 units; pump 5 an hour, net 4 an hour.",
+        "Leak = 5 − 4 = 1 unit an hour.",
+        "Half a tank = 20 units, so 20 ÷ 1 = 20 hours."
+      ],
+      "formulaIds": [
+        "pc-leak-f"
+      ],
+      "method": "Leak rate = pump rate − net rate, then divide what is in the tank.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Call the tank 40 units. What does the leak take each hour?"
+        },
+        {
+          "level": 2,
+          "text": "The tank is only half full."
+        }
+      ],
+      "commonMistakes": [
+        "Answering 10 − 8 = 2 hours.",
+        "Giving the time for a full tank."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "pipes-cisterns-q-015",
+      "topicId": "pipes-cisterns",
+      "conceptId": "pc-apps",
+      "levelId": "pipes-cisterns-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Pipe A fills a tank in 16 minutes and pipe B in 24 minutes. A is opened first, and B is opened 6 minutes later. How many minutes after A is opened is the tank full?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 minutes"
+        },
+        {
+          "id": "b",
+          "text": "12 minutes"
+        },
+        {
+          "id": "c",
+          "text": "9.6 minutes"
+        },
+        {
+          "id": "d",
+          "text": "15.6 minutes"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "Call the tank 48 units: A gives 3 a minute and B gives 2. A alone gives 18 units in 6 minutes. The other 30 come at 5 a minute, in 6 minutes. In all, 12 minutes. 6 counts only the second stage. 9.6 opens both pipes at the start. 15.6 adds the 6 minutes to that and forgets what A had already filled.",
+      "solutionSteps": [
+        "Tank = 48 units; A gives 3 a minute, B gives 2.",
+        "First 6 minutes: 6 × 3 = 18 units.",
+        "The rest: 30 ÷ 5 = 6 minutes.",
+        "Total = 6 + 6 = 12 minutes."
+      ],
+      "formulaIds": [
+        "pc-stage-f",
+        "pc-sc-lcm"
+      ],
+      "method": "Work stage by stage: what is filled, what is missing, how fast now.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How much has A filled before B opens?"
+        },
+        {
+          "level": 2,
+          "text": "Both pipes fill the rest together."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving out the first 6 minutes in the total."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
       "source": "original",
       "version": 1,
       "active": true

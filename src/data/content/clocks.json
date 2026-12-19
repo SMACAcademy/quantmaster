@@ -101,6 +101,8 @@
       "explanation": "A mirror reflects positions left to right, so a hand at angle θ appears at 360° − θ.",
       "example": "4:20 → 12:00 − 4:20 = 7:40",
       "commonMistake": "Subtracting from 12 hours but leaving the minutes unchanged.",
+      "useWhen": "A clock is seen in a mirror, or from behind through glass. It works for real time to mirror time and back.",
+      "avoidWhen": "The picture is turned upside down or reflected in water. That swaps top and bottom, so this subtraction gives a wrong time.",
       "applicationPrompt": "What time does a mirror show when the clock reads 4:20?",
       "tags": [
         "core"
@@ -131,11 +133,13 @@
       "kind": "shortcut",
       "title": "When the hands make a given angle",
       "prompt": "At what time between h and h + 1 o'clock do the hands make an angle θ?",
-      "formula": "Minutes past h = (2/11) × (30h ± θ)",
+      "formula": "Minutes past h = (2/11) × (30h ± θ)\nIf a result is not between 0 and 60, use 360° − θ in place of θ",
       "variables": [],
       "explanation": "The minute hand gains 5.5° a minute and starts 30h° behind. Both signs usually give a valid time.",
       "example": "Right angle between 4 and 5: (2/11)(120 − 90) = 5 5/11 minutes and (2/11)(120 + 90) = 38 2/11 minutes past 4.",
       "commonMistake": "Giving only one of the two times.",
+      "useWhen": "The question gives an angle and asks for the time between two hours.",
+      "avoidWhen": "It gives the time and asks for the angle: use 30h − 5.5m. If a result is below 0 or above 60 minutes, put 360° − θ in place of θ.",
       "applicationPrompt": "At what times between 7 and 8 are the hands at right angles?",
       "tags": [
         "shortcut"
@@ -154,6 +158,8 @@
       "explanation": "The minute hand laps the hour hand 11 times in 12 hours, not 12, because the hour hand moves too.",
       "example": "Between noon and midnight the hands overlap 11 times (noon counted once).",
       "commonMistake": "Answering 12 and 24 for the overlaps.",
+      "useWhen": "The question asks how many times something happens in 12 or 24 hours.",
+      "avoidWhen": "It asks about a shorter stretch, such as 2 to 6 o’clock. Then list the times, as an hour may have none or share one at its end.",
       "applicationPrompt": "How many times are the hands of a clock at right angles in a day?",
       "tags": [
         "shortcut"
@@ -271,9 +277,125 @@
       "xpReward": 35
     },
     {
-      "id": "clocks-level-3",
+      "id": "clocks-level-6",
       "topicId": "clocks",
       "order": 3,
+      "title": "One Hand Chasing the Other",
+      "description": "Find when the hands meet, point opposite ways or make a right angle, by treating it as a chase.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "clocks-level-2"
+      ],
+      "conceptIds": [
+        "clk-coincide"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Why not 1:05?",
+            "body": "When do the hands meet after 1:00? The minute hand must reach the hour hand, which is at 1. Five minutes later the minute hand is at 1. But the hour hand has moved on by 2.5°, so they have not met yet.\n\nIt is a chase. At 1:00 the hour hand is 30° ahead. Every minute the minute hand gains 6° − 0.5° = 5.5°. So it needs 30 ÷ 5.5 = 60/11 = 5 5/11 minutes. They meet a little after 1:05."
+          },
+          {
+            "type": "formula",
+            "title": "Time for a chase",
+            "body": "Minutes = degrees to gain ÷ 5.5 = degrees to gain × 2/11",
+            "caption": "First gain what the hour hand is ahead by. Then gain the angle you want in front of it."
+          },
+          {
+            "type": "example",
+            "title": "Opposite each other between 1 and 2",
+            "body": "At 1:00 the minute hand is 30° behind.\nIt must catch up 30° and then go 180° ahead: 30 + 180 = 210°\n210 × 2/11 = 420/11 = 38 2/11\nThe hands are opposite at 1:38 2/11"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Sometimes the minute hand has not yet caught up when the angle is right. If it starts more than 180° behind, the hands are opposite while it is still 180° behind. Then it has less to gain."
+          },
+          {
+            "type": "check",
+            "questionId": "clocks-q-014"
+          },
+          {
+            "type": "text",
+            "title": "How many times does it happen?",
+            "body": "To meet again, the minute hand must gain a full circle: 360 ÷ 5.5 = 65 5/11 minutes. In 12 hours, or 720 minutes, that fits exactly 11 times.\n\nIn each of these 11 rounds the hands are opposite once, and at right angles twice: once 90° ahead and once 90° behind. So in 12 hours they meet 11 times, are opposite 11 times and make 22 right angles."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The answer is not 12, though there are 12 hours. Between 11 and 1 the hands meet only once, at 12:00."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clocks-level-7",
+      "topicId": "clocks",
+      "order": 4,
+      "title": "Mirrors and Clocks That Run Wrong",
+      "description": "Read a clock in a mirror, and find the true time from a clock that gains or loses.",
+      "type": "concept",
+      "difficulty": "medium",
+      "estimatedMinutes": 8,
+      "prerequisiteLevelIds": [
+        "clocks-level-2"
+      ],
+      "conceptIds": [
+        "clk-mirror",
+        "clk-faulty"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "A mirror swaps left and right",
+            "body": "In a mirror, a hand pointing to 3 seems to point to 9. A hand at 2 seems to be at 10, and one at 5 seems to be at 7. The two numbers always add to 12.\n\nSo the real time and the mirror time together make 12 hours. Take the time you see away from 12:00. It works both ways: the mirror of the mirror is the real clock."
+          },
+          {
+            "type": "example",
+            "title": "Subtracting without trouble",
+            "body": "The clock reads 8:35. Write 12:00 as 11:60.\n11:60 − 8:35 = 3:25\nFor a time after 12, such as 12:15, use 0:15\n11:60 − 0:15 = 11:45"
+          },
+          {
+            "type": "check",
+            "questionId": "clocks-q-015"
+          },
+          {
+            "type": "text",
+            "title": "A clock that runs fast",
+            "body": "A clock gains 4 minutes every hour. So in 60 true minutes it shows 64. There are two kinds of question.\n\nYou know the true time: after 5 true hours it is 5 × 4 = 20 minutes ahead.\nYou know what the clock shows: find how many lots of 64 minutes it has shown. Each lot is one true hour."
+          },
+          {
+            "type": "text",
+            "title": "A clock that runs slow",
+            "body": "A clock loses 10 minutes every hour and is set right at noon. It now shows 5:00 p.m. What is the true time?\n\nThe clock has shown 300 minutes. In each true hour it shows only 50. So 300 ÷ 50 = 6 true hours have passed, and it is 6:00 p.m."
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Do not add 5 × 10 = 50 minutes to 5:00. The clock loses 10 minutes in each true hour, not in each hour that it shows."
+          },
+          {
+            "type": "check",
+            "questionId": "clocks-q-016"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "A 12-hour clock looks right again when it is 12 hours, or 720 minutes, wrong. If it gains 3 minutes an hour, that takes 720 ÷ 3 = 240 hours, which is 10 days."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clocks-level-3",
+      "topicId": "clocks",
+      "order": 5,
       "title": "Angles, Mirrors and Overlaps",
       "description": "Angles off the hour, mirror times, first overlap.",
       "type": "medium_practice",
@@ -304,7 +426,7 @@
     {
       "id": "clocks-level-4",
       "topicId": "clocks",
-      "order": 4,
+      "order": 6,
       "title": "Coincidences and Faulty Clocks",
       "description": "Counting overlaps, true elapsed time and right angles.",
       "type": "complex_practice",
@@ -331,7 +453,7 @@
     {
       "id": "clocks-level-5",
       "topicId": "clocks",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Clocks Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -654,6 +776,7 @@
         "unit": "°"
       },
       "explanation": "The hour hand is at 3 × 30 + 30 × 0.5 = 105°. The minute hand is at 30 × 6 = 180°. The angle is 180 − 105 = 75°.",
+      "examWay": "The minute hand is on 6 and the hour hand is halfway from 3 to 4. That is 2.5 spaces of 30°: 75.",
       "solutionSteps": [
         "Hour hand: 90 + 15 = 105°.",
         "Minute hand: 180°.",
@@ -725,6 +848,7 @@
         "c"
       ],
       "explanation": "Hour hand: 8 × 30 + 20 × 0.5 = 250°. Minute hand: 20 × 6 = 120°. The angle is 250 − 120 = 130°.",
+      "examWay": "The minute hand is on 4 and the hour hand is a third of the way from 8 to 9. That is 4 spaces and a third: 120 + 10 = 130°.",
       "solutionSteps": [
         "Hour hand: 240 + 10 = 250°.",
         "Minute hand: 120°.",
@@ -847,6 +971,7 @@
         "c"
       ],
       "explanation": "At 4:00 the hour hand is 120° ahead. The minute hand gains 5.5° per minute, so it needs 120 ÷ 5.5 = 240/11 = 21 9/11 minutes.",
+      "examWay": "The hands meet every 65 5/11 minutes, starting at 12:00. So the fourth meeting is 4 hours and 4 × 5 5/11 minutes later: 4:21 9/11.",
       "solutionSteps": [
         "Gap at 4:00 = 120°.",
         "Gain = 5.5° per minute.",
@@ -930,6 +1055,7 @@
         "tolerance": 0
       },
       "explanation": "The hands coincide 11 times in every 12 hours (not 12, since the overlap at 11 to 12 merges with the one at 12:00). In 24 hours that is 22.",
+      "examWay": "In a day the minute hand goes round 24 times and the hour hand 2 times. So it passes the hour hand 24 − 2 = 22 times: 22.",
       "solutionSteps": [
         "Overlaps happen every 65 5/11 minutes.",
         "12 hours = 720 minutes → 11 overlaps.",
@@ -972,6 +1098,7 @@
         "unit": "hours"
       },
       "explanation": "The clock advances only 55 minutes for each true hour. It has advanced 11 × 60 = 660 minutes, so 660 ÷ 55 = 12 true hours have passed (the true time is 6 p.m.).",
+      "examWay": "It shows 55 minutes for every 60, which is 11 for every 12. So 11 shown hours are 12 true hours.",
       "solutionSteps": [
         "Clock shows 660 minutes elapsed.",
         "It advances 55 minutes per true hour.",
@@ -1037,6 +1164,7 @@
         "b"
       ],
       "explanation": "At 3:00 the minute hand is 90° behind the hour hand. It must catch up by 90° and then get 90° ahead, a total gain of 180°. 180 ÷ 5.5 = 32 8/11 minutes, so 3:32 8/11. (3:16 4/11 is when they overlap.)",
+      "examWay": "At 3:30 the angle is 75° and it grows by 5.5° a minute. The missing 15° takes a little under 3 minutes more: 3:32 8/11.",
       "solutionSteps": [
         "Total gain needed = 90° + 90° = 180°.",
         "180 ÷ 5.5 = 32 8/11 minutes."
@@ -1059,6 +1187,192 @@
         "trap"
       ],
       "estimatedSeconds": 90,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "clocks-q-014",
+      "topicId": "clocks",
+      "conceptId": "clk-coincide",
+      "levelId": "clocks-level-6",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "At what time between 8 and 9 o’clock do the hands of a clock point in exactly opposite directions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8:10"
+        },
+        {
+          "id": "b",
+          "text": "8:32 8/11"
+        },
+        {
+          "id": "c",
+          "text": "8:43 7/11"
+        },
+        {
+          "id": "d",
+          "text": "8:10 10/11"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "At 8:00 the minute hand is 240° behind. The hands are opposite when it is 180° behind, so it must gain 60°. 60 × 2/11 = 120/11 = 10 10/11 minutes. 8:10 divides by 6 and forgets that the hour hand moves. 8:32 8/11 gains 180° instead of 60°. 8:43 7/11 gains all 240°, and that is when the hands meet.",
+      "examWay": "The hour hand is just past 8, so the minute hand is just past 2, the mark opposite. That is a little after 10 minutes, not exactly 10: 8:10 10/11.",
+      "solutionSteps": [
+        "At 8:00 the gap is 8 × 30 = 240°.",
+        "Opposite means a gap of 180°, so gain 240 − 180 = 60°.",
+        "60 × 2/11 = 120/11 = 10 10/11 minutes past 8."
+      ],
+      "formulaIds": [
+        "clk-coincide-f"
+      ],
+      "method": "Find the degrees to gain, then divide by 5.5.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How far behind is the minute hand at 8:00?"
+        },
+        {
+          "level": 2,
+          "text": "It is opposite when it is 180° behind. How much must it gain?"
+        }
+      ],
+      "commonMistakes": [
+        "Dividing by 6 instead of 5.5.",
+        "Gaining 180° without looking at the starting gap."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "clocks-q-015",
+      "topicId": "clocks",
+      "conceptId": "clk-mirror",
+      "levelId": "clocks-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "In a mirror, a wall clock seems to read 2:50. What is the real time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9:10"
+        },
+        {
+          "id": "b",
+          "text": "10:50"
+        },
+        {
+          "id": "c",
+          "text": "10:10"
+        },
+        {
+          "id": "d",
+          "text": "9:50"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "11:60 − 2:50 = 9:10. 10:50 takes away only the hours. 10:10 uses 12 for the hours and 60 for the minutes, which is one hour too many. 9:50 uses 11 for the hours but leaves the minutes as they are.",
+      "solutionSteps": [
+        "Write 12:00 as 11:60.",
+        "Hours: 11 − 2 = 9. Minutes: 60 − 50 = 10.",
+        "The real time is 9:10."
+      ],
+      "formulaIds": [
+        "clk-mirror-f"
+      ],
+      "method": "Take the time you see away from 11:60.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The real time and the mirror time add up to 12:00."
+        },
+        {
+          "level": 2,
+          "text": "You need to borrow an hour for the minutes."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to borrow an hour, which gives 10:10."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 30,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "clocks-q-016",
+      "topicId": "clocks",
+      "conceptId": "clk-faulty",
+      "levelId": "clocks-level-7",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A clock gains 5 minutes in every true hour. It is set right at 8:00 a.m. What is the true time when it shows 9:00 p.m. the same day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7:55 p.m."
+        },
+        {
+          "id": "b",
+          "text": "8:00 p.m."
+        },
+        {
+          "id": "c",
+          "text": "8:55 p.m."
+        },
+        {
+          "id": "d",
+          "text": "10:05 p.m."
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The clock has shown 13 hours, or 780 minutes. It shows 65 minutes in each true hour, and 780 ÷ 65 = 12. Twelve true hours after 8:00 a.m. is 8:00 p.m. 7:55 takes off 13 × 5 = 65 minutes, counting the gain on shown hours. 8:55 takes off only 5 minutes. 10:05 adds 65 minutes, as if the clock were slow.",
+      "examWay": "Try 12 true hours: the clock gains 12 × 5 = 60 minutes and shows 13 hours, as given. So the true time is 8:00 p.m.",
+      "solutionSteps": [
+        "8:00 a.m. to 9:00 p.m. is 13 hours, or 780 minutes, on the clock.",
+        "It shows 65 minutes in each true hour.",
+        "780 ÷ 65 = 12 true hours, so 8:00 p.m."
+      ],
+      "formulaIds": [
+        "clk-faulty-f"
+      ],
+      "method": "Divide the shown minutes by what it shows in one true hour.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "How many minutes has the clock shown?"
+        },
+        {
+          "level": 2,
+          "text": "In one true hour it shows 65 minutes."
+        }
+      ],
+      "commonMistakes": [
+        "Counting 5 minutes for each shown hour."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 70,
       "source": "original",
       "version": 1,
       "active": true

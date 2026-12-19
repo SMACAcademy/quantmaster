@@ -135,6 +135,8 @@
       "explanation": "Two expressions that are equal must give the same value for every x, so one quick substitution catches most slips.",
       "example": "Is (x + 3)² = x² + 9? At x = 1: 16 against 10, so no. The correct x² + 6x + 9 also gives 16.",
       "commonMistake": "Testing with x = 0, which hides any mistake in the x terms.",
+      "useWhen": "The options are expressions in x, or you want to check your own expansion. Put x = 1 or 2 in the question and in each option.",
+      "avoidWhen": "Two options give the same value: try another number. It also cannot tell a full factorisation from a partial one, since both are equal.",
       "applicationPrompt": "Check whether (2x − 1)(x + 4) = 2x² + 7x − 4.",
       "tags": [
         "shortcut"
@@ -153,6 +155,8 @@
       "explanation": "At x = 1 every power of x is 1, so only the coefficients are left to add.",
       "example": "(2x − 1)⁵: sum of coefficients = (2 − 1)⁵ = 1 (the expansion is 32, −80, 80, −40, 10, −1).",
       "commonMistake": "Forgetting the constant term, which is also a coefficient.",
+      "useWhen": "The question asks for the sum of all the coefficients of a power or product, such as (3x − 2)⁴.",
+      "avoidWhen": "Only one coefficient is asked for, such as that of x². Then collect the products that give that power.",
       "applicationPrompt": "Find the sum of the coefficients of (3x − 2)⁴.",
       "tags": [
         "shortcut"
@@ -240,9 +244,124 @@
       "xpReward": 25
     },
     {
-      "id": "algebraic-expressions-level-2",
+      "id": "algebraic-expressions-level-6",
       "topicId": "algebraic-expressions",
       "order": 2,
+      "title": "Opening Brackets and Putting Them Back",
+      "description": "Why everything inside a bracket gets multiplied, what a minus sign does, and how to factorise by working backwards.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "prerequisiteLevelIds": [
+        "algebraic-expressions-level-1"
+      ],
+      "conceptIds": [
+        "ae-expand",
+        "ae-factorise"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Four lunch boxes",
+            "body": "A lunch box holds 3 rotis and 2 laddoos. How much food is in 4 boxes? There are 12 rotis and 8 laddoos. Nobody would say 12 rotis and 2 laddoos.\n\nA bracket is a box like this. 4(3r + 2l) means 4 boxes, so the 4 multiplies everything inside: 12r + 8l."
+          },
+          {
+            "type": "text",
+            "title": "A minus sign in front",
+            "body": "Work out 20 − (8 − 3). The bracket is 5, so the answer is 15.\n\nNow do it without the bracket. Take away 8 and you reach 12. But you were only meant to take away 5, so you took 3 too many. Give it back: 12 + 3 = 15. So 20 − (8 − 3) = 20 − 8 + 3. A minus in front changes every sign inside."
+          },
+          {
+            "type": "example",
+            "title": "Two brackets, one with a minus",
+            "body": "5(2x − 3) − 2(x − 4)\nFirst bracket: 10x − 15\nSecond bracket: −2x + 8, because −2 times −4 is +8\nTogether: 8x − 7"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "The common slip is to write −2(x − 4) as −2x − 8. The −2 multiplies both terms, and minus times minus gives plus."
+          },
+          {
+            "type": "check",
+            "questionId": "algebraic-expressions-q-014"
+          },
+          {
+            "type": "text",
+            "title": "Two brackets multiplied",
+            "body": "12 × 13 is (10 + 2)(10 + 3). Each part of the first bracket meets each part of the second: 100 + 30 + 20 + 6 = 156.\n\nLetters work the same way: (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6. Four small products, then add the like terms."
+          },
+          {
+            "type": "text",
+            "title": "Factorising is the same road backwards",
+            "body": "In 12x + 20, both terms can be divided by 4. Write the 4 outside, and inside write what is left of each term: 4(3x + 5). Open the bracket again and you get 12x + 20, so nothing has changed.\n\nTake out as much as you can: the largest number that divides every coefficient, and every letter that is in all the terms."
+          },
+          {
+            "type": "example",
+            "title": "Taking out everything that is common",
+            "body": "Factorise 10x²y − 15xy²\nNumbers: 5 divides both 10 and 15\nLetters: both terms have at least one x and one y\nTake out 5xy: the first term leaves 2x, the second leaves 3y\nAnswer: 5xy(2x − 3y)"
+          },
+          {
+            "type": "text",
+            "title": "Two squares with a minus between them",
+            "body": "Open (x + 6)(x − 6): x² − 6x + 6x − 36. The two middle terms cancel, leaving x² − 36.\n\nSo a square minus a square always splits into a plus bracket and a minus bracket. After taking out a common factor, look at what is left: it may be this pattern."
+          },
+          {
+            "type": "check",
+            "questionId": "algebraic-expressions-q-015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "algebraic-expressions-level-7",
+      "topicId": "algebraic-expressions",
+      "order": 3,
+      "title": "Putting Numbers in Place of Letters",
+      "description": "How to find the value of an expression, and why negative values need brackets.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 5,
+      "prerequisiteLevelIds": [
+        "algebraic-expressions-level-1"
+      ],
+      "conceptIds": [
+        "ae-substitute"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "An auto fare",
+            "body": "An auto charges ₹30 to start and ₹15 for each km. For k km the fare is 30 + 15k. For 4 km, put 4 in place of k: 30 + 15 × 4 = 90, so ₹90.\n\n15k means 15 times k, so multiply first and add after. If you add first you get 45 × 4 = 180, which charges the starting fee on every km."
+          },
+          {
+            "type": "text",
+            "title": "Give a negative value its own bracket",
+            "body": "Let x = −3. Then x² means (−3) × (−3) = 9. The minus sign belongs to the value, so it gets squared too.\n\nBut −x² is the opposite of x², so here it is −9. Writing the value in a bracket keeps the two cases apart."
+          },
+          {
+            "type": "example",
+            "title": "Two letters, one of them negative",
+            "body": "Find a² − 3ab + b² for a = 4, b = −2\na² = 16\n3ab = 3 × 4 × (−2) = −24\nb² = (−2)² = 4\n16 − (−24) + 4 = 44"
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "Simplify before you put in a hard number. 3(x + 2) − 2(x + 1) is only x + 4. At x = 57 that is 61, with no long multiplication."
+          },
+          {
+            "type": "check",
+            "questionId": "algebraic-expressions-q-016"
+          }
+        ]
+      }
+    },
+    {
+      "id": "algebraic-expressions-level-2",
+      "topicId": "algebraic-expressions",
+      "order": 4,
       "title": "Simplifying and Expanding",
       "description": "Combine like terms and distribute brackets.",
       "type": "easy_practice",
@@ -274,7 +393,7 @@
     {
       "id": "algebraic-expressions-level-3",
       "topicId": "algebraic-expressions",
-      "order": 3,
+      "order": 5,
       "title": "Factorising and Substitution",
       "description": "HCF factorisation, identities and evaluating expressions.",
       "type": "medium_practice",
@@ -305,7 +424,7 @@
     {
       "id": "algebraic-expressions-level-4",
       "topicId": "algebraic-expressions",
-      "order": 4,
+      "order": 6,
       "title": "Multi-Step Expressions",
       "description": "Combining expansion and factorisation in one problem.",
       "type": "complex_practice",
@@ -333,7 +452,7 @@
     {
       "id": "algebraic-expressions-level-5",
       "topicId": "algebraic-expressions",
-      "order": 5,
+      "order": 7,
       "title": "Mixed Algebraic Expressions Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -636,7 +755,7 @@
       "difficulty": "medium",
       "learningStage": "guided",
       "type": "single_choice",
-      "question": "What is the factorised form of 6x² + 9x?",
+      "question": "What is 6x² + 9x when it is fully factorised?",
       "options": [
         {
           "id": "a",
@@ -658,7 +777,7 @@
       "correctAnswer": [
         "b"
       ],
-      "explanation": "The HCF of 6x² and 9x is 3x. Dividing each term by 3x gives 2x and 3, so the factorised form is 3x(2x + 3).",
+      "explanation": "The HCF of 6x² and 9x is 3x. Dividing each term by 3x gives 2x and 3, so the full factorisation is 3x(2x + 3). Taking out only 3 or only x leaves a common factor in the bracket.",
       "solutionSteps": [
         "HCF = 3x.",
         "6x² ÷ 3x = 2x; 9x ÷ 3x = 3.",
@@ -756,6 +875,7 @@
         "tolerance": 0
       },
       "explanation": "Substitute x = −2: 3(−2)² + 4(−2) = 3(4) − 8 = 12 − 8 = 4.",
+      "examWay": "Take x out: x(3x + 4) = (−2) × (−6 + 4) = (−2) × (−2) = 4.",
       "solutionSteps": [
         "(−2)² = 4.",
         "3 × 4 = 12.",
@@ -815,6 +935,7 @@
         "a"
       ],
       "explanation": "Both terms share the factor (x − 3): 2x(x − 3) − 3(x − 3) = (2x − 3)(x − 3).",
+      "examWay": "Put x = 1: 2 × (−2) − 3 × (−2) = 2. Only (x − 3)(2x − 3) gives (−2) × (−1) = 2; the other three give −10, −7 and −10.",
       "solutionSteps": [
         "Common factor: (x − 3).",
         "2x(x − 3) − 3(x − 3) = (2x − 3)(x − 3)."
@@ -871,6 +992,7 @@
         "a"
       ],
       "explanation": "Combine x²y terms: 5x²y + 2x²y = 7x²y. Combine xy² terms: −3xy² + xy² = −2xy². Result: 7x²y − 2xy².",
+      "examWay": "Put x = y = 1: 5 − 3 + 2 + 1 = 5. Only 7x²y − 2xy² gives 7 − 2 = 5; the others give 3, 2 and 8.",
       "solutionSteps": [
         "5x²y + 2x²y = 7x²y.",
         "−3xy² + xy² = −2xy²."
@@ -927,6 +1049,7 @@
         "a"
       ],
       "explanation": "(x + 3)(x − 5) = x² − 2x − 15. (x − 2)² = x² − 4x + 4. Adding: (x² − 2x − 15) + (x² − 4x + 4) = 2x² − 6x − 11.",
+      "examWay": "Put x = 1: 4 × (−4) + 1 = −15. Only 2x² − 6x − 11 gives 2 − 6 − 11 = −15; the others give −11, −13 and 15.",
       "solutionSteps": [
         "(x + 3)(x − 5) = x² − 2x − 15.",
         "(x − 2)² = x² − 4x + 4.",
@@ -1026,6 +1149,7 @@
         "tolerance": 0
       },
       "explanation": "x²y = 4 × (−1) = −4. xy² = 2 × 1 = 2, so 3xy² = 6. Expression: −4 − 6 + 2 = −8.",
+      "examWay": "Take xy out of the first two terms: xy(x − 3y) + 2 = (−2) × (2 + 3) + 2 = −8.",
       "solutionSteps": [
         "x²y = (2)²(−1) = −4.",
         "xy² = (2)(−1)² = 2, so 3xy² = 6.",
@@ -1048,6 +1172,192 @@
         "multi-step"
       ],
       "estimatedSeconds": 65,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "algebraic-expressions-q-014",
+      "topicId": "algebraic-expressions",
+      "conceptId": "ae-expand",
+      "levelId": "algebraic-expressions-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is 4(3x − 2) − 3(x − 5) equal to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9x − 23"
+        },
+        {
+          "id": "b",
+          "text": "9x − 3"
+        },
+        {
+          "id": "c",
+          "text": "9x + 7"
+        },
+        {
+          "id": "d",
+          "text": "15x − 23"
+        }
+      ],
+      "correctAnswer": [
+        "c"
+      ],
+      "explanation": "The first bracket gives 12x − 8 and the second gives −3x + 15. Together: 9x + 7. 9x − 23 keeps the minus on the 15. 9x − 3 does not multiply the 5 by 3. 15x − 23 adds the second bracket instead of taking it away.",
+      "examWay": "Put x = 1. The question gives 4 × 1 − 3 × (−4) = 16. Only 9x + 7 gives 16; the others give −14, 6 and −8.",
+      "solutionSteps": [
+        "4(3x − 2) = 12x − 8.",
+        "−3(x − 5) = −3x + 15.",
+        "12x − 3x = 9x and −8 + 15 = 7, so 9x + 7."
+      ],
+      "formulaIds": [
+        "ae-distribute-f"
+      ],
+      "method": "Multiply every term in each bracket, with its sign, then add like terms.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "The second bracket is multiplied by −3, not by 3."
+        },
+        {
+          "level": 2,
+          "text": "What is −3 × −5?"
+        }
+      ],
+      "commonMistakes": [
+        "Writing −3(x − 5) as −3x − 15."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "algebraic-expressions-q-015",
+      "topicId": "algebraic-expressions",
+      "conceptId": "ae-factorise",
+      "levelId": "algebraic-expressions-level-6",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "Factorise 12x²y − 18xy² fully.",
+      "options": [
+        {
+          "id": "a",
+          "text": "6xy(2x − 3y)"
+        },
+        {
+          "id": "b",
+          "text": "6x(2xy − 3y²)"
+        },
+        {
+          "id": "c",
+          "text": "3xy(4x − 6y)"
+        },
+        {
+          "id": "d",
+          "text": "6xy(2x − 18y)"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The largest number that divides 12 and 18 is 6, and both terms have an x and a y. Taking out 6xy leaves 2x and 3y. 6x(2xy − 3y²) leaves a y inside the bracket. 3xy(4x − 6y) takes out 3 when 6 was possible. 6xy(2x − 18y) does not divide the second term by 6.",
+      "solutionSteps": [
+        "Common factor: 6 from the numbers, x and y from the letters, so 6xy.",
+        "12x²y ÷ 6xy = 2x and 18xy² ÷ 6xy = 3y.",
+        "Answer: 6xy(2x − 3y)."
+      ],
+      "formulaIds": [
+        "ae-hcf-f"
+      ],
+      "method": "Take out the largest common number and every common letter.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "What is the largest number that divides both 12 and 18?"
+        },
+        {
+          "level": 2,
+          "text": "Which letters are in both terms?"
+        }
+      ],
+      "commonMistakes": [
+        "Stopping while the bracket still has a common factor."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 45,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "algebraic-expressions-q-016",
+      "topicId": "algebraic-expressions",
+      "conceptId": "ae-substitute",
+      "levelId": "algebraic-expressions-level-7",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "If x = −4, what is the value of x² − 3x − 5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−33"
+        },
+        {
+          "id": "b",
+          "text": "−9"
+        },
+        {
+          "id": "c",
+          "text": "−1"
+        },
+        {
+          "id": "d",
+          "text": "23"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "x² = 16 and −3x = +12, so the value is 16 + 12 − 5 = 23. −1 comes from taking −3x as −12. −9 comes from taking x² as −16. −33 makes both mistakes.",
+      "examWay": "Take x out: x(x − 3) − 5 = (−4) × (−7) − 5 = 23.",
+      "solutionSteps": [
+        "x² = (−4)² = 16.",
+        "−3x = −3 × (−4) = 12.",
+        "16 + 12 − 5 = 23."
+      ],
+      "formulaIds": [
+        "ae-substitute-f"
+      ],
+      "method": "Put the value in brackets, then work out each term.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Squaring a negative number gives a positive one."
+        },
+        {
+          "level": 2,
+          "text": "What is −3 times −4?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking (−4)² as −16.",
+        "Taking −3 × (−4) as −12."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
       "source": "original",
       "version": 1,
       "active": true

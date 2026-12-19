@@ -37,6 +37,7 @@ import { initialValues, run } from '../src/simulations/core.js';
 
 const TOPIC = 'quantity-comparison';
 const keyed = (q) => q.options.find((o) => o.id === q.correctAnswer[0]).text;
+const isLessonCheck = (q) => (q.tags || []).includes('lesson-check');
 const asNumbers = (spec) => quantityValues(spec).map(toNumber);
 
 describe('the five answers', () => {
@@ -66,7 +67,8 @@ describe('the five answers', () => {
 });
 
 describe('the hand-written questions', () => {
-  const questions = questionRepository.getByTopic(TOPIC);
+  // The checks inside the second lesson are not five-answer tables; they are recomputed further down.
+  const questions = questionRepository.getByTopic(TOPIC).filter((q) => !isLessonCheck(q));
 
   it('are all checked here, at least 21 of them, across easy, medium and complex', () => {
     expect(questions.length).toBeGreaterThanOrEqual(21);
@@ -100,6 +102,44 @@ describe('the hand-written questions', () => {
       expect(keepsStoredOrder(q)).toBe(true);
     });
   }
+});
+
+describe('the checks in the second lesson', () => {
+  const checks = questionRepository.getByTopic(TOPIC).filter(isLessonCheck);
+  const about = (pattern) => checks.find((q) => pattern.test(q.question));
+  const numbersIn = (q, pattern) => q.question.match(pattern).slice(1).map(Number);
+
+  it('are the two recomputed here, each with four options', () => {
+    expect(checks.length).toBe(2);
+    expect(about(/present age/)).toBeTruthy();
+    expect(about(/litres of water/)).toBeTruthy();
+    for (const q of checks) expect(q.options.length, q.id).toBe(4);
+  });
+
+  it('keys the age that the two ratios give, with the other ages as wrong options', () => {
+    const q = about(/present age/);
+    const [a, b, c, e, k] = numbersIn(q, /ratio (\d+) : (\d+) now, and will be in the ratio (\d+) : (\d+) after (\d+) years/);
+    const spec = { kind: 'ageNow', a, b, k, c, e };
+    const [age] = asNumbers(spec);
+    expect(quantityCheck(spec)).toEqual([age]);
+    expect(keyed(q)).toBe(`${age} years`);
+    // B's age now, one part of the ratio, and A's age later.
+    expect(new Set(q.options.map((o) => o.text))).toEqual(new Set([age, (age / a) * b, age / a, age + k].map((n) => `${n} years`)));
+  });
+
+  it('keys the water to add and its relation, with the named slips as wrong options', () => {
+    const q = about(/litres of water/);
+    const [L, p, target, two] = numbersIn(q, /to add to (\d+) litres .* that is (\d+)% milk, to make it (\d+)% milk\. Quantity II is (\d+) litres/);
+    const spec = { kind: 'mixtureWater', L, p, q: target };
+    const [water] = asNumbers(spec);
+    expect(quantityCheck(spec)).toEqual([water]);
+    const says = (n) => `Quantity I is ${n}, so ${relation([rat(n)], [rat(two)])}`;
+    expect(keyed(q)).toBe(says(water));
+    // The change in per cent on the old total, the new total, and all the water in it.
+    const total = L + water;
+    const slips = [(L * (p - target)) / 100, total, (total * (100 - target)) / 100];
+    expect(new Set(q.options.map((o) => o.text))).toEqual(new Set([water, ...slips].map(says)));
+  });
 });
 
 describe('the quantity kinds', () => {
@@ -200,8 +240,8 @@ describe('quantity-lines (simulation)', () => {
 describe('the topic', () => {
   it('has the standard ladder, with a timer on the mixed level', () => {
     const levels = levelRepository.getByTopic ? levelRepository.getByTopic(TOPIC) : levelRepository.getAll().filter((l) => l.topicId === TOPIC);
-    expect(levels.map((l) => l.type)).toEqual(['concept', 'formula_revision', 'easy_practice', 'medium_practice', 'complex_practice', 'mixed_practice']);
+    expect(levels.map((l) => l.type)).toEqual(['concept', 'formula_revision', 'concept', 'easy_practice', 'medium_practice', 'complex_practice', 'mixed_practice']);
     expect(levels.at(-1).timerSecondsPerQuestion).toBe(45);
-    expect(levels[0].lesson.blocks.filter((b) => b.type === 'check').length).toBe(2);
+    for (const level of levels.filter((l) => l.type === 'concept')) expect(level.lesson.blocks.filter((b) => b.type === 'check').length, level.id).toBe(2);
   });
 });

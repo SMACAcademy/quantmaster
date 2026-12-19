@@ -671,6 +671,18 @@ for (const achievement of achievements) {
 const { getTemplates, questionKey } = await import('../src/generators/index.js');
 const { buildInstance } = await import('../src/generators/engine.js');
 
+// `--generators=none` checks the content alone, and `--generators=2/8` sweeps the second
+// of eight slices, so the slices can run at the same time. With neither, everything runs.
+const slice = process.argv.find((arg) => arg.startsWith('--generators='))?.split('=')[1];
+const [sliceNumber, sliceCount] = slice === 'none' ? [0, 1] : (slice || '1/1').split('/').map(Number);
+if (slice !== 'none' && !(sliceCount >= 1 && sliceNumber >= 1 && sliceNumber <= sliceCount)) {
+  console.error(`--generators must be "none" or a slice such as 2/8, not "${slice}"`);
+  process.exit(1);
+}
+let unit = 0;
+/** Whether this run sweeps the next generator: the others still get their id checks. */
+const inSlice = () => slice !== 'none' && unit++ % sliceCount === sliceNumber - 1;
+
 const GENERATOR_SEEDS = 400;
 const HEAVY_SEEDS = 40;
 const templateReport = [];
@@ -694,6 +706,8 @@ for (const template of getTemplates()) {
     error(where, `unsupported generated type "${template.type}"`);
   }
   if (!Number.isInteger(template.version)) error(where, 'version must be an integer');
+
+  if (!inSlice()) continue;
 
   let valid = 0;
   let supportingDataOk = true;
@@ -735,6 +749,7 @@ for (const set of QUESTION_SETS) {
   if (!topicIds.has(set.topicId)) error(where, `unknown topicId "${set.topicId}"`);
   if (set.parts.length < 4 || set.parts.length > 6) warn(where, `has ${set.parts.length} parts; exam sets have 4 to 6`);
   if (!set.name) error(where, 'needs a name');
+  if (!inSlice()) continue;
   for (let seed = 1; seed <= (set.heavy ? 6 : SET_SEEDS); seed++) {
     const questions = buildSet(set, seed * 7919);
     if (!questions) {
@@ -820,10 +835,11 @@ console.log(`\nBy difficulty: ${VALID_DIFFICULTIES.map((d) => `${d} ${difficulty
 
 const generatorTopics = new Set(getTemplates().map((t) => t.topicId));
 console.log(
-  `\nQuestion generators: ${templateReport.length} templates across ${generatorTopics.size} topics`
+  `\nQuestion generators: ${templateIds.size} templates across ${generatorTopics.size} topics`
 );
 const weakest = [...templateReport].sort((a, b) => a.valid - b.valid).slice(0, 3);
-console.log(
+if (slice) console.log(`  swept ${slice === 'none' ? 'none of them' : `slice ${slice}`} (--generators)`);
+if (templateReport.length) console.log(
   `  lowest valid-seed rates: ${weakest.map((t) => `${t.id} ${Math.round((t.valid / GENERATOR_SEEDS) * 100)}%`).join(' · ')}`
 );
 console.log(

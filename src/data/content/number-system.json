@@ -286,6 +286,8 @@
       "explanation": "Only the unit digit of the base matters, and its powers repeat. Divide the exponent by the cycle length and use the remainder (a remainder of 0 means the last power in the cycle).",
       "example": "Unit digit of 7¹²³: 123 ÷ 4 leaves 3, and 7³ = 343, so the digit is 3.",
       "commonMistake": "Treating a remainder of 0 as the power 0 (digit 1) instead of the fourth power in the cycle.",
+      "useWhen": "The question asks only for the last digit of a large power, or of powers multiplied or added together.",
+      "avoidWhen": "You need the last two digits, or the remainder by a number other than 10. Those have their own cycles.",
       "applicationPrompt": "What is the unit digit of 3⁹⁸?",
       "tags": [
         "shortcut"
@@ -304,6 +306,8 @@
       "explanation": "Each zero needs a factor 10 = 2 × 5, and fives are scarcer than twos, so count the fives.",
       "example": "100!: 20 + 4 = 24 zeros.",
       "commonMistake": "Stopping at ⌊n/5⌋ and missing the extra fives in 25, 50, 75 and 100.",
+      "useWhen": "You see “zeros at the end” of n! written in the usual base 10.",
+      "avoidWhen": "The product is not a full factorial, such as 2 × 4 × 6 × … × 50, or the base is not 10. Then count the primes of the base one by one.",
       "applicationPrompt": "How many zeros are at the end of 60! ?",
       "tags": [
         "shortcut"
@@ -322,6 +326,8 @@
       "explanation": "The odd numbers build squares layer by layer; the even numbers are twice 1 + 2 + … + n.",
       "example": "1 + 3 + … + 39 has 20 terms: 20² = 400. 2 + 4 + … + 40 = 20 × 21 = 420.",
       "commonMistake": "Using the last term for n. Count the terms first: (last + 1) ÷ 2 for odd numbers.",
+      "useWhen": "The list starts at 1 for odd numbers or at 2 for even numbers, with none missing.",
+      "avoidWhen": "The list starts later, such as 11 + 13 + … + 39. Use number of terms × average of the two ends.",
       "applicationPrompt": "Find 1 + 3 + 5 + … + 99.",
       "tags": [
         "shortcut"
@@ -340,6 +346,8 @@
       "explanation": "Every power of 10 leaves remainder 1 on division by 9, so a number and its digit sum leave the same remainder.",
       "example": "4,728: digits sum to 21, and 21 leaves 3 on division by 9, so the remainder is 3.",
       "commonMistake": "Giving the digit sum itself (21) as the remainder without reducing it.",
+      "useWhen": "You need the remainder of a long number on dividing by 9 or 3.",
+      "avoidWhen": "The divisor is 7, 8 or 11. The digit sum does not give the remainder there: for 8, divide the last three digits.",
       "applicationPrompt": "What remainder does 87,654 leave when divided by 9?",
       "tags": [
         "shortcut"
@@ -358,6 +366,8 @@
       "explanation": "8 = 2³ and 16 = 2⁴, so each octal digit stands for exactly 3 bits and each hexadecimal digit for 4. Pad the leftmost group with zeros if it is short.",
       "example": "1011010₂ = 1 | 011 | 010 = 132₈, and 101 | 1010 = 5A₁₆",
       "commonMistake": "Grouping from the left, which leaves the short group at the wrong end.",
+      "useWhen": "You must change between base 2 and base 8 or 16, in either direction.",
+      "avoidWhen": "The other base is not a power of 2, such as 10, 5 or 6. Then go through place values.",
       "applicationPrompt": "Write 11100101₂ in hexadecimal.",
       "tags": [
         "shortcut"
@@ -376,6 +386,8 @@
       "explanation": "b leaves remainder 1 on division by b − 1, and so does every power of b. Each digit therefore counts only its face value. It is the base-b version of the rule for 9 in decimal.",
       "example": "2465₇: digit sum 2 + 4 + 6 + 5 = 17, which leaves 5 on division by 6, so 2465₇ leaves remainder 5 when divided by 6",
       "commonMistake": "Testing with 9, the decimal rule, instead of b − 1.",
+      "useWhen": "A number is written in base b and the divisor is b − 1: 8 in base 9, or 6 in base 7.",
+      "avoidWhen": "The divisor is something else, such as 9 for a base-7 number. Change it to base 10 first.",
       "applicationPrompt": "Which digit x makes 247x5₉ divisible by 8?",
       "tags": [
         "shortcut"
@@ -467,9 +479,71 @@
       "xpReward": 25
     },
     {
-      "id": "number-system-level-2",
+      "id": "number-system-level-12",
       "topicId": "number-system",
       "order": 2,
+      "title": "Adding Long Lists Quickly",
+      "description": "Pair the ends to add 1 + 2 + 3 + … without adding one by one, and use the same idea for odd and even numbers.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "number-system-level-1"
+      ],
+      "conceptIds": [
+        "ns-series"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Pair the two ends",
+            "body": "Add 1 to 10. Take the first and last: 1 + 10 = 11. The next pair is 2 + 9 = 11, then 3 + 8 = 11. Each step in from the left adds 1 and each step in from the right takes 1 away, so every pair makes 11.\n\nTen numbers make five pairs, so the sum is 5 × 11 = 55."
+          },
+          {
+            "type": "formula",
+            "title": "The first n natural numbers",
+            "body": "1 + 2 + … + n = n(n + 1) ÷ 2",
+            "caption": "n ÷ 2 pairs, each worth n + 1. It works for an odd n too: write the list forwards and backwards, add, and halve."
+          },
+          {
+            "type": "example",
+            "title": "When the list does not start at 1",
+            "body": "Find 11 + 12 + … + 40.\n1 to 40: 40 × 41 ÷ 2 = 820\n1 to 10, which we do not want: 55\n820 − 55 = 765"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "For a list from 11 to 40, take away the sum up to 10, not up to 11. The 11 belongs to the list."
+          },
+          {
+            "type": "check",
+            "questionId": "number-system-q-032"
+          },
+          {
+            "type": "text",
+            "title": "Odd numbers build squares",
+            "body": "Look at 1, then 1 + 3 = 4, then 1 + 3 + 5 = 9. These are 1², 2² and 3². Picture a square of dots: to grow a 3 by 3 square into a 4 by 4 square you add 3 dots on one side, 3 on the other and 1 in the corner. That is 7, the next odd number.\n\nSo the first n odd numbers add up to n². Even numbers are just 1, 2, 3, … doubled, so the first n of them add up to n(n + 1)."
+          },
+          {
+            "type": "formula",
+            "title": "Squares and cubes",
+            "body": "1² + 2² + … + n² = n(n + 1)(2n + 1) ÷ 6\n1³ + 2³ + … + n³ = (1 + 2 + … + n)²",
+            "caption": "Check with n = 3: 1 + 4 + 9 = 14 and 3 × 4 × 7 ÷ 6 = 14. Also 1 + 8 + 27 = 36 = 6²."
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "body": "In these rules n is how many numbers there are, not the last number. 1 + 3 + 5 + … + 19 has 10 numbers, so the sum is 10² = 100."
+          }
+        ]
+      }
+    },
+    {
+      "id": "number-system-level-2",
+      "topicId": "number-system",
+      "order": 3,
       "title": "Direct Number Questions",
       "description": "Primes, divisibility and standard sums.",
       "type": "easy_practice",
@@ -496,9 +570,119 @@
       "xpReward": 35
     },
     {
+      "id": "number-system-level-13",
+      "topicId": "number-system",
+      "order": 4,
+      "title": "Breaking a Number into Primes",
+      "description": "How to factorise any number, why we add 1 to each power, and where the zeros at the end of a factorial come from.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 6,
+      "prerequisiteLevelIds": [
+        "number-system-level-2"
+      ],
+      "conceptIds": [
+        "ns-factors"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Keep dividing by the smallest prime",
+            "body": "Take 90. Divide by 2 to get 45. Now 2 does not work, so divide by 3 to get 15, and by 3 again to get 5. Then 5 gives 1 and you stop.\n\nThe primes you used were 2, 3, 3 and 5. So 90 = 2 × 3² × 5."
+          },
+          {
+            "type": "text",
+            "title": "A factor is a set of choices",
+            "body": "Every factor of 90 is made from those same primes. Will you use the 2? No or yes: 2 choices. How many 3s? None, one or two: 3 choices. The 5? 2 choices.\n\nThat makes 2 × 3 × 2 = 12 factors. This is why we add 1 to each power: the extra choice is “use none”."
+          },
+          {
+            "type": "example",
+            "title": "Factors of 108",
+            "body": "108 ÷ 2 = 54, 54 ÷ 2 = 27, and 27 = 3³\n108 = 2² × 3³\nChoices: 3 for the 2s and 4 for the 3s\n3 × 4 = 12 factors"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "Go all the way to primes. Writing 90 = 9 × 10 and counting 2 × 2 = 4 is wrong, because 9 and 10 can still be broken up."
+          },
+          {
+            "type": "check",
+            "questionId": "number-system-q-033"
+          },
+          {
+            "type": "text",
+            "title": "Zeros at the end of a factorial",
+            "body": "35! means 1 × 2 × 3 × … × 35. Each zero at its end needs a 10, which is 2 × 5. There are plenty of 2s, so count the 5s.\n\nThe numbers 5, 10, 15, 20, 25, 30 and 35 give seven of them. But 25 = 5 × 5 has one more. So there are 8 fives, and 35! ends in 8 zeros."
+          }
+        ]
+      }
+    },
+    {
+      "id": "number-system-level-14",
+      "topicId": "number-system",
+      "order": 5,
+      "title": "What Is Left Over",
+      "description": "Write a remainder as algebra, and use repeating patterns to find the last digit of a huge power.",
+      "type": "concept",
+      "difficulty": "easy",
+      "estimatedMinutes": 7,
+      "prerequisiteLevelIds": [
+        "number-system-level-2"
+      ],
+      "conceptIds": [
+        "ns-remainders"
+      ],
+      "xpReward": 20,
+      "lesson": {
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Full boxes and some left",
+            "body": "Pack 17 laddoos in boxes of 5. You fill 3 boxes and 2 laddoos are left: 17 = 5 × 3 + 2.\n\nAny number that leaves 2 looks like this: some full boxes of 5, and 2 more. We write it as 5k + 2. The letter k is the number of boxes, and we often never need to know it."
+          },
+          {
+            "type": "formula",
+            "title": "The division rule",
+            "body": "Number = Divisor × Quotient + Remainder",
+            "caption": "The remainder is always smaller than the divisor. If it is not, you can fill another box."
+          },
+          {
+            "type": "text",
+            "title": "Why the full boxes do not matter",
+            "body": "A number leaves 4 when divided by 9. What does 5 times the number leave?\n\nThe number is 9k + 4, so 5 times it is 45k + 20. The 45k is all full boxes of 9. Only 20 matters, and 20 = 18 + 2. The remainder is 2."
+          },
+          {
+            "type": "check",
+            "questionId": "number-system-q-034"
+          },
+          {
+            "type": "text",
+            "title": "Last digits repeat",
+            "body": "Write the powers of 3: 3, 9, 27, 81, 243. The last digits go 3, 9, 7, 1, and then 3 again. The last digit of each answer depends only on the last digit before it, so once 3 comes back, the whole pattern repeats. Here it repeats every 4 steps."
+          },
+          {
+            "type": "example",
+            "title": "Last digit of 8⁵⁰",
+            "body": "Last digits of powers of 8: 8, 4, 2, 6, then repeat\n50 ÷ 4 leaves 2\nTake the second in the list: 4"
+          },
+          {
+            "type": "callout",
+            "tone": "warning",
+            "body": "If the length of the pattern divides the power exactly, take the last number in the list, not the first. 8⁴⁰ ends in 6."
+          },
+          {
+            "type": "check",
+            "questionId": "number-system-q-035"
+          }
+        ]
+      }
+    },
+    {
       "id": "number-system-level-3",
       "topicId": "number-system",
-      "order": 3,
+      "order": 6,
       "title": "Factors, Remainders and Cycles",
       "description": "Counting factors, unit digits and remainder patterns.",
       "type": "medium_practice",
@@ -526,7 +710,7 @@
     {
       "id": "number-system-level-4",
       "topicId": "number-system",
-      "order": 4,
+      "order": 7,
       "title": "Remainder Reasoning",
       "description": "Algebraic handling of remainders and common-multiple problems.",
       "type": "complex_practice",
@@ -551,7 +735,7 @@
     {
       "id": "number-system-level-5",
       "topicId": "number-system",
-      "order": 5,
+      "order": 8,
       "title": "Mixed Number System Practice",
       "description": "All patterns, shuffled.",
       "type": "mixed_practice",
@@ -586,7 +770,7 @@
     {
       "id": "number-system-level-6",
       "topicId": "number-system",
-      "order": 6,
+      "order": 9,
       "title": "Advanced: Number Puzzles",
       "description": "Finding a number from clues: digit puzzles, consecutive numbers and remainder conditions.",
       "type": "concept",
@@ -632,7 +816,7 @@
     {
       "id": "number-system-level-7",
       "topicId": "number-system",
-      "order": 7,
+      "order": 10,
       "title": "Challenge: Number Puzzles",
       "description": "Reversed digits, consecutive numbers, and numbers that must satisfy several clues at once.",
       "type": "challenge",
@@ -662,7 +846,7 @@
     {
       "id": "number-system-level-8",
       "topicId": "number-system",
-      "order": 8,
+      "order": 11,
       "title": "Advanced: Reasoning with Numbers",
       "description": "Deciding whether a statement about numbers is always, sometimes or never true, and what must follow from given facts.",
       "type": "concept",
@@ -708,7 +892,7 @@
     {
       "id": "number-system-level-9",
       "topicId": "number-system",
-      "order": 9,
+      "order": 12,
       "title": "Challenge: Reasoning with Numbers",
       "description": "Counterexamples, odd and even rules, divisibility of consecutive numbers, and extreme values.",
       "type": "challenge",
@@ -738,7 +922,7 @@
     {
       "id": "number-system-level-10",
       "topicId": "number-system",
-      "order": 10,
+      "order": 13,
       "title": "Advanced: Number Bases",
       "description": "Converting between decimal, binary, octal, hexadecimal and other bases, and working inside a base.",
       "type": "concept",
@@ -800,7 +984,7 @@
     {
       "id": "number-system-level-11",
       "topicId": "number-system",
-      "order": 11,
+      "order": 14,
       "title": "Challenge: Number Bases",
       "description": "Base conversions, hexadecimal shortcuts, unknown bases, last digits, trailing zeros and divisibility by b − 1.",
       "type": "challenge",
@@ -924,6 +1108,7 @@
         "a"
       ],
       "explanation": "For divisibility by 8, check the last three digits: 672 ÷ 8 = 84, so 3,672 is divisible by 8.",
+      "examWay": "A multiple of 8 must first pass the test for 4. The last two digits are 72, 30, 45 and 14, and only 72 is a multiple of 4. So 3,672.",
       "solutionSteps": [
         "Divisibility by 8 depends only on the last three digits.",
         "672 ÷ 8 = 84 exactly.",
@@ -1322,6 +1507,7 @@
         "c"
       ],
       "explanation": "Write the number as 7k + 3. Twice it is 14k + 6, and 14k is divisible by 7, so the remainder is 6.",
+      "examWay": "Use the smallest such number, 3. Twice 3 is 6, and every such number behaves the same way: 6.",
       "solutionSteps": [
         "Let the number be 7k + 3.",
         "Twice it: 2(7k + 3) = 14k + 6.",
@@ -1418,6 +1604,7 @@
         "tolerance": 0
       },
       "explanation": "Let the number be 10a + b. Then a + b = 9, and reversing adds 9(b − a) = 27, so b − a = 3. Solving: a = 3 and b = 6, so the number is 36. Check: 63 − 36 = 27.",
+      "examWay": "The digits differ by 27 ÷ 9 = 3 and add to 9. The bigger one is (9 + 3) ÷ 2 = 6 and comes last: 36.",
       "solutionSteps": [
         "a + b = 9.",
         "9(b − a) = 27, so b − a = 3.",
@@ -1462,6 +1649,7 @@
         "tolerance": 0
       },
       "explanation": "10a + b = 4(a + b) gives 6a = 3b, so b = 2a. Adding 18 reverses the digits, so 9(b − a) = 18 and b − a = 2. Then a = 2, b = 4: the number is 24. Check: 24 = 4 × 6, and 24 + 18 = 42.",
+      "examWay": "Four times the digit sum means the last digit is twice the first: 12, 24, 36 or 48. Add 18 to each: only 24 turns round, into 42.",
       "solutionSteps": [
         "10a + b = 4(a + b), so b = 2a.",
         "9(b − a) = 18, so b − a = 2.",
@@ -1523,6 +1711,7 @@
         "a"
       ],
       "explanation": "(10a + b) − (10b + a) = 9a − 9b = 9(a − b), which is always a multiple of 9.",
+      "examWay": "Try one case: 31 − 13 = 18. Of the options, only 9 divides 18.",
       "solutionSteps": [
         "Number: 10a + b. Reversed: 10b + a.",
         "Difference: 9a − 9b = 9(a − b)."
@@ -1656,6 +1845,7 @@
         "tolerance": 0
       },
       "explanation": "Let the numbers be x and x + 4. Then x(x + 4) = 192, so x² + 4x − 192 = 0 and (x + 16)(x − 12) = 0. So x = 12 and the numbers are 12 and 16, with sum 28.",
+      "examWay": "Look for two factors of 192 that are 4 apart: 12 × 16 = 192. Their sum is 28.",
       "solutionSteps": [
         "x(x + 4) = 192.",
         "(x + 16)(x − 12) = 0, so x = 12.",
@@ -1700,6 +1890,7 @@
         "tolerance": 0
       },
       "explanation": "The tens digit can be 1 to 9, and the units digit is then 10 minus it: 19, 28, 37, 46, 55, 64, 73, 82, 91. That is 9 numbers.",
+      "examWay": "They run 19, 28, …, 91 in steps of 9. So there are (91 − 19) ÷ 9 + 1 = 9.",
       "solutionSteps": [
         "Tens digit a from 1 to 9.",
         "Units digit b = 10 − a, always a digit from 1 to 9.",
@@ -1824,6 +2015,7 @@
         "a"
       ],
       "explanation": "n odd means n² is odd, so n² + n = odd + odd = even. n², n + 2 and 3n are all odd.",
+      "examWay": "Put n = 1. Then n² = 1, n + 2 = 3 and 3n = 3 are all odd. Only one option gives an even number, 2: n² + n.",
       "solutionSteps": [
         "n² = odd × odd = odd.",
         "n² + n = odd + odd = even.",
@@ -1885,6 +2077,7 @@
         "a"
       ],
       "explanation": "Among three consecutive numbers, at least one is even and exactly one is a multiple of 3, so the product is divisible by 2 × 3 = 6. It need not be divisible by 4 (1 × 2 × 3 = 6), 9 or 5.",
+      "examWay": "Try the smallest case: 1 × 2 × 3 = 6. None of 4, 9 and 5 divides it, so only 6 can be always true.",
       "solutionSteps": [
         "At least one of the three is even.",
         "One of the three is a multiple of 3.",
@@ -2068,6 +2261,7 @@
         "a"
       ],
       "explanation": "At n = 40: 1600 + 40 + 41 = 1681 = 41 × 41, which is not prime. At n = 1, 10 and 5 the values are 43, 151 and 71, all prime.",
+      "examWay": "n² + n = n(n + 1). With n = 40 this is 40 × 41, and adding 41 keeps it a multiple of 41. So 40.",
       "solutionSteps": [
         "n = 40: 40² + 40 + 41 = 40 × 41 + 41 = 41 × 41.",
         "1681 = 41², so it is not prime.",
@@ -2157,6 +2351,7 @@
         "tolerance": 0
       },
       "explanation": "From the right, the binary places are worth 1, 2, 4, 8, 16 and 32. Add the places that hold a 1: 32 + 8 + 4 + 1 = 45.",
+      "examWay": "Go from the left: double, then add the next digit. 1, 2, 5, 11, 22, 45.",
       "solutionSteps": [
         "Place values from the right: 1, 2, 4, 8, 16, 32.",
         "101101₂ = 1 × 32 + 0 × 16 + 1 × 8 + 1 × 4 + 0 × 2 + 1 × 1.",
@@ -2220,6 +2415,7 @@
         "c"
       ],
       "explanation": "Divide by 7 again and again: 156 = 22 × 7 + 2, 22 = 3 × 7 + 1, 3 = 0 × 7 + 3. Reading the remainders from the bottom up gives 312₇. Check: 3 × 49 + 1 × 7 + 2 = 156.",
+      "examWay": "The last digit is the remainder on dividing by 7: 156 − 154 = 2. Only 312₇ ends in 2.",
       "solutionSteps": [
         "156 ÷ 7 = 22 remainder 2.",
         "22 ÷ 7 = 3 remainder 1.",
@@ -2284,6 +2480,7 @@
         "b"
       ],
       "explanation": "Group the bits in fours from the right: 110 | 1011, which is 0110 | 1011. 0110₂ = 6 and 1011₂ = 11 = B, so the answer is 6B₁₆. Check: 6 × 16 + 11 = 107 = 1101011₂.",
+      "examWay": "The last four bits, 1011, make 11, which is B. Only 6B₁₆ ends in B.",
       "solutionSteps": [
         "Split 1101011₂ into groups of 4 from the right: 110 | 1011.",
         "Pad the left group: 0110 = 6.",
@@ -2348,6 +2545,7 @@
         "d"
       ],
       "explanation": "Add column by column from the right, carrying at 6: 5 + 3 = 8 = 6 + 2 (write 2, carry 1); 4 + 5 + 1 = 10 = 6 + 4 (write 4, carry 1); 3 + 2 + 1 = 6 (write 0, carry 1). The sum is 1042₆. Check in decimal: 137 + 105 = 242 = 216 + 24 + 2.",
+      "examWay": "All options end in 2, so do the next column: 4 + 5 + 1 = 10, which writes 4. That leaves 242₆, smaller than 345₆ itself, and 1042₆.",
       "solutionSteps": [
         "Units: 5 + 3 = 8 = 1 × 6 + 2 → write 2, carry 1.",
         "Sixes: 4 + 5 + 1 = 10 = 1 × 6 + 4 → write 4, carry 1.",
@@ -2395,6 +2593,7 @@
         "tolerance": 0
       },
       "explanation": "In base b, 14 = b + 4 and 207 = 2b² + 7. So (b + 4)² = 2b² + 7, which gives b² + 8b + 16 = 2b² + 7, that is b² − 8b − 9 = 0, or (b − 9)(b + 1) = 0. The base is 9. Check: 14₉ = 13 and 13 × 13 = 169 = 2 × 81 + 7 = 207₉.",
+      "examWay": "Last digits: 4 × 4 = 16 is written with a last digit 7, so the base divides 16 − 7 = 9. It must be bigger than 7, so it is 9.",
       "solutionSteps": [
         "14 in base b is b + 4; 207 in base b is 2b² + 0 × b + 7.",
         "(b + 4)² = 2b² + 7.",
@@ -2581,6 +2780,237 @@
         "number-bases"
       ],
       "estimatedSeconds": 100,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "number-system-q-032",
+      "topicId": "number-system",
+      "conceptId": "ns-series",
+      "levelId": "number-system-level-12",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "What is 26 + 27 + 28 + … + 60?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,505"
+        },
+        {
+          "id": "b",
+          "text": "1,830"
+        },
+        {
+          "id": "c",
+          "text": "1,479"
+        },
+        {
+          "id": "d",
+          "text": "1,805"
+        }
+      ],
+      "correctAnswer": [
+        "a"
+      ],
+      "explanation": "The sum from 1 to 60 is 1,830, and the sum from 1 to 25 is 325. So the answer is 1,830 − 325 = 1,505. 1,830 forgets to remove the start. 1,479 removes 26 as well. 1,805 removes only the number 25, not the whole sum up to 25.",
+      "examWay": "There are 35 numbers and their average is (26 + 60) ÷ 2 = 43. So the sum is 35 × 43 = 1,505.",
+      "solutionSteps": [
+        "1 to 60: 60 × 61 ÷ 2 = 1,830.",
+        "1 to 25: 25 × 26 ÷ 2 = 325.",
+        "1,830 − 325 = 1,505."
+      ],
+      "formulaIds": [
+        "ns-sum-natural"
+      ],
+      "method": "Add from 1, then take away the part you do not want.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with the sum from 1 to 60."
+        },
+        {
+          "level": 2,
+          "text": "Which numbers in that sum are not in the question?"
+        }
+      ],
+      "commonMistakes": [
+        "Taking away the sum up to 26, which loses 26 from the list."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 60,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "number-system-q-033",
+      "topicId": "number-system",
+      "conceptId": "ns-factors",
+      "levelId": "number-system-level-13",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "How many factors does 540 have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        }
+      ],
+      "correctAnswer": [
+        "d"
+      ],
+      "explanation": "540 = 2² × 3³ × 5, so there are 3 × 4 × 2 = 24 factors. 6 multiplies the powers without adding 1. 9 adds 3 + 4 + 2 instead of multiplying. 12 forgets the prime 5, whose power is 1.",
+      "solutionSteps": [
+        "540 = 54 × 10 = 2 × 3³ × 2 × 5 = 2² × 3³ × 5.",
+        "Choices: 3 for the 2s, 4 for the 3s, 2 for the 5.",
+        "3 × 4 × 2 = 24."
+      ],
+      "formulaIds": [
+        "ns-factor-count"
+      ],
+      "method": "Factorise into primes, add 1 to each power, and multiply.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Start with 540 = 54 × 10."
+        },
+        {
+          "level": 2,
+          "text": "A prime that appears once still gives two choices."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving out a prime whose power is 1.",
+        "Multiplying the powers without adding 1."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 50,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "number-system-q-034",
+      "topicId": "number-system",
+      "conceptId": "ns-remainders",
+      "levelId": "number-system-level-14",
+      "difficulty": "easy",
+      "learningStage": "guided",
+      "type": "single_choice",
+      "question": "A number leaves a remainder of 5 when divided by 8. What remainder does 3 times the number leave when divided by 8?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": [
+        "b"
+      ],
+      "explanation": "The number is 8k + 5. Three times it is 24k + 15, and 15 = 8 + 7, so the remainder is 7. 5 assumes the remainder does not change. 15 is not reduced: a remainder must be less than 8. 1 is how far 15 is below 16, not what is left over.",
+      "examWay": "Use the smallest such number, 5. Three times 5 is 15, and 15 ÷ 8 leaves 7.",
+      "solutionSteps": [
+        "Write the number as 8k + 5.",
+        "Three times it is 24k + 15.",
+        "24k is a multiple of 8, and 15 = 8 + 7, so the remainder is 7."
+      ],
+      "formulaIds": [
+        "ns-division-identity"
+      ],
+      "method": "Multiply the remainder, then reduce it below the divisor.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Write the number as 8k + 5."
+        },
+        {
+          "level": 2,
+          "text": "Can 15 be a remainder when you divide by 8?"
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at 15, which is bigger than the divisor."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
+      "source": "original",
+      "version": 1,
+      "active": true
+    },
+    {
+      "id": "number-system-q-035",
+      "topicId": "number-system",
+      "conceptId": "ns-remainders",
+      "levelId": "number-system-level-14",
+      "difficulty": "medium",
+      "learningStage": "guided",
+      "type": "numerical_input",
+      "question": "What is the last digit of 12⁴⁴?",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "explanation": "Only the last digit of 12 matters, so follow the powers of 2: 2, 4, 8, 6, then repeat. 44 is a multiple of 4, so take the fourth one: 6.",
+      "solutionSteps": [
+        "The last digit of 12 is 2.",
+        "Last digits of powers of 2: 2, 4, 8, 6, repeating every 4.",
+        "44 ÷ 4 leaves 0, so take the last in the list: 6."
+      ],
+      "formulaIds": [
+        "ns-sc-unit-digit"
+      ],
+      "method": "Find the repeating list, then divide the power by its length.",
+      "hints": [
+        {
+          "level": 1,
+          "text": "Does the 1 in 12 change the last digit?"
+        },
+        {
+          "level": 2,
+          "text": "A remainder of 0 means the end of the list."
+        }
+      ],
+      "commonMistakes": [
+        "Treating remainder 0 as the power 0 and answering 1.",
+        "Starting the list again and answering 2."
+      ],
+      "tags": [
+        "lesson-check"
+      ],
+      "estimatedSeconds": 40,
       "source": "original",
       "version": 1,
       "active": true

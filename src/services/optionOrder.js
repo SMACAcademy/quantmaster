@@ -16,7 +16,7 @@
  *   x > y comparisons, Quantity A/B and Quantity I/II, the three-statement sets of bank
  *   mains, "Only I and II together are sufficient", "Any two of the three ...", and the
  *   five courses of action of decision making, "The case is to be referred to ..."), and
- *   any question whose solution names an option by its letter.
+ *   any question whose solution names an option by its letter or its place in the list.
  * "None of these" style options stay at the end.
  */
 
@@ -50,6 +50,9 @@ const ANCHOR =
 /** The solution refers to an option by its letter ("Answer C", "option (b)"). */
 const LETTER_REFERENCE = /\b(answer|option|choice)\s*\(?[a-e]\)?(?=[\s,.;:)]|$)/i;
 
+/** The solution refers to an option by its place ("the last option restates the premise"). */
+const PLACE_REFERENCE = /\bthe (first|second|third|fourth|fifth|last)( two)? options?\b/i;
+
 export { FIXED_FORMAT, THREE_STATEMENT_FORMAT };
 
 export function keepsStoredOrder(question) {
@@ -57,7 +60,7 @@ export function keepsStoredOrder(question) {
   if (!SHUFFLED_TYPES.has(question.type) || question.fixedOptionOrder) return true;
   if (question.options.some((o) => FIXED_FORMAT.test(o.text || '') || THREE_STATEMENT_FORMAT.test(o.text || ''))) return true;
   const solution = [question.explanation, question.method, ...(question.solutionSteps || []), ...(question.hints || []).map((h) => h.text)];
-  return solution.some((text) => typeof text === 'string' && LETTER_REFERENCE.test(text));
+  return solution.some((text) => typeof text === 'string' && (LETTER_REFERENCE.test(text) || PLACE_REFERENCE.test(text)));
 }
 
 const cache = new WeakMap();
