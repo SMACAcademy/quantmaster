@@ -5,6 +5,7 @@
  */
 
 import { el, render } from '../utils/dom.js';
+import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { formatClock } from '../utils/format.js';
 import { navigate } from '../app/router.js';
@@ -124,7 +125,7 @@ export function MockRunView() {
                 type: 'button',
                 class: `mock-dot mock-dot--${state}${index === attempt.current ? ' is-current' : ''}`,
                 text: String(index + 1),
-                'aria-label': `Question ${index + 1}: ${STATE_LABEL[state]}`,
+                'aria-label': t('Question {n}: {state}', { n: index + 1, state: t(STATE_LABEL[state]) }),
                 'aria-current': index === attempt.current ? 'step' : null,
                 on: { click: () => move(index) }
               });
@@ -163,7 +164,7 @@ export function MockRunView() {
     const last = attempt.current === (open ? open.end : attempt.items.length) - 1;
     render(stage, [
       el('div.mock__question-head', {}, [
-        el('strong', { text: `Question ${attempt.current + 1} of ${attempt.items.length}` }),
+        el('strong', { text: t('Question {n} of {total}', { n: attempt.current + 1, total: attempt.items.length }) }),
         el('span.text-xs.text-subtle', { text: section }),
         attempt.marked.has(question.id) ? el('span.mock__flag', {}, [icon('flag', { size: 14 }), 'Marked']) : null
       ]),
@@ -260,7 +261,11 @@ export function MockRunView() {
     const tally = counts(attempt);
     confirmDialog({
       title: 'Submit the test?',
-      message: `${tally.answered} answered, ${tally.notAnswered + tally.notVisited} not answered, ${tally.marked} marked for review. You cannot change answers after submitting.`,
+      message: t('{answered} answered, {left} not answered, {marked} marked for review. You cannot change answers after submitting.', {
+        answered: tally.answered,
+        left: tally.notAnswered + tally.notVisited,
+        marked: tally.marked
+      }),
       confirmLabel: 'Submit',
       cancelLabel: 'Keep going',
       onConfirm: finish

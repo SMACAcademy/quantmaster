@@ -3,8 +3,9 @@
  */
 
 import { el, render } from '../utils/dom.js';
+import { t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { formatNumber, plural, relativeTime } from '../utils/format.js';
+import { formatNumber, relativeTime } from '../utils/format.js';
 import { navigate } from '../app/router.js';
 import { getSettings, setActiveSession } from '../app/state.js';
 import {
@@ -103,8 +104,8 @@ export function DashboardView() {
         actionTile({
           title: 'Revise formulas',
           description: formulaStats.due
-            ? `${plural(formulaStats.due, 'card')} due for review`
-            : `${formulaStats.total} cards · nothing due right now`,
+            ? tn(formulaStats.due, '{n} card due for review', '{n} cards due for review')
+            : t('{n} cards · nothing due right now', { n: formulaStats.total }),
           iconName: 'cards',
           href: '/revise?mode=recall',
           tone: 'review',
@@ -113,7 +114,7 @@ export function DashboardView() {
         actionTile({
           title: 'Review mistakes',
           description: mistakes.length
-            ? `${plural(mistakes.length, 'question')} waiting to be corrected`
+            ? tn(mistakes.length, '{n} question waiting to be corrected', '{n} questions waiting to be corrected')
             : 'Nothing outstanding — good place to be',
           iconName: 'refresh',
           tone: 'mistakes',
@@ -223,7 +224,7 @@ function heroSection({ progress, stats, streak, isNew }) {
       target
         ? el('div.row.row--wrap', { style: { width: '100%', gap: '10px' } }, [
             linkButton(
-              `Start with ${target.topic.name}`,
+              t('Start with {topic}', { topic: target.topic.name }),
               `/topics/${target.topic.id}/levels/${target.level.id}`,
               { variant: 'primary', size: 'lg', iconName: 'play' }
             ),
@@ -241,11 +242,16 @@ function heroSection({ progress, stats, streak, isNew }) {
       el('h1', { text: greeting }),
       el('p', {
         text: streak.qualifiedToday
-          ? `Today is counted. ${plural(streak.current, 'day')} in a row.`
+          ? tn(streak.current, 'Today is counted. {n} day in a row.', 'Today is counted. {n} days in a row.')
           : streak.freezesNeeded
-            ? `${streak.current}-day streak — practise today and ${streak.freezesNeeded === 1 ? 'a streak freeze covers the day' : `${streak.freezesNeeded} streak freezes cover the days`} you missed.`
+            ? tn(
+                streak.freezesNeeded,
+                '{days}-day streak — practise today and a streak freeze covers the day you missed.',
+                '{days}-day streak — practise today and {n} streak freezes cover the days you missed.',
+                { days: streak.current }
+              )
             : streak.current
-              ? `${streak.current}-day streak — a short session today keeps it.`
+              ? t('{n}-day streak — a short session today keeps it.', { n: streak.current })
               : 'A few questions today is enough to start a streak.'
       })
     ]),
@@ -290,7 +296,7 @@ function sessionCard(plan) {
     el('div.session-card__head', {}, [
       el('div', { style: { flex: 1 } }, [
         el('div.text-xs.text-subtle', { text: "Today's session" }),
-        el('h3', { text: `${plan.preset.minutes}-minute ${plan.preset.name.toLowerCase()}` }),
+        el('h3', { text: t('{n}-minute {name}', { n: plan.preset.minutes, name: t(plan.preset.name).toLowerCase() }) }),
         el('p.text-sm.text-muted', { text: plan.preset.description })
       ]),
       badge(`+${plan.preset.questionCount * 10} XP`, 'warning', { icon: 'bolt' })
@@ -351,9 +357,13 @@ function streakNote(streak) {
     return el('div.streak-note.streak-note--repair', {}, [
       el('span.streak-note__icon', {}, [icon('flame', { size: 20 })]),
       el('div.streak-note__body', {}, [
-        el('div.font-bold', { text: `Repair your ${length}-day streak` }),
+        el('div.font-bold', { text: t('Repair your {n}-day streak', { n: length }) }),
         el('div.text-muted', {
-          text: `Answer ${questionsNeeded} questions in one day to bring it back (${Math.min(questionsDone, questionsNeeded)} of ${questionsNeeded} today, ${left} to go). ${daysLeft === 1 ? 'Today is the last day.' : `${plural(daysLeft, 'day')} left.`}`
+          text: `${t('Answer {needed} questions in one day to bring it back ({done} of {needed} today, {left} to go).', {
+            needed: questionsNeeded,
+            done: Math.min(questionsDone, questionsNeeded),
+            left
+          })} ${daysLeft === 1 ? t('Today is the last day.') : tn(daysLeft, '{n} day left.', '{n} days left.')}`
         })
       ]),
       button('Practise', {
@@ -385,7 +395,7 @@ function weekCard(progress) {
     el('div.row', { style: { marginBottom: '12px' } }, [
       el('div', { style: { flex: 1 } }, [
         el('div.card__title', { text: 'Practice this week' }),
-        el('div.card__sub', { text: `${plural(total, 'question')} answered` })
+        el('div.card__sub', { text: tn(total, '{n} question answered', '{n} questions answered') })
       ]),
       icon('calendar', { size: 18, className: 'text-subtle' })
     ]),

@@ -1,6 +1,7 @@
 /** Progress analytics — a small number of charts that actually inform practice. */
 
 import { el } from '../utils/dom.js';
+import { dateLocale, t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { formatDuration, formatNumber, pct, relativeTime } from '../utils/format.js';
 import { badge, emptyState, linkButton, progressBar, sectionHead, statTile } from '../components/ui.js';
@@ -17,7 +18,7 @@ import { getFormulaStats } from '../services/sessionBuilder.js';
 import { getRankProgress, getUnlockedAchievements } from '../services/gamification.js';
 import { DIFFICULTY_ORDER } from '../app/config.js';
 
-const questionsText = (n) => (n === 0 ? 'no questions' : n === 1 ? '1 question' : `${n} questions`);
+const questionsText = (n) => (n === 0 ? t('no questions') : tn(n, '{n} question', '{n} questions'));
 
 export function ProgressView() {
   const progress = getUserProgress();
@@ -96,7 +97,7 @@ export function ProgressView() {
           week.map((day) =>
             el('li.bar-chart__col', {}, [
               el('span.sr-only', {
-                text: `${day.date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${questionsText(day.attempts.length)}`
+                text: `${day.date.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}: ${questionsText(day.attempts.length)}`
               }),
               el('span.bar-chart__value', { 'aria-hidden': 'true', text: String(day.attempts.length || '') }),
               el('div.bar-chart__bar', {
@@ -106,7 +107,7 @@ export function ProgressView() {
               }),
               el('span.bar-chart__label', {
                 'aria-hidden': 'true',
-                text: day.date.toLocaleDateString(undefined, { weekday: 'short' })
+                text: day.date.toLocaleDateString(dateLocale(), { weekday: 'short' })
               })
             ])
           )
@@ -139,7 +140,7 @@ export function ProgressView() {
         DIFFICULTY_ORDER.map((difficulty) => {
           const entry = difficultyStats[difficulty];
           return el('div.hbar', {}, [
-            el('span.hbar__name', { text: difficulty }),
+            el('span.hbar__name', { text: t(difficulty) }),
             progressBar(entry.accuracy, {
               size: 'sm',
               variant: entry.accuracy >= 70 ? 'success' : entry.accuracy >= 50 ? '' : 'warning'

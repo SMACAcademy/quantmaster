@@ -12,8 +12,9 @@
  */
 
 import { el, render } from '../utils/dom.js';
+import { t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { plural, shuffle } from '../utils/format.js';
+import { shuffle } from '../utils/format.js';
 import { navigate } from '../app/router.js';
 import {
   badge,
@@ -364,8 +365,8 @@ export async function FormulaRevisionView(ctx) {
         el('div.achievement-medal', { text: '🧠', style: { fontSize: '34px', width: '72px', height: '72px' } }),
         el('h1', { text: 'Revision complete' }),
         el('p.text-muted', {
-          text: `${plural(session.reviewed, 'card')} reviewed${
-            session.practice ? ` · ${session.practice} marked for more practice` : ''
+          text: `${tn(session.reviewed, '{n} card reviewed', '{n} cards reviewed')}${
+            session.practice ? ` · ${t('{n} marked for more practice', { n: session.practice })}` : ''
           }`
         }),
         levelOutcome

@@ -6,6 +6,7 @@
  */
 
 import { el } from '../utils/dom.js';
+import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { prefersReducedMotion } from '../app/state.js';
 import { conceptRepository, topicRepository } from '../repositories/contentRepository.js';
@@ -49,7 +50,7 @@ function backFace(formula) {
       : null,
     formula.explanation
       ? el('div.flashcard__section', {}, [
-          el('h4', { text: 'Why it works' }),
+          el('h4', { text: t('Why it works') }),
           el('p', { text: formula.explanation })
         ])
       : null,

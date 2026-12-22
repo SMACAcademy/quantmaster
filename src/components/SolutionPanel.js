@@ -1,6 +1,7 @@
 /** Explanation, worked steps, formulas used and the traps to avoid. */
 
 import { el } from '../utils/dom.js';
+import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { badge, disclosure } from './ui.js';
 import { formulaRepository, conceptRepository } from '../repositories/contentRepository.js';
@@ -119,7 +120,11 @@ export function paceNote(timeMs, targetSeconds) {
   const within = seconds <= targetSeconds;
   return el('div', { class: `feedback__pace ${within ? 'feedback__pace--within' : 'feedback__pace--over'}` }, [
     icon('clock', { size: 14 }),
-    el('span', { text: `Answered in ${seconds} s · target ${targetSeconds} s${within ? '' : ` (${seconds - targetSeconds} s over)`}` })
+    el('span', {
+      text: within
+        ? t('Answered in {s} s · target {target} s', { s: seconds, target: targetSeconds })
+        : t('Answered in {s} s · target {target} s ({over} s over)', { s: seconds, target: targetSeconds, over: seconds - targetSeconds })
+    })
   ]);
 }
 
@@ -133,7 +138,7 @@ export function feedbackHeader({ correct, xp, wasPreviouslyWrong, masteryDelta, 
     ? wasPreviouslyWrong
       ? 'That is real progress — this one used to catch you out.'
       : masteryDelta > 0
-        ? `Mastery +${masteryDelta}`
+        ? t('Mastery +{n}', { n: masteryDelta })
         : 'Well done.'
     : 'Read the working below — the method matters more than the answer.';
 

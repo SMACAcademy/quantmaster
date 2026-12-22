@@ -1,8 +1,9 @@
 /** Mistake review: what went wrong, why, and a one-tap way to fix it. */
 
 import { el, render } from '../utils/dom.js';
+import { t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { plural, relativeTime } from '../utils/format.js';
+import { relativeTime } from '../utils/format.js';
 import { MISTAKE_TYPES } from '../app/config.js';
 import { navigate } from '../app/router.js';
 import { setActiveSession } from '../app/state.js';
@@ -89,7 +90,7 @@ export function MistakesView() {
       groups.unresolved.length
         ? el('div.row', { style: { gap: '8px' } }, [
             linkButton('Print', '/print/mine/mistakes', { variant: 'ghost', iconName: 'printer' }),
-            button(`Retry ${Math.min(groups.unresolved.length, 10)} now`, {
+            button(t('Retry {n} now', { n: Math.min(groups.unresolved.length, 10) }), {
               variant: 'primary',
               iconName: 'refresh',
               onClick: () => {
@@ -133,7 +134,7 @@ function mistakeRow(entry) {
       el('div.review-item__meta', { style: { marginBottom: '8px' } }, [
         topic ? el('span', { text: topic.name }) : null,
         concept ? el('span', { text: concept.name }) : null,
-        el('span', { text: `wrong ${plural(record.timesWrong, 'time')}` }),
+        el('span', { text: tn(record.timesWrong, 'wrong {n} time', 'wrong {n} times') }),
         el('span', { text: relativeTime(record.lastAttemptAt) }),
         record.resolved ? el('span', { text: 'corrected since' }) : null
       ]),

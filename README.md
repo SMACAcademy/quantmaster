@@ -49,6 +49,7 @@
 - Over 2,400 hand-written questions (every topic has at least 13) and 651 concepts, each taught in a lesson. Every topic has formula and shortcut cards, every shortcut says when to use it and when not to, and over 1,100 questions show a quicker "exam way" beside the long way
 - "Use when" and "Don't use when" on shortcut cards, and an exam way beside the long way on solutions (complete for arithmetic and algebra, with the other topics to follow)
 - A searchable glossary of 110 exam words in plain English, Hindi and Tamil
+- The interface in English, हिन्दी or தமிழ் (new, being checked by teachers): buttons, menus, messages and results follow the language chosen in the footer or in Settings. Questions, lessons and exam names stay in English, as most exam papers print them, and so do the printables and the teacher page for now
 - 11 question types: single choice, multiple choice, numeric entry, formula and method recognition, true/false, assertion–reason, match the following, ordering steps, identify the error, select the next step
 
 **Unlimited practice**
@@ -110,6 +111,8 @@ npm run dev          # http://localhost:5173
 | `npm run check:full` | `check` plus the browser tests: what CI runs |
 | `npm run content:export -- <topic>` | Write a topic as a spreadsheet in `content-sheets/` for editing |
 | `npm run content:import -- <file>` | Check an edited spreadsheet and show what would change; add `--write` to save it |
+| `npm run words:export` | Write the Hindi and Tamil interface wording as a spreadsheet, for a teacher to check |
+| `npm run words:import -- <file>` | Check a corrected wording sheet and show what would change; add `--write` to save it |
 
 ### Host your own copy
 
@@ -170,13 +173,14 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/
 
 ## Help it grow
 
-QuantMaster is free and stays free. It grows when aspirants find it and contributors improve it. Five ways to help, from one click to a pull request:
+QuantMaster is free and stays free. It grows when aspirants find it and contributors improve it. Six ways to help, from one click to a pull request:
 
 1. **⭐ Star the repo** ([stargazers](https://github.com/SMACAcademy/quantmaster/stargazers)). Stars are how other aspirants and teachers find it on GitHub.
 2. **Share it** with a friend or a study group: [WhatsApp](https://wa.me/?text=See%20the%20maths%20move%3A%20a%20free%203D%20tour%20of%20aptitude%20and%20reasoning%2C%20with%20practice%20for%20CAT%2C%20bank%2C%20SSC%20and%20placement%20exams.%20https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F) · [Telegram](https://t.me/share/url?url=https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F&text=See%20the%20maths%20move%3A%20a%20free%203D%20tour%20of%20aptitude%20and%20reasoning.) · [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F) · [X](https://twitter.com/intent/tweet?text=See%20the%20maths%20move%3A%20a%20free%203D%20tour%20of%20aptitude%20and%20reasoning.&url=https%3A%2F%2Fsmacacademy.github.io%2Fquantmaster%2F).
 3. **Solve the puzzle of the week** in [Discussions → Q&A](https://github.com/SMACAcademy/quantmaster/discussions/categories/q-a). Post your method; the quickest clear one is marked as the answer.
 4. **Suggest a topic, exam pattern or simulation** in [Discussions → Ideas](https://github.com/SMACAcademy/quantmaster/discussions/categories/ideas), or say what you are preparing for in [General](https://github.com/SMACAcademy/quantmaster/discussions/categories/general).
-5. **Make your first contribution**: pick a [good first issue](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22good+first+issue%22) (a new puzzle, more questions for a topic, a new mock pattern) or a [help wanted](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22help+wanted%22) one (a new 3D station for the tour). Every accepted change is credited.
+5. **Check the Hindi or Tamil**: if you teach in Hindi or Tamil, `npm run words:export` gives every interface wording in a spreadsheet (or read [src/i18n/words.js](src/i18n/words.js), one row per wording). Corrections are welcome as a pull request or in [Discussions → Ideas](https://github.com/SMACAcademy/quantmaster/discussions/categories/ideas).
+6. **Make your first contribution**: pick a [good first issue](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22good+first+issue%22) (a new puzzle, more questions for a topic, a new mock pattern) or a [help wanted](https://github.com/SMACAcademy/quantmaster/issues?q=is%3Aopen+label%3A%22help+wanted%22) one (a new 3D station for the tour). Every accepted change is credited.
 
 **Contributors**
 

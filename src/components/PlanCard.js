@@ -1,7 +1,8 @@
 /** Study-plan pieces shared by the dashboard and the Plan page. */
 
 import { el } from '../utils/dom.js';
-import { plural } from '../utils/format.js';
+import { t, tn } from '../i18n/index.js';
+
 import { actionTile, badge, linkButton } from './ui.js';
 import { diagnosticPattern, getPattern, sectionPattern } from '../mock/patterns.js';
 import { startPattern } from '../mock/startMock.js';
@@ -24,9 +25,9 @@ export function planTaskTile(task) {
 }
 
 export function daysLeftText(daysLeft) {
-  if (daysLeft < 0) return 'Exam date passed';
-  if (daysLeft === 0) return 'Exam day';
-  return `${plural(daysLeft, 'day')} to go`;
+  if (daysLeft < 0) return t('Exam date passed');
+  if (daysLeft === 0) return t('Exam day');
+  return tn(daysLeft, '{n} day to go', '{n} days to go');
 }
 
 /** The dashboard's plan card: where the learner is and what to do today. */

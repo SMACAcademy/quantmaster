@@ -1,13 +1,21 @@
 /**
  * Tiny DOM helpers. The app builds real elements instead of innerHTML strings
  * so user/content text can never be interpreted as markup.
+ *
+ * Interface wording is translated here, as it is drawn: text, string children,
+ * aria-label, title and placeholder go through the learner's language table
+ * (src/i18n). Only wording in that table changes, and a test keeps every
+ * question, lesson and topic name out of it. `raw: true` opts an element out.
  */
+
+import { translateUi } from '../i18n/index.js';
 
 /**
  * Create an element.
  * @param {string} tag - tag name, optionally with `.class` and `#id` shorthand (e.g. 'div.card.is-open').
  * @param {object} [props] - attributes/props. `class`, `text`, `html`, `dataset`, `style`,
- *   `on` (event map), `attrs` (raw attribute map) get special handling.
+ *   `on` (event map), `attrs` (raw attribute map) get special handling; `raw` keeps
+ *   this element's own text and labels untranslated.
  * @param {Array|Node|string} [children]
  */
 export function el(tag, props = {}, children = []) {
@@ -17,16 +25,19 @@ export function el(tag, props = {}, children = []) {
 
   if (id) node.id = id;
   if (classes.length) node.classList.add(...classes);
+  const word = props?.raw ? String : (value) => translateUi(String(value));
 
   for (const [key, value] of Object.entries(props || {})) {
     if (value === null || value === undefined || value === false) continue;
     switch (key) {
+      case 'raw':
+        break;
       case 'class':
       case 'className':
         node.classList.add(...String(value).split(/\s+/).filter(Boolean));
         break;
       case 'text':
-        node.textContent = String(value);
+        node.textContent = word(value);
         break;
       case 'html':
         // Only ever used with app-authored markup (icons), never with content data.
@@ -58,6 +69,11 @@ export function el(tag, props = {}, children = []) {
       case 'selected':
         node[key] = Boolean(value);
         break;
+      case 'aria-label':
+      case 'title':
+      case 'placeholder':
+        node.setAttribute(key, word(value));
+        break;
       default:
         if (key.startsWith('aria-') || key.startsWith('data-') || key === 'role') {
           node.setAttribute(key, value === true ? '' : String(value));
@@ -69,7 +85,7 @@ export function el(tag, props = {}, children = []) {
     }
   }
 
-  append(node, children);
+  append(node, children, props?.raw);
   return node;
 }
 
@@ -107,13 +123,13 @@ export function svgEl(tag, attrs = {}, children = []) {
 }
 
 /** Append children of mixed types (nodes, strings, arrays, falsy skipped). */
-export function append(parent, children) {
+export function append(parent, children, raw = false) {
   const list = Array.isArray(children) ? children : [children];
   for (const child of list) {
     if (child === null || child === undefined || child === false || child === '') continue;
-    if (Array.isArray(child)) append(parent, child);
+    if (Array.isArray(child)) append(parent, child, raw);
     else if (child instanceof Node) parent.appendChild(child);
-    else parent.appendChild(document.createTextNode(String(child)));
+    else parent.appendChild(document.createTextNode(raw ? String(child) : translateUi(String(child))));
   }
   return parent;
 }

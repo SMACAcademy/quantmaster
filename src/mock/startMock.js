@@ -1,6 +1,6 @@
 /** Build a mock paper from the app's questions and generators, and start it. */
 
-import { plural } from '../utils/format.js';
+import { t } from '../i18n/index.js';
 import { navigate } from '../app/router.js';
 import { confirmDialog } from '../components/Modal.js';
 import { questionCount } from './patterns.js';
@@ -25,13 +25,18 @@ export const markingText = (pattern) => {
   const { correct, wrong, typedNoNegative, freeWrongShare } = pattern.marks;
   const extra = pattern.blueprint
     .filter((section) => section.marks)
-    .map((section) => `; ${section.label}: ${formatMark(section.marks.correct)} right, ${formatMark(section.marks.wrong)} wrong`)
+    .map((section) => `; ${section.label}: ${t('{right} right, {wrong} wrong', { right: formatMark(section.marks.correct), wrong: formatMark(section.marks.wrong) })}`)
     .join('');
-  if (!wrong) return `${formatMark(correct)} per right answer, no negative marking${extra}`;
+  if (!wrong) return t('{right} per right answer, no negative marking', { right: formatMark(correct) }) + extra;
   if (freeWrongShare) {
-    return `${formatMark(correct)} right; wrong answers up to ${Math.round(freeWrongShare * 100)}% of those attempted in a section cost nothing, each one beyond costs ${formatMark(wrong).slice(1)}`;
+    return t('{right} right; wrong answers up to {share}% of those attempted in a section cost nothing, each one beyond costs {cost}', {
+      right: formatMark(correct),
+      share: Math.round(freeWrongShare * 100),
+      cost: formatMark(wrong).slice(1)
+    });
   }
-  return `${formatMark(correct)} right, ${formatMark(wrong)} wrong${typedNoNegative ? ' (typed answers: no penalty)' : ''}${extra}`;
+  const marks = t('{right} right, {wrong} wrong', { right: formatMark(correct), wrong: formatMark(wrong) });
+  return `${marks}${typedNoNegative ? t(' (typed answers: no penalty)') : ''}${extra}`;
 };
 
 /** Build a paper for a pattern from the app's questions and generators. */
@@ -64,13 +69,15 @@ export function buildPaper(pattern) {
 export function startPattern(pattern) {
   const unfinished = unfinishedMock();
   confirmDialog({
-    title: `Start ${pattern.name}?`,
-    message: `${plural(questionCount(pattern), 'question')} in ${pattern.minutes} minutes. ${
+    title: t('Start {name}?', { name: pattern.name }),
+    message: `${t('{n} questions in {m} minutes.', { n: questionCount(pattern), m: pattern.minutes })} ${
       pattern.lockedSections
-        ? `Each section has its own clock (${pattern.blueprint.map((s) => `${s.label} ${s.minutes} min`).join(', ')}); once a section is submitted or its time runs out, you cannot go back to it.`
-        : 'The clock runs for the whole section and cannot be paused.'
+        ? t('Each section has its own clock ({clocks}); once a section is submitted or its time runs out, you cannot go back to it.', {
+            clocks: pattern.blueprint.map((s) => `${s.label} ${t('{n} min', { n: s.minutes })}`).join(', ')
+          })
+        : t('The clock runs for the whole section and cannot be paused.')
     } ${markingText(pattern)}.${
-      unfinished ? ` Your unfinished ${unfinished.pattern.name} test will be discarded.` : ''
+      unfinished ? ` ${t('Your unfinished {name} test will be discarded.', { name: unfinished.pattern.name })}` : ''
     }`,
     confirmLabel: 'Start the test',
     cancelLabel: 'Not now',

@@ -4,7 +4,8 @@
  */
 
 import { el, render } from '../utils/dom.js';
-import { dayKey, plural } from '../utils/format.js';
+import { tn } from '../i18n/index.js';
+import { dayKey } from '../utils/format.js';
 import { badge, emptyState, progressBar, sectionHead, settingRow, statTile } from '../components/ui.js';
 import { daysLeftText, phaseStrip, planTaskTile } from '../components/PlanCard.js';
 import { EXAMS, examTopicWeights } from '../plan/exams.js';
@@ -121,7 +122,7 @@ function planBody(plan) {
               phase === plan.current ? badge('Now', 'accent') : null,
               el('span.flex-1'),
               el('span.text-sm.text-subtle', {
-                text: `${formatDay(phase.start)} – ${formatDay(phase.end)} · ${plural(phase.days, 'day')}`
+                text: `${formatDay(phase.start)} – ${formatDay(phase.end)} · ${tn(phase.days, '{n} day', '{n} days')}`
               })
             ]),
             el('p.text-sm.text-muted', { text: phase.blurb })
