@@ -2612,6 +2612,7 @@ kbd {
 /* A text or time box beside the label keeps its own width instead of taking a line. */
 .setting-row > .input {
   width: auto;
+  max-width: 100%;
 }
 /* The text keeps at least 14rem; a wide control (six choices) moves below it on a phone. */
 .setting-row__body {
@@ -7748,4 +7749,54 @@ button.mock-dot {
   text-align: center;
   color: var(--fg-muted);
   animation: fade-in var(--dur-slow) var(--ease-out) both, pulse-soft 1.6s ease-in-out 0.4s infinite;
+}
+/* The language switch in the footer: the language in use, then buttons for the others. */
+.site-footer__langs {
+  display: inline-flex;
+  gap: var(--sp-3);
+}
+.site-footer__langs [aria-current] {
+  color: var(--fg);
+  font-weight: 600;
+}
+.site-footer__lang {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.site-footer__lang:hover,
+.site-footer__lang:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hindi and Tamil words run longer than English: let labels and rows wrap
+   rather than push a phone screen sideways. English is unchanged. */
+:lang(hi) .btn,
+:lang(ta) .btn,
+:lang(hi) .badge,
+:lang(ta) .badge {
+  white-space: normal;
+  text-align: center;
+}
+:lang(hi) .mock-card__foot,
+:lang(ta) .mock-card__foot,
+:lang(hi) .section__action > .row,
+:lang(ta) .section__action > .row {
+  flex-wrap: wrap;
+}
+/* Tamil tab names are the longest: a touch smaller, with room between them. */
+:lang(ta) .bottom-nav__inner {
+  column-gap: 4px;
+}
+:lang(ta) .bottom-nav__link {
+  font-size: 9.5px;
+}
+:lang(hi) .setting-row .segmented,
+:lang(ta) .setting-row .segmented {
+  flex-wrap: wrap;
 }

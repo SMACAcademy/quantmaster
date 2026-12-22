@@ -5,8 +5,9 @@
  */
 
 import { el, render } from '../utils/dom.js';
+import { t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { plural } from '../utils/format.js';
+
 import { SESSION_PRESETS } from '../app/config.js';
 import { navigate } from '../app/router.js';
 import { setActiveSession } from '../app/state.js';
@@ -164,7 +165,7 @@ export async function PracticeView(ctx) {
         modeCard({
           title: 'Retry My Mistakes',
           description: mistakes.length
-            ? `${plural(mistakes.length, 'question')} you have not yet corrected.`
+            ? tn(mistakes.length, '{n} question you have not yet corrected.', '{n} questions you have not yet corrected.')
             : 'Nothing outstanding right now.',
           iconName: 'refresh',
           disabled: !mistakes.length,
@@ -183,8 +184,8 @@ export async function PracticeView(ctx) {
         modeCard({
           title: 'Formula Revision',
           description: formulaStats.due
-            ? `${plural(formulaStats.due, 'card')} due for review.`
-            : `${formulaStats.total} cards available.`,
+            ? tn(formulaStats.due, '{n} card due for review.', '{n} cards due for review.')
+            : t('{n} cards available.', { n: formulaStats.total }),
           iconName: 'cards',
           onStart: () =>
             navigate(selectedTopic ? `/revise/${selectedTopic}?mode=recall` : '/revise?mode=recall')
@@ -233,11 +234,11 @@ export async function PracticeView(ctx) {
                 el('div.card__title', { text: preset.name }),
                 el('div.card__sub', { text: preset.description })
               ]),
-              badge(`${preset.minutes} min`, 'outline')
+              badge(t('{n} min', { n: preset.minutes }), 'outline')
             ]),
             el('div.text-xs.text-subtle', {
               style: { marginTop: '10px' },
-              text: `${preset.questionCount} questions · ${preset.formulaCount} formula cards`
+              text: t('{q} questions · {c} formula cards', { q: preset.questionCount, c: preset.formulaCount })
             })
           ])
         )
@@ -284,7 +285,7 @@ function modeCard({ title, description, iconName, onStart, primary = false, badg
     'div',
     { class: `card ${primary ? 'card--accent' : ''}`.trim() },
     [
-      el('div.row', { style: { marginBottom: '10px' } }, [
+      el('div.row.row--wrap', { style: { marginBottom: '10px' } }, [
         el('div.action-tile__icon', {}, [icon(iconName, { size: 20 })]),
         el('div', { style: { flex: 1 } }, [el('div.card__title', { text: title })]),
         badgeText ? badge(badgeText, 'accent') : null

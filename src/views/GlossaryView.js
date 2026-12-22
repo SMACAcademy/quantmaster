@@ -4,7 +4,8 @@
  */
 
 import { el, render } from '../utils/dom.js';
-import { plural } from '../utils/format.js';
+import { t, tn } from '../i18n/index.js';
+
 import { navigate } from '../app/router.js';
 import { button, linkButton, segmented } from '../components/ui.js';
 import { GLOSSARY_LANGUAGES, searchGlossary } from '../data/glossary.js';
@@ -34,7 +35,7 @@ export function GlossaryView(ctx) {
   function show(query) {
     const sections = searchGlossary(query);
     const total = sections.reduce((sum, section) => sum + section.entries.length, 0);
-    count.textContent = total ? plural(total, 'word') : 'No word matches. Try part of it, or the word in your own language.';
+    count.textContent = total ? tn(total, '{n} word', '{n} words') : t('No word matches. Try part of it, or the word in your own language.');
     render(
       list,
       sections.map((section) =>

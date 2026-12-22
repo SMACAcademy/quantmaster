@@ -6,6 +6,7 @@
  */
 
 import { SESSION_MIX, SESSION_PRESETS, LEVEL_TYPE_META } from '../app/config.js';
+import { t, tn } from '../i18n/index.js';
 import { dayKey, hashString, shuffle, uniq } from '../utils/format.js';
 import {
   conceptRepository,
@@ -419,10 +420,10 @@ export function planSession(presetId = 'daily-mission', { topicId = null } = {})
   const newCount = formulaQueue.length - dueCount;
   const formulaLabel =
     dueCount && newCount
-      ? `Review ${formulaQueue.length} formulas (${dueCount} due, ${newCount} new)`
+      ? t('Review {n} formulas ({due} due, {fresh} new)', { n: formulaQueue.length, due: dueCount, fresh: newCount })
       : dueCount
-        ? `Revise ${dueCount} due formula${dueCount === 1 ? '' : 's'}`
-        : `Learn ${newCount} new formula${newCount === 1 ? '' : 's'}`;
+        ? tn(dueCount, 'Revise {n} due formula', 'Revise {n} due formulas')
+        : tn(newCount, 'Learn {n} new formula', 'Learn {n} new formulas');
 
   return {
     preset,
@@ -437,17 +438,17 @@ export function planSession(presetId = 'daily-mission', { topicId = null } = {})
       },
       weakShare && {
         icon: 'target',
-        label: `${weakShare} weak-area question${weakShare === 1 ? '' : 's'}`,
+        label: tn(weakShare, '{n} weak-area question', '{n} weak-area questions'),
         count: weakShare
       },
       newShare > 0 && {
         icon: 'sparkles',
-        label: `${newShare} new question${newShare === 1 ? '' : 's'}`,
+        label: tn(newShare, '{n} new question', '{n} new questions'),
         count: newShare
       },
       challengeShare && {
         icon: 'brain',
-        label: `${challengeShare} challenge question${challengeShare === 1 ? '' : 's'}`,
+        label: tn(challengeShare, '{n} challenge question', '{n} challenge questions'),
         count: challengeShare
       }
     ].filter(Boolean)

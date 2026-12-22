@@ -7,8 +7,9 @@
 
 import { getSimulationMeta, loadSimulationKit } from '../simulations/meta.js';
 import { el, render } from '../utils/dom.js';
+import { t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { plural } from '../utils/format.js';
+
 import { LEVEL_TYPE_META } from '../app/config.js';
 import { navigate } from '../app/router.js';
 import { setActiveSession } from '../app/state.js';
@@ -72,12 +73,14 @@ export async function LevelView(ctx) {
       title: level.title,
       element: emptyState({
         title: 'Locked for now',
-        body: `Finish ${level.prerequisiteLevelIds
-          .map((id) => levelRepository.getById(id)?.title)
-          .filter(Boolean)
-          .join(', ')} first. Levels unlock in order so nothing is attempted before its foundations.`,
+        body: t('Finish {levels} first. Levels unlock in order so nothing is attempted before its foundations.', {
+          levels: level.prerequisiteLevelIds
+            .map((id) => levelRepository.getById(id)?.title)
+            .filter(Boolean)
+            .join(', ')
+        }),
         iconName: 'lock',
-        action: linkButton(`Back to ${topic.name}`, `/topics/${topic.id}`, { variant: 'primary' })
+        action: linkButton(t('Back to {topic}', { topic: topic.name }), `/topics/${topic.id}`, { variant: 'primary' })
       })
     };
   }
@@ -342,7 +345,7 @@ function practiceLevelBriefing(level, topic, status) {
         title: 'No questions here yet',
         body: 'This level has no questions authored against it.',
         iconName: 'help',
-        action: linkButton(`Back to ${topic.name}`, `/topics/${topic.id}`, { variant: 'primary' })
+        action: linkButton(t('Back to {topic}', { topic: topic.name }), `/topics/${topic.id}`, { variant: 'primary' })
       })
     };
   }
@@ -382,7 +385,7 @@ function practiceLevelBriefing(level, topic, status) {
       el('div.row.row--wrap', { style: { gap: '8px', marginBottom: '8px' } }, [
         badge(meta.label, meta.tone),
         difficultyBadge(level.difficulty),
-        badge(`${plural(questions.length, 'question')}`, 'outline'),
+        badge(tn(questions.length, '{n} question', '{n} questions'), 'outline'),
         badge(`~${level.estimatedMinutes} min`, 'outline'),
         status === 'completed' ? badge('Completed', 'success', { icon: 'check' }) : null
       ]),
@@ -393,15 +396,15 @@ function practiceLevelBriefing(level, topic, status) {
     el('div.lesson__block', {}, [
       el('h3', { text: 'What counts as passing' }),
       el('p', {
-        text: `Answer at least ${Math.min(
-          criteria.minimumQuestionsAttempted,
-          questions.length
-        )} questions with ${criteria.minimumAccuracy}% accuracy. Hints are available and only reduce XP slightly — using one is better than guessing.`
+        text: t('Answer at least {n} questions with {accuracy}% accuracy. Hints are available and only reduce XP slightly — using one is better than guessing.', {
+          n: Math.min(criteria.minimumQuestionsAttempted, questions.length),
+          accuracy: criteria.minimumAccuracy
+        })
       }),
       state?.attempts
         ? el('p.text-sm.text-subtle', {
             style: { marginTop: '10px' },
-            text: `Attempted ${plural(state.attempts, 'time')} · best accuracy ${state.bestAccuracy}%`
+            text: `${tn(state.attempts, 'Attempted {n} time', 'Attempted {n} times')} · ${t('best accuracy {n}%', { n: state.bestAccuracy })}`
           })
         : null
     ]),

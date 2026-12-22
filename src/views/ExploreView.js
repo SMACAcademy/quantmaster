@@ -5,6 +5,7 @@
  */
 
 import { el } from '../utils/dom.js';
+import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { breadcrumbs, emptyState, linkButton, sectionHead } from '../components/ui.js';
 import { SIMULATION_META, getSimulationMeta, loadSimulationKit } from '../simulations/meta.js';
@@ -75,7 +76,7 @@ export async function ExploreSimulationView(ctx) {
     topic
       ? el('div.row.row--wrap', { style: { gap: '10px' } }, [
           linkButton(`Practise ${topic.name}`, `/practice?mode=smart&topic=${topic.id}`, { variant: 'primary', iconName: 'target' }),
-          linkButton(`Back to ${topic.name}`, `/topics/${topic.id}`, { variant: 'ghost' })
+          linkButton(t('Back to {topic}', { topic: topic.name }), `/topics/${topic.id}`, { variant: 'ghost' })
         ])
       : null
   ]);

@@ -26,6 +26,7 @@ import { isStandalone } from '../pwa/pwa.js';
 import { ensureGenerators, templateSummary } from '../generators/gate.js';
 import { ensureMistakeContent } from '../services/contentGate.js';
 import { disableReminders, enableReminders, notificationPermission, remindersSupported } from '../services/reminders.js';
+import { LANGUAGES, language } from '../i18n/index.js';
 
 const SYNC_STATUS_LABEL = {
   idle: 'Not synced yet',
@@ -125,6 +126,20 @@ export async function SettingsView() {
     el('section.section', {}, [
       sectionHead('Appearance'),
       el('div.card', {}, [
+        settingRow({
+          title: 'Interface language',
+          description:
+            'Buttons, menus and messages. Questions and lessons stay in English, as most exam papers print them. The Hindi and Tamil wording is new: corrections from teachers are welcome.',
+          // Choosing reloads the app, so every screen is drawn once, in one language.
+          control: segmented(
+            LANGUAGES.map((lang) => ({ id: lang.id, label: lang.name })),
+            language(),
+            (id) => {
+              updateSettings({ language: id });
+              window.location.reload();
+            }
+          )
+        }),
         settingRow({
           title: 'Theme',
           description: 'System follows your device setting.',

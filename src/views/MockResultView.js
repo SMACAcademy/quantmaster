@@ -1,6 +1,7 @@
 /** The analysis after a mock test: score, sections, topics, time, and a full review. */
 
 import { el } from '../utils/dom.js';
+import { t } from '../i18n/index.js';
 import { navigate } from '../app/router.js';
 import { button, dataTable, disclosure, linkButton, sectionHead, statTile } from '../components/ui.js';
 import { solutionPanel } from '../components/SolutionPanel.js';
@@ -101,14 +102,14 @@ export function MockResultView(ctx = {}) {
     el('section.section', {}, [
       sectionHead('By section'),
       dataTable({
-        headers: ['Section', 'Questions', 'Attempted', 'Right', 'Score', 'Time'],
+        headers: ['Section', 'Questions', 'Attempted', 'Right', 'Score', 'Time'].map((h) => t(h)),
         rows: a.sections.map((s) => [s.key, s.count, s.attempted, s.correct, s.score, minutes(s.timeMs)])
       })
     ]),
     el('section.section', {}, [
       sectionHead('By topic', { hint: 'Weakest first' }),
       dataTable({
-        headers: ['Topic', 'Questions', 'Attempted', 'Right', 'Accuracy', 'Avg time'],
+        headers: ['Topic', 'Questions', 'Attempted', 'Right', 'Accuracy', 'Avg time'].map((h) => t(h)),
         rows: a.topics
           .slice()
           .sort((p, q) => p.correct / p.count - q.correct / q.count)

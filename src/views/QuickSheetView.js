@@ -9,7 +9,8 @@
  */
 
 import { el } from '../utils/dom.js';
-import { plural } from '../utils/format.js';
+import { t, tn } from '../i18n/index.js';
+
 import { navigate } from '../app/router.js';
 import { shortcutFit } from '../components/FormulaCard.js';
 import { button, chip, emptyState, linkButton, segmented, switchControl } from '../components/ui.js';
@@ -25,10 +26,13 @@ const KINDS = [
   { id: 'traps', label: 'Traps' },
   { id: 'strategy', label: 'Strategy' }
 ];
-const NAMES = { formula: 'formula', shortcut: 'shortcut', traps: 'trap' };
+const COUNTED = {
+  formula: ['{n} formula', '{n} formulas'],
+  shortcut: ['{n} shortcut', '{n} shortcuts'],
+  traps: ['{n} trap', '{n} traps']
+};
 const TITLES = { formula: 'Formula sheet', shortcut: 'Shortcut sheet', traps: 'Traps sheet', strategy: 'Exam strategy' };
 const sheetKind = (value) => (KINDS.some((k) => k.id === value) ? value : 'formula');
-
 
 /** Where a sheet lives; everything it shows is decided by the address, so it can be bookmarked. */
 export function sheetPath({ kind = 'formula', topicId = null, scope = 'all', detail = null } = {}) {
@@ -173,8 +177,8 @@ export async function QuickSheetView(ctx) {
         el('p.text-sm.text-muted', {
           text: total
             ? strategy
-              ? `${total} ways to reach or check an answer faster, whatever the topic. Just for reading: nothing here is scored.`
-              : `${plural(total, NAMES[kind])} across ${plural(sections.length, 'topic')}. Just for reading: nothing here is scored.`
+              ? `${t('{n} ways to reach or check an answer faster, whatever the topic.', { n: total })} ${t('Just for reading: nothing here is scored.')}`
+              : `${tn(total, ...COUNTED[kind])} ${tn(sections.length, 'across {n} topic.', 'across {n} topics.')} ${t('Just for reading: nothing here is scored.')}`
             : 'Just for reading: nothing here is scored.'
         }),
         strategy ? null : el('div.sheet__filters', {}, [el('div.sheet__scopes', {}, scopes), jump])

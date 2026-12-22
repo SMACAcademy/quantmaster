@@ -1,7 +1,8 @@
 /** Topic catalogue with search, filters and sorting. */
 
+import { t, tn } from '../i18n/index.js';
 import { el, render } from '../utils/dom.js';
-import { plural } from '../utils/format.js';
+
 import { badge, chip, emptyState, searchInput, segmented } from '../components/ui.js';
 import { topicCard } from '../components/TopicCard.js';
 import { topicRepository, getTopicContentSummary } from '../repositories/contentRepository.js';
@@ -70,7 +71,7 @@ export function TopicsView(ctx) {
   function draw() {
     const topics = filtered();
     const withContent = topics.filter((t) => getTopicContentSummary(t.id).levelCount > 0).length;
-    countLine.textContent = `${plural(topics.length, 'topic')} · ${withContent} ready to practise`;
+    countLine.textContent = `${tn(topics.length, '{n} topic', '{n} topics')} · ${t('{n} ready to practise', { n: withContent })}`;
 
     render(
       grid,
@@ -152,7 +153,7 @@ export function TopicsView(ctx) {
 
     render(statusRow, [
       ...STATUS_FILTERS.map((filter) =>
-        chip(filter.label, {
+        chip(t(filter.label), {
           pressed: status === filter.id,
           onClick: () => {
             status = filter.id;

@@ -2,7 +2,8 @@
 
 import { el } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
-import { plural, relativeTime } from '../utils/format.js';
+import { relativeTime } from '../utils/format.js';
+import { t, tn } from '../i18n/index.js';
 import { navigate } from '../app/router.js';
 import { setActiveSession } from '../app/state.js';
 import {
@@ -199,8 +200,8 @@ export async function TopicDetailView(ctx) {
       ? el('section.section', {}, [
           sectionHead('Level progression', {
             hint: allLevelsUnlocked()
-              ? `${plural(summary.totalLevels, 'level')} · all open (Settings → Unlock all levels)`
-              : `${plural(summary.totalLevels, 'level')} · complete one to unlock the next`
+              ? `${tn(summary.totalLevels, '{n} level', '{n} levels')} · ${t('all open (Settings → Unlock all levels)')}`
+              : `${tn(summary.totalLevels, '{n} level', '{n} levels')} · ${t('complete one to unlock the next')}`
           }),
           levelList(summary.levels, {
             onOpen: (level) => navigate(`/topics/${topic.id}/levels/${level.id}`)
@@ -278,7 +279,7 @@ export async function TopicDetailView(ctx) {
                   el('div.review-item__q', { text: entry.question.question }),
                   el('div.review-item__meta', {}, [
                     entry.concept ? el('span', { text: entry.concept.name }) : null,
-                    el('span', { text: `${plural(entry.record.timesWrong, 'time')} wrong` }),
+                    el('span', { text: tn(entry.record.timesWrong, 'wrong {n} time', 'wrong {n} times') }),
                     el('span', { text: relativeTime(entry.record.lastAttemptAt) })
                   ])
                 ])
@@ -305,7 +306,7 @@ export async function TopicDetailView(ctx) {
     if (!cards.length) return null;
     return el('section.section', {}, [
       sectionHead(heading, {
-        hint: cards.length > 6 ? `6 of ${cards.length}` : null,
+        hint: cards.length > 6 ? t('{n} of {total}', { n: 6, total: cards.length }) : null,
         action: el('div.row', { style: { gap: '4px' } }, [
           linkButton('Read all', sheetPath({ kind, topicId: topic.id }), { variant: 'ghost', size: 'sm' }),
           kind === 'formula' ? linkButton('Traps', sheetPath({ kind: 'traps', topicId: topic.id }), { variant: 'ghost', size: 'sm' }) : null,

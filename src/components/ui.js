@@ -1,6 +1,7 @@
 /** Small presentational primitives shared across views. */
 
 import { el } from '../utils/dom.js';
+import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { clamp } from '../utils/format.js';
 
@@ -27,7 +28,7 @@ export function progressBar(percent, { variant = '', size = '', label = null } =
       'aria-valuenow': String(value),
       'aria-valuemin': '0',
       'aria-valuemax': '100',
-      'aria-label': label || `${value}% complete`
+      'aria-label': label || t('{n}% complete', { n: value })
     },
     [el('div.progress__fill', { style: { width: `${value}%` } })]
   );

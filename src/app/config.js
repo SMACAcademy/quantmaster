@@ -164,6 +164,8 @@ export const BIG_STREAK_MILESTONES = [7, 30, 100, 365];
 
 export const DEFAULT_SETTINGS = {
   theme: 'system',
+  /** Interface language: 'en', 'hi' or 'ta' (src/i18n). Questions and lessons stay in English. */
+  language: 'en',
   motion: 'full', // 'full' | 'reduced'
   /** 'auto': no 3D tour on a phone saving data or short of memory (app/device.js); 'on': asked for it anyway. */
   tour3d: 'auto',

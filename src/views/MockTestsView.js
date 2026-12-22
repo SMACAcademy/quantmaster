@@ -4,7 +4,8 @@
  */
 
 import { el, render } from '../utils/dom.js';
-import { plural, relativeTime } from '../utils/format.js';
+import { relativeTime } from '../utils/format.js';
+import { t, tn } from '../i18n/index.js';
 import { navigate } from '../app/router.js';
 import { badge, button, disclosure, linkButton, sectionHead, settingRow } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
@@ -30,7 +31,9 @@ function patternCard(pattern) {
     pattern.blueprint.length > 1 ? sectionTests(pattern) : null,
     el('div.mock-card__foot', {}, [
       el('span.text-xs.text-subtle', {
-        text: best ? `Best ${best.score} / ${maxScore(pattern)} · ${plural(tries, 'attempt')}` : 'Not attempted yet'
+        text: best
+          ? `${t('Best {score} / {max}', { score: best.score, max: maxScore(pattern) })} · ${tn(tries, '{n} attempt', '{n} attempts')}`
+          : 'Not attempted yet'
       }),
       el('div.row', { style: { gap: '4px' } }, [
         linkButton('Exam-day kit', `/print/exam/${pattern.id}`, { variant: 'ghost', size: 'sm', iconName: 'printer' }),
@@ -171,7 +174,7 @@ export function MockTestsView(ctx = {}) {
       }
     },
     [
-      el('option', { value: 'all', text: `All exams (${MOCK_PATTERNS.length} papers)` }),
+      el('option', { value: 'all', text: t('All exams ({n} papers)', { n: MOCK_PATTERNS.length }) }),
       ...Object.entries(EXAM_PAPERS).map(([id, paper]) => el('option', { value: id, text: paper.name }))
     ]
   );

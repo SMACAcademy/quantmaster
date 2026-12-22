@@ -1,8 +1,9 @@
 /** End-of-session summary: what happened, what improved, what to do next. */
 
 import { el } from '../utils/dom.js';
+import { t, tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { formatDuration, plural } from '../utils/format.js';
+import { formatDuration } from '../utils/format.js';
 import { navigate } from '../app/router.js';
 import { getLastResult } from '../app/state.js';
 import { badge, button, linkButton, statTile, emptyState, sectionHead } from '../components/ui.js';
@@ -41,7 +42,7 @@ export function ResultsView() {
       el('div', { class: 'text-xs text-subtle', text: result.title }),
       el('div.results__score', { text: `${result.accuracy}%` }),
       el('div.text-muted', {
-        text: `${result.correct} of ${result.attempted} correct`
+        text: t('{n} of {total} correct', { n: result.correct, total: result.attempted })
       }),
       headline.badge,
       el('p.text-sm.text-muted', { style: { maxWidth: '46ch' }, text: headline.message }),
@@ -79,7 +80,7 @@ export function ResultsView() {
       statTile(result.correct, 'Correct', 'success'),
       statTile(result.wrong, 'To review', result.wrong ? 'danger' : ''),
       statTile(`+${result.xpEarned}`, 'XP earned', 'warning'),
-      statTile(formatDuration(result.totalTimeMs / 1000), 'Time'),
+      statTile(formatDuration(result.totalTimeMs / 1000), t('Time')),
       statTile(
         result.averageTimeMs ? formatDuration(result.averageTimeMs / 1000) : '—',
         'Avg / question'
@@ -93,7 +94,7 @@ export function ResultsView() {
             icon('check', { size: 18 }),
             el('div', {}, [
               el('div.font-bold', {
-                text: `${plural(result.correctedMistakes, 'previous mistake')} corrected`
+                text: tn(result.correctedMistakes, '{n} previous mistake corrected', '{n} previous mistakes corrected')
               }),
               el('div.text-sm.text-muted', {
                 text: 'Fixing a specific error is worth more than a new question answered.'
@@ -181,8 +182,8 @@ function buildHeadline(result, level) {
     return {
       badge: badge(
         tooFewAttempts
-          ? `Answer ${needed} to complete this level`
-          : `Needs ${criteria.minimumAccuracy}% to pass`,
+          ? t('Answer {n} to complete this level', { n: needed })
+          : t('Needs {n}% to pass', { n: criteria.minimumAccuracy }),
         'warning',
         { icon: 'target' }
       ),

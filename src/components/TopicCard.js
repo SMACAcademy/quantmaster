@@ -1,8 +1,9 @@
 /** Topic card used on the dashboard and in the topic catalogue. */
 
 import { el } from '../utils/dom.js';
+import { tn } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { plural } from '../utils/format.js';
+
 import { badge, progressBar } from './ui.js';
 import { getTopicContentSummary } from '../repositories/contentRepository.js';
 import { getTopicSummary } from '../services/learningEngine.js';
@@ -51,7 +52,7 @@ export function topicCard(topic, { compact = false } = {}) {
         : null,
       el('div.topic-card__meta', {}, [
         hasContent
-          ? el('span', {}, [icon('layers', { size: 13 }), plural(content.levelCount, 'level')])
+          ? el('span', {}, [icon('layers', { size: 13 }), tn(content.levelCount, '{n} level', '{n} levels')])
           : null,
         hasContent
           ? el('span', {}, [icon('help', { size: 13 }), `${content.questionCount} questions`])

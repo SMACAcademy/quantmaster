@@ -10,6 +10,7 @@ import { route, setNotFound, startRouter, navigate } from './app/router.js';
 import { applyKeyboardHints, applyMotion, applyTheme, getSettings } from './app/state.js';
 import { on, EVENTS } from './app/eventBus.js';
 import { createAppShell } from './components/AppShell.js';
+import { loadLanguage, t } from './i18n/index.js';
 import { initToasts, showToast } from './components/Toast.js';
 import { initModals, showAchievementModal } from './components/Modal.js';
 import { celebrate, floatXp, milestoneActive, showStreakMilestone } from './components/Celebration.js';
@@ -52,6 +53,9 @@ async function boot() {
   applyTheme(settings.theme);
   applyMotion(settings.motion);
   applyKeyboardHints(settings.showKeyboardHints);
+
+  // The chosen language loads before anything is drawn, so no screen shows in two.
+  await loadLanguage(settings.language);
 
   initToasts(document.getElementById('toast-root'));
   initModals(document.getElementById('modal-root'));
@@ -204,7 +208,7 @@ function wireGlobalEvents() {
     }
     if (milestone || repaired) celebrate({ intensity: 'medium' });
     showToast({
-      title: repaired ? `Streak repaired: ${current} days` : `${current}-day streak`,
+      title: repaired ? t('Streak repaired: {n} days', { n: current }) : t('{n}-day streak', { n: current }),
       body:
         notes.join(' ') ||
         (repaired
