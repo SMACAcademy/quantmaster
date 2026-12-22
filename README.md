@@ -49,7 +49,7 @@
 - Over 2,400 hand-written questions (every topic has at least 13) and 651 concepts, each taught in a lesson. Every topic has formula and shortcut cards, every shortcut says when to use it and when not to, and over 1,100 questions show a quicker "exam way" beside the long way
 - "Use when" and "Don't use when" on shortcut cards, and an exam way beside the long way on solutions (complete for arithmetic and algebra, with the other topics to follow)
 - A searchable glossary of 110 exam words in plain English, Hindi and Tamil
-- The interface in English, हिन्दी or தமிழ் (new, being checked by teachers): buttons, menus, messages and results follow the language chosen in the footer or in Settings. Questions, lessons and exam names stay in English, as most exam papers print them, and so do the printables and the teacher page for now
+- The interface in English, हिन्दी or தமிழ் (new, being checked by teachers): buttons, menus, messages, results, printables and the teacher page follow the language chosen in the footer or in Settings. Questions, lessons and exam names stay in English, as most exam papers print them
 - 11 question types: single choice, multiple choice, numeric entry, formula and method recognition, true/false, assertion–reason, match the following, ordering steps, identify the error, select the next step
 
 **Unlimited practice**

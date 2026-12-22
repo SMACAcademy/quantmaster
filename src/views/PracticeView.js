@@ -256,7 +256,7 @@ export async function PracticeView(ctx) {
                 el('div', { style: { flex: 1, minWidth: 0 } }, [
                   el('div.font-bold', { text: entry.concept.name }),
                   el('div.text-xs.text-subtle', {
-                    text: `${entry.state.correctAttempts}/${entry.state.attempts} correct`
+                    text: t('{n}/{total} correct', { n: entry.state.correctAttempts, total: entry.state.attempts })
                   })
                 ]),
                 badge(`${Math.round(entry.score)}%`, 'danger'),

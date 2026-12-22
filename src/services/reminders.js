@@ -20,6 +20,7 @@ import { on, EVENTS } from '../app/eventBus.js';
 import { getSettings, settingsStore, updateSettings } from '../app/state.js';
 import { dayKey } from '../utils/format.js';
 import { getStreakStatus } from './gamification.js';
+import { t } from '../i18n/index.js';
 
 export const REMINDER_CACHE = 'qm-reminders';
 const STATE_PATH = '__qm-reminder-state';
@@ -55,14 +56,14 @@ export function shouldRemind(state, now = new Date()) {
 export function reminderMessage({ streak = 0, freezes = 0 } = {}) {
   if (streak > 0) {
     return {
-      title: `Keep your ${streak}-day streak going`,
+      title: t('Keep your {n}-day streak going', { n: streak }),
       body:
         freezes > 0
-          ? 'Five questions is enough to count today.'
-          : 'Five questions is enough to count today. You have no streak freeze left to cover a missed day.'
+          ? t('Five questions is enough to count today.')
+          : t('Five questions is enough to count today. You have no streak freeze left to cover a missed day.')
     };
   }
-  return { title: 'Time for a little practice', body: 'A few questions today keeps your skills fresh.' };
+  return { title: t('Time for a little practice'), body: t('A few questions today keeps your skills fresh.') };
 }
 
 /* ----------------------------- browser support ----------------------------- */

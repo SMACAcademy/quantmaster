@@ -1,7 +1,7 @@
 /** Topic card used on the dashboard and in the topic catalogue. */
 
 import { el } from '../utils/dom.js';
-import { tn } from '../i18n/index.js';
+import { tn, t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 
 import { badge, progressBar } from './ui.js';
@@ -27,7 +27,7 @@ export function topicCard(topic, { compact = false } = {}) {
       href: `#/topics/${topic.id}`,
       class: `topic-card ${hasContent ? '' : 'is-locked'}`.trim(),
       style: { '--cat': `var(--cat-${topic.colorToken})`, color: 'inherit', textDecoration: 'none' },
-      'aria-label': `${topic.name}, ${status.label}, mastery ${summary.mastery.score}%`
+      'aria-label': t('{topic}, {status}, mastery {n}%', { topic: topic.name, status: t(status.label), n: summary.mastery.score })
     },
     [
       el('div.topic-card__top', {}, [
@@ -55,13 +55,13 @@ export function topicCard(topic, { compact = false } = {}) {
           ? el('span', {}, [icon('layers', { size: 13 }), tn(content.levelCount, '{n} level', '{n} levels')])
           : null,
         hasContent
-          ? el('span', {}, [icon('help', { size: 13 }), `${content.questionCount} questions`])
+          ? el('span', {}, [icon('help', { size: 13 }), tn(content.questionCount, '{n} question', '{n} questions')])
           : null,
         content.formulaCount
-          ? el('span', {}, [icon('cards', { size: 13 }), `${content.formulaCount} formulas`])
+          ? el('span', {}, [icon('cards', { size: 13 }), tn(content.formulaCount, '{n} formula', '{n} formulas')])
           : null,
         summary.accuracy !== null
-          ? el('span', {}, [icon('target', { size: 13 }), `${summary.accuracy}% accuracy`])
+          ? el('span', {}, [icon('target', { size: 13 }), t('{n}% accuracy', { n: summary.accuracy })])
           : null,
         !hasContent ? el('span', { text: 'Content in progress' }) : null
       ])

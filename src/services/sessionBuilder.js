@@ -230,7 +230,16 @@ export function buildSetSession({ topicId, random = Math.random } = {}) {
     questions,
     mode: 'practice',
     title: 'Question set',
-    subtitle: name || `${topic?.name || 'Topic'} · ${questions.length} questions on one ${questions[0].chart ? 'graph' : questions[0].table ? 'table' : 'set of information'}`,
+    subtitle:
+      name ||
+      t(
+        questions[0].chart
+          ? '{topic} · {n} questions on one graph'
+          : questions[0].table
+            ? '{topic} · {n} questions on one table'
+            : '{topic} · {n} questions on one set of information',
+        { topic: topic?.name || t('Topic'), n: questions.length }
+      ),
     source: { type: 'set', topicId },
     returnTo: `/topics/${topicId}`
   });
@@ -255,7 +264,7 @@ export function buildHardSession({ topicId, count = 5 } = {}) {
     questions,
     mode: 'practice',
     title: 'Hard (CAT)',
-    subtitle: `${topic?.name || 'Topic'} · ${questions.length} CAT-level questions, about 2 to 3 minutes each`,
+    subtitle: t('{topic} · {n} CAT-level questions, about 2 to 3 minutes each', { topic: topic?.name || t('Topic'), n: questions.length }),
     source: { type: 'hard', topicId },
     returnTo: `/topics/${topicId}`
   });
@@ -284,7 +293,7 @@ export function buildFreshSession({ topicId = null, count = 10 } = {}) {
     questions: shuffle(questions),
     mode: 'practice',
     title: 'Fresh Questions',
-    subtitle: topic ? `${topic.name} · new numbers every time` : 'New numbers every time',
+    subtitle: topic ? t('{topic} · new numbers every time', { topic: topic.name }) : 'New numbers every time',
     source: { type: 'fresh', topicId },
     returnTo: topicId ? `/topics/${topicId}` : '/practice'
   });
@@ -329,7 +338,7 @@ export function buildConceptSession({ conceptId, count = 8 } = {}) {
     questions,
     mode: 'practice',
     title: concept.name,
-    subtitle: topic ? `${topic.name} · one concept` : 'One concept',
+    subtitle: topic ? t('{topic} · one concept', { topic: topic.name }) : 'One concept',
     source: { type: 'concept', topicId: concept.topicId, conceptId },
     returnTo: `/topics/${concept.topicId}`
   });
@@ -465,7 +474,7 @@ export function buildPresetSession(presetId = 'daily-mission', { topicId = null 
     questions,
     mode: 'smart',
     title: preset.name,
-    subtitle: `${preset.minutes}-minute session`,
+    subtitle: t('{n}-minute session', { n: preset.minutes }),
     source: { type: presetId === 'daily-mission' ? 'daily' : 'session', topicId, presetId },
     formulaCards,
     returnTo: '/dashboard'
@@ -488,7 +497,7 @@ export function buildExamSession({ topicIds = null, count = 15, secondsPerQuesti
     timerSecondsPerQuestion: secondsPerQuestion,
     returnTo: '/practice'
   });
-  session.subtitle = `${questions.length} questions · ${session.timerSecondsPerQuestion}s each`;
+  session.subtitle = t('{questions} · {s}s each', { questions: tn(questions.length, '{n} question', '{n} questions'), s: session.timerSecondsPerQuestion });
   return session;
 }
 

@@ -14,6 +14,7 @@ import { button, segmented } from './ui.js';
 import { drawPlot } from './simPlots.js';
 import { initialValues, normaliseValues, show, solvedTasks } from '../simulations/core.js';
 import { rememberSolved } from '../simulations/progress.js';
+import { t } from '../i18n/index.js';
 
 const valueText = (control, value) => {
   // `plain` values such as years are written without digit grouping (2023, not 2,023).
@@ -103,7 +104,7 @@ export function simulationPanel(simulation, { heading = 'h2', showTitle = true }
     solved = rememberSolved(simulation.id, solvedTasks(simulation, values, result.numbers));
     const now = new Set(solvedTasks(simulation, values, result.numbers));
     render(tasksBox, [
-      el('h4.sim__tasks-title', {}, [icon('target', { size: 16 }), `Try this (${solved.size} of ${simulation.tasks.length} done)`]),
+      el('h4.sim__tasks-title', {}, [icon('target', { size: 16 }), t('Try this ({n} of {total} done)', { n: solved.size, total: simulation.tasks.length })]),
       el(
         'ul.sim__task-list',
         {},

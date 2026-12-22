@@ -33,7 +33,7 @@ export function retrySession(pattern, analysis) {
     questions,
     mode: 'practice',
     title: 'Retry: questions missed',
-    subtitle: `${pattern.name} · ${questions.length} questions, with hints and solutions`,
+    subtitle: t('{name} · {n} questions, with hints and solutions', { name: pattern.name, n: questions.length }),
     source: { type: 'mock-retry', patternId: pattern.id },
     returnTo: '/mock'
   });
@@ -45,7 +45,7 @@ function start(session) {
   navigate('/quiz');
 }
 
-const seconds = (ms) => `${Math.round(ms / 1000)}s`;
+const seconds = (ms) => t('{s}s', { s: Math.round(ms / 1000) });
 const minutes = (ms) => {
   const total = Math.round(ms / 1000);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
@@ -86,7 +86,7 @@ export function MockResultView(ctx = {}) {
     el('div.page-head', {}, [
       el('div.page-head__text', {}, [
         el('h1', { text: `${pattern.name}: ${a.score} / ${a.maxScore}` }),
-        el('p', { text: timedOut ? 'Time ran out; your answers were submitted automatically.' : `Finished in ${minutes(a.usedMs)} of ${pattern.minutes}:00.` })
+        el('p', { text: timedOut ? 'Time ran out; your answers were submitted automatically.' : t('Finished in {time} of {total}.', { time: minutes(a.usedMs), total: `${pattern.minutes}:00` }) })
       ])
     ]),
     pattern.batch ? scoreCodeCard(pattern, scoreCode) : null,
@@ -95,7 +95,7 @@ export function MockResultView(ctx = {}) {
       statTile(`${a.accuracy}%`, 'Accuracy'),
       statTile(`${a.attempted}/${a.total}`, 'Attempted'),
       statTile(`${a.lost}`, 'Marks lost to wrong answers', a.lost ? 'warning' : ''),
-      statTile(seconds(a.averageMs), `Per answer (budget ${seconds(a.budgetMs)})`)
+      statTile(seconds(a.averageMs), t('Per answer (budget {time})', { time: seconds(a.budgetMs) }))
     ]),
     el('div.card.mock-advice', {}, [el('h2', { text: 'What to change next time' }), el('ul', {}, a.advice.map((line) => el('li', { text: line })))]),
     nextSteps(pattern, a, topicName),
@@ -113,7 +113,7 @@ export function MockResultView(ctx = {}) {
         rows: a.topics
           .slice()
           .sort((p, q) => p.correct / p.count - q.correct / q.count)
-          .map((t) => [topicName(t.key), t.count, t.attempted, t.correct, t.attempted ? `${Math.round((t.correct / t.attempted) * 100)}%` : '—', seconds(t.timeMs / t.count)])
+          .map((row) => [topicName(row.key), row.count, row.attempted, row.correct, row.attempted ? `${Math.round((row.correct / row.attempted) * 100)}%` : '—', seconds(row.timeMs / row.count)])
       })
     ]),
     el('section.section', {}, [
@@ -129,10 +129,10 @@ export function MockResultView(ctx = {}) {
         { style: { gap: '8px' } },
         a.rows.map((row) =>
           disclosure(
-            `Q${row.index + 1}. ${STATUS[row.status]} · ${row.marks > 0 ? '+' : ''}${row.marks} · ${seconds(row.timeMs)} · ${row.question.question}`,
+            `Q${row.index + 1}. ${t(STATUS[row.status])} · ${row.marks > 0 ? '+' : ''}${row.marks} · ${seconds(row.timeMs)} · ${row.question.question}`,
             () =>
               el('div.stack', {}, [
-                el('p.text-sm', { text: `Your answer: ${yourAnswer(row)}. Correct answer: ${describeCorrectAnswer(row.question)}.` }),
+                el('p.text-sm', { text: t('Your answer: {yours}. Correct answer: {answer}.', { yours: yourAnswer(row), answer: describeCorrectAnswer(row.question) }) }),
                 solutionPanel(row.question, { showAnswer: false })
               ])
           )
@@ -155,7 +155,7 @@ function scoreCodeCard(pattern, scoreCode) {
       el('p.text-sm', { text: 'You had already taken this paper on this device, so this attempt has no score code. Your teacher has the code from your first attempt.' })
     ]);
   }
-  const message = `${pattern.name}: my score code is ${scoreCode}`;
+  const message = t('{paper}: my score code is {code}', { paper: pattern.name, code: scoreCode });
   return el('div.card.batch-code', {}, [
     el('h2', { text: 'Send this code to your teacher' }),
     el('p.batch-code__value', { text: scoreCode }),
@@ -176,10 +176,10 @@ function nextSteps(pattern, a, topicName) {
     sectionHead('Next steps'),
     el('div.row.row--wrap', { style: { gap: '10px' } }, [
       missed
-        ? button(`Retry the ${missed} missed`, { variant: 'primary', iconName: 'refresh', onClick: () => start(retrySession(pattern, a)) })
+        ? button(t('Retry the {n} missed', { n: missed }), { variant: 'primary', iconName: 'refresh', onClick: () => start(retrySession(pattern, a)) })
         : null,
       ...weak.map((topicId) =>
-        button(`Practise ${topicName(topicId)}`, {
+        button(t('Practise {name}', { name: topicName(topicId) }), {
           variant: 'soft',
           iconName: 'target',
           onClick: withAllContent(() => start(buildSmartSession({ topicId })))

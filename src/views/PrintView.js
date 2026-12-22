@@ -19,7 +19,6 @@
 
 import { setRun, setRunLabel } from '../utils/questionSets.js';
 import { el } from '../utils/dom.js';
-import { plural } from '../utils/format.js';
 import { navigate } from '../app/router.js';
 import { setActiveSession } from '../app/state.js';
 import { button, dataTable, emptyState, linkButton, sectionHead } from '../components/ui.js';
@@ -51,8 +50,24 @@ import {
   worksheetQuestions,
   worksheetTopic
 } from '../print/sheets.js';
+import { t, tn } from '../i18n/index.js';
 
 const CALLOUT_LABELS = { tip: 'Tip', warning: 'Watch out', success: 'Check' };
+
+/** Where a question's shared data is, when it is not printed again beside it. */
+const DATA_IN_EXAMPLE = {
+  graph: 'Use the chart in the solved example.',
+  table: 'Use the table in the solved example.',
+  figure: 'Use the figure in the solved example.',
+  information: 'Use the information in the solved example.'
+};
+const DATA_WITH_QUESTION = {
+  graph: 'Use the graph given with question {n}.',
+  table: 'Use the table given with question {n}.',
+  figure: 'Use the figure given with question {n}.',
+  information: 'Use the information given with question {n}.'
+};
+const dataKind = (q) => (q.chart ? 'graph' : q.table ? 'table' : q.figure ? 'figure' : 'information');
 
 /* ------------------------------ shared pieces ------------------------------ */
 
@@ -65,13 +80,13 @@ function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, 
   if (pq.seeSolved) pictures = false;
   return el('li.pq', {}, [
     ...before,
-    pq.seeSolved ? el('p.pq__context', { text: `Use the ${q.chart ? 'chart' : q.table ? 'table' : q.figure ? 'figure' : 'information'} in the solved example.` }) : null,
+    pq.seeSolved ? el('p.pq__context', { text: t(DATA_IN_EXAMPLE[dataKind(q)]) }) : null,
     pictures && q.context ? el('p.pq__context', { text: q.context }) : null,
     pictures && q.table ? dataTable(q.table) : null,
     pictures && q.chart ? chartWidget(q.chart) : null,
     pictures && q.figure ? figureWidget(q.figure) : null,
     el('p.pq__stem', { text: q.question }),
-    q.assertion ? el('p.pq__context', { text: `Assertion (A): ${q.assertion}  Reason (R): ${q.reason}` }) : null,
+    q.assertion ? el('p.pq__context', { text: `${t('Assertion (A): {text}', { text: q.assertion })}  ${t('Reason (R): {text}', { text: q.reason })}` }) : null,
     pq.options.length
       ? el(
           `ol.pq__options${inline ? '.pq__options--inline' : ''}`,
@@ -79,7 +94,7 @@ function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, 
           pq.options.map((option) => el('li', {}, [el('span.pq__letter', { text: `(${option.letter})` }), ` ${option.text}`]))
         )
       : blank
-        ? el('p.pq__blank', { text: `Answer: ____________${unit ? ` ${unit}` : ''}` })
+        ? el('p.pq__blank', { text: t('Answer: {answer}', { answer: `____________${unit ? ` ${unit}` : ''}` }) })
         : null,
     ...after
   ]);
@@ -94,8 +109,7 @@ function sheetQuestionNodes(pqs, offset = 0) {
     const run = setRun(pqs, index, (item) => item.question);
     if (!run) return paperQuestionNode(pq);
     if (index === run.first) return paperQuestionNode(pq, { before: [el('p.pq__set', { text: setRunLabel(run, pq.question) })] });
-    const what = pq.question.chart ? 'graph' : pq.question.table ? 'table' : pq.question.figure ? 'figure' : 'information';
-    return paperQuestionNode(pq, { pictures: false, before: [el('p.pq__context', { text: `Use the ${what} given with question ${offset + run.first + 1}.` })] });
+    return paperQuestionNode(pq, { pictures: false, before: [el('p.pq__context', { text: t(DATA_WITH_QUESTION[dataKind(pq.question)], { n: offset + run.first + 1 }) })] });
   });
 }
 
@@ -128,8 +142,8 @@ function summaryBody(topicId, level) {
             {},
             s.shortcuts.flatMap((card) => [
               el('dt', { text: card.title }),
-              el('dd', {}, [cardFormula(card.formula), card.example ? el('p.pf__example', { text: `e.g. ${card.example}` }) : null,
-                card.avoidWhen ? el('p.pf__avoid', { text: `Not when: ${card.avoidWhen}` }) : null
+              el('dd', {}, [cardFormula(card.formula), card.example ? el('p.pf__example', { text: t('e.g. {text}', { text: card.example }) }) : null,
+                card.avoidWhen ? el('p.pf__avoid', { text: t('Not when: {text}', { text: card.avoidWhen }) }) : null
               ])
             ])
           )
@@ -155,7 +169,7 @@ function summaryBody(topicId, level) {
       ? section('Test yourself', [
           el('ol.pqs', {}, s.selfTest.map((pq) => paperQuestionNode(pq, { inline: true }))),
           // Upside down, so a glance does not give the answers away.
-          el('p.ps__answers', { text: `Answers: ${s.selfTest.map((pq, i) => `${i + 1}. ${pq.answer}`).join('   ')}` })
+          el('p.ps__answers', { text: t('Answers: {list}', { list: s.selfTest.map((pq, i) => `${i + 1}. ${pq.answer}`).join('   ') }) })
         ])
       : null
   ];
@@ -169,7 +183,7 @@ async function SummaryView(ctx) {
   if (!topic) return notFound();
   const view = printableView({
     title: topic.name,
-    subtitle: `One-page summary · ${topic.categoryName}`,
+    subtitle: t('One-page summary · {area}', { area: topic.categoryName }),
     howTo: 'Read it the evening before. Fold back the self-test answers and try the three questions. Scan the code to practise this topic.',
     link: appLink(`/topics/${topic.id}`),
     oneSide: true,
@@ -179,7 +193,7 @@ async function SummaryView(ctx) {
     body: summaryBody(topic.id, 0)
   });
   fitToPage(view, (level) => summaryBody(topic.id, level), SUMMARY_LIMITS.length);
-  return done(view, `${topic.name}: one-page summary`);
+  return done(view, t('{topic}: one-page summary', { topic: topic.name }));
 }
 
 /** Links between the three topic sheets. */
@@ -201,7 +215,7 @@ function noteBlock(block, checks) {
       if (!question) return null;
       const pq = paperQuestion(question);
       checks.push(pq);
-      return el('div.pn.pn--check', {}, [el('p.pn__label', { text: `Try it ${checks.length}` }), el('ol.pqs.pqs--plain', {}, [paperQuestionNode(pq, { inline: true })])]);
+      return el('div.pn.pn--check', {}, [el('p.pn__label', { text: t('Try it {n}', { n: checks.length }) }), el('ol.pqs.pqs--plain', {}, [paperQuestionNode(pq, { inline: true })])]);
     }
     case 'formula':
       return el('div.pn.pn--formula', {}, [title, cardFormula(block.body), block.caption ? el('p.pn__caption', { text: block.caption }) : null]);
@@ -219,7 +233,7 @@ function noteBlock(block, checks) {
       return el('div.pn.pn--figure', {}, [title, chartWidget(block.chart), el('p.pn__body', { text: block.body })]);
     case 'simulation': {
       const meta = getSimulationMeta(block.simulationId);
-      return meta ? el('p.pn.pn--sim', { text: `In the app: the "${meta.title}" simulation lets you try this with your own numbers.` }) : null;
+      return meta ? el('p.pn.pn--sim', { text: t('In the app: the "{name}" simulation lets you try this with your own numbers.', { name: meta.title }) }) : null;
     }
     default:
       return el('div.pn', {}, [title, el('p.pn__body', { text: block.body })]);
@@ -250,7 +264,7 @@ async function NotesView(ctx) {
   return done(
     printableView({
       title: notes.topic.name,
-      subtitle: `Notes · ${plural(notes.levels.length, 'lesson')}`,
+      subtitle: t('Notes · {lessons}', { lessons: tn(notes.levels.length, '{n} lesson', '{n} lessons') }),
       howTo: 'Read a lesson, cover the answers at the end and do its "Try it" questions, then practise the level in the app.',
       link: appLink(`/topics/${notes.topic.id}`),
       kind: 'notes',
@@ -258,7 +272,7 @@ async function NotesView(ctx) {
       controls: topicControls(notes.topic.id, 'notes'),
       body
     }),
-    `${notes.topic.name}: notes`
+    t('{topic}: notes', { topic: notes.topic.name })
   );
 }
 
@@ -284,7 +298,7 @@ async function WorksheetView(ctx) {
       el('span', { text: 'Name ______________________' }),
       el('span', { text: 'Date ___________' }),
       el('span', { text: 'Time taken ________' }),
-      el('span', { text: `Score ____ / ${questions.length}` })
+      el('span', { text: t('Score ____ / {n}', { n: questions.length }) })
     ]),
     el('p.pw-code', {}, [
       'Code ',
@@ -294,15 +308,15 @@ async function WorksheetView(ctx) {
     el('ol.pqs.pqs--sheet', {}, sheetQuestionNodes(questions)),
     withKey
       ? el('section.ps.ps--key.pw-key', {}, [
-          el('h2.ps__title', { text: `Answer key · ${code}` }),
+          el('h2.ps__title', { text: t('Answer key · {code}', { code }) }),
           el('ol.pk', {}, questions.map((pq) => el('li', {}, [el('p', {}, [el('strong', { text: pq.answer })]), ...workedAnswer(pq).slice(0, 2)])))
         ])
       : null
   ];
   return done(
     printableView({
-      title: `${topic.name}: worksheet`,
-      subtitle: `${plural(questions.length, 'question')}, easy to hard${withKey ? ' · answer key on the last page' : ''}`,
+      title: t('{topic}: worksheet', { topic: topic.name }),
+      subtitle: [t('{questions}, easy to hard', { questions: tn(questions.length, '{n} question', '{n} questions') }), withKey ? t('answer key on the last page') : null].filter(Boolean).join(' · '),
       howTo: 'Answer on paper with a timer running, then check with the key (it starts on a new page, so it can be kept apart) or enter the code in the app.',
       link: appLink(`/worksheet/${code}`),
       kind: 'worksheet',
@@ -318,7 +332,7 @@ async function WorksheetView(ctx) {
       ],
       body
     }),
-    `${topic.name}: worksheet`
+    t('{topic}: worksheet', { topic: topic.name })
   );
 }
 
@@ -345,7 +359,7 @@ async function OpenWorksheetView(ctx) {
     createSession({
       questions: sheet.questions,
       mode: 'practice',
-      title: `Worksheet ${sheet.code}`,
+      title: t('Worksheet {code}', { code: sheet.code }),
       subtitle: sheet.topic.name,
       source: { type: 'worksheet', code: sheet.code, topicId: sheet.topic.id },
       returnTo: '/print'
@@ -380,17 +394,17 @@ async function BatchPaperView(ctx) {
     el('div.pw-head', {}, [
       el('span', { text: 'Name ______________________' }),
       el('span', { text: 'Roll no. ________' }),
-      el('span', { text: `Time: ${pattern.minutes} min` }),
-      el('span', { text: `Score ____ / ${maxScore(pattern)}` })
+      el('span', { text: t('Time: {n} min', { n: pattern.minutes }) }),
+      el('span', { text: t('Score ____ / {n}', { n: maxScore(pattern) }) })
     ]),
-    el('p.pw-code', {}, [`Paper `, el('strong.pw-code__value', { text: id }), `. ${markingText(pattern)}.`]),
+    el('p.pw-code', {}, ['Paper ', el('strong.pw-code__value', { text: id }), `. ${t('{sentence}.', { sentence: markingText(pattern) })}`]),
     ...sections.flatMap((s) => [
       many ? el('h2.ps__title', { text: s.label }) : null,
       el('ol.pqs.pqs--sheet', { start: String(s.start + 1) }, sheetQuestionNodes(pqs.slice(s.start, s.end), s.start))
     ]),
     withKey
       ? el('section.ps.ps--key.pw-key', {}, [
-          el('h2.ps__title', { text: `Answer key · ${id}` }),
+          el('h2.ps__title', { text: t('Answer key · {code}', { code: id }) }),
           el('ol.pk', {}, pqs.map((pq) => el('li', {}, [el('p', {}, [el('strong', { text: pq.answer })]), ...workedAnswer(pq).slice(0, 2)])))
         ])
       : null
@@ -398,7 +412,7 @@ async function BatchPaperView(ctx) {
   return done(
     printableView({
       title,
-      subtitle: `${plural(items.length, 'question')} in ${pattern.minutes} minutes${withKey ? ' · answer key on the last page' : ''}`,
+      subtitle: [t('{questions} in {n} minutes', { questions: tn(items.length, '{n} question', '{n} questions'), n: pattern.minutes }), withKey ? t('answer key on the last page') : null].filter(Boolean).join(' · '),
       howTo: 'Hand out the pages before the key; the key starts on a new page so it can be kept apart. The same questions are in the student link.',
       link: appLink(`/teach/${id}`),
       kind: 'worksheet',
@@ -440,7 +454,7 @@ async function MasterView() {
   return done(
     printableView({
       title: 'The night before: every topic on a few sides',
-      subtitle: `${plural(groups.reduce((n, g) => n + g.topics.length, 0), 'topic')}: the key formulas and the commonest trap in each`,
+      subtitle: t('{topics}: the key formulas and the commonest trap in each', { topics: tn(groups.reduce((n, g) => n + g.topics.length, 0), '{n} topic', '{n} topics') }),
       howTo: 'Read it once the night before and once on the way. Anything that looks unfamiliar: open that topic’s one-page summary.',
       link: appLink('/print'),
       kind: 'master',
@@ -459,7 +473,7 @@ async function FormulaIndexView() {
     {},
     entries.map(({ card, topic }) =>
       el('div.pi__entry', {}, [
-        el('p.pi__head', {}, [el('strong', { text: card.title }), el('span.pi__topic', { text: ` · ${topic.name}${card.kind === 'shortcut' ? ' · shortcut' : ''}` })]),
+        el('p.pi__head', {}, [el('strong', { text: card.title }), el('span.pi__topic', { text: ` · ${topic.name}${card.kind === 'shortcut' ? ` · ${t('shortcut')}` : ''}` })]),
         cardFormula(card.formula)
       ])
     )
@@ -467,7 +481,7 @@ async function FormulaIndexView() {
   return done(
     printableView({
       title: 'Formula index, A to Z',
-      subtitle: `${plural(entries.length, 'formula and shortcut card', 'formula and shortcut cards')} from every topic`,
+      subtitle: t('{n} formula and shortcut cards from every topic', { n: entries.length }),
       howTo: 'Look a formula up by name. To learn one, find its topic in the app and review its cards.',
       link: appLink('/revise'),
       kind: 'index',
@@ -487,15 +501,22 @@ function ExamKitView(ctx) {
   const kit = examKit(ctx.params.patternId);
   if (!kit) return notFound();
   const { pattern } = kit;
-  const markingText = `${signed(pattern.marks.correct)} right, ${pattern.marks.wrong ? `${signed(pattern.marks.wrong)} wrong` : 'nothing lost for a wrong answer'}${pattern.marks.typedNoNegative ? ' (typed answers lose nothing)' : ''}`;
+  const markingLine = t(
+    !pattern.marks.wrong
+      ? '{right} right, nothing lost for a wrong answer'
+      : pattern.marks.typedNoNegative
+        ? '{right} right, {wrong} wrong (typed answers lose nothing)'
+        : '{right} right, {wrong} wrong',
+    { right: signed(pattern.marks.correct), wrong: signed(pattern.marks.wrong) }
+  );
   const facts = el('ul.pk-facts', {}, [
     el('li', {}, [el('strong', { text: `${kit.total}` }), ' questions']),
     el('li', {}, [el('strong', { text: `${pattern.minutes}` }), ' minutes']),
     el('li', {}, [el('strong', { text: `${kit.secondsPerQuestion} s` }), ' a question on average']),
-    el('li', {}, [el('strong', { text: markingText })])
+    el('li', {}, [el('strong', { text: markingLine })])
   ]);
   const plan = el('table.pk-table', {}, [
-    el('thead', {}, [el('tr', {}, ['Order', 'Section', 'Questions', 'Minutes'].map((h) => el('th', { text: h })))]),
+    el('thead', {}, [el('tr', {}, ['Order', 'Section', 'Questions', 'Minutes'].map((h) => el('th', { text: t(h) })))]),
     el('tbody', {}, [
       ...kit.sections.map((s, i) => el('tr', {}, [el('td', { text: String(i + 1) }), el('td', { text: s.label }), el('td', { text: String(s.count) }), el('td', { text: String(s.minutes) })])),
       el('tr.pk-table__total', {}, [el('td'), el('td', { text: kit.locked ? 'Second pass, kept at the end of each section: its clock closes for good' : 'Second pass: marked questions, then a final check' }), el('td'), el('td', { text: String(kit.reserve) })])
@@ -512,20 +533,20 @@ function ExamKitView(ctx) {
             kit.paysFrom === kit.options
               ? 'Even a blind guess gains a little on average, and each option you rule out makes it clearly worth it.'
               : kit.paysFrom
-                ? `A blind guess gains nothing on average. Guess only once you are down to ${kit.paysFrom} options or fewer.`
+                ? t('A blind guess gains nothing on average. Guess only once you are down to {n} options or fewer.', { n: kit.paysFrom })
                 : 'Guessing does not pay here: answer only when you are sure.'
         })
       ])
     : el('p.pk-note', { text: 'No negative marking: answer every question, guessing the ones you could not reach.' });
   const targets = el('table.pk-table', {}, [
-    el('thead', {}, [el('tr', {}, [el('th', { text: 'Target score' }), ...kit.accuracies.map((a) => el('th', { text: `${Math.round(a * 100)}% right` }))])]),
+    el('thead', {}, [el('tr', {}, [el('th', { text: t('Target score') }), ...kit.accuracies.map((a) => el('th', { text: t('{n}% right', { n: Math.round(a * 100) }) }))])]),
     el(
       'tbody',
       {},
-      kit.targets.map((t) =>
+      kit.targets.map((target) =>
         el('tr', {}, [
-          el('td', { text: `${marks(Math.round(t.score * 100) / 100)} of ${kit.max} (${Math.round(t.share * 100)}%)` }),
-          ...t.attempts.map((a) => el('td', { text: a.attempts === null ? 'not reachable' : `${a.attempts} attempts` }))
+          el('td', { text: t('{score} of {max} ({n}%)', { score: marks(Math.round(target.score * 100) / 100), max: kit.max, n: Math.round(target.share * 100) }) }),
+          ...target.attempts.map((a) => el('td', { text: a.attempts === null ? 'not reachable' : tn(a.attempts, '{n} attempt', '{n} attempts') }))
         ])
       )
     )
@@ -548,7 +569,7 @@ function ExamKitView(ctx) {
     ])
   ]);
   const view = printableView({
-    title: `Exam-day kit: ${pattern.name}`,
+    title: t('Exam-day kit: {name}', { name: pattern.name }),
     subtitle: pattern.exam,
     howTo: 'Take a timed mock with this plan, then adjust the minutes to your own speed. Check the official notification for this year’s pattern.',
     link: appLink('/mock'),
@@ -559,7 +580,7 @@ function ExamKitView(ctx) {
   });
   // Nothing to trim: this only records whether the kit fits, for the tests.
   fitToPage(view, () => body, 1);
-  return done(view, `Exam-day kit: ${pattern.name}`);
+  return done(view, t('Exam-day kit: {name}', { name: pattern.name }));
 }
 
 /* ------------------------------ personal sheets ------------------------------ */
@@ -578,7 +599,7 @@ async function MineView(ctx) {
     return done(
       printableView({
         title: 'My mistakes',
-        subtitle: `${plural(items.length, 'question')} you got wrong and have not yet got right, newest first`,
+        subtitle: t('{questions} you got wrong and have not yet got right, newest first', { questions: tn(items.length, '{n} question', '{n} questions') }),
         howTo: 'Answer each again on paper before looking at the answers. Then put them right in the app: Mistakes, Retry.',
         link: appLink('/mistakes'),
         kind: 'mine',
@@ -595,9 +616,9 @@ async function MineView(ctx) {
         {},
         cards.map(({ card, topic, lapses, misses }) =>
           el('div.pi__entry', {}, [
-            el('p.pi__head', {}, [el('strong', { text: card.title }), el('span.pi__topic', { text: ` · ${topic?.name || ''} · forgotten ${plural(lapses + misses, 'time')}` })]),
+            el('p.pi__head', {}, [el('strong', { text: card.title }), el('span.pi__topic', { text: ` · ${topic?.name || ''} · ${tn(lapses + misses, 'forgotten {n} time', 'forgotten {n} times')}` })]),
             cardFormula(card.formula),
-            card.example ? el('p.pf__example', { text: `e.g. ${card.example}` }) : null
+            card.example ? el('p.pf__example', { text: t('e.g. {text}', { text: card.example }) }) : null
           ])
         )
       )
@@ -605,7 +626,7 @@ async function MineView(ctx) {
   return done(
     printableView({
       title: 'Cards I keep forgetting',
-      subtitle: `${plural(cards.length, 'card')} missed most often in review`,
+      subtitle: t('{cards} missed most often in review', { cards: tn(cards.length, '{n} card', '{n} cards') }),
       howTo: 'Cover each formula and say it aloud, then check. Keep the sheet somewhere you will see it every day.',
       link: appLink('/revise'),
       kind: 'mine',

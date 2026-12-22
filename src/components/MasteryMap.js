@@ -8,6 +8,7 @@
 import { el } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
 import { applyDecay, getMasteryLabel } from '../services/masteryEngine.js';
+import { t, tn } from '../i18n/index.js';
 
 /* Levels that introduce concepts. Formula revision and mixed practice list everything. */
 const INTRODUCING_TYPES = new Set(['concept', 'easy_practice', 'medium_practice', 'complex_practice', 'challenge']);
@@ -45,14 +46,16 @@ export function conceptNodeState(state, now = new Date()) {
 function node(concept, state, onPractise) {
   const { started, score, label, fading } = conceptNodeState(state);
   const percent = Math.round(score);
-  const meta = started ? `${label.label} · ${percent}%` : 'Not started';
+  const meta = started ? `${t(label.label)} · ${percent}%` : t('Not started');
   return el(
     'button',
     {
       type: 'button',
       class: `mastery-node mastery-node--${label.id}${fading ? ' is-fading' : ''}`,
       title: concept.description,
-      'aria-label': `${concept.name}: ${meta}${fading ? ', fading' : ''}. Practise this concept.`,
+      'aria-label': fading
+        ? t('{concept}: {state}, fading. Practise this concept.', { concept: concept.name, state: meta })
+        : t('{concept}: {state}. Practise this concept.', { concept: concept.name, state: meta }),
       on: { click: () => onPractise(concept) }
     },
     [
@@ -79,10 +82,13 @@ export function masteryMap({ concepts, levels, conceptProgress, onPractise }) {
 
   return el('div.mastery-map', {}, [
     el('p.mastery-map__summary.text-sm.text-muted', {
-      text:
-        `${strong} of ${concepts.length} concept${concepts.length === 1 ? '' : 's'} proficient or better.` +
-        (fading ? ` ${fading} fading since you last practised ${fading === 1 ? 'it' : 'them'}.` : '') +
-        ' Select a concept to practise just that idea.'
+      text: [
+        t('{n} of {concepts} proficient or better.', { n: strong, concepts: tn(concepts.length, '{n} concept', '{n} concepts') }),
+        fading ? tn(fading, '{n} fading since you last practised it.', '{n} fading since you last practised them.') : null,
+        t('Select a concept to practise just that idea.')
+      ]
+        .filter(Boolean)
+        .join(' ')
     }),
     el(
       'ol.mastery-map__stages',

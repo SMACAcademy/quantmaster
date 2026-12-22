@@ -49,7 +49,7 @@ export function ResultsView() {
       result.attempted
         ? el('div.share-grid', {
             text: resultGrid(result),
-            'aria-label': `${result.correct} correct out of ${result.attempted}`
+            'aria-label': t('{n} of {total} correct', { n: result.correct, total: result.attempted })
           })
         : null,
       result.attempted
@@ -135,7 +135,7 @@ export function ResultsView() {
 
     el('div.stack', { style: { marginTop: '8px' } }, [
       result.nextLevel && result.levelPassed
-        ? button(`Start next: ${result.nextLevel.title}`, {
+        ? button(t('Start next: {title}', { title: result.nextLevel.title }), {
             variant: 'primary',
             size: 'lg',
             iconName: 'arrowRight',
@@ -188,7 +188,7 @@ function buildHeadline(result, level) {
         { icon: 'target' }
       ),
       message: tooFewAttempts
-        ? `You answered ${result.attempted} of the ${needed} questions this level needs. Your answers are saved — pick it up again whenever you like.`
+        ? t('You answered {n} of the {total} questions this level needs. Your answers are saved — pick it up again whenever you like.', { n: result.attempted, total: needed })
         : 'Not passed yet — that is fine. Review the questions below, then retry the level when you are ready.'
     };
   }
@@ -236,8 +236,8 @@ function reviewRow({ question, outcome }) {
     el('div.review-item__body', {}, [
       el('div.review-item__q', { text: question.question }),
       el('div.review-item__meta', {}, [
-        el('span', { text: question.difficulty }),
-        outcome?.hintsUsed ? el('span', { text: `${outcome.hintsUsed} hints` }) : null,
+        el('span', { text: t(question.difficulty) }),
+        outcome?.hintsUsed ? el('span', { text: tn(outcome.hintsUsed, '{n} hint', '{n} hints') }) : null,
         skipped ? el('span', { text: 'skipped' }) : null,
         outcome?.timeMs ? el('span', { text: formatDuration(outcome.timeMs / 1000) }) : null
       ]),

@@ -3,7 +3,7 @@
  */
 
 import { el, render } from '../utils/dom.js';
-import { t, tn } from '../i18n/index.js';
+import { t, tn, dateLocale } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { formatNumber, relativeTime } from '../utils/format.js';
 import { navigate } from '../app/router.js';
@@ -268,7 +268,7 @@ function heroSection({ progress, stats, streak, isNew }) {
         el('div.progress__label', {}, [
           el('span', { text: "Today's goal" }),
           el('span', {
-            text: `${Math.min(streak.todayRecord.questions, goal)} / ${goal} questions`
+            text: t('{n} / {goal} questions', { n: Math.min(streak.todayRecord.questions, goal), goal })
           })
         ]),
         progressBar((streak.todayRecord.questions / goal) * 100, {
@@ -281,7 +281,7 @@ function heroSection({ progress, stats, streak, isNew }) {
           el('span', { text: rank.rank.name }),
           el('span', {
             text: rank.next
-              ? `${formatNumber(rank.xpToNext)} XP to ${rank.next.name}`
+              ? t('{xp} XP to {rank}', { xp: formatNumber(rank.xpToNext), rank: t(rank.next.name) })
               : 'Highest rank'
           })
         ]),
@@ -342,7 +342,7 @@ function continueCard(target) {
       el('div', { style: { flex: 1, minWidth: 0 } }, [
         el('div.text-xs.text-subtle', { text: 'Continue learning' }),
         el('div.card__title', { text: target.level.title }),
-        el('div.card__sub', { text: `${target.topic.name} · Level ${target.level.order}` })
+        el('div.card__sub', { text: t('{topic} · Level {n}', { topic: target.topic.name, n: target.level.order }) })
       ]),
       icon('arrowRight', { size: 18 })
     ])
@@ -383,7 +383,12 @@ function streakNote(streak) {
   return el('div.streak-note', {}, [
     el('span.streak-note__icon', {}, [icon('snowflake', { size: 18 })]),
     el('div.streak-note__body.text-muted', {
-      text: `${streak.freezes === 1 ? 'A streak freeze is' : `${streak.freezes} streak freezes are`} saved up: ${streak.freezes === 1 ? 'it covers' : 'each covers'} one missed day automatically. Every 7th day of a streak earns another (up to ${streak.maxFreezes}).`
+      text: tn(
+        streak.freezes,
+        'A streak freeze is saved up: it covers one missed day automatically. Every 7th day of a streak earns another (up to {max}).',
+        '{n} streak freezes are saved up: each covers one missed day automatically. Every 7th day of a streak earns another (up to {max}).',
+        { max: streak.maxFreezes }
+      )
     })
   ]);
 }
@@ -410,14 +415,14 @@ function weekCard(progress) {
               .replace(/\s+/g, ' ')
               .trim(),
             title: day.frozen && !day.active
-              ? `Covered by a streak freeze on ${day.date.toLocaleDateString()}`
-              : `${day.record.questions} questions on ${day.date.toLocaleDateString()}`
+              ? t('Covered by a streak freeze on {date}', { date: day.date.toLocaleDateString(dateLocale()) })
+              : t('{questions} on {date}', { questions: tn(day.record.questions, '{n} question', '{n} questions'), date: day.date.toLocaleDateString(dateLocale()) })
           },
           [
             el('span.streak-day__dot', {}, [
               day.active ? icon('check', { size: 13 }) : day.frozen ? icon('snowflake', { size: 13 }) : null
             ]),
-            el('span', { text: day.date.toLocaleDateString(undefined, { weekday: 'narrow' }) })
+            el('span', { text: day.date.toLocaleDateString(dateLocale(), { weekday: 'narrow' }) })
           ]
         )
       )
@@ -444,7 +449,7 @@ function activityCard(progress) {
               el('div', { style: { flex: 1, minWidth: 0 } }, [
                 el('div.text-sm.font-bold', { text: entry.title }),
                 el('div.text-xs.text-subtle', {
-                  text: `${entry.correct}/${entry.attempted} correct · ${relativeTime(entry.at)}`
+                  text: t('{n}/{total} correct · {when}', { n: entry.correct, total: entry.attempted, when: relativeTime(entry.at) })
                 })
               ]),
               entry.xp ? badge(`+${entry.xp}`, 'warning') : null

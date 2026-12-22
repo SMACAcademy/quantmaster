@@ -24,7 +24,7 @@ export function simulationCard(meta, { showTopic = true } = {}) {
       el('div.text-sm.text-muted', { text: meta.summary }),
       el('div.text-xs.text-subtle', {
         style: { marginTop: '6px' },
-        text: done ? `${done} of ${meta.taskIds.length} challenges done` : `${meta.taskIds.length} challenges to try`
+        text: done ? t('{n} of {total} challenges done', { n: done, total: meta.taskIds.length }) : t('{n} challenges to try', { n: meta.taskIds.length })
       })
     ])
   ]);
@@ -75,7 +75,7 @@ export async function ExploreSimulationView(ctx) {
     simulationPanel(getSimulation(meta.id), { heading: 'h1' }),
     topic
       ? el('div.row.row--wrap', { style: { gap: '10px' } }, [
-          linkButton(`Practise ${topic.name}`, `/practice?mode=smart&topic=${topic.id}`, { variant: 'primary', iconName: 'target' }),
+          linkButton(t('Practise {name}', { name: topic.name }), `/practice?mode=smart&topic=${topic.id}`, { variant: 'primary', iconName: 'target' }),
           linkButton(t('Back to {topic}', { topic: topic.name }), `/topics/${topic.id}`, { variant: 'ghost' })
         ])
       : null

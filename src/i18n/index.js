@@ -72,7 +72,11 @@ const fill = (text, vars) => (vars ? text.replace(/\{(\w+)\}/g, (whole, key) => 
  * these alone, so a question never changes language; the interface translates
  * them where it means them, with t(). tests/i18n.test.js keeps this list complete.
  */
-export const CONTENT_WORDS = new Set(['About', 'All', 'New', 'Time', 'Right', 'Section', 'Why it works', 'easy', 'medium', 'complex', 'hard']);
+export const CONTENT_WORDS = new Set([
+  'About', 'All', 'Both', 'Left', 'Median', 'Minutes', 'Name', 'New', 'Paper', 'Right', 'Section', 'Students', 'Tables', 'Target score', 'Time',
+  'Formula Recognition', 'Method Recognition', 'Mixed Practice', 'Why it works',
+  'easy', 'medium', 'complex', 'hard', 'shortcut', 'yesterday'
+]);
 
 /** Wording drawn by el(): translated when the table has it, else exactly as given. */
 export function translateUi(text) {

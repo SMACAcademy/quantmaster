@@ -56,7 +56,7 @@ export function GlossaryView(ctx) {
     el('div.sheet__bar', {}, [
       linkButton('Done', '/revise', { variant: 'ghost', size: 'sm', iconName: 'arrowLeft' }),
       segmented(
-        [{ id: ALL, label: 'Both' }, ...GLOSSARY_LANGUAGES],
+        [{ id: ALL, label: t('Both') }, ...GLOSSARY_LANGUAGES],
         chosen,
         (id) => navigate(id === ALL ? '/glossary' : `/glossary?lang=${id}`, { replace: true })
       ),

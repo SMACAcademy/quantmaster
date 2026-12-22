@@ -6,6 +6,7 @@ import { LEVEL_TYPE_META } from '../app/config.js';
 import { badge } from './ui.js';
 import { questionRepository, formulaRepository } from '../repositories/contentRepository.js';
 import { getLevelStatus, getLevelState } from '../services/learningEngine.js';
+import { t, tn } from '../i18n/index.js';
 
 export function levelItem(level, { onOpen } = {}) {
   const status = getLevelStatus(level);
@@ -22,10 +23,10 @@ export function levelItem(level, { onOpen } = {}) {
 
   const countLabel =
     level.type === 'formula_revision'
-      ? `${itemCount} cards`
+      ? tn(itemCount, '{n} card', '{n} cards')
       : level.type === 'concept'
         ? 'Lesson'
-        : `${itemCount} questions`;
+        : tn(itemCount, '{n} question', '{n} questions');
 
   const marker = el('div.level-item__marker', {}, [
     status === 'completed'
@@ -50,7 +51,7 @@ export function levelItem(level, { onOpen } = {}) {
       type: 'button',
       class: classes,
       disabled: locked,
-      'aria-label': `Level ${level.order}: ${level.title}${locked ? ' (locked)' : ''}`,
+      'aria-label': t(locked ? 'Level {n}: {title} (locked)' : 'Level {n}: {title}', { n: level.order, title: level.title }),
       on: { click: () => !locked && onOpen?.(level) }
     },
     [
@@ -58,15 +59,15 @@ export function levelItem(level, { onOpen } = {}) {
       el('div.level-item__body', {}, [
         el('div.level-item__title', {}, [
           level.title,
-          badge(meta.label, meta.tone),
+          badge(t(meta.label), meta.tone),
           status === 'in_progress' ? badge('Current', 'accent') : null
         ]),
         el('div.level-item__desc', { text: level.description }),
         el('div.level-item__meta', {}, [
           el('span', { text: countLabel }),
-          level.estimatedMinutes ? el('span', { text: `~${level.estimatedMinutes} min` }) : null,
+          level.estimatedMinutes ? el('span', { text: t('~{n} min', { n: level.estimatedMinutes }) }) : null,
           state?.bestAccuracy
-            ? el('span', { text: `Best ${state.bestAccuracy}%` })
+            ? el('span', { text: t('Best {n}%', { n: state.bestAccuracy }) })
             : null,
           level.timerSecondsPerQuestion ? el('span', { text: 'Timed option' }) : null
         ])

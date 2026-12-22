@@ -36,10 +36,10 @@ export function planCard(plan) {
   return el('div.card.plan-card', {}, [
     el('div.plan-card__head', {}, [
       el('div', { style: { flex: 1, minWidth: 0 } }, [
-        el('div.text-xs.text-subtle', { text: `Your plan · ${plan.exam.name}` }),
+        el('div.text-xs.text-subtle', { text: t('Your plan · {exam}', { exam: plan.exam.name }) }),
         el('h3', {
           text: current
-            ? `${current.name} until ${formatDay(current.end)}`
+            ? t('{phase} until {date}', { phase: t(current.name), date: formatDay(current.end) })
             : plan.daysLeft === 0
               ? 'Exam day: all the best'
               : 'Set your next exam date'
@@ -66,7 +66,7 @@ export function phaseStrip(plan) {
           role: 'listitem',
           class: `plan-strip__part plan-strip__part--${phase.id} ${phase === plan.current ? 'is-current' : ''}`.trim(),
           style: { flexGrow: String(phase.days / total) },
-          title: `${phase.name}: ${formatDay(phase.start)} to ${formatDay(phase.end)}`
+          title: t('{phase}: {start} to {end}', { phase: t(phase.name), start: formatDay(phase.start), end: formatDay(phase.end) })
         },
         [el('span', { text: phase.name })]
       )

@@ -48,6 +48,7 @@ import { createFormulaCard } from '../components/FormulaCard.js';
 import { badge, button, difficultyBadge, progressBar } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
 import { celebrate } from '../components/Celebration.js';
+import { t } from '../i18n/index.js';
 
 export async function QuizView() {
   // "Practise a similar one" needs the generators; they are usually loaded already.
@@ -96,7 +97,7 @@ export async function QuizView() {
 
   function updateHeader() {
     if (phase === 'formulas') {
-      counter.textContent = `Card ${formulaIndex + 1}/${session.formulaCards.length}`;
+      counter.textContent = t('Card {n}/{total}', { n: formulaIndex + 1, total: session.formulaCards.length });
       render(progressSlot, [
         progressBar((formulaIndex / session.formulaCards.length) * 100, { size: 'sm' })
       ]);
@@ -131,7 +132,7 @@ export async function QuizView() {
         el('div.row', { style: { width: '100%', justifyContent: 'space-between' } }, [
           badge('Warm-up · formula recall', 'accent'),
           el('span.text-xs.text-subtle', {
-            text: `${formulaIndex + 1} of ${session.formulaCards.length}`
+            text: t('{n} of {total}', { n: formulaIndex + 1, total: session.formulaCards.length })
           })
         ]),
         card.element,

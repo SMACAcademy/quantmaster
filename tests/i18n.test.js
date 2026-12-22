@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WORDS } from '../src/i18n/words.js';
+import { gapsIn, untranslatedWording } from './helpers/uiWords.js';
 import { CONTENT_WORDS, language, loadLanguage, t, tableFor, tn, translateUi, useTable } from '../src/i18n/index.js';
 import { GLOSSARY } from '../src/data/glossary.js';
 import { QUESTION_SETS, generateFromTemplate, generateSet, getTemplates } from '../src/generators/index.js';
@@ -72,12 +73,38 @@ describe('the word table', () => {
   });
 
   it('holds only wording the app still uses', () => {
-    const code = sources('src', ['src/i18n/words.js', 'src/data']).map((file) => readFileSync(file, 'utf8')).join('\n');
+    const code = [...sources('src', ['src/i18n/words.js', 'src/data']), 'src/data/achievements.json'].map((file) => readFileSync(file, 'utf8')).join('\n');
     const unused = WORDS.map(([english]) => english).filter((english) => {
-      const quoted = [`'${english.replace(/'/g, "\\'")}'`, `"${english}"`, `\`${english}\``];
+      const written = english.replace(/\n/g, '\\n');
+      const quoted = [`'${written.replace(/'/g, "\\'")}'`, `"${written}"`, `\`${written}\``];
       return !quoted.some((q) => code.includes(q));
     });
     expect(unused).toEqual([]);
+  });
+
+  it('keeps the space at the start or end of a wording that is joined to something else', () => {
+    const edges = (text) => [/^\s/.test(text), /\s$/.test(text)].join();
+    expect(WORDS.filter(([english, ...others]) => others.some((other) => edges(other) !== edges(english)))).toEqual([]);
+  });
+
+  it('has every wording of the interface: nothing on screen is left in English by oversight', () => {
+    expect(untranslatedWording(WORDS)).toEqual([]);
+  });
+
+  it('has the name and description of every achievement', () => {
+    const rows = new Set(WORDS.map(([english]) => english));
+    const { achievements } = JSON.parse(readFileSync(join('src', 'data', 'achievements.json'), 'utf8'));
+    expect(achievements.length).toBeGreaterThan(10);
+    expect(achievements.flatMap((a) => [a.name, a.description]).filter((text) => !rows.has(text))).toEqual([]);
+  });
+
+  it('would notice wording that was left out', () => {
+    const rows = new Set(['Start']);
+    expect(gapsIn("el('p', { text: 'Not in the table' })", rows)).toEqual(['1: Not in the table']);
+    expect(gapsIn("el('p', { text: `${n} questions left` })", rows)).toEqual(['1: `${n} questions left`']);
+    expect(gapsIn("button(done ? 'Start' : 'Start again', {})", rows)).toEqual(['1: Start again']);
+    expect(gapsIn("note.textContent = 'Start';", rows)).toEqual(['1: Start (needs t())']);
+    expect(gapsIn("el('p', { text: t('{n} left', { n }) }); el('div.card', { class: 'is-open' }, ['Start'])", rows)).toEqual([]);
   });
 
   it('lists in CONTENT_WORDS any wording that is also content, so a question never changes language', () => {

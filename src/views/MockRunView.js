@@ -58,7 +58,7 @@ export function MockRunView() {
     if (left > 0 || done) return;
     // A locked section's time is up: the next section opens on its own clock.
     if (advanceSection(attempt)) {
-      emit(EVENTS.toast, { title: 'Section time is up', body: `On to ${currentSection(attempt).label}.`, variant: 'warning' });
+      emit(EVENTS.toast, { title: 'Section time is up', body: t('On to {section}.', { section: currentSection(attempt).label }), variant: 'warning' });
       drawQuestion();
       drawPalette();
       paintClock();
@@ -74,8 +74,8 @@ export function MockRunView() {
     const items = attempt.items.slice(section.start, section.end);
     const answered = items.filter(({ question }) => paletteState(attempt, question).startsWith('answered')).length;
     confirmDialog({
-      title: `Submit ${section.label}?`,
-      message: `${answered} of ${items.length} answered. You cannot come back to this section; the unused time is not carried over.`,
+      title: t('Submit {section}?', { section: section.label }),
+      message: t('{n} of {total} answered. You cannot come back to this section; the unused time is not carried over.', { n: answered, total: items.length }),
       confirmLabel: 'Next section',
       cancelLabel: 'Keep going',
       onConfirm: () => {

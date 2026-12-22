@@ -57,7 +57,7 @@ function backFace(formula) {
     formula.example ? el('div.flashcard__example', { text: formula.example }) : null,
     shortcutFit(formula),
     formula.commonMistake
-      ? el('div.flashcard__mistake', { text: `Common mistake: ${formula.commonMistake}` })
+      ? el('div.flashcard__mistake', { text: t('Common mistake: {text}', { text: formula.commonMistake }) })
       : null
   ]);
 }
@@ -87,7 +87,7 @@ export function createFormulaCard(formula, { onRate, onFlipChange } = {}) {
     {
       role: 'button',
       tabindex: '0',
-      'aria-label': `Formula card: ${formula.prompt || formula.title}. Press Space to reveal.`,
+      'aria-label': t('Formula card: {name}. Press Space to reveal.', { name: formula.prompt || formula.title }),
       'aria-pressed': 'false'
     },
     [frontFace(formula, topic, concept), backFace(formula)]
@@ -102,8 +102,8 @@ export function createFormulaCard(formula, { onRate, onFlipChange } = {}) {
     card.setAttribute(
       'aria-label',
       flipped
-        ? `${formula.title}. ${formula.formula}. Rate your recall with the buttons below.`
-        : `Formula card: ${formula.prompt || formula.title}. Press Space to reveal.`
+        ? t('{title}. {formula}. Rate your recall with the buttons below.', { title: formula.title, formula: formula.formula })
+        : t('Formula card: {name}. Press Space to reveal.', { name: formula.prompt || formula.title })
     );
     onFlipChange?.(flipped);
   }
@@ -204,7 +204,7 @@ export function formulaSummary(formula) {
     formula.commonMistake
       ? el('div.text-sm.text-muted', {
           style: { marginTop: '8px' },
-          text: `Watch out: ${formula.commonMistake}`
+          text: t('Watch out: {text}', { text: formula.commonMistake })
         })
       : null
   ]);

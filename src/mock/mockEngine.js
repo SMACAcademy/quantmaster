@@ -7,6 +7,7 @@
 import { evaluateAnswer, isResponseComplete } from '../services/quizEngine.js';
 import { maxScore, questionCount, sectionMarks } from './patterns.js';
 import { setUnits } from '../utils/questionSets.js';
+import { t, tn } from '../i18n/index.js';
 
 /** Question types that fit an exam paper: one choice, or a typed number. */
 export const EXAM_TYPES = ['single_choice', 'numerical_input'];
@@ -322,21 +323,33 @@ export function analyseAttempt(pattern, attempt) {
 export function advise({ pattern, accuracy, attempted, total, lost, skipNextTime, missedEasy }) {
   const out = [];
   const negative = pattern.marks.wrong < 0;
-  if (!attempted) return ['Nothing was answered. Next time, start with the questions you can do fastest and come back to the rest.'];
+  if (!attempted) return [t('Nothing was answered. Next time, start with the questions you can do fastest and come back to the rest.')];
   if (negative && accuracy < 60) {
-    out.push(`At ${accuracy}% accuracy the negative marking cost you ${lost} marks. Attempt fewer questions, but only ones you can solve with confidence.`);
+    out.push(t('At {accuracy}% accuracy the negative marking cost you {lost} marks. Attempt fewer questions, but only ones you can solve with confidence.', { accuracy, lost }));
   } else if (accuracy >= 85 && attempted < total * 0.7) {
-    out.push(`Your accuracy is ${accuracy}%, so you can afford to attempt more: speed is what is holding the score back.`);
+    out.push(t('Your accuracy is {accuracy}%, so you can afford to attempt more: speed is what is holding the score back.', { accuracy }));
   } else if (!negative && attempted < total) {
-    out.push('There is no negative marking here: never leave a question blank, even if you have to guess.');
+    out.push(t('There is no negative marking here: never leave a question blank, even if you have to guess.'));
   } else {
-    out.push(`${accuracy}% accuracy on ${attempted} of ${total} questions.`);
+    out.push(t('{accuracy}% accuracy on {n} of {total} questions.', { accuracy, n: attempted, total }));
   }
   if (skipNextTime.length) {
-    out.push(`${skipNextTime.length} question${skipNextTime.length === 1 ? '' : 's'} took longer than the time each question deserves and still went wrong. In a real paper, skip those early and come back if time allows.`);
+    out.push(
+      tn(
+        skipNextTime.length,
+        '{n} question took longer than the time each question deserves and still went wrong. In a real paper, skip those early and come back if time allows.',
+        '{n} questions took longer than the time each question deserves and still went wrong. In a real paper, skip those early and come back if time allows.'
+      )
+    );
   }
   if (missedEasy.length) {
-    out.push(`${missedEasy.length} easy question${missedEasy.length === 1 ? ' was' : 's were'} left unanswered. Do a quick first pass through the whole paper so easy marks are never left behind.`);
+    out.push(
+      tn(
+        missedEasy.length,
+        '{n} easy question was left unanswered. Do a quick first pass through the whole paper so easy marks are never left behind.',
+        '{n} easy questions were left unanswered. Do a quick first pass through the whole paper so easy marks are never left behind.'
+      )
+    );
   }
   return out;
 }

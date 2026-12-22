@@ -8,6 +8,7 @@
 
 import { addDays, dayKey, daysBetween } from '../utils/format.js';
 import { examSections, examTopicWeights } from './exams.js';
+import { dateLocale, t } from '../i18n/index.js';
 
 export const PHASES = {
   learn: {
@@ -39,7 +40,7 @@ export function parseDayKey(key) {
 /** '2027-03-14' → '14 Mar' (in the learner's locale). */
 export function formatDay(key, options = { day: 'numeric', month: 'short' }) {
   const date = parseDayKey(key);
-  return date ? date.toLocaleDateString(undefined, options) : key;
+  return date ? date.toLocaleDateString(dateLocale(), options) : key;
 }
 
 /**
@@ -125,13 +126,13 @@ export function buildStudyPlan({ exam, examDate, startDate = null, today = new D
     const daysToGo = daysBetween(today, parseDayKey(current.end)) + 1;
     const perWeek = Math.max(1, Math.ceil((toLearn.length * 7) / daysToGo));
     plan.pace = toLearn.length
-      ? `${toLearn.length} topics to go: about ${perWeek} a week to finish learning by ${formatDay(current.end)}.`
+      ? t('{n} topics to go: about {week} a week to finish learning by {date}.', { n: toLearn.length, week: perWeek, date: formatDay(current.end) })
       : 'Every exam topic is mastered. Move on to sectional tests early.';
     if (!diagnosticTaken) {
       plan.tasks.push({ kind: 'diagnostic', examId: exam.id, label: 'Take the 20-minute diagnostic', detail: 'Every section once, so the plan knows where you stand' });
     }
-    for (const t of toLearn.slice(0, 2)) {
-      plan.tasks.push({ kind: 'topic', topicId: t.topic.id, label: `Learn ${t.topic.name}`, detail: started(t) ? 'Carry on' : 'Start' });
+    for (const next of toLearn.slice(0, 2)) {
+      plan.tasks.push({ kind: 'topic', topicId: next.topic.id, label: t('Learn {topic}', { topic: next.topic.name }), detail: started(next) ? 'Carry on' : 'Start' });
     }
     plan.tasks.push({ kind: 'revise', label: 'Revise due formulas' });
   } else if (current.id === 'sectional') {
@@ -140,8 +141,8 @@ export function buildStudyPlan({ exam, examDate, startDate = null, today = new D
       plan.tasks.push({
         kind: 'section',
         section,
-        label: `Sectional test: ${section.label}`,
-        detail: `${section.count} questions at the paper's pace, real marking`
+        label: t('Sectional test: {section}', { section: section.label }),
+        detail: t("{n} questions at the paper's pace, real marking", { n: section.count })
       });
     }
     plan.tasks.push({ kind: 'mistakes', label: 'Fix the mistakes it shows' });
