@@ -80,3 +80,44 @@ test('the tour fits a phone screen @phone', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
   await expect(page.getByRole('button', { name: 'Open QuantMaster' })).toBeVisible();
 });
+
+/** Make the browser report Data Saver, or a phone with 1 GB of memory. */
+const lightPhone = (page, kind) =>
+  page.addInitScript((k) => {
+    if (k === 'data') Object.defineProperty(navigator, 'connection', { configurable: true, get: () => ({ saveData: true }) });
+    else Object.defineProperty(navigator, 'deviceMemory', { configurable: true, get: () => 1 });
+  }, kind);
+
+test('a phone saving data gets the still page, and the 3D tour only if asked for', async ({ page }) => {
+  const errors = watchForErrors(page);
+  const three = [];
+  page.on('request', (request) => {
+    if (/scene[-.]/.test(request.url())) three.push(request.url());
+  });
+  await lightPhone(page, 'data');
+  await page.goto('/#/welcome');
+  await expect(page.getByRole('heading', { level: 1, ...TITLE })).toBeVisible();
+  await expect(page.locator('.landing--static')).toHaveCount(1);
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.getByText('The 3D tour is off because this phone is saving data.')).toBeVisible();
+  expect(three).toEqual([]);
+
+  // Asked for, the tour loads (drawn if this browser has WebGL 2), and the choice is remembered.
+  const live = await page.evaluate(() => Boolean(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')));
+  await page.getByRole('button', { name: 'Show it anyway' }).click();
+  await expect.poll(() => three.length).toBeGreaterThan(0);
+  if (live) await expect(page.locator('.landing--live')).toHaveCount(1, { timeout: 15_000 });
+  three.length = 0;
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, ...TITLE })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Show it anyway' })).toHaveCount(0);
+  await expect.poll(() => three.length).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+});
+
+test('a phone with little memory also starts on the still page', async ({ page }) => {
+  await lightPhone(page, 'memory');
+  await page.goto('/#/welcome');
+  await expect(page.getByText('The 3D tour is off to keep this phone quick.')).toBeVisible();
+  await expect(page.locator('canvas')).toHaveCount(0);
+});

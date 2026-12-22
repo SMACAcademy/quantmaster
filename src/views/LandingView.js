@@ -5,6 +5,8 @@
  * everyone; the dashboard is at #/dashboard. The 3D scene loads only on this page.
  *
  * With reduced motion, or without WebGL, the same content shows as a still page.
+ * On a phone that asks to save data or has little memory, the still page shows
+ * first and the 3D scene loads only if asked for (then remembered).
  */
 
 import '../styles/landing.css';
@@ -12,7 +14,8 @@ import { el } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
 import { formatNumber } from '../utils/format.js';
 import { navigate } from '../app/router.js';
-import { prefersReducedMotion } from '../app/state.js';
+import { getSettings, prefersReducedMotion, updateSettings } from '../app/state.js';
+import { lightDeviceReason } from '../app/device.js';
 import { topicRepository } from '../repositories/contentRepository.js';
 import { authoredQuestionCount } from '../data/index.js';
 import { SIMULATION_META } from '../simulations/meta.js';
@@ -77,7 +80,31 @@ function stat(value, labelText) {
   ]);
 }
 
-function hero(root) {
+const LIGHT_REASONS = {
+  data: 'The 3D tour is off because this phone is saving data.',
+  memory: 'The 3D tour is off to keep this phone quick.'
+};
+
+/** On a light phone: says why the tour is still, with a button to load it after all. */
+function lightNote(reason, onShow) {
+  if (!reason) return null;
+  const note = el('p.landing-light', {}, [
+    el('span', { text: `${LIGHT_REASONS[reason]} ` }),
+    el('button.landing-light__btn', {
+      type: 'button',
+      text: 'Show it anyway',
+      on: {
+        click: () => {
+          note.remove();
+          onShow();
+        }
+      }
+    })
+  ]);
+  return note;
+}
+
+function hero(root, note) {
   return el('section.landing-section.landing-section--hero', { dataset: { station: '0', side: 'left' }, 'aria-labelledby': 'landing-title' }, [
     el('div.landing-card.landing-card--hero', {}, [
       el('p.landing-eyebrow', { text: 'Quantitative aptitude · Logical reasoning · Free' }),
@@ -94,7 +121,8 @@ function hero(root) {
         stat(SIMULATION_META.length, 'moving simulations'),
         stat(authoredQuestionCount(), 'written questions'),
         stat(MOCK_PATTERNS.length, 'exam-pattern mocks')
-      ])
+      ]),
+      note
     ]),
     el('div.landing-scroll-cue', { 'aria-hidden': 'true' }, [el('span.landing-scroll-cue__mouse'), el('span', { text: 'Scroll to fly in' })])
   ]);
@@ -263,9 +291,20 @@ function countUp(root, animate) {
 
 export function LandingView() {
   const motion = !prefersReducedMotion();
+  // A light phone gets the still page first, unless its owner asked for the tour before.
+  const light = motion && getSettings().tour3d !== 'on' ? lightDeviceReason() : null;
   const root = el('div.landing');
-  const canvas = motion ? el('canvas.landing__canvas', { 'aria-hidden': 'true' }) : null;
-  root.classList.toggle('landing--static', !motion);
+  let canvas = motion && !light ? el('canvas.landing__canvas', { 'aria-hidden': 'true' }) : null;
+  root.classList.toggle('landing--static', !canvas);
+  const note = lightNote(light, () => {
+    updateSettings({ tour3d: 'on' });
+    canvas = el('canvas.landing__canvas', { 'aria-hidden': 'true' });
+    root.prepend(canvas);
+    root.classList.remove('landing--static');
+    measure();
+    update();
+    startScene();
+  });
 
   root.append(
     ...[
@@ -274,7 +313,7 @@ export function LandingView() {
       topBar(root),
       rail(root),
       el('div.landing__track', {}, [
-        hero(root),
+        hero(root, note),
         ...STATIONS.map((s, i) => (s.title ? stationSection(s, i) : null)),
         howItWorks(),
         puzzleSection(),
@@ -344,25 +383,7 @@ export function LandingView() {
       countUp(root, motion);
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onResize);
-      if (!canvas) return;
-      import('../landing/scene.js')
-        .then(({ canRenderWebGL, createLandingScene }) => {
-          if (disposed) return;
-          if (!canRenderWebGL()) {
-            canvas.remove();
-            root.classList.add('landing--static');
-            return;
-          }
-          scene = createLandingScene(canvas);
-          measure();
-          scene.jump(progressFromScroll(window.scrollY, anchors));
-          root.classList.add('landing--live');
-        })
-        .catch((error) => {
-          console.warn('[landing] 3D scene unavailable', error);
-          canvas.remove();
-          root.classList.add('landing--static');
-        });
+      if (canvas) startScene();
     },
     cleanup() {
       disposed = true;
@@ -374,4 +395,25 @@ export function LandingView() {
       scene = null;
     }
   };
+
+  function startScene() {
+    import('../landing/scene.js')
+      .then(({ canRenderWebGL, createLandingScene }) => {
+        if (disposed) return;
+        if (!canRenderWebGL()) {
+          canvas.remove();
+          root.classList.add('landing--static');
+          return;
+        }
+        scene = createLandingScene(canvas);
+        measure();
+        scene.jump(progressFromScroll(window.scrollY, anchors));
+        root.classList.add('landing--live');
+      })
+      .catch((error) => {
+        console.warn('[landing] 3D scene unavailable', error);
+        canvas.remove();
+        root.classList.add('landing--static');
+      });
+  }
 }

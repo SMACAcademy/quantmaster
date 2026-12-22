@@ -14,7 +14,8 @@ async function studentTakes(browser, baseURL, link, name, answer) {
   const page = await context.newPage();
   const errors = watchForErrors(page);
   await page.goto(link.slice(link.indexOf('#') - 1));
-  await expect(page.getByRole('heading', { name: 'Before you start' })).toBeVisible();
+  // A first visit loads every topic and the question generators; on a busy machine that is slow.
+  await expect(page.getByRole('heading', { name: 'Before you start' })).toBeVisible({ timeout: 40_000 });
   await page.getByLabel('Your name').fill(name);
   await page.getByRole('button', { name: 'Start the test' }).click();
   await page.getByRole('button', { name: 'Start', exact: true }).click();

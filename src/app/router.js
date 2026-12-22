@@ -11,6 +11,7 @@ import { emit, EVENTS } from './eventBus.js';
 
 const routes = [];
 let outlet = null;
+const LOADING_AFTER_MS = 300;
 let notFoundView = null;
 let currentView = null;
 let currentPath = null;
@@ -103,6 +104,17 @@ async function handleRoute() {
 
   const ctx = { path, params, query, meta, navigate, back };
 
+  // A view that loads content first (every topic, the question generators) can
+  // take seconds on a first visit over a slow line: say so instead of a blank page.
+  const slow = setTimeout(() => {
+    if (token !== pendingToken) return;
+    const note = document.createElement('p');
+    note.className = 'route-loading';
+    note.setAttribute('role', 'status');
+    note.textContent = 'Loading…';
+    outlet.replaceChildren(note);
+  }, LOADING_AFTER_MS);
+
   let result;
   try {
     result = await view(ctx);
@@ -114,6 +126,7 @@ async function handleRoute() {
     };
   }
 
+  clearTimeout(slow);
   // A newer navigation started while this view was loading.
   if (token !== pendingToken) return;
 

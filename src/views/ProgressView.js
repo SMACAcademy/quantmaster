@@ -17,6 +17,8 @@ import { getFormulaStats } from '../services/sessionBuilder.js';
 import { getRankProgress, getUnlockedAchievements } from '../services/gamification.js';
 import { DIFFICULTY_ORDER } from '../app/config.js';
 
+const questionsText = (n) => (n === 0 ? 'no questions' : n === 1 ? '1 question' : `${n} questions`);
+
 export function ProgressView() {
   const progress = getUserProgress();
   const stats = getGlobalStats();
@@ -87,17 +89,23 @@ export function ProgressView() {
     el('section.section', {}, [
       sectionHead('Weekly practice', { hint: 'Questions answered per day' }),
       el('div.card', {}, [
+        // A list a screen reader reads day by day; the bars and short labels are for the eye.
         el(
-          'div.bar-chart',
-          {},
+          'ul.bar-chart',
+          { 'aria-label': 'Questions answered on each of the last 7 days' },
           week.map((day) =>
-            el('div.bar-chart__col', {}, [
-              el('span.bar-chart__value', { text: String(day.attempts.length || '') }),
+            el('li.bar-chart__col', {}, [
+              el('span.sr-only', {
+                text: `${day.date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${questionsText(day.attempts.length)}`
+              }),
+              el('span.bar-chart__value', { 'aria-hidden': 'true', text: String(day.attempts.length || '') }),
               el('div.bar-chart__bar', {
+                'aria-hidden': 'true',
                 style: { height: `${Math.max(3, (day.attempts.length / maxDay) * 100)}%` },
                 title: `${day.attempts.length} questions on ${day.date.toLocaleDateString()}`
               }),
               el('span.bar-chart__label', {
+                'aria-hidden': 'true',
                 text: day.date.toLocaleDateString(undefined, { weekday: 'short' })
               })
             ])
