@@ -140,7 +140,7 @@ function unfinishedBanner() {
 export function MockTestsView(ctx = {}) {
   const history = mockHistory().slice(0, 8);
   const kept = savedResultIds();
-  const nameOf = (id) => getPattern(id)?.name || id;
+  const nameOf = (entry) => entry.name || getPattern(entry.patternId)?.name || entry.patternId;
   // Starts on the learner's own exam when they have chosen one.
   let examId = ctx.query?.exam || getExamChoice().exam?.id || 'all';
   const papers = el('div');
@@ -193,6 +193,12 @@ export function MockTestsView(ctx = {}) {
       ])
     ]),
     unfinishedBanner(),
+    el('p.text-sm.teach-invite', {}, [
+      el('strong', { text: 'Teaching a batch? ' }),
+      'Give everyone the same paper through one link and rank the class: ',
+      el('a', { href: '#/teach', text: 'For teachers' }),
+      '.'
+    ]),
     el('div.card', {}, [settingRow({ title: 'Exam', description: 'Show the papers of one exam, or all of them.', control: picker })]),
     papers,
     history.length
@@ -203,7 +209,7 @@ export function MockTestsView(ctx = {}) {
             {},
             history.map((entry) =>
               el('li', {}, [
-                el('span', { text: nameOf(entry.patternId) }),
+                el('span', { text: nameOf(entry) }),
                 el('strong', { text: `${entry.score} / ${entry.maxScore}` }),
                 el('span.text-subtle', { text: `${entry.accuracy}% accuracy · ${entry.attempted} attempted · ${relativeTime(entry.at)}` }),
                 entry.id && kept.has(entry.id)

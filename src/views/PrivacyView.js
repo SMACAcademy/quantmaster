@@ -6,7 +6,7 @@
 import { el } from '../utils/dom.js';
 import { linkButton, sectionHead } from '../components/ui.js';
 
-const UPDATED = '26 November 2026';
+const UPDATED = '22 December 2026';
 
 const list = (items) => el('ul.privacy__list', {}, items.map((text) => el('li', { text })));
 
@@ -30,7 +30,7 @@ export function PrivacyView() {
         text: 'Your progress, answer history, mistakes, streak, achievements and settings are saved in this browser’s local storage. None of it is sent anywhere.'
       }),
       el('p', {
-        text: 'If you switch on the daily reminder, it is scheduled by this browser on this device. If you share a result, it goes only where you send it, through your phone’s share sheet or the clipboard.'
+        text: 'If you switch on the daily reminder, it is scheduled by this browser on this device. If you share a result, it goes only where you send it, through your phone’s share sheet or the clipboard. A teacher’s batch paper works the same way: its link holds only the questions, and the score code at the end holds the name you type, your time and which questions you got right. It reaches your teacher only if you send it. Teachers’ papers and results stay in their own browser.'
       }),
       el('p', {
         text: 'Links such as “Discuss it”, “Report a problem” and “Star on GitHub” open github.com in a new tab. Nothing is sent unless you post there yourself, and what you post on GitHub is public and covered by GitHub’s own terms.'

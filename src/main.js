@@ -34,6 +34,7 @@ import { DrillView } from './views/DrillView.js';
 import { MockTestsView } from './views/MockTestsView.js';
 import { MockRunView } from './views/MockRunView.js';
 import { MockResultView } from './views/MockResultView.js';
+import { TEACH_ROUTES } from './views/TeachView.js';
 import { ExploreSimulationView, ExploreView } from './views/ExploreView.js';
 import { PracticeView } from './views/PracticeView.js';
 import { QuizView } from './views/QuizView.js';
@@ -117,6 +118,7 @@ function registerRoutes() {
   route('/mock', MockTestsView);
   route('/mock/run', MockRunView);
   route('/mock/result', MockResultView);
+  for (const [path, view] of TEACH_ROUTES) route(path, view);
   route('/explore', ExploreView);
   route('/explore/:simulationId', ExploreSimulationView);
   route('/practice', PracticeView);

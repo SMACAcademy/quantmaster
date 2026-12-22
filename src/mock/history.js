@@ -22,16 +22,24 @@ const KEEP_RESULTS = 5;
 let active = null;
 let lastResult = null;
 
+/**
+ * A batch paper (teacher mode) is not one of the app's patterns, so its pattern
+ * is kept with the attempt and the result; the others are found by id.
+ */
+const storedPattern = (pattern) => (pattern.batch ? { pattern } : {});
+const patternOf = (stored) => stored?.pattern || getPattern(stored?.patternId);
+
 /** The attempt as plain JSON: Sets become arrays. */
 function toStored({ pattern, attempt }) {
   return {
     patternId: pattern.id,
+    ...storedPattern(pattern),
     attempt: { ...attempt, marked: [...attempt.marked], visited: [...attempt.visited] }
   };
 }
 
 function fromStored(stored) {
-  const pattern = getPattern(stored?.patternId);
+  const pattern = patternOf(stored);
   const attempt = stored?.attempt;
   if (!pattern || !attempt?.items?.length) return null;
   return {
@@ -85,10 +93,11 @@ const packAnalysis = (a) => ({ ...a, ...Object.fromEntries(ROW_LISTS.map((k) => 
 const unpackAnalysis = (a) => ({ ...a, ...Object.fromEntries(ROW_LISTS.map((k) => [k, (a[k] || []).map((i) => a.rows[i]).filter(Boolean)])) });
 
 /** Keep a finished attempt's full analysis so it can be reopened. */
-export function saveMockResult({ id, pattern, analysis, timedOut }) {
-  lastResult = { id, pattern, analysis, timedOut };
+export function saveMockResult({ id, pattern, analysis, timedOut, scoreCode = null }) {
+  lastResult = { id, pattern, analysis, timedOut, scoreCode };
   const saved = (readJSON(RESULTS_KEY, []) || []).filter((r) => r.id !== id);
-  writeJSON(RESULTS_KEY, [{ id, patternId: pattern.id, analysis: packAnalysis(analysis), timedOut }, ...saved].slice(0, KEEP_RESULTS));
+  const entry = { id, patternId: pattern.id, ...storedPattern(pattern), analysis: packAnalysis(analysis), timedOut, ...(scoreCode ? { scoreCode } : {}) };
+  writeJSON(RESULTS_KEY, [entry, ...saved].slice(0, KEEP_RESULTS));
 }
 
 /** A saved analysis by attempt id, or the newest one. */
@@ -96,8 +105,8 @@ export function getMockResult(id = null) {
   if (lastResult && (!id || lastResult.id === id)) return lastResult;
   const saved = readJSON(RESULTS_KEY, []) || [];
   const entry = id ? saved.find((r) => r.id === id) : saved[0];
-  const pattern = getPattern(entry?.patternId);
-  return entry && pattern ? { id: entry.id, pattern, analysis: unpackAnalysis(entry.analysis), timedOut: entry.timedOut } : null;
+  const pattern = patternOf(entry);
+  return entry && pattern ? { id: entry.id, pattern, analysis: unpackAnalysis(entry.analysis), timedOut: entry.timedOut, scoreCode: entry.scoreCode || null } : null;
 }
 
 /** Ids of attempts whose full analysis is still kept. */

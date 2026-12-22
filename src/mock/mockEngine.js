@@ -222,7 +222,7 @@ export function marksFor(pattern, question, status, sectionLabel = null) {
  * of the questions attempted there cost nothing; only the ones beyond it are
  * penalised (the earliest in the paper are the free ones).
  */
-function applyFreeWrongShare(pattern, rows) {
+export function applyFreeWrongShare(pattern, rows) {
   const share = pattern.marks.freeWrongShare;
   if (!share) return;
   const bySection = new Map();

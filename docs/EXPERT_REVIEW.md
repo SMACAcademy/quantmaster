@@ -126,6 +126,9 @@ Already covered, so not gaps: typed answers (TITA), Quantity A/B, quadratic comp
 ### Wave 6: reach
 
 20. Teacher mode: one shared paper for a whole batch through a link; students send back a short score code and the teacher gets a batch rank, all computed on the device; a printable test with an answer key.
+
+*Wave 6a (done):* teacher mode, at `#/teach`. A teacher makes a paper (any exam paper, one of its sections, or a test on chosen topics, with its own size, clock and marking) and shares one link. The link carries the whole paper, so every student gets the same questions even if the site is updated meanwhile. Each phone gives a score code on its first attempt only; the teacher pastes the codes in (a whole chat at a time), and the app ranks the batch, marks it exactly as each student's own result page did, lists the questions that went worst and downloads a CSV. The paper prints with an answer key. The codes are not signed, so the page says plainly that they are not proof against cheating.
+
 21. Skip the 3D tour on low-end phones (Save-Data or low device memory), translate the interface into Hindi and Tamil, and add text descriptions of figures for screen readers.
 
 ## Sources for exam syllabi
