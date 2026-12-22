@@ -131,6 +131,8 @@ Already covered, so not gaps: typed answers (TITA), Quantity A/B, quadratic comp
 
 21. Skip the 3D tour on low-end phones (Save-Data or low device memory), translate the interface into Hindi and Tamil, and add text descriptions of figures for screen readers.
 
+*Wave 6b (done):* a phone with Data Saver on, asking for reduced data, or reporting 2 GB of memory or less (`src/app/device.js`) gets the still home page and never downloads the 3D tour (587 kB) unless asked; the choice is remembered. Screen readers: an audit of every rendered page found that every figure and chart in the questions, all 293 lesson pictures and all 118 simulations already carry text descriptions (the data validator requires them for content). The one gap, the weekly practice chart on the progress page, now reads one sentence a day. A browser test now checks every simulation and every lesson picture for words, so a new picture without them fails the build.
+
 ## Sources for exam syllabi
 
 Many exams (CAT, IPMAT, eLitmus) publish no official syllabus, so several lists come from coaching sites. Confirm against each exam's official notification.

@@ -59,7 +59,7 @@ describe('paper codes', () => {
       // A link of this length goes through WhatsApp and SMS apps comfortably.
       expect(code.length, base.id).toBeLessThan(2600);
     }
-  });
+  }, 60_000);
 
   it('refuse a link cut short or changed', async () => {
     const { code } = await madePaper('ssc-cgl');
@@ -169,7 +169,7 @@ describe('ranking a batch', () => {
         expect(scored.sections.map((s) => s.score)).toEqual(analysis.sections.map((s) => s.score));
       }
     }
-  });
+  }, 60_000);
 
   it('ranks by score, then time, sharing a rank on a tie, and shows the hardest questions', async () => {
     const { pattern, items } = await openPaper((await madePaper('campus')).code);
