@@ -11,6 +11,7 @@
  *   #/print/mine/mistakes        my unresolved mistakes
  *   #/print/mine/cards           cards I keep forgetting
  *   #/worksheet/:code            opens a printed worksheet in the app
+ *   #/print/batch/:paperId       a teacher's batch paper, with an answer key (?key=0 leaves it out)
  *
  * Every sheet carries the footer from print/printPage.js on every page. What goes
  * on each sheet is decided in print/sheets.js.
@@ -29,7 +30,10 @@ import { questionRepository, topicRepository } from '../repositories/contentRepo
 import { ensureAllContent, ensureMistakeContent, ensureTopicContent } from '../services/contentGate.js';
 import { createSession } from '../services/quizEngine.js';
 import { getSimulationMeta } from '../simulations/meta.js';
-import { MOCK_PATTERNS } from '../mock/patterns.js';
+import { MOCK_PATTERNS, maxScore } from '../mock/patterns.js';
+import { markingText } from '../mock/startMock.js';
+import { openPaper, teacherPapers } from '../teach/batch.js';
+import { paperId } from '../teach/codes.js';
 import { appLink, fitToPage, printableView } from '../print/printPage.js';
 import {
   SUMMARY_LIMITS,
@@ -85,13 +89,13 @@ function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, 
  * A numbered list's questions, printing each set's shared chart or caselet once:
  * the set's first question carries it, the others point back to it.
  */
-function sheetQuestionNodes(pqs) {
+function sheetQuestionNodes(pqs, offset = 0) {
   return pqs.map((pq, index) => {
     const run = setRun(pqs, index, (item) => item.question);
     if (!run) return paperQuestionNode(pq);
     if (index === run.first) return paperQuestionNode(pq, { before: [el('p.pq__set', { text: setRunLabel(run, pq.question) })] });
     const what = pq.question.chart ? 'graph' : pq.question.table ? 'table' : pq.question.figure ? 'figure' : 'information';
-    return paperQuestionNode(pq, { pictures: false, before: [el('p.pq__context', { text: `Use the ${what} given with question ${run.first + 1}.` })] });
+    return paperQuestionNode(pq, { pictures: false, before: [el('p.pq__context', { text: `Use the ${what} given with question ${offset + run.first + 1}.` })] });
   });
 }
 
@@ -349,6 +353,67 @@ async function OpenWorksheetView(ctx) {
   );
   navigate('/quiz', { replace: true });
   return { element: el('div'), title: 'Worksheet' };
+}
+
+/* ------------------------------ a teacher's batch paper ------------------------------ */
+
+async function BatchPaperView(ctx) {
+  const wanted = String(ctx.params.paperId || '').toUpperCase();
+  const stored = teacherPapers().find((p) => paperId(p.fingerprint) === wanted);
+  if (!stored) return notFound('Batch papers print from the device they were made on.');
+  await ensureAllContent();
+  const opened = await openPaper(stored.code);
+  if (!opened || opened.missing.length) return notFound('This paper has questions this edition no longer has. Make a new one.');
+  const { pattern, items } = opened;
+  const withKey = ctx.query.key !== '0';
+  const title = stored.title || stored.name;
+  const id = paperId(opened.fingerprint);
+  const pqs = items.map(({ question }) => paperQuestion(question));
+  const sections = [];
+  items.forEach(({ section }, index) => {
+    const last = sections[sections.length - 1];
+    if (last && last.label === section) last.end = index + 1;
+    else sections.push({ label: section, start: index, end: index + 1 });
+  });
+  const many = sections.length > 1;
+  const body = [
+    el('div.pw-head', {}, [
+      el('span', { text: 'Name ______________________' }),
+      el('span', { text: 'Roll no. ________' }),
+      el('span', { text: `Time: ${pattern.minutes} min` }),
+      el('span', { text: `Score ____ / ${maxScore(pattern)}` })
+    ]),
+    el('p.pw-code', {}, [`Paper `, el('strong.pw-code__value', { text: id }), `. ${markingText(pattern)}.`]),
+    ...sections.flatMap((s) => [
+      many ? el('h2.ps__title', { text: s.label }) : null,
+      el('ol.pqs.pqs--sheet', { start: String(s.start + 1) }, sheetQuestionNodes(pqs.slice(s.start, s.end), s.start))
+    ]),
+    withKey
+      ? el('section.ps.ps--key.pw-key', {}, [
+          el('h2.ps__title', { text: `Answer key · ${id}` }),
+          el('ol.pk', {}, pqs.map((pq) => el('li', {}, [el('p', {}, [el('strong', { text: pq.answer })]), ...workedAnswer(pq).slice(0, 2)])))
+        ])
+      : null
+  ];
+  return done(
+    printableView({
+      title,
+      subtitle: `${plural(items.length, 'question')} in ${pattern.minutes} minutes${withKey ? ' · answer key on the last page' : ''}`,
+      howTo: 'Hand out the pages before the key; the key starts on a new page so it can be kept apart. The same questions are in the student link.',
+      link: appLink(`/teach/${id}`),
+      kind: 'worksheet',
+      back: `/teach/${id}`,
+      controls: [
+        button(withKey ? 'Leave out the key' : 'Add the key', {
+          variant: 'ghost',
+          size: 'sm',
+          onClick: () => navigate(`/print/batch/${id}${withKey ? '?key=0' : ''}`, { replace: true })
+        })
+      ],
+      body
+    }),
+    title
+  );
 }
 
 /* ------------------------------ master sheet and formula index ------------------------------ */
@@ -611,6 +676,7 @@ export async function PrintHubView(ctx) {
         hubCard('Night-before master sheet', 'Every topic on a few sides: key formulas and the commonest trap.', '/print/master'),
         hubCard('Formula index', 'Every formula and shortcut, A to Z.', '/print/formulas'),
         hubCard('Exam strategy', 'Ways to reach or check an answer faster.', '/sheet?kind=strategy'),
+        hubCard('For teachers: one paper for a batch', 'An exam paper or a topic test with an answer key, the same as the link you send students.', '/teach'),
         hubCard('Must-know tables', 'Squares, cubes, fractions as percentages, primes and more.', '/tables'),
         hubCard('Glossary', 'The words exam papers use, in plain English, Hindi and Tamil.', '/glossary')
       ])
@@ -656,5 +722,6 @@ export const PRINT_ROUTES = [
   ['/print/formulas', FormulaIndexView],
   ['/print/exam/:patternId', ExamKitView],
   ['/print/mine/:kind', MineView],
-  ['/worksheet/:code', OpenWorksheetView]
+  ['/worksheet/:code', OpenWorksheetView],
+  ['/print/batch/:paperId', BatchPaperView]
 ];

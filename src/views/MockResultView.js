@@ -13,6 +13,7 @@ import { buildSmartSession } from '../services/sessionBuilder.js';
 import { withAllContent } from '../services/contentGate.js';
 import { startPattern } from '../mock/startMock.js';
 import { getExamChoice } from '../services/planService.js';
+import { copyText, shareText } from '../teach/share.js';
 
 /** Topics answered worst in this paper (under 60% of their questions right), worst first. */
 export function weakTopics(analysis, limit = 3) {
@@ -77,7 +78,7 @@ export function MockResultView(ctx = {}) {
     navigate('/mock', { replace: true });
     return { element: el('div'), title: 'Mock tests' };
   }
-  const { pattern, analysis: a, timedOut } = last;
+  const { pattern, analysis: a, timedOut, scoreCode } = last;
   const topicName = (id) => topicRepository.getById(id)?.name || id;
 
   const element = el('div.stack', { style: { gap: '20px' } }, [
@@ -87,6 +88,7 @@ export function MockResultView(ctx = {}) {
         el('p', { text: timedOut ? 'Time ran out; your answers were submitted automatically.' : `Finished in ${minutes(a.usedMs)} of ${pattern.minutes}:00.` })
       ])
     ]),
+    pattern.batch ? scoreCodeCard(pattern, scoreCode) : null,
     el('div.stat-grid', {}, [
       statTile(`${a.score}`, 'Score', a.score > 0 ? 'success' : ''),
       statTile(`${a.accuracy}%`, 'Accuracy'),
@@ -144,6 +146,26 @@ export function MockResultView(ctx = {}) {
   return { element, title: 'Mock test analysis' };
 }
 
+/** A batch paper (teacher mode): the code to send the teacher, or why there is none. */
+function scoreCodeCard(pattern, scoreCode) {
+  if (!scoreCode) {
+    return el('div.card.batch-code', {}, [
+      el('h2', { text: 'Practice attempt' }),
+      el('p.text-sm', { text: 'You had already taken this paper on this device, so this attempt has no score code. Your teacher has the code from your first attempt.' })
+    ]);
+  }
+  const message = `${pattern.name}: my score code is ${scoreCode}`;
+  return el('div.card.batch-code', {}, [
+    el('h2', { text: 'Send this code to your teacher' }),
+    el('p.batch-code__value', { text: scoreCode }),
+    el('p.text-sm.text-subtle', { text: 'It holds your name, your time and which questions you got right, so your teacher can rank the batch. Send it exactly as it is.' }),
+    el('div.row.row--wrap', { style: { gap: '10px' } }, [
+      button('Send the code', { variant: 'primary', iconName: 'share', onClick: () => shareText(message, { copiedTitle: 'Code copied: paste it to your teacher' }) }),
+      button('Copy', { variant: 'ghost', onClick: () => copyText(scoreCode, { copiedTitle: 'Code copied' }) })
+    ])
+  ]);
+}
+
 /** What to do with this result: retry what went wrong, practise weak topics, take it again. */
 function nextSteps(pattern, a, topicName) {
   const missed = a.rows.filter((r) => r.status !== 'correct').length;
@@ -162,7 +184,11 @@ function nextSteps(pattern, a, topicName) {
           onClick: withAllContent(() => start(buildSmartSession({ topicId })))
         })
       ),
-      button('Take this test again', { variant: 'ghost', iconName: 'clock', onClick: () => startPattern(pattern) }),
+      pattern.batch
+        ? pattern.batch.code
+          ? linkButton('Take this paper again for practice', `/batch/${pattern.batch.code}`, { variant: 'ghost', iconName: 'clock' })
+          : null
+        : button('Take this test again', { variant: 'ghost', iconName: 'clock', onClick: () => startPattern(pattern) }),
       diagnosticOfMyExam ? linkButton('Back to your plan', '/plan', { variant: 'ghost', iconName: 'calendar' }) : null
     ])
   ]);

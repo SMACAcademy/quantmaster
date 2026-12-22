@@ -17,6 +17,8 @@ import { requiresFullRerender } from '../components/questionRenderers.js';
 import { advanceSection, analyseAttempt, counts, currentSection, deadline, finishAttempt, goTo, paletteState, setResponse, toggleMark } from '../mock/mockEngine.js';
 import { getActiveMock, recordMock, saveActiveMock, saveMockResult, setActiveMock } from '../mock/history.js';
 import { recordQuestionAttempt, completeSession } from '../services/learningEngine.js';
+import { encodeScore } from '../teach/codes.js';
+import { markTaken } from '../teach/batch.js';
 
 const STATE_LABEL = {
   'not-visited': 'Not visited',
@@ -235,9 +237,21 @@ export function MockRunView() {
         correct: analysis.correct,
         wrong: analysis.wrong,
         accuracy: analysis.accuracy,
-        usedMs: analysis.usedMs
+        usedMs: analysis.usedMs,
+        name: pattern.batch ? pattern.name : undefined
       });
-      saveMockResult({ id: attempt.id, pattern, analysis, timedOut });
+      // A batch paper (teacher mode) taken for the first time gives a score code for the teacher.
+      let scoreCode = null;
+      if (pattern.batch && attempt.student && !attempt.student.practice) {
+        scoreCode = encodeScore({
+          fingerprint: pattern.batch.fingerprint,
+          name: attempt.student.name,
+          usedSeconds: analysis.usedMs / 1000,
+          statuses: analysis.rows.map((row) => row.status)
+        });
+        markTaken(pattern.batch.fingerprint, { code: scoreCode, name: attempt.student.name, score: analysis.score, maxScore: analysis.maxScore });
+      }
+      saveMockResult({ id: attempt.id, pattern, analysis, timedOut, scoreCode });
       setActiveMock(null);
       if (timedOut) emit(EVENTS.toast, { title: 'Time is up', body: 'Your answers were submitted.', variant: 'warning' });
       navigate(`/mock/result?id=${encodeURIComponent(attempt.id)}`, { replace: true });
