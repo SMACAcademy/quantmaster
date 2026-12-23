@@ -41,10 +41,11 @@ ${text}` }),
 /** Each part of a question beside its right answer and, when given, the learner's. */
 export function partAnswers(question, response) {
   const mine = response !== undefined;
-  return dataTable({
+  const table = dataTable({
     headers: ['', ...(mine ? [t('Your answer')] : []), t('Correct answer')],
     rows: question.parts.map((part, i) => [part.text, ...(mine ? [response?.[i] ?? '—'] : []), part.answer])
   });
+  return el('div.part-answers', {}, [table]);
 }
 
 /** `data`: also show the passage, table or chart, where the question itself is not on screen. */
