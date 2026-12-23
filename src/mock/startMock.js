@@ -76,7 +76,7 @@ export function startPattern(pattern) {
             clocks: pattern.blueprint.map((s) => `${s.label} ${t('{n} min', { n: s.minutes })}`).join(', ')
           })
         : t('The clock runs for the whole section and cannot be paused.')
-    } ${markingText(pattern)}.${
+    } ${t('{sentence}.', { sentence: markingText(pattern) })}${
       unfinished ? ` ${t('Your unfinished {name} test will be discarded.', { name: unfinished.pattern.name })}` : ''
     }`,
     confirmLabel: 'Start the test',

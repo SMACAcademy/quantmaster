@@ -1,5 +1,7 @@
 /** Formatting + date helpers. All dates are handled in the user's local timezone. */
 
+import { t, dateLocale } from '../i18n/index.js';
+
 export function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -27,12 +29,12 @@ export function plural(count, singular, pluralForm = `${singular}s`) {
 export function formatDuration(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '—';
   const s = Math.round(seconds);
-  if (s < 60) return `${s}s`;
+  if (s < 60) return t('{s}s', { s });
   const m = Math.floor(s / 60);
   const rem = s % 60;
-  if (m < 60) return rem ? `${m}m ${rem}s` : `${m}m`;
+  if (m < 60) return rem ? t('{m}m {s}s', { m, s: rem }) : t('{m}m', { m });
   const h = Math.floor(m / 60);
-  return `${h}h ${m % 60}m`;
+  return t('{h}h {m}m', { h, m: m % 60 });
 }
 
 /** mm:ss for timers */
@@ -69,30 +71,20 @@ export function isSameDay(a, b) {
 }
 
 export function relativeTime(isoString) {
-  if (!isoString) return 'never';
+  if (!isoString) return t('never');
   const then = new Date(isoString);
-  if (Number.isNaN(then.getTime())) return 'never';
+  if (Number.isNaN(then.getTime())) return t('never');
   const diffMs = Date.now() - then.getTime();
   const mins = Math.round(diffMs / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1) return t('just now');
+  if (mins < 60) return t('{n}m ago', { n: mins });
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return t('{n}h ago', { n: hours });
   const days = daysBetween(then, new Date());
-  if (days === 1) return 'yesterday';
-  if (days < 7) return `${days} days ago`;
-  if (days < 30) return `${Math.round(days / 7)}w ago`;
-  return then.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
-
-export function dueLabel(isoString) {
-  if (!isoString) return 'due now';
-  const days = daysBetween(new Date(), new Date(isoString));
-  if (days <= 0) return 'due now';
-  if (days === 1) return 'due tomorrow';
-  if (days < 7) return `due in ${days} days`;
-  if (days < 30) return `due in ${Math.round(days / 7)}w`;
-  return `due in ${Math.round(days / 30)}mo`;
+  if (days === 1) return t('yesterday');
+  if (days < 7) return t('{n} days ago', { n: days });
+  if (days < 30) return t('{n}w ago', { n: Math.round(days / 7) });
+  return then.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' });
 }
 
 export function titleCase(text) {

@@ -9,6 +9,7 @@
 import { el, render } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
 import { button } from './ui.js';
+import { t } from '../i18n/index.js';
 
 const HINT_LABELS = [
   'Point me in the right direction',
@@ -37,7 +38,7 @@ export function hintPanel(question, { revealed = 0, onReveal, onShowSolution, di
         el('span', { text: hints.length ? 'Need a nudge?' : 'Stuck?' }),
         el('span.spacer'),
         count > 0
-          ? el('span.text-xs.text-subtle', { text: `${count} of ${hints.length} hints used` })
+          ? el('span.text-xs.text-subtle', { text: t('{n} of {total} hints used', { n: count, total: hints.length }) })
           : null
       ]),
       shown.length
@@ -54,7 +55,7 @@ export function hintPanel(question, { revealed = 0, onReveal, onShowSolution, di
         : null,
       el('div.row.row--wrap', { style: { gap: '8px' } }, [
         next
-          ? button(HINT_LABELS[count] || `Hint ${count + 1}`, {
+          ? button(HINT_LABELS[count] || t('Hint {n}', { n: count + 1 }), {
               variant: 'soft',
               size: 'sm',
               iconName: 'lightbulb',

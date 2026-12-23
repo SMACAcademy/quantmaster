@@ -9,10 +9,11 @@ import { button, linkButton } from '../components/ui.js';
 import { MIXED, TABLES } from '../drills/tables.js';
 import { bestScore } from '../drills/drill.js';
 import { appLink, withPrintFooter } from '../print/printPage.js';
+import { t } from '../i18n/index.js';
 
 function bestText(tableId) {
   const best = bestScore(tableId);
-  return best ? `Best: ${best.correct} in 60 s` : 'Not drilled yet';
+  return best ? t('Best: {n} in 60 s', { n: best.correct }) : 'Not drilled yet';
 }
 
 function tableSection(table) {

@@ -4,7 +4,7 @@
  */
 
 import { el, render } from '../utils/dom.js';
-import { tn } from '../i18n/index.js';
+import { tn, t } from '../i18n/index.js';
 import { dayKey } from '../utils/format.js';
 import { badge, emptyState, progressBar, sectionHead, settingRow, statTile } from '../components/ui.js';
 import { daysLeftText, phaseStrip, planTaskTile } from '../components/PlanCard.js';
@@ -100,7 +100,7 @@ function planBody(plan) {
       el('div.stat-grid', {}, [
         statTile(plan.daysLeft, plan.daysLeft === 1 ? 'Day left' : 'Days left'),
         statTile(`${plan.topics.mastered}/${plan.topics.total}`, 'Exam topics mastered'),
-        statTile(plan.current.name, `Until ${formatDay(plan.current.end)}`)
+        statTile(plan.current.name, t('Until {date}', { date: formatDay(plan.current.end) }))
       ])
     ]),
 
@@ -110,7 +110,7 @@ function planBody(plan) {
     ]),
 
     el('section.section', {}, [
-      sectionHead('Phases', { hint: `${formatDay(plan.phases[0].start)} to ${formatDay(plan.phases[plan.phases.length - 1].end)}, then the exam` }),
+      sectionHead('Phases', { hint: t('{start} to {end}, then the exam', { start: formatDay(plan.phases[0].start), end: formatDay(plan.phases[plan.phases.length - 1].end) }) }),
       phaseStrip(plan),
       el(
         'ol.plan-phases',
@@ -150,8 +150,8 @@ function topicsSection(plan) {
           rows.map((row) =>
             el('a.plan-topics__row', { href: `#/topics/${row.topic.id}`, style: { color: 'inherit' } }, [
               el('span.plan-topics__name', { text: row.topic.name }),
-              el('span.text-xs.text-subtle', { text: `${Math.max(1, Math.round((row.weight / totalWeight) * 100))}% of papers` }),
-              el('div.plan-topics__bar', {}, [progressBar(row.score, { size: 'sm', label: `${row.topic.name} mastery ${Math.round(row.score)}%` })])
+              el('span.text-xs.text-subtle', { text: t('{n}% of papers', { n: Math.max(1, Math.round((row.weight / totalWeight) * 100)) }) }),
+              el('div.plan-topics__bar', {}, [progressBar(row.score, { size: 'sm', label: t('{topic} mastery {n}%', { topic: row.topic.name, n: Math.round(row.score) }) })])
             ])
           )
         )

@@ -8,6 +8,7 @@
  */
 
 import { emit, EVENTS } from './eventBus.js';
+import { t } from '../i18n/index.js';
 
 const routes = [];
 let outlet = null;
@@ -111,7 +112,7 @@ async function handleRoute() {
     const note = document.createElement('p');
     note.className = 'route-loading';
     note.setAttribute('role', 'status');
-    note.textContent = 'Loading…';
+    note.textContent = t('Loading…');
     outlet.replaceChildren(note);
   }, LOADING_AFTER_MS);
 
@@ -181,12 +182,12 @@ function renderRouteError(error) {
   const wrap = document.createElement('div');
   wrap.className = 'empty-state';
   const h = document.createElement('h3');
-  h.textContent = 'This screen failed to load';
+  h.textContent = t('This screen failed to load');
   const p = document.createElement('p');
-  p.textContent = error?.message || 'An unexpected error occurred.';
+  p.textContent = error?.message || t('An unexpected error occurred.');
   const btn = document.createElement('button');
   btn.className = 'btn btn--primary';
-  btn.textContent = 'Back to dashboard';
+  btn.textContent = t('Back to dashboard');
   btn.addEventListener('click', () => navigate('/dashboard'));
   wrap.append(h, p, btn);
   return wrap;

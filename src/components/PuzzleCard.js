@@ -10,6 +10,7 @@ import { readJSON, writeJSON } from '../utils/storage.js';
 import { emit, EVENTS } from '../app/eventBus.js';
 import { COMMUNITY, checkPuzzleAnswer, newDiscussionUrl, weeklyPuzzle } from '../app/community.js';
 import { button } from './ui.js';
+import { t } from '../i18n/index.js';
 
 const STORE_KEY = 'quantmaster:v1:puzzles';
 const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -61,7 +62,7 @@ export function puzzleCard({ now = Date.now() } = {}) {
     el('div.row', { style: { alignItems: 'flex-start' } }, [
       el('div.action-tile__icon', {}, [icon('trophy', { size: 20 })]),
       el('div', { style: { flex: 1, minWidth: 0 } }, [
-        el('div.text-xs.text-subtle', { text: `Puzzle of the week #${number} · same for everyone` }),
+        el('div.text-xs.text-subtle', { text: t('Puzzle of the week #{n} · same for everyone', { n: number }) }),
         el('h2#puzzle-title.puzzle__hook', { text: puzzle.hook })
       ])
     ]),
@@ -82,7 +83,7 @@ export function puzzleCard({ now = Date.now() } = {}) {
       type: 'text',
       inputmode: 'decimal',
       autocomplete: 'off',
-      placeholder: puzzle.unit ? `Your answer (${puzzle.unit})` : 'Your answer',
+      placeholder: puzzle.unit ? t('Your answer ({unit})', { unit: puzzle.unit }) : 'Your answer',
       'aria-label': 'Your answer'
     });
     const feedback = el('p.puzzle__feedback', { role: 'status' });
@@ -95,7 +96,7 @@ export function puzzleCard({ now = Date.now() } = {}) {
         draw();
       } else {
         state = saveState(puzzle.id, { tries });
-        feedback.textContent = tries === 1 ? 'Not quite. Try again, or take a hint.' : `Not yet (${tries} tries). The hint helps.`;
+        feedback.textContent = tries === 1 ? t('Not quite. Try again, or take a hint.') : t('Not yet ({n} tries). The hint helps.', { n: tries });
         feedback.className = 'puzzle__feedback is-wrong';
         input.select();
       }
@@ -108,7 +109,10 @@ export function puzzleCard({ now = Date.now() } = {}) {
       el('p.puzzle__question', { text: puzzle.question }),
       solved
         ? el('p.puzzle__feedback.is-right', {
-            text: `Solved: ${puzzle.answer}${puzzle.unit ? ` ${puzzle.unit}` : ''}${state.tries > 1 ? ` (in ${state.tries} tries)` : ' on the first try'}. Did you do it the quick way?`
+            text: t(
+              state.tries > 1 ? 'Solved: {answer} (in {n} tries). Did you do it the quick way?' : 'Solved: {answer} on the first try. Did you do it the quick way?',
+              { answer: `${puzzle.answer}${puzzle.unit ? ` ${puzzle.unit}` : ''}`, n: state.tries }
+            )
           })
         : el('div.puzzle__answer', {}, [
             input,

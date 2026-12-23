@@ -47,6 +47,21 @@ import { recordQuestionAttempt } from '../services/learningEngine.js';
 import { celebrate } from '../components/Celebration.js';
 import { ensureTopicContent } from '../services/contentGate.js';
 
+/** What each question format is called in the level's list of what to practise. */
+const QUESTION_TYPE_LABELS = {
+  single_choice: 'single choice',
+  multiple_choice: 'multiple choice',
+  numerical_input: 'numerical answer',
+  formula_recognition: 'formula recognition',
+  method_recognition: 'method recognition',
+  statement_evaluation: 'statement evaluation',
+  match_following: 'match the following',
+  assertion_reason: 'assertion and reason',
+  identify_error: 'find the error',
+  next_step: 'next step',
+  ordering: 'put in order'
+};
+
 export async function LevelView(ctx) {
   const level = levelRepository.getById(ctx.params.levelId);
   const topic = level ? topicRepository.getById(level.topicId) : null;
@@ -113,7 +128,7 @@ function conceptLessonView(level, topic) {
     el('div', {}, [
       el('div.row.row--wrap', { style: { gap: '8px', marginBottom: '8px' } }, [
         badge(LEVEL_TYPE_META.concept.label, 'info'),
-        badge(`~${level.estimatedMinutes} min`, 'outline'),
+        badge(t('~{n} min', { n: level.estimatedMinutes }), 'outline'),
         completed ? badge('Completed', 'success', { icon: 'check' }) : null
       ]),
       el('h1', { text: level.title }),
@@ -202,7 +217,7 @@ function lessonBlock(block) {
   return el('div.lesson__block', {}, [
     block.title ? el('h3', { text: block.title }) : null,
     el('p', { text: block.body }),
-    linked ? el('div', { style: { marginTop: '12px' } }, [linkButton(`Open ${linked.name}`, `/topics/${linked.id}`, { variant: 'soft', size: 'sm', iconAfter: 'arrowRight' })]) : null
+    linked ? el('div', { style: { marginTop: '12px' } }, [linkButton(t('Open {name}', { name: linked.name }), `/topics/${linked.id}`, { variant: 'soft', size: 'sm', iconAfter: 'arrowRight' })]) : null
   ]);
 }
 
@@ -287,8 +302,8 @@ function formulaLevelBriefing(level, topic) {
     el('div', {}, [
       el('div.row.row--wrap', { style: { gap: '8px', marginBottom: '8px' } }, [
         badge(LEVEL_TYPE_META.formula_revision.label, 'accent'),
-        badge(`${formulas.length} cards`, 'outline'),
-        badge(`~${level.estimatedMinutes} min`, 'outline')
+        badge(tn(formulas.length, '{n} card', '{n} cards'), 'outline'),
+        badge(t('~{n} min', { n: level.estimatedMinutes }), 'outline')
       ]),
       el('h1', { text: level.title }),
       el('p.text-muted', { style: { marginTop: '6px' }, text: level.description })
@@ -301,7 +316,7 @@ function formulaLevelBriefing(level, topic) {
       criteria.minimumRecalled
         ? el('p.text-sm.text-subtle', {
             style: { marginTop: '10px' },
-            text: `To complete this level, mark at least ${criteria.minimumRecalled} cards as known.`
+            text: t('To complete this level, mark at least {n} cards as known.', { n: criteria.minimumRecalled })
           })
         : null
     ]),
@@ -371,7 +386,7 @@ function practiceLevelBriefing(level, topic, status) {
             }
           }
         },
-        [icon('clock', { size: 14 }), ` Timed (${level.timerSecondsPerQuestion}s per question)`]
+        [icon('clock', { size: 14 }), t(' Timed ({n}s per question)', { n: level.timerSecondsPerQuestion })]
       )
     : null;
 
@@ -383,10 +398,10 @@ function practiceLevelBriefing(level, topic, status) {
     ]),
     el('div', {}, [
       el('div.row.row--wrap', { style: { gap: '8px', marginBottom: '8px' } }, [
-        badge(meta.label, meta.tone),
+        badge(t(meta.label), meta.tone),
         difficultyBadge(level.difficulty),
         badge(tn(questions.length, '{n} question', '{n} questions'), 'outline'),
-        badge(`~${level.estimatedMinutes} min`, 'outline'),
+        badge(t('~{n} min', { n: level.estimatedMinutes }), 'outline'),
         status === 'completed' ? badge('Completed', 'success', { icon: 'check' }) : null
       ]),
       el('h1', { text: level.title }),
@@ -415,7 +430,7 @@ function practiceLevelBriefing(level, topic, status) {
         'div.row.row--wrap',
         {},
         Array.from(new Set(questions.map((q) => q.type))).map((type) =>
-          badge(type.replace(/_/g, ' '), 'outline')
+          badge(t(QUESTION_TYPE_LABELS[type] || type.replace(/_/g, ' ')), 'outline')
         )
       )
     ]),

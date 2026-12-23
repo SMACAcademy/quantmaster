@@ -94,7 +94,7 @@ export async function TopicDetailView(ctx) {
               el('div.text-xs.text-subtle', { text: 'Mastery' }),
               el('div.font-bold', { text: summary.mastery.label.label }),
               el('div.text-xs.text-subtle', {
-                text: `${summary.mastery.covered}/${summary.mastery.total} concepts touched`
+                text: t('{n}/{total} concepts touched', { n: summary.mastery.covered, total: summary.mastery.total })
               })
             ])
           ])
@@ -116,7 +116,7 @@ export async function TopicDetailView(ctx) {
           statTile(
             topicHasTemplates(topic.id) ? `${content.questionCount} + ∞` : content.questionCount,
             topicHasTemplates(topic.id)
-              ? `Questions (${templatesForTopic(topic.id).length} generators)`
+              ? t('Questions ({n} generators)', { n: templatesForTopic(topic.id).length })
               : 'In question bank'
           ),
           statTile(content.formulaCount, 'Formula cards')
@@ -133,7 +133,7 @@ export async function TopicDetailView(ctx) {
           content.formulaCount
             ? linkButton(
                 dueFormulas.length
-                  ? `Revise formulas (${dueFormulas.length} due)`
+                  ? t('Revise formulas ({n} due)', { n: dueFormulas.length })
                   : 'Revise formulas',
                 `/revise/${topic.id}?mode=recall`,
                 { variant: 'soft', iconName: 'cards' }
@@ -208,7 +208,7 @@ export async function TopicDetailView(ctx) {
           })
         ])
       : emptyState({
-          title: `${topic.name} is not built out yet`,
+          title: t('{topic} is not built out yet', { topic: topic.name }),
           body: 'The topic is in the catalogue with its metadata, but levels and questions have not been authored. Adding JSON files for it is all that is needed — no code changes.',
           iconName: 'layers',
           action: linkButton('Browse ready topics', '/topics', { variant: 'primary' })
@@ -256,7 +256,7 @@ export async function TopicDetailView(ctx) {
                 ]),
                 el('div.text-xs.text-subtle', {
                   style: { marginTop: '6px' },
-                  text: `${entry.state.correctAttempts}/${entry.state.attempts} correct · last seen ${relativeTime(entry.state.lastAttemptedAt)}`
+                  text: t('{n}/{total} correct · last seen {when}', { n: entry.state.correctAttempts, total: entry.state.attempts, when: relativeTime(entry.state.lastAttemptedAt) })
                 })
               ])
             )

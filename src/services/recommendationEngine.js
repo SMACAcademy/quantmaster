@@ -5,7 +5,6 @@
  * recommendation can state its own reason, which is what makes it trustworthy.
  */
 
-import { plural } from '../utils/format.js';
 import { getUserProgress } from '../repositories/progressRepository.js';
 import { levelRepository, topicRepository } from '../repositories/contentRepository.js';
 import { getWeakConcepts } from './masteryEngine.js';
@@ -13,6 +12,7 @@ import { getStreakStatus } from './gamification.js';
 import { getContinueTarget, getDueFormulas, getFormulaStats } from './sessionBuilder.js';
 import { getMistakes, getLevelStatus } from './learningEngine.js';
 import { LEVEL_TYPE_META } from '../app/config.js';
+import { t, tn } from '../i18n/index.js';
 
 /**
  * @returns {Array<{id,title,description,reason,icon,route,tone,priority}>}
@@ -32,7 +32,7 @@ export function getRecommendations({ limit = 4 } = {}) {
   if (isNewLearner && target) {
     recs.push({
       id: 'start-here',
-      title: `Start with ${target.topic.name}`,
+      title: t('Start with {topic}', { topic: target.topic.name }),
       description: target.level.title,
       reason: 'Percentages underpins most other topics, so it is the best place to begin.',
       icon: 'play',
@@ -45,7 +45,7 @@ export function getRecommendations({ limit = 4 } = {}) {
   if (formulaStats.due >= 3) {
     recs.push({
       id: 'due-formulas',
-      title: `Revise ${plural(formulaStats.due, 'formula')}`,
+      title: t('Revise {formulas}', { formulas: tn(formulaStats.due, '{n} formula', '{n} formulas') }),
       description: 'Scheduled review — these are the ones you are closest to forgetting.',
       reason: 'Spaced review at the right moment is the cheapest way to retain formulas.',
       icon: 'cards',
@@ -58,7 +58,7 @@ export function getRecommendations({ limit = 4 } = {}) {
   if (unresolvedMistakes.length >= 3) {
     recs.push({
       id: 'retry-mistakes',
-      title: `Fix ${plural(unresolvedMistakes.length, 'past mistake')}`,
+      title: tn(unresolvedMistakes.length, 'Fix {n} past mistake', 'Fix {n} past mistakes'),
       description: 'Retry the questions you have got wrong and not yet corrected.',
       reason: 'Correcting a specific mistake is worth more than answering new questions.',
       icon: 'refresh',
@@ -69,11 +69,12 @@ export function getRecommendations({ limit = 4 } = {}) {
   }
 
   if (weak.length) {
-    const names = weak.map((w) => w.concept.name).slice(0, 2).join(' and ');
+    const [a, b] = weak.map((w) => w.concept.name);
+    const names = b ? t('{a} and {b}', { a, b }) : a;
     recs.push({
       id: 'weak-areas',
       title: 'Practise your weak areas',
-      description: `Starting with ${names}`,
+      description: t('Starting with {names}', { names }),
       reason: 'These concepts are scoring lowest across your recent answers.',
       icon: 'target',
       route: '/practice?mode=smart',
@@ -87,8 +88,8 @@ export function getRecommendations({ limit = 4 } = {}) {
     const typeLabel = LEVEL_TYPE_META[target.level.type]?.label || 'Practice';
     recs.push({
       id: 'continue-level',
-      title: status === 'in_progress' ? `Continue ${target.level.title}` : `Next: ${target.level.title}`,
-      description: `${target.topic.name} · ${typeLabel}`,
+      title: status === 'in_progress' ? t('Continue {title}', { title: target.level.title }) : t('Next: {title}', { title: target.level.title }),
+      description: `${target.topic.name} · ${t(typeLabel)}`,
       reason: 'Picking up the level you were on keeps the topic progression intact.',
       icon: 'arrowRight',
       route: `/topics/${target.topic.id}/levels/${target.level.id}`,
@@ -101,8 +102,8 @@ export function getRecommendations({ limit = 4 } = {}) {
     const { length, questionsDone, questionsNeeded, daysLeft } = streak.repair;
     recs.push({
       id: 'repair-streak',
-      title: `Repair your ${length}-day streak`,
-      description: `Answer ${questionsNeeded} questions in one day (${Math.min(questionsDone, questionsNeeded)} so far today). ${daysLeft === 1 ? 'Last day to do it.' : `${daysLeft} days left.`}`,
+      title: t('Repair your {n}-day streak', { n: length }),
+      description: `${t('Answer {needed} questions in one day ({done} so far today).', { needed: questionsNeeded, done: Math.min(questionsDone, questionsNeeded) })} ${daysLeft === 1 ? t('Last day to do it.') : tn(daysLeft, '{n} day left.', '{n} days left.')}`,
       reason: 'One long session brings a broken streak back, so a single bad day does not wipe out weeks of work.',
       icon: 'flame',
       route: '/practice',
@@ -116,7 +117,7 @@ export function getRecommendations({ limit = 4 } = {}) {
       id: 'keep-streak',
       title: streak.atRisk ? 'Keep your streak alive' : "Complete today's session",
       description: streak.current
-        ? `${plural(streak.current, 'day')} so far — a short session counts.`
+        ? t('{days} so far — a short session counts.', { days: tn(streak.current, '{n} day', '{n} days') })
         : 'A few questions today is enough to start a streak.',
       reason: 'Short daily sessions retain more than occasional long ones.',
       icon: 'flame',
@@ -128,16 +129,16 @@ export function getRecommendations({ limit = 4 } = {}) {
 
   const started = new Set(
     Object.values(progress.topics)
-      .filter((t) => t.questionsAnswered > 0)
-      .map((t) => t.topicId)
+      .filter((entry) => entry.questionsAnswered > 0)
+      .map((entry) => entry.topicId)
   );
   const nextTopic = topicRepository
     .getPlayable()
-    .find((t) => !started.has(t.id) && levelRepository.getByTopic(t.id).length > 0);
+    .find((topic) => !started.has(topic.id) && levelRepository.getByTopic(topic.id).length > 0);
   if (nextTopic && started.size > 0) {
     recs.push({
       id: 'new-topic',
-      title: `Try ${nextTopic.name}`,
+      title: t('Try {topic}', { topic: nextTopic.name }),
       description: nextTopic.description,
       reason: 'Broadening topics early makes mixed practice more useful later.',
       icon: 'compass',
@@ -177,7 +178,7 @@ export function getTopicRecommendation(topicId) {
   if (mistakes.length >= 3) {
     return {
       id: 'topic-mistakes',
-      title: `Retry ${plural(mistakes.length, 'mistake')} in this topic`,
+      title: tn(mistakes.length, 'Retry {n} mistake in this topic', 'Retry {n} mistakes in this topic'),
       route: `/practice?mode=mistakes&topic=${topicId}`,
       icon: 'refresh',
       tone: 'mistakes'
@@ -186,7 +187,7 @@ export function getTopicRecommendation(topicId) {
   if (due.length >= 3) {
     return {
       id: 'topic-formulas',
-      title: `Revise ${plural(due.length, 'due formula')}`,
+      title: tn(due.length, 'Revise {n} due formula', 'Revise {n} due formulas'),
       route: `/revise/${topicId}?mode=recall`,
       icon: 'cards',
       tone: 'review'
@@ -195,7 +196,7 @@ export function getTopicRecommendation(topicId) {
   if (weak.length) {
     return {
       id: 'topic-weak',
-      title: `Practise ${weak[0].concept.name}`,
+      title: t('Practise {name}', { name: weak[0].concept.name }),
       route: `/practice?mode=smart&topic=${topicId}`,
       icon: 'target',
       tone: 'default'
@@ -205,7 +206,7 @@ export function getTopicRecommendation(topicId) {
   if (nextLevel) {
     return {
       id: 'topic-next-level',
-      title: `Continue: ${nextLevel.title}`,
+      title: t('Continue: {title}', { title: nextLevel.title }),
       route: `/topics/${topicId}/levels/${nextLevel.id}`,
       icon: 'play',
       tone: 'accent'

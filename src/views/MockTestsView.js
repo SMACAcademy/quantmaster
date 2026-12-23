@@ -20,7 +20,7 @@ function patternCard(pattern) {
   return el('article.card.mock-card', {}, [
     el('div.mock-card__head', {}, [
       el('h3', { text: pattern.name }),
-      badge(`${questionCount(pattern)} Q · ${pattern.minutes} min`, 'outline')
+      badge(t('{n} Q · {m} min', { n: questionCount(pattern), m: pattern.minutes }), 'outline')
     ]),
     el('p.text-sm.text-subtle', { text: pattern.exam }),
     el('p.text-sm', { text: pattern.description }),
@@ -55,7 +55,9 @@ function sectionTests(pattern) {
         return el('div.mock-sections__row', {}, [
           el('span', { text: section.label }),
           el('span.text-xs.text-subtle', {
-            text: `${section.count} Q · ${sectionOnly.minutes} min${best ? ` · best ${best.score}/${maxScore(sectionOnly)}` : ''}`
+            text: [t('{n} Q · {m} min', { n: section.count, m: sectionOnly.minutes }), best ? t('best {score}/{max}', { score: best.score, max: maxScore(sectionOnly) }) : null]
+              .filter(Boolean)
+              .join(' · ')
           }),
           button('Start', { size: 'sm', variant: 'soft', onClick: () => startPattern(sectionOnly) })
         ]);
@@ -70,10 +72,10 @@ function diagnosticSection(examId) {
     const pattern = diagnosticPattern(id);
     const best = bestMock(pattern.id);
     return el('article.card.mock-card', {}, [
-      el('div.mock-card__head', {}, [el('h3', { text: pattern.name }), badge(`${questionCount(pattern)} Q · ${pattern.minutes} min`, 'outline')]),
+      el('div.mock-card__head', {}, [el('h3', { text: pattern.name }), badge(t('{n} Q · {m} min', { n: questionCount(pattern), m: pattern.minutes }), 'outline')]),
       el('p.text-sm', { text: pattern.description }),
       el('div.mock-card__foot', {}, [
-        el('span.text-xs.text-subtle', { text: best ? `Last taken: ${best.score} / ${maxScore(pattern)}` : 'Not taken yet' }),
+        el('span.text-xs.text-subtle', { text: best ? t('Last taken: {score} / {max}', { score: best.score, max: maxScore(pattern) }) : 'Not taken yet' }),
         button('Start', { variant: 'primary', size: 'sm', iconName: 'clock', onClick: () => startPattern(pattern) })
       ])
     ]);
@@ -88,7 +90,7 @@ function diagnosticSection(examId) {
           Object.entries(EXAM_PAPERS).map(([id, paper]) =>
             el('div.mock-sections__row', {}, [
               el('span', { text: paper.name }),
-              el('span.text-xs.text-subtle', { text: bestMock(`diagnostic-${id}`) ? 'Taken' : '20 Q · 20 min' }),
+              el('span.text-xs.text-subtle', { text: bestMock(`diagnostic-${id}`) ? 'Taken' : t('{n} Q · {m} min', { n: 20, m: 20 }) }),
               button('Start', { size: 'sm', variant: 'soft', onClick: () => startPattern(diagnosticPattern(id)) })
             ])
           )
@@ -111,10 +113,10 @@ function unfinishedBanner() {
   const left = attempt.endsAt - Date.now();
   return el('div.card.mock-resume', { role: 'status' }, [
     el('div', {}, [
-      el('strong', { text: `Unfinished: ${pattern.name}` }),
+      el('strong', { text: t('Unfinished: {name}', { name: pattern.name }) }),
       el('p.text-sm.text-subtle', {
-        text: `${answered} of ${attempt.items.length} answered. ${
-          left > 0 ? `${Math.ceil(left / 60000)} min left on the exam clock.` : 'Time is up: open it to submit your answers.'
+        text: `${t('{n} of {total} answered.', { n: answered, total: attempt.items.length })} ${
+          left > 0 ? t('{n} min left on the exam clock.', { n: Math.ceil(left / 60000) }) : t('Time is up: open it to submit your answers.')
         }`
       })
     ]),
@@ -214,7 +216,7 @@ export function MockTestsView(ctx = {}) {
               el('li', {}, [
                 el('span', { text: nameOf(entry) }),
                 el('strong', { text: `${entry.score} / ${entry.maxScore}` }),
-                el('span.text-subtle', { text: `${entry.accuracy}% accuracy · ${entry.attempted} attempted · ${relativeTime(entry.at)}` }),
+                el('span.text-subtle', { text: t('{n}% accuracy · {attempted} attempted · {when}', { n: entry.accuracy, attempted: entry.attempted, when: relativeTime(entry.at) }) }),
                 entry.id && kept.has(entry.id)
                   ? el('a.mock-history__link', { href: `#/mock/result?id=${encodeURIComponent(entry.id)}`, text: 'View analysis' })
                   : null

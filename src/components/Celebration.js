@@ -6,6 +6,7 @@
 import { el } from '../utils/dom.js';
 import { icon } from '../utils/icons.js';
 import { prefersReducedMotion } from '../app/state.js';
+import { t } from '../i18n/index.js';
 
 const COLORS = ['#7c8cff', '#34d399', '#fbbf24', '#c084fc', '#60a5fa', '#fb7185'];
 
@@ -54,7 +55,7 @@ export function milestoneActive() {
  */
 export function showStreakMilestone(days, { onDone } = {}) {
   milestoneShowing = true;
-  const overlay = el('div.milestone-overlay', { role: 'dialog', 'aria-modal': 'true', 'aria-label': `${days}-day streak` }, [
+  const overlay = el('div.milestone-overlay', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('{n}-day streak', { n: days }) }, [
     el('div.milestone-card', {}, [
       el('div.milestone-flame', {}, [icon('flame', { size: 56, fill: 'currentColor', strokeWidth: 1.2 })]),
       el('div.milestone-number', { text: String(days) }),

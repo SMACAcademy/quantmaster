@@ -103,7 +103,7 @@ export function ProgressView() {
               el('div.bar-chart__bar', {
                 'aria-hidden': 'true',
                 style: { height: `${Math.max(3, (day.attempts.length / maxDay) * 100)}%` },
-                title: `${day.attempts.length} questions on ${day.date.toLocaleDateString()}`
+                title: t('{questions} on {date}', { questions: questionsText(day.attempts.length), date: day.date.toLocaleDateString(dateLocale()) })
               }),
               el('span.bar-chart__label', {
                 'aria-hidden': 'true',
@@ -168,7 +168,7 @@ export function ProgressView() {
           ]),
           progressBar(formulaStats.retentionPercent, { size: 'sm', variant: 'success' }),
           el('div.text-xs.text-subtle', {
-            text: `${formulaStats.retained} retained · ${formulaStats.due} due · ${formulaStats.new} not started · ${formulaStats.total} total`
+            text: t('{kept} retained · {due} due · {fresh} not started · {total} total', { kept: formulaStats.retained, due: formulaStats.due, fresh: formulaStats.new, total: formulaStats.total })
           }),
           linkButton('Revise now', '/revise?mode=recall', { variant: 'soft', size: 'sm' })
         ])
@@ -176,7 +176,7 @@ export function ProgressView() {
       el('section', {}, [
         sectionHead('Learning habits'),
         el('div.card.stack', {}, [
-          habitRow('Hints used', `${stats.hintsUsed} across ${stats.questionsAnswered} questions`),
+          habitRow('Hints used', t('{n} across {questions}', { n: stats.hintsUsed, questions: questionsText(stats.questionsAnswered) })),
           habitRow(
             'Average time',
             stats.questionsAnswered
@@ -206,7 +206,7 @@ export function ProgressView() {
     ]),
 
     el('section.section', {}, [
-      sectionHead('Achievements', { hint: `${unlockedCount} of ${achievements.length} unlocked` }),
+      sectionHead('Achievements', { hint: t('{n} of {total} unlocked', { n: unlockedCount, total: achievements.length }) }),
       el(
         'div.grid.grid--cards',
         {},
@@ -225,7 +225,7 @@ export function ProgressView() {
               achievement.unlockedAt
                 ? el('div.text-xs.text-subtle', {
                     style: { marginTop: '8px' },
-                    text: `Unlocked ${relativeTime(achievement.unlockedAt)}`
+                    text: t('Unlocked {when}', { when: relativeTime(achievement.unlockedAt) })
                   })
                 : el('div.text-xs.text-subtle', { style: { marginTop: '8px' }, text: 'Locked' })
             ]

@@ -11,7 +11,7 @@
  */
 
 import { el, render } from '../utils/dom.js';
-import { plural, relativeTime } from '../utils/format.js';
+import { relativeTime } from '../utils/format.js';
 import { navigate } from '../app/router.js';
 import { button, dataTable, disclosure, emptyState, linkButton, sectionHead, settingRow, statTile } from '../components/ui.js';
 import { confirmDialog } from '../components/Modal.js';
@@ -40,11 +40,15 @@ import {
 import { copyText, shareText } from '../teach/share.js';
 import { qrSvg } from '../print/qr.js';
 import { siteHome } from '../print/printPage.js';
+import { t, tn } from '../i18n/index.js';
 
 /** Links longer than this make a QR code too dense to scan from a screen or paper. */
 const QR_LIMIT = 1000;
 
 export const batchLink = (code) => `${siteHome()}#/batch/${code}`;
+
+/** "20 questions in 20 minutes." */
+const sizeText = (pattern, items) => t('{questions} in {n} minutes.', { questions: tn(items.length, '{n} question', '{n} questions'), n: pattern.minutes });
 
 const minutesText = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}`;
 
@@ -58,7 +62,10 @@ export function topicTestPattern({ topicIds, count, minutes, wrong }) {
   return {
     id: TOPIC_TEST,
     subject: 'batch',
-    name: names.length <= 3 ? `Test: ${names.join(', ')}` : `Test: ${names.slice(0, 2).join(', ')} and ${names.length - 2} more`,
+    name:
+      names.length <= 3
+        ? t('Test: {topics}', { topics: names.join(', ') })
+        : t('Test: {topics} and {n} more', { topics: names.slice(0, 2).join(', '), n: names.length - 2 }),
     minutes,
     marks: { correct: 1, wrong },
     types: EXAM_TYPES,
@@ -72,11 +79,11 @@ function paperChoices() {
   return MOCK_PATTERNS.map((pattern) => ({
     group: pattern.name,
     choices: [
-      { id: pattern.id, label: `Whole paper (${questionCount(pattern)} Q, ${pattern.minutes} min)`, pattern },
+      { id: pattern.id, label: t('Whole paper ({n} Q, {m} min)', { n: questionCount(pattern), m: pattern.minutes }), pattern },
       ...(pattern.blueprint.length > 1
         ? pattern.blueprint.map((section, index) => {
             const one = sectionPattern(pattern, index);
-            return { id: one.id, label: `${section.label} (${section.count} Q, ${one.minutes} min)`, pattern: one };
+            return { id: one.id, label: t('{section} ({n} Q, {m} min)', { section: section.label, n: section.count, m: one.minutes }), pattern: one };
           })
         : [])
     ]
@@ -90,7 +97,7 @@ function topicPicker(onChange) {
   const search = el('input.input', { type: 'search', placeholder: 'Find a topic…', 'aria-label': 'Find a topic' });
   const draw = () => {
     const term = search.value.trim().toLowerCase();
-    const topics = topicRepository.getAll().filter((t) => !term || t.name.toLowerCase().includes(term) || t.categoryName.toLowerCase().includes(term));
+    const topics = topicRepository.getAll().filter((topic) => !term || topic.name.toLowerCase().includes(term) || topic.categoryName.toLowerCase().includes(term));
     render(
       list,
       topics.map((topic) =>
@@ -102,7 +109,7 @@ function topicPicker(onChange) {
               change: (event) => {
                 if (event.target.checked) chosen.add(topic.id);
                 else chosen.delete(topic.id);
-                count.textContent = chosen.size ? `${plural(chosen.size, 'topic')} chosen` : 'No topics chosen';
+                count.textContent = chosen.size ? t('{topics} chosen', { topics: tn(chosen.size, '{n} topic', '{n} topics') }) : t('No topics chosen');
                 onChange([...chosen]);
               }
             }
@@ -134,7 +141,7 @@ export async function TeachView() {
 
   const kind = el(
     'select.input.teach-select',
-    { 'aria-label': 'Paper' },
+    { 'aria-label': t('Paper') },
     [
       el('option', { value: TOPIC_TEST, text: 'A test on topics you choose' }),
       ...groups.map((g) => el('optgroup', { label: g.group }, g.choices.map((c) => el('option', { value: c.id, text: c.label }))))
@@ -142,7 +149,7 @@ export async function TeachView() {
   );
   const title = el('input.input', { type: 'text', maxlength: '60', placeholder: 'For example: Batch A, Monday test', 'aria-label': 'Title' });
   const size = numberInput('Number of questions', 20, 5, 60);
-  const minutes = numberInput('Minutes', 20, 5, 180);
+  const minutes = numberInput(t('Minutes'), 20, 5, 180);
   const negative = el('select.input', { 'aria-label': 'Marks for a wrong answer' }, [
     el('option', { value: '0', text: 'No negative marking' }),
     el('option', { value: '-0.25', text: '−1/4 for a wrong answer' }),
@@ -153,7 +160,7 @@ export async function TeachView() {
       topicIds = ids;
     }),
     settingRow({ title: 'Questions', description: '5 to 60, easy to hard', control: size }),
-    settingRow({ title: 'Minutes', description: 'One clock for the whole paper', control: minutes }),
+    settingRow({ title: t('Minutes'), description: 'One clock for the whole paper', control: minutes }),
     settingRow({ title: 'Marking', description: '+1 for a right answer', control: negative })
   ]);
   kind.addEventListener('change', () => {
@@ -182,7 +189,7 @@ export async function TeachView() {
       if (!pattern) return;
       make.disabled = true;
       const label = make.querySelector('span');
-      label.textContent = 'Drawing the questions…';
+      label.textContent = t('Drawing the questions…');
       try {
         await ensureAllContent();
         const items = buildPaper(pattern);
@@ -197,7 +204,7 @@ export async function TeachView() {
         navigate(`/teach/${paperId(fingerprint)}`);
       } finally {
         make.disabled = false;
-        label.textContent = 'Make the paper';
+        label.textContent = t('Make the paper');
       }
     }
   });
@@ -219,7 +226,7 @@ export async function TeachView() {
     ]),
     el('section.card.stack', { style: { gap: '14px' } }, [
       el('h2', { text: 'Make a paper' }),
-      settingRow({ title: 'Paper', description: 'The questions are drawn now and then fixed: everyone gets the same ones.', control: kind }),
+      settingRow({ title: t('Paper'), description: 'The questions are drawn now and then fixed: everyone gets the same ones.', control: kind }),
       topicTestBox,
       settingRow({ title: 'Title', description: 'Shown to your students (optional)', control: title }),
       el('div', {}, [make])
@@ -233,8 +240,8 @@ export async function TeachView() {
             papers.map((p) =>
               el('li', {}, [
                 el('a', { href: `#/teach/${paperId(p.fingerprint)}`, text: p.title || p.name }),
-                el('strong', { text: plural(p.results.length, 'result') }),
-                el('span.text-subtle', { text: `${paperId(p.fingerprint)} · ${plural(p.count, 'question')} · ${p.minutes} min · ${relativeTime(p.createdAt)}` })
+                el('strong', { text: tn(p.results.length, '{n} result', '{n} results') }),
+                el('span.text-subtle', { text: `${paperId(p.fingerprint)} · ${tn(p.count, '{n} question', '{n} questions')} · ${t('{n} min', { n: p.minutes })} · ${relativeTime(p.createdAt)}` })
               ])
             )
           )
@@ -285,16 +292,18 @@ export async function TeachPaperView(ctx) {
     const multiSection = pattern.blueprint.length > 1;
     render(results, [
       el('div.stat-grid', {}, [
-        statTile(String(ranked.students.length), 'Students'),
-        statTile(`${ranked.average}`, `Average (out of ${ranked.maxScore})`),
-        statTile(`${ranked.median}`, 'Median'),
+        statTile(String(ranked.students.length), t('Students')),
+        statTile(`${ranked.average}`, t('Average (out of {n})', { n: ranked.maxScore })),
+        statTile(`${ranked.median}`, t('Median')),
         statTile(`${top.score}`, 'Top score', 'success')
       ]),
       el('div.data-table-wrap', {}, [
         el('table.data-table.teach-rank', {}, [
           el('thead', {}, [
             el('tr', {}, [
-              ...['Rank', 'Name', 'Score', 'Right', 'Wrong', 'Left', 'Time', ...(multiSection ? pattern.blueprint.map((s) => s.label) : []), ''].map((h) => el('th', { text: h }))
+              ...['Rank', 'Name', 'Score', 'Right', 'Wrong', 'Left', 'Time'].map((h) => el('th', { text: t(h) })),
+              ...(multiSection ? pattern.blueprint.map((s) => el('th', { text: s.label })) : []),
+              el('th', { text: '' })
             ])
           ]),
           el(
@@ -303,7 +312,7 @@ export async function TeachPaperView(ctx) {
             ranked.students.map((s) =>
               el('tr', {}, [
                 el('td', { text: String(s.rank) }),
-                el('td', {}, [s.name || '(no name)', s.sameName ? el('span.text-xs.text-subtle', { text: ' · name appears twice' }) : null]),
+                el('td', {}, [s.name || '(no name)', s.sameName ? el('span.text-xs.text-subtle', { text: ` · ${t('name appears twice')}` }) : null]),
                 el('td', {}, [el('strong', { text: String(s.score) })]),
                 el('td', { text: String(s.correct) }),
                 el('td', { text: String(s.wrong) }),
@@ -315,10 +324,10 @@ export async function TeachPaperView(ctx) {
                     variant: 'ghost',
                     size: 'sm',
                     iconName: 'x',
-                    'aria-label': `Remove ${s.name}`,
+                    'aria-label': t('Remove {name}', { name: s.name }),
                     onClick: () =>
                       confirmDialog({
-                        title: `Remove ${s.name || 'this result'}?`,
+                        title: s.name ? t('Remove {name}?', { name: s.name }) : t('Remove this result?'),
                         message: 'You can add it again by pasting the code.',
                         confirmLabel: 'Remove',
                         cancelLabel: 'Keep',
@@ -356,15 +365,15 @@ export async function TeachPaperView(ctx) {
           { style: { gap: '8px' } },
           worst.map((q) =>
             disclosure(
-              `Q${q.index + 1}. ${Math.round(q.rightShare * 100)}% right · ${q.wrong} wrong · ${q.unanswered} left · ${q.question.question}`,
-              () => el('div.stack', {}, [el('p.text-sm', { text: `Answer: ${describeCorrectAnswer(q.question)}.` }), solutionPanel(q.question, { showAnswer: false })])
+              `Q${q.index + 1}. ${t('{n}% right · {wrong} wrong · {left} left', { n: Math.round(q.rightShare * 100), wrong: q.wrong, left: q.unanswered })} · ${q.question.question}`,
+              () => el('div.stack', {}, [el('p.text-sm', { text: t('{sentence}.', { sentence: t('Answer: {answer}', { answer: describeCorrectAnswer(q.question) }) }) }), solutionPanel(q.question, { showAnswer: false })])
             )
           )
         )
       ]),
       disclosure('How every question went', () =>
         dataTable({
-          headers: ['Q', 'Section', 'Right', 'Wrong', 'Left'],
+          headers: ['Q', 'Section', 'Right', 'Wrong', 'Left'].map((h) => t(h)),
           rows: ranked.questions.map((q) => [q.index + 1, q.section, `${q.correct} (${Math.round(q.rightShare * 100)}%)`, q.wrong, q.unanswered])
         })
       )
@@ -383,12 +392,23 @@ export async function TeachPaperView(ctx) {
       const { codes, broken } = findScoreCodes(paste.value);
       const outcome = addResults(fingerprint, codes);
       const parts = [];
-      if (outcome.added.length) parts.push(`${plural(outcome.added.length, 'result')} added.`);
-      if (outcome.repeated.length) parts.push(`${plural(outcome.repeated.length, 'code')} already added.`);
-      if (outcome.otherPaper.length) parts.push(`${plural(outcome.otherPaper.length, 'code')} from another paper (${[...new Set(outcome.otherPaper.map((c) => c.name))].join(', ')}) left out.`);
-      if (outcome.wrongLength.length) parts.push(`${plural(outcome.wrongLength.length, 'code')} with the wrong number of questions left out.`);
-      if (broken.length) parts.push(`${plural(broken.length, 'code')} damaged in copying (a character missing or changed), left out: ask for ${broken.length === 1 ? 'it' : 'them'} again.`);
-      if (!parts.length) parts.push('No score codes found. They start with QM-.');
+      if (outcome.added.length) parts.push(tn(outcome.added.length, '{n} result added.', '{n} results added.'));
+      if (outcome.repeated.length) parts.push(tn(outcome.repeated.length, '{n} code already added.', '{n} codes already added.'));
+      if (outcome.otherPaper.length) {
+        const names = [...new Set(outcome.otherPaper.map((c) => c.name))].join(', ');
+        parts.push(tn(outcome.otherPaper.length, '{n} code from another paper ({names}) left out.', '{n} codes from another paper ({names}) left out.', { names }));
+      }
+      if (outcome.wrongLength.length) parts.push(tn(outcome.wrongLength.length, '{n} code with the wrong number of questions left out.', '{n} codes with the wrong number of questions left out.'));
+      if (broken.length) {
+        parts.push(
+          tn(
+            broken.length,
+            '{n} code damaged in copying (a character missing or changed), left out: ask for it again.',
+            '{n} codes damaged in copying (a character missing or changed), left out: ask for them again.'
+          )
+        );
+      }
+      if (!parts.length) parts.push(t('No score codes found. They start with QM-.'));
       feedback.textContent = parts.join(' ');
       if (outcome.added.length) paste.value = '';
       drawResults();
@@ -410,12 +430,16 @@ export async function TeachPaperView(ctx) {
       el('div.page-head__text', {}, [
         el('p.text-xs.text-subtle', {}, [el('a', { href: '#/teach', text: 'For teachers' }), ` · ${paperId(fingerprint)}`]),
         el('h1', { text: stored.title || stored.name }),
-        el('p', { text: `${stored.title ? `${stored.name}. ` : ''}${plural(items.length, 'question')} in ${pattern.minutes} minutes. ${markingText(pattern)}.` })
+        el('p', { text: `${stored.title ? `${stored.name}. ` : ''}${sizeText(pattern, items)} ${t('{sentence}.', { sentence: markingText(pattern) })}` })
       ])
     ]),
     missing.length
       ? el('div.card', { role: 'alert' }, [
-          el('p', { text: `${plural(missing.length, 'question')} of this paper no longer exist in this edition of the app, so students cannot take it. Make a new paper.` })
+          el('p', { text: tn(
+              missing.length,
+              '{n} question of this paper no longer exists in this edition of the app, so students cannot take it. Make a new paper.',
+              '{n} questions of this paper no longer exist in this edition of the app, so students cannot take it. Make a new paper.'
+            ) })
         ])
       : null,
     el('section.card.stack', { style: { gap: '12px' } }, [
@@ -425,7 +449,7 @@ export async function TeachPaperView(ctx) {
         button('Send the link', {
           variant: 'primary',
           iconName: 'share',
-          onClick: () => shareText(`${stored.title || stored.name}: ${plural(items.length, 'question')}, ${pattern.minutes} minutes. Open the link, take the test, and send me the score code at the end.\n${link}`, { copiedTitle: 'Link copied' })
+          onClick: () => shareText(`${t('{name}: {questions}, {n} minutes. Open the link, take the test, and send me the score code at the end.', { name: stored.title || stored.name, questions: tn(items.length, '{n} question', '{n} questions'), n: pattern.minutes })}\n${link}`, { copiedTitle: 'Link copied' })
         }),
         button('Copy', { variant: 'ghost', onClick: () => copyText(link, { copiedTitle: 'Link copied' }) }),
         linkButton('Print the paper', `/print/batch/${paperId(fingerprint)}`, { variant: 'soft', iconName: 'printer' })
@@ -486,7 +510,11 @@ export async function BatchView(ctx) {
       title: pattern.name,
       element: emptyState({
         title: 'This paper cannot be taken in this edition',
-        body: `${plural(missing.length, 'question')} of it no longer exist in the app. Ask your teacher for a new paper.`,
+        body: tn(
+          missing.length,
+          '{n} question of it no longer exists in the app. Ask your teacher for a new paper.',
+          '{n} questions of it no longer exist in the app. Ask your teacher for a new paper.'
+        ),
         iconName: 'alert'
       })
     };
@@ -514,10 +542,10 @@ export async function BatchView(ctx) {
     };
     const unfinished = unfinishedMock();
     confirmDialog({
-      title: practice ? 'Practise this paper again?' : `Start ${pattern.name}?`,
-      message: `${plural(items.length, 'question')} in ${pattern.minutes} minutes. ${
-        pattern.lockedSections ? 'Each section has its own clock; once it ends, you cannot go back to it.' : 'The clock cannot be paused.'
-      } ${markingText(pattern)}.${unfinished ? ` Your unfinished ${unfinished.pattern.name} test will be discarded.` : ''}`,
+      title: practice ? 'Practise this paper again?' : t('Start {name}?', { name: pattern.name }),
+      message: `${sizeText(pattern, items)} ${
+        pattern.lockedSections ? t('Each section has its own clock; once it ends, you cannot go back to it.') : t('The clock cannot be paused.')
+      } ${t('{sentence}.', { sentence: markingText(pattern) })}${unfinished ? ` ${t('Your unfinished {name} test will be discarded.', { name: unfinished.pattern.name })}` : ''}`,
       confirmLabel: 'Start',
       cancelLabel: 'Not now',
       onConfirm: go
@@ -527,21 +555,21 @@ export async function BatchView(ctx) {
   const element = el('div.stack', { style: { gap: '20px' } }, [
     el('div.page-head', {}, [
       el('div.page-head__text', {}, [
-        el('p.text-xs.text-subtle', { text: `A paper from your teacher · ${paperId(fingerprint)}` }),
+        el('p.text-xs.text-subtle', { text: t('A paper from your teacher · {id}', { id: paperId(fingerprint) }) }),
         el('h1', { text: pattern.name }),
-        el('p', { text: `${pattern.batch.title ? `${pattern.exam}. ` : ''}${plural(items.length, 'question')} in ${pattern.minutes} minutes. ${markingText(pattern)}.` })
+        el('p', { text: `${pattern.batch.title ? `${pattern.exam}. ` : ''}${sizeText(pattern, items)} ${t('{sentence}.', { sentence: markingText(pattern) })}` })
       ])
     ]),
     pattern.blueprint.length > 1
-      ? dataTable({ headers: ['Section', 'Questions'], rows: pattern.blueprint.map((s) => [s.minutes ? `${s.label} (${s.minutes} min)` : s.label, s.count]) })
+      ? dataTable({ headers: ['Section', 'Questions'].map((h) => t(h)), rows: pattern.blueprint.map((s) => [s.minutes ? t('{section} ({n} min)', { section: s.label, n: s.minutes }) : s.label, s.count]) })
       : null,
     taken
       ? el('section.card.stack', { style: { gap: '12px' } }, [
           el('h2', { text: 'You have taken this paper' }),
-          el('p.text-sm', { text: `${taken.name}, you scored ${taken.score} out of ${taken.maxScore}. If you have not sent your score code yet, here it is:` }),
+          el('p.text-sm', { text: t('{name}, you scored {score} out of {max}. If you have not sent your score code yet, here it is:', { name: taken.name, score: taken.score, max: taken.maxScore }) }),
           el('p.batch-code__value', { text: taken.code }),
           el('div.row.row--wrap', { style: { gap: '10px' } }, [
-            button('Send the code', { variant: 'primary', iconName: 'share', onClick: () => shareText(`${pattern.name}: my score code is ${taken.code}`, { copiedTitle: 'Code copied' }) }),
+            button('Send the code', { variant: 'primary', iconName: 'share', onClick: () => shareText(t('{paper}: my score code is {code}', { paper: pattern.name, code: taken.code }), { copiedTitle: 'Code copied' }) }),
             button('Practise it again', { variant: 'ghost', iconName: 'refresh', onClick: () => start(true) })
           ]),
           el('p.text-xs.text-subtle', { text: 'A second go is for practice and gives no new code.' })

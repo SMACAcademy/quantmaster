@@ -55,7 +55,7 @@ const KINDS = [
   { id: 'formula', label: 'Formulas' },
   { id: 'shortcut', label: 'Shortcuts' }
 ];
-const KIND_WORDS = { all: 'formulas', formula: 'formulas', shortcut: 'shortcuts' };
+const topicHeading = (topic, kind) => t(kind === 'shortcut' ? '{topic} shortcuts' : '{topic} formulas', { topic: topic.name });
 
 export async function FormulaRevisionView(ctx) {
   // Flashcard text lives in the topic packs.
@@ -115,7 +115,7 @@ export async function FormulaRevisionView(ctx) {
         ? null
         : el('div.row.row--wrap', { style: { marginBottom: '12px', justifyContent: 'space-between' } }, [
             segmented(KINDS, kind, setKind),
-            el('div.row', { style: { gap: '4px' } }, [
+            el('div.row.row--wrap', { style: { gap: '4px' } }, [
               linkButton('Read as a sheet', sheetPath({ kind: kind === 'shortcut' ? 'shortcut' : 'formula', topicId }), {
                 variant: 'ghost',
                 size: 'sm',
@@ -128,9 +128,9 @@ export async function FormulaRevisionView(ctx) {
           ]),
       el('div.row.row--wrap', { style: { marginBottom: '12px' } }, [
         el('div', { style: { flex: '1', minWidth: '180px' } }, [
-          el('h1', { text: topic ? `${topic.name} ${KIND_WORDS[kind]}` : heading }),
+          el('h1', { text: topic ? topicHeading(topic, kind) : heading }),
           el('p.text-sm.text-muted', {
-            text: `${stats.due} due · ${stats.new} new · ${stats.retained} retained of ${stats.total}`
+            text: t('{due} due · {fresh} new · {kept} retained of {total}', { due: stats.due, fresh: stats.new, kept: stats.retained, total: stats.total })
           })
         ]),
         segmented(MODES, mode, setMode)
@@ -142,8 +142,8 @@ export async function FormulaRevisionView(ctx) {
   function progressRow() {
     return el('div.revision-progress', {}, [
       el('div.progress__label', {}, [
-        el('span', { text: `${Math.min(index + 1, queue.length)} of ${queue.length}` }),
-        el('span', { text: `${session.known} known · ${session.practice} to practise` })
+        el('span', { text: t('{n} of {total}', { n: Math.min(index + 1, queue.length), total: queue.length }) }),
+        el('span', { text: t('{n} known · {more} to practise', { n: session.known, more: session.practice }) })
       ]),
       progressBar((index / Math.max(queue.length, 1)) * 100, { size: 'sm' })
     ]);
@@ -177,9 +177,9 @@ export async function FormulaRevisionView(ctx) {
       el('div.row.row--wrap', { style: { width: '100%', justifyContent: 'center' } }, [
         reviewState?.status ? badge(reviewState.status, statusTone(reviewState.status)) : badge('new', 'outline'),
         reviewState?.reviewCount
-          ? badge(`${reviewState.reviewCount} reviews`, 'outline')
+          ? badge(tn(reviewState.reviewCount, '{n} review', '{n} reviews'), 'outline')
           : null,
-        reviewState?.confidence ? badge(`${reviewState.confidence}% recall`, 'outline') : null
+        reviewState?.confidence ? badge(t('{n}% recall', { n: reviewState.confidence }), 'outline') : null
       ]),
       card.element,
       mode === 'browse'
@@ -235,7 +235,7 @@ export async function FormulaRevisionView(ctx) {
 
     const promptText =
       mode === 'application'
-        ? formula.applicationPrompt || `Which formula applies here? (${formula.title})`
+        ? formula.applicationPrompt || t('Which formula applies here? ({title})', { title: formula.title })
         : formula.prompt || formula.title;
 
     let answered = false;
@@ -300,7 +300,7 @@ export async function FormulaRevisionView(ctx) {
           current.example ? el('div.flashcard__example', { text: current.example }) : null,
           shortcutFit(current),
           current.commonMistake
-            ? el('div.flashcard__mistake', { text: `Common mistake: ${current.commonMistake}` })
+            ? el('div.flashcard__mistake', { text: t('Common mistake: {text}', { text: current.commonMistake }) })
             : null,
           button(index >= queue.length - 1 ? 'Finish' : 'Next formula', {
             variant: 'primary',
@@ -386,7 +386,7 @@ export async function FormulaRevisionView(ctx) {
       }),
       el('div.stack', { style: { width: '100%' } }, [
         levelOutcome?.passed && levelOutcome.nextLevel
-          ? button(`Next: ${levelOutcome.nextLevel.title}`, {
+          ? button(t('Next: {title}', { title: levelOutcome.nextLevel.title }), {
               variant: 'primary',
               iconName: 'arrowRight',
               onClick: () =>
@@ -422,12 +422,12 @@ export async function FormulaRevisionView(ctx) {
       render(stage, [
         header(),
         emptyState({
-          title: mode === 'weak' ? `No weak ${KIND_WORDS[kind]} yet` : kind === 'shortcut' ? 'No shortcut cards here' : 'No formula cards here',
+          title: mode === 'weak' ? kind === 'shortcut' ? 'No weak shortcuts yet' : 'No weak formulas yet' : kind === 'shortcut' ? 'No shortcut cards here' : 'No formula cards here',
           body:
             mode === 'weak'
               ? 'Cards appear here once you have answered some recall questions incorrectly.'
               : topic
-                ? `${topic.name} does not have ${kind === 'shortcut' ? 'shortcut' : 'formula'} cards yet.`
+                ? t(kind === 'shortcut' ? '{topic} does not have shortcut cards yet.' : '{topic} does not have formula cards yet.', { topic: topic.name })
                 : 'There are no cards for this selection yet.',
           iconName: 'cards',
           action: button('Switch to all cards', {
@@ -484,7 +484,7 @@ export async function FormulaRevisionView(ctx) {
 
   return {
     element: root,
-    title: topic ? `${topic.name} ${KIND_WORDS[kind]}` : kind === 'shortcut' ? 'Shortcut revision' : 'Formula revision',
+    title: topic ? topicHeading(topic, kind) : kind === 'shortcut' ? 'Shortcut revision' : 'Formula revision',
     cleanup: () => document.removeEventListener('keydown', onKeydown)
   };
 }

@@ -10,6 +10,7 @@ import { icon } from '../utils/icons.js';
 import { button, emptyState, linkButton, statTile } from '../components/ui.js';
 import { getTable } from '../drills/tables.js';
 import { DRILL_SECONDS, bestScore, isCorrect, questionStream, recordDrill } from '../drills/drill.js';
+import { t } from '../i18n/index.js';
 
 const MISS_PAUSE_MS = 900;
 
@@ -44,8 +45,8 @@ export function DrillView(ctx) {
       el('div.drill__intro', {}, [
         el('div.drill__badge', {}, [icon('bolt', { size: 28 })]),
         el('h1', { text: table.title }),
-        el('p.text-muted', { text: `${DRILL_SECONDS} seconds. Answer as many as you can. Press Enter to submit a typed answer.` }),
-        best ? el('p.text-sm.text-subtle', { text: `Your best: ${best.correct} correct out of ${best.attempted}.` }) : null,
+        el('p.text-muted', { text: t('{n} seconds. Answer as many as you can. Press Enter to submit a typed answer.', { n: DRILL_SECONDS }) }),
+        best ? el('p.text-sm.text-subtle', { text: t('Your best: {n} correct out of {total}.', { n: best.correct, total: best.attempted }) }) : null,
         el('div.row.row--wrap', { style: { gap: '10px', justifyContent: 'center' } }, [
           button('Start', { variant: 'primary', size: 'lg', iconName: 'play', onClick: start }),
           linkButton('Back to tables', '/tables', { variant: 'ghost' })
@@ -69,7 +70,7 @@ export function DrillView(ctx) {
     const clock = stage.querySelector('.drill__clock');
     const fill = stage.querySelector('.drill__time-fill');
     const left = remaining();
-    if (clock) clock.textContent = `${left}s`;
+    if (clock) clock.textContent = t('{s}s', { s: left });
     if (fill) fill.style.width = `${(Math.max(0, state.endsAt - Date.now()) / (DRILL_SECONDS * 1000)) * 100}%`;
     if (left <= 0) finish();
   }
@@ -118,8 +119,8 @@ export function DrillView(ctx) {
     render(stage, [
       el('div.drill__top', {}, [
         el('span.drill__title', { text: table.title }),
-        el('span.drill__score', { text: `${state.correct} correct` }),
-        el('span.drill__clock', { text: `${remaining()}s`, 'aria-label': 'Seconds left' }),
+        el('span.drill__score', { text: t('{n} correct', { n: state.correct }) }),
+        el('span.drill__clock', { text: t('{s}s', { s: remaining() }), 'aria-label': 'Seconds left' }),
         button('Stop', { variant: 'ghost', size: 'sm', onClick: finish })
       ]),
       el('div.drill__time', {}, [el('div.drill__time-fill', { style: { width: `${(Math.max(0, state.endsAt - Date.now()) / (DRILL_SECONDS * 1000)) * 100}%` } })]),
@@ -140,7 +141,7 @@ export function DrillView(ctx) {
             )
           : input,
         flash === 'wrong'
-          ? el('div.drill__reveal', { role: 'status' }, [icon('x', { size: 16 }), `Answer: ${state.missed[state.missed.length - 1].reveal}`])
+          ? el('div.drill__reveal', { role: 'status' }, [icon('x', { size: 16 }), t('Answer: {answer}', { answer: state.missed[state.missed.length - 1].reveal })])
           : el('div.drill__hint.text-xs.text-subtle', { text: choice ? 'Click an answer or press its number.' : 'Type the answer and press Enter.' })
       ])
     ]);
@@ -194,7 +195,7 @@ export function DrillView(ctx) {
   document.addEventListener('keydown', onKeydown);
   return {
     element: el('div.sheet', {}, [stage]),
-    title: `${table.title}: drill`,
+    title: t('{name}: drill', { name: table.title }),
     focusMode: true,
     bare: true,
     cleanup: () => {

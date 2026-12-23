@@ -15,6 +15,7 @@ import { el } from '../utils/dom.js';
 import { button, linkButton } from '../components/ui.js';
 import { REPO_URL } from '../app/community.js';
 import { qrSvg } from './qr.js';
+import { dateLocale, t } from '../i18n/index.js';
 
 /* global __BUILD__ */
 const BUILD = typeof __BUILD__ === 'object' ? __BUILD__ : { date: 'dev', commit: 'local' };
@@ -29,15 +30,15 @@ export const appLink = (path) => `${siteHome()}#${path}`;
 
 const shortUrl = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-export const editionLabel = () => `Edition ${BUILD.date} (${BUILD.commit})`;
+export const editionLabel = () => t('Edition {date} ({commit})', { date: BUILD.date, commit: BUILD.commit });
 
 const printedOn = () =>
-  `Printed ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  t('Printed {date}', { date: new Date().toLocaleDateString(dateLocale() || 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) });
 
 /** The footer on every printed page. `link` is what the QR code opens. */
 export function printFooter({ link = siteHome(), howTo = '' } = {}) {
   return el('div.print-footer', {}, [
-    el('div.print-footer__qr', {}, [qrSvg(link, { label: `QR code: ${link}` })]),
+    el('div.print-footer__qr', {}, [qrSvg(link, { label: t('QR code: {link}', { link }) })]),
     el('div.print-footer__text', {}, [
       el('p.print-footer__links', {}, [
         el('strong', { text: 'QuantMaster' }),
@@ -45,7 +46,7 @@ export function printFooter({ link = siteHome(), howTo = '' } = {}) {
       ]),
       howTo ? el('p.print-footer__how', {}, [el('strong', { text: 'How to use: ' }), howTo]) : null,
       el('p.print-footer__meta', {
-        text: `Free and open: content CC BY-SA 4.0, code MIT. © SMACAcademy and contributors. ${editionLabel()}. ${printedOn()}. Scan the code to open this in the app.`
+        text: `${t('Free and open: content CC BY-SA 4.0, code MIT. © SMACAcademy and contributors.')} ${editionLabel()}. ${printedOn()}. ${t('Scan the code to open this in the app.')}`
       })
     ])
   ]);

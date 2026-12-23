@@ -10,6 +10,7 @@ import { icon } from '../utils/icons.js';
 import { shuffle } from '../utils/format.js';
 import { describeCorrectAnswer } from '../services/quizEngine.js';
 import { displayOptions } from '../services/optionOrder.js';
+import { t } from '../i18n/index.js';
 
 const registry = new Map();
 
@@ -187,7 +188,7 @@ function renderNumeric(ctx) {
       unit && !currency ? el('span.text-muted.font-bold', { text: unit }) : currency && unit.length > 1 ? el('span.text-muted.font-bold', { text: unit.slice(1).trim() }) : null
     ]),
     submitted
-      ? el('div.input-hint', { text: correct ? 'Correct' : `Correct answer: ${describeCorrectAnswer(question)}` })
+      ? el('div.input-hint', { text: correct ? 'Correct' : t('Correct answer: {answer}', { answer: describeCorrectAnswer(question) }) })
       : el('div.input-hint', { text: 'Enter a number — no units or commas needed.' })
   ]);
 }
@@ -216,7 +217,7 @@ function renderMatch(ctx) {
           {
             class: 'select',
             disabled: submitted,
-            'aria-label': `Match for ${pair.left}`,
+            'aria-label': t('Match for {item}', { item: pair.left }),
             on: {
               // Functional update: this renderer is not rebuilt between changes,
               // so `current` would be stale by the second selection.
@@ -232,7 +233,7 @@ function renderMatch(ctx) {
           ]
         ),
         submitted && !row?.correct
-          ? el('div.text-xs.text-muted', { text: `Correct: ${pair.right}` })
+          ? el('div.text-xs.text-muted', { text: t('Correct: {answer}', { answer: pair.right }) })
           : null
       ]);
     })
@@ -280,7 +281,7 @@ function renderOrdering(ctx) {
                   {
                     type: 'button',
                     class: 'btn btn--icon btn--sm btn--ghost',
-                    'aria-label': `Move step ${index + 1} up`,
+                    'aria-label': t('Move step {n} up', { n: index + 1 }),
                     disabled: index === 0,
                     on: { click: () => move(index, -1) }
                   },
@@ -291,7 +292,7 @@ function renderOrdering(ctx) {
                   {
                     type: 'button',
                     class: 'btn btn--icon btn--sm btn--ghost',
-                    'aria-label': `Move step ${index + 1} down`,
+                    'aria-label': t('Move step {n} down', { n: index + 1 }),
                     disabled: index === order.length - 1,
                     on: { click: () => move(index, 1) }
                   },

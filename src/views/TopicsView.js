@@ -190,7 +190,7 @@ export function TopicsView(ctx) {
         el('h1', { text: 'Topics' }),
         el('p', { text: 'Quantitative aptitude and logical reasoning. Start anywhere, but Percentages pays off fastest.' })
       ]),
-      badge(`${topicRepository.getAll().length} in catalogue`, 'outline')
+      badge(t('{n} in catalogue', { n: topicRepository.getAll().length }), 'outline')
     ]),
     toolbar,
     categoryRow,

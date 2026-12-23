@@ -10,7 +10,7 @@ import { route, setNotFound, startRouter, navigate } from './app/router.js';
 import { applyKeyboardHints, applyMotion, applyTheme, getSettings } from './app/state.js';
 import { on, EVENTS } from './app/eventBus.js';
 import { createAppShell } from './components/AppShell.js';
-import { loadLanguage, t } from './i18n/index.js';
+import { loadLanguage, t, tn } from './i18n/index.js';
 import { initToasts, showToast } from './components/Toast.js';
 import { initModals, showAchievementModal } from './components/Modal.js';
 import { celebrate, floatXp, milestoneActive, showStreakMilestone } from './components/Celebration.js';
@@ -87,7 +87,9 @@ async function boot() {
   initReminders();
 
   // The skip link must not use a #fragment href: that would be read as a route.
-  document.querySelector('[data-skip-to]')?.addEventListener('click', (event) => {
+  const skipLink = document.querySelector('[data-skip-to]');
+  if (skipLink) skipLink.textContent = t('Skip to main content');
+  skipLink?.addEventListener('click', (event) => {
     event.preventDefault();
     document.getElementById(event.currentTarget.dataset.skipTo)?.focus();
   });
@@ -183,7 +185,7 @@ function wireGlobalEvents() {
   on(EVENTS.rankUp, ({ rank }) => {
     celebrate({ intensity: 'high' });
     showToast({
-      title: `New rank: ${rank.name}`,
+      title: t('New rank: {name}', { name: t(rank.name) }),
       body: 'Ranks are motivational labels, not proficiency claims — but well earned.',
       variant: 'achievement',
       duration: 5200
@@ -193,17 +195,13 @@ function wireGlobalEvents() {
   on(EVENTS.streakExtended, ({ current, usedFreezes, earnedFreeze, freezes, repaired, milestone }) => {
     const notes = [];
     if (usedFreezes) {
-      notes.push(
-        usedFreezes === 1
-          ? 'A streak freeze covered the day you missed.'
-          : `${usedFreezes} streak freezes covered the days you missed.`
-      );
+      notes.push(tn(usedFreezes, 'A streak freeze covered the day you missed.', '{n} streak freezes covered the days you missed.'));
     }
-    if (earnedFreeze) notes.push(`You earned a streak freeze (${freezes} of ${STREAK_RULES.maxFreezes}).`);
+    if (earnedFreeze) notes.push(t('You earned a streak freeze ({n} of {max}).', { n: freezes, max: STREAK_RULES.maxFreezes }));
 
     if (BIG_STREAK_MILESTONES.includes(milestone)) {
       showStreakMilestone(milestone, { onDone: drainAchievements });
-      if (notes.length) showToast({ title: `${current}-day streak`, body: notes.join(' '), variant: 'success' });
+      if (notes.length) showToast({ title: t('{n}-day streak', { n: current }), body: notes.join(' '), variant: 'success' });
       return;
     }
     if (milestone || repaired) celebrate({ intensity: 'medium' });

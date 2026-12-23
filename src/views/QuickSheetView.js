@@ -80,7 +80,7 @@ function strategyItem(card) {
     el('h3.sheet-item__title', { text: card.title }),
     el('p.sheet-item__rule', { text: card.rule }),
     el('p.sheet-item__example', { text: card.example }),
-    el('p.sheet-item__mistake', { text: `Not when: ${card.whenNot}` })
+    el('p.sheet-item__mistake', { text: t('Not when: {text}', { text: card.whenNot }) })
   ]);
 }
 
@@ -90,7 +90,7 @@ function sheetItem(card, detail) {
     el('div.sheet-item__formula', { text: card.formula }),
     detail && card.example ? el('p.sheet-item__example', { text: card.example }) : null,
     detail ? shortcutFit(card) : null,
-    detail && card.commonMistake ? el('p.sheet-item__mistake', { text: `Watch out: ${card.commonMistake}` }) : null
+    detail && card.commonMistake ? el('p.sheet-item__mistake', { text: t('Watch out: {text}', { text: card.commonMistake }) }) : null
   ]);
 }
 
@@ -110,7 +110,7 @@ export async function QuickSheetView(ctx) {
   const studied = studiedTopicIds();
   const sections = strategy ? [] : buildSheet({ kind, topicId, scope, studied });
   const total = strategy ? STRATEGIES.length : sections.reduce((sum, section) => sum + section.cards.length, 0);
-  const title = `${topic && !strategy ? `${topic.name}: ` : ''}${TITLES[kind]}`;
+  const title = `${topic && !strategy ? `${topic.name}: ` : ''}${t(TITLES[kind])}`;
 
   const bar = el('div.sheet__bar', {}, [
     linkButton('Done', topic ? `/topics/${topic.id}` : '/revise', { variant: 'ghost', size: 'sm', iconName: 'arrowLeft' }),
@@ -125,7 +125,7 @@ export async function QuickSheetView(ctx) {
             onChange: (next) => go({ detail: next })
           })
         ]),
-    linkButton('Tables', '/tables', { variant: 'ghost', size: 'sm' }),
+    linkButton(t('Tables'), '/tables', { variant: 'ghost', size: 'sm' }),
     linkButton('Printables', topic ? `/print?topic=${topic.id}` : '/print', { variant: 'ghost', size: 'sm' }),
     button('Print', { size: 'sm', onClick: () => window.print() })
   ]);

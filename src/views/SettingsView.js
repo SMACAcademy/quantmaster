@@ -26,16 +26,7 @@ import { isStandalone } from '../pwa/pwa.js';
 import { ensureGenerators, templateSummary } from '../generators/gate.js';
 import { ensureMistakeContent } from '../services/contentGate.js';
 import { disableReminders, enableReminders, notificationPermission, remindersSupported } from '../services/reminders.js';
-import { LANGUAGES, language } from '../i18n/index.js';
-
-const SYNC_STATUS_LABEL = {
-  idle: 'Not synced yet',
-  syncing: 'Syncing…',
-  synced: 'Up to date',
-  offline: 'Offline — will sync when back online',
-  error: 'Sync failed — will retry',
-  disabled: 'Not signed in'
-};
+import { LANGUAGES, language, t, tn, dateLocale } from '../i18n/index.js';
 
 /** Daily reminder: a switch, a time, and an honest note about where it works. */
 function reminderSection(settings) {
@@ -44,10 +35,10 @@ function reminderSection(settings) {
   const describe = () => {
     const permission = notificationPermission();
     note.textContent = !supported
-      ? 'This browser cannot show notifications.'
+      ? t('This browser cannot show notifications.')
       : permission === 'denied'
-        ? 'Notifications are blocked for this site. Allow them in your browser settings, then switch this on.'
-        : 'Shows a notification at this time if you have not practised yet today. It appears while QuantMaster is open in a tab, and on Android when the app is installed, even when closed.';
+        ? t('Notifications are blocked for this site. Allow them in your browser settings, then switch this on.')
+        : t('Shows a notification at this time if you have not practised yet today. It appears while QuantMaster is open in a tab, and on Android when the app is installed, even when closed.');
   };
   describe();
 
@@ -300,14 +291,14 @@ export async function SettingsView() {
         aboutRow('Authored questions', String(authoredQuestionCount())),
         aboutRow(
           'Question generators',
-          `${templateSummary().templates} across ${templateSummary().topics} topics`
+          t('{n} across {topics}', { n: templateSummary().templates, topics: tn(templateSummary().topics, '{n} topic', '{n} topics') })
         ),
         aboutRow('Formula cards', String(dataset.formulas.length)),
         aboutRow(
           'Storage',
           storageIsPersistent() ? 'Saved on this device' : 'Session only (storage blocked)'
         ),
-        aboutRow('Learning since', new Date(progress.createdAt).toLocaleDateString()),
+        aboutRow('Learning since', new Date(progress.createdAt).toLocaleDateString(dateLocale())),
         el('a.text-sm', { href: '#/privacy', text: 'Privacy: what is stored and how to delete it' }),
         el('a.text-sm', { href: '#/disclaimer', style: { display: 'block', marginTop: '4px' }, text: 'Disclaimer: content is provided as is, and how to report a mistake' }),
         el('p.text-xs.text-subtle', {
@@ -350,7 +341,7 @@ function progressSummary(progress) {
   const xp = progress?.xp?.total || 0;
   const answers = progress?.stats?.questionsAnswered || 0;
   const streak = progress?.streak?.current || 0;
-  return [`${formatNumber(xp)} XP`, `${formatNumber(answers)} ${answers === 1 ? 'answer' : 'answers'}`, streak ? `${streak}-day streak` : null]
+  return [`${formatNumber(xp)} XP`, tn(answers, '{n} answer', '{n} answers', { n: formatNumber(answers) }), streak ? t('{n}-day streak', { n: streak }) : null]
     .filter(Boolean)
     .join(' · ');
 }
@@ -379,19 +370,19 @@ function doImport() {
       await ensureMistakeContent().catch(() => {});
       emit(EVENTS.toast, {
         title: mode === 'merge' ? 'Progress merged' : 'Progress replaced',
-        body: `This device now has ${progressSummary(merged)}.`,
+        body: t('This device now has {summary}.', { summary: progressSummary(merged) }),
         variant: 'success'
       });
       navigate('/dashboard');
     };
 
-    const exported = payload.exportedAt ? new Date(payload.exportedAt).toLocaleDateString() : 'an unknown date';
+    const exported = payload.exportedAt ? new Date(payload.exportedAt).toLocaleDateString(dateLocale()) : t('an unknown date');
     openModal({
       title: 'Import progress',
       body: el('div.stack', {}, [
         el('div.import-compare', {}, [
           el('div.import-compare__row', {}, [el('span.text-subtle', { text: 'This device' }), el('strong', { text: progressSummary(getUserProgress()) })]),
-          el('div.import-compare__row', {}, [el('span.text-subtle', { text: `The file (exported ${exported})` }), el('strong', { text: progressSummary(payload.progress) })])
+          el('div.import-compare__row', {}, [el('span.text-subtle', { text: t('The file (exported {date})', { date: exported }) }), el('strong', { text: progressSummary(payload.progress) })])
         ]),
         el('p.text-muted', {
           text: 'Merge keeps everything from both: every answer, mistake and achievement, the further progress on each level and concept, and every practice day. Totals that both copies count, like XP, take the larger value, so nothing is counted twice.'
@@ -467,7 +458,9 @@ function examRow() {
   return settingRow({
     title: 'Your exam',
     description: exam
-      ? `${exam.name}${examDate ? `, on ${formatDay(examDate, { day: 'numeric', month: 'long', year: 'numeric' })}` : ', no date yet'}. Your study plan follows it.`
+      ? examDate
+        ? t('{exam}, on {date}. Your study plan follows it.', { exam: exam.name, date: formatDay(examDate, { day: 'numeric', month: 'long', year: 'numeric' }) })
+        : t('{exam}, no date yet. Your study plan follows it.', { exam: exam.name })
       : 'Not chosen. Pick your exam and its date to get a study plan.',
     control: linkButton(exam ? 'Change' : 'Choose', '/plan', { size: 'sm' })
   });
