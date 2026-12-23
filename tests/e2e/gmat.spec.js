@@ -90,6 +90,9 @@ test('a whole GMAT paper is answered, marked and reviewed @phone', async ({ page
     await row.getByRole('button', { name: new RegExp(`^Q${n}\\.`) }).click();
     await expect(row.getByRole('columnheader', { name: 'Your answer' })).toBeVisible();
     await expect(row.getByRole('columnheader', { name: 'Correct answer' })).toBeVisible();
+    // Both answers are in view beside the statements, without swiping the table sideways.
+    const hidden = await row.locator('.part-answers .data-table-wrap').evaluate((box) => box.scrollWidth - box.clientWidth);
+    expect(hidden, `answers of question ${n}`).toBeLessThanOrEqual(1);
     if (n === 11) await expect(row.locator('.sortable-table')).toBeVisible();
     if (n === 18) await expect(row.getByRole('tab')).toHaveCount(3);
   }
