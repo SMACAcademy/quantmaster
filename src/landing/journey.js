@@ -117,6 +117,21 @@ export const STATIONS = [
       answer: "No. The runners among the singers may all sit outside the doctors' circle. Draw the Venn diagram and it shows at once."
     }
   },
+  {
+    id: 'solids',
+    side: 'right',
+    color: '#2dd4bf',
+    nav: 'Shapes',
+    eyebrow: 'Geometry and mensuration',
+    title: 'Three solids, one simple ratio',
+    text: 'A cone, a sphere and a cylinder of the same width and height fill from the same trickle. The cone is full first, the sphere takes twice as long and the cylinder three times: 1 : 2 : 3.',
+    topics: ['volume-surface-area', 'perimeter-area', 'triangles', 'circles', 'trigonometry'],
+    simulation: 'solid-volumes',
+    teaser: {
+      question: 'A metal ball of radius 3 cm is melted and recast as a cone of radius 3 cm. How tall is the cone?',
+      answer: '12 cm. The volume stays the same: 4/3 × π × 3³ = 1/3 × π × 3² × h, so h = 4 × 3 = 12.'
+    }
+  },
   { id: 'finale', side: 'center', color: '#7c8cff' }
 ];
 
@@ -140,6 +155,23 @@ export function progressFromScroll(scroll, anchors) {
     }
   }
   return anchors.length - 1;
+}
+
+/**
+ * How deep the water stands in a ball that holds this share (0 to 1) of its
+ * volume, as a share of the ball's height. A cap of depth x radii holds
+ * x²(3 − x)/4 of the ball; the depth is found by halving the interval.
+ */
+export function ballDepth(share) {
+  const wanted = clamp(share, 0, 1) * 4;
+  let low = 0;
+  let high = 2;
+  for (let i = 0; i < 30; i++) {
+    const x = (low + high) / 2;
+    if (x * x * (3 - x) < wanted) low = x;
+    else high = x;
+  }
+  return (low + high) / 4;
 }
 
 /** How close the journey is to a station: 1 when centred on it, 0 one station away. */

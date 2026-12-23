@@ -12,10 +12,10 @@ server-free PWA: no accounts, nothing leaves the learner's browser.
 - **Taxes, GST and commission** (SSC, railway, bank clerk and state exams): GST in and out of a price, CGST and SGST against IGST, input tax credit along a supply chain, discount and tax together, income tax on example slabs (with deduction, rebate and cess), flat, tiered and target commission, property tax and customs duty. Slab tables and duty rates are always stated in the question as examples, never as the current law; every hand-written answer is recomputed in `tests/taxes.test.js`.
 - **117 topics** across arithmetic, algebra, geometry, combinatorics, data and logical reasoning, each with concept lessons, a formula revision level, easy/medium/complex practice and mixed practice. **30 Advanced units** (a lesson and a timed challenge each) cover the harder material inside its parent topic: x + 1/x and three-variable identities, radians and maximum values in trigonometry, prisms, pyramids and frustums, two circles and common tangents, nested moduli, remainders on division by a quadratic, three-variable sums, three-word letter sums, Fermat, Euler and Wilson, numbers from their remainders, circular tracks, conditional probability, quantitative comparison, centres of a triangle and congruence, equal instalments (EMI), AM ≥ GM and maxima, number bases, true and banker's discount, stocks and shares, sectors and segments, and more.
 - **Every concept has question generators** (about 815 templates, roughly 200,000 distinct questions in a validation run). Each template checks its own answer a second, independent way and is rejected if it disagrees (`src/generators/`, `docs/ADDING_CONTENT.md`).
-- **Over 1,600 hand-written questions**, every topic with at least 13. All of the older ones were re-solved independently in an audit; 20 were fixed (two wrong answers, the rest ambiguities, duplicate-form options and figures that contradicted their text). `tests/content.test.js` now rejects a choice question that offers the same ratio or number twice.
+- **Over 2,400 hand-written questions**, every topic with at least 13. All of the older ones were re-solved independently in an audit; 20 were fixed (two wrong answers, the rest ambiguities, duplicate-form options and figures that contradicted their text). `tests/content.test.js` now rejects a choice question that offers the same ratio or number twice.
 - **Revision:** formula and shortcut cards for every topic, printable quick sheets (formulas, shortcuts, common traps and exam strategy), printables (a one-page summary, notes and worksheets for every topic, a night-before master sheet, a formula index and exam-day kits, each page with a QR code back to the app), and must-know tables (squares, cubes, fraction–percentage equivalents, primes, powers, triplets, trigonometric values) with 60-second speed drills.
 - **Question sets:** one chart, caselet or puzzle feeding five questions, as exam papers print them, from 42 authored sets and four set generators; bank DI and puzzle sections are built from whole sets.
-- **Mock tests** in seven exam patterns: quantitative aptitude (IBPS/SBI prelims, SSC CGL tier 1, CAT quant, campus placement) and logical reasoning (IBPS/SBI prelims, SSC CGL tier 1, campus), each with the exam's clock and marking, a question palette with mark-for-review, and an analysis of score, time per question, sections, topics and what to skip next time.
+- **Mock tests** in 23 exam patterns: bank prelims and SBI PO mains data analysis, SSC CGL and CHSL, RRB NTPC, CAT, IPMAT, campus placements, TCS NQT, AMCAT, eLitmus, UPSC CSAT, CDS, AFCAT, GATE, CUET and GRE, whole or one section at a time, each with the exam's clock and marking, a question palette with mark-for-review, and an analysis of score, time per question, sections, topics and what to skip next time.
 
 ### Pictures and simulations
 
@@ -26,6 +26,9 @@ server-free PWA: no accounts, nothing leaves the learner's browser.
 
 - Bounded concept mastery with decay, spaced-repetition review of formula cards, a mistakes list that clears only when the mistake is corrected, and rule-based recommendations that always state their reason.
 - XP and ranks, daily streaks with earned freezes and streak repair, milestone celebrations, achievements, a per-topic mastery map, a daily challenge (the same questions for everyone on a date, shareable as a spoiler-free emoji grid), and an optional on-device daily reminder.
+- **A study plan** for the learner's exam and date: topics to learn, then section tests, then full mocks, then revision.
+- **Teacher mode:** one paper for a whole batch through a link, short score codes back from the students, and the batch ranked on the teacher's own device; the paper also prints with an answer key.
+- **Hindi and Tamil:** the whole interface, the printables and the teacher page; questions and lessons stay in English, as most exam papers print them. A test fails if any wording on a screen has no translation.
 - Installable and fully offline after one visit; progress can be exported to a file and imported on another device, where it merges with what is already there (XP, streaks, mistakes, achievements and answers from both are kept).
 
 ### History in brief
@@ -36,16 +39,17 @@ An earlier, private edition also had optional accounts with cloud sync, friend l
 
 Contributions are welcome; see `CONTRIBUTING.md`.
 
-The full, ranked plan is in **[EXPERT_REVIEW.md](EXPERT_REVIEW.md)**: an expert panel's review (a question-paper setter, a coaching teacher, a syllabus expert and an ed-tech expert), the missing topics for every major exam, and the order to build in. Wave 0 (trustworthy scores) and Wave 1 (printables: one-page summaries, notes, worksheets, the night-before sheet and exam-day kits) are done; next are question sets, a personal exam plan and the missing reasoning topics. In short:
+The full, ranked plan is in **[EXPERT_REVIEW.md](EXPERT_REVIEW.md)**: an expert panel's review (a question-paper setter, a coaching teacher, a syllabus expert and an ed-tech expert), the missing topics for every major exam, and the order to build in. Waves 0 to 6 are done: trustworthy scores, printables, question sets, the exam plan, 16 more mock papers, the missing topics, a lesson for every concept, teacher mode, and the interface in Hindi and Tamil. What is left:
 
+- **A native speaker's check** of the Hindi and Tamil wording: `npm run words:export` makes a spreadsheet a teacher can correct.
+- **A GMAT Data Insights paper**, which needs its own question formats (two-part analysis, tables to sort, several sources, sentences to complete from a graph).
 - **More questions** in the topics with the fewest, and more exam-style sets (previous-year *patterns*, written fresh).
-- **Translations:** the content files are plain JSON and can be exported to spreadsheets (`npm run content:export`), which suits translators.
-- **Accessibility:** a full screen-reader pass over simulations and figures.
+- **Translated lessons:** the content files are plain JSON and can be exported to spreadsheets (`npm run content:export`), which suits translators.
 - **Smaller first download:** the question generators load as one lazy chunk (about 270 kB compressed, cached for offline use); splitting it by topic would help slow connections.
 
 ## How changes are checked
 
 - `npm run validate-data`: content structure, figures, charts and every generator over 400 seeds.
-- `npm test`: the learning rules, generators, simulations' maths and figures' geometry (4,700+ tests).
+- `npm test`: the learning rules, generators, simulations' maths and figures' geometry (7,300+ tests).
 - `npm run test:e2e`: the built app driven through real screens, including offline.
 - `npm run check:full` runs all of them; CI runs them on every pull request and before every deploy.

@@ -8,7 +8,7 @@ test('the home address is the tour, and Start practising opens the dashboard', a
   const errors = watchForErrors(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, ...TITLE })).toBeVisible();
-  await expect(page.locator('.landing-section[data-station] h2')).toHaveCount(8);
+  await expect(page.locator('.landing-section[data-station] h2')).toHaveCount(9);
   await expect(page.locator('.landing-stat')).toHaveCount(4);
 
   // A station's quick question hides its answer until asked.
