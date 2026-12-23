@@ -190,6 +190,7 @@ function arrangementTemplate({ id, difficulty, settings, size, per, seconds }) {
     ...shared,
     id,
     topicId: 'reasoning-data-sufficiency',
+    tags: ['three-statements'],
     conceptId: 'rds-choices',
     difficulty,
     formulaIds: ['rds-three-f', 'rds-arrangements-f'],
@@ -355,6 +356,7 @@ const agesTemplate = {
   // Tables over every age triple: about 0.05 s a question, so checked on fewer seeds.
   heavy: true,
   topicId: 'data-sufficiency',
+  tags: ['three-statements'],
   conceptId: 'dsq-combined',
   difficulty: 'complex',
   formulaIds: ['dsq-three-f', 'dsq-combined-f'],

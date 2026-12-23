@@ -12,6 +12,8 @@
  *   types        question types the real paper uses: SSC and bank papers are all
  *                multiple choice, so typed-answer generators appear there as choice
  *                questions with close options; CAT and campus tests also type numbers
+ *                (a section can have its own `types`; `onlyTag` and `skipTag` narrow
+ *                it to questions with, or without, a tag)
  *   optionCount  options on those converted questions (IBPS and SBI print 5)
  *
  * Question counts, timings and marking follow the published patterns of each
@@ -438,6 +440,24 @@ export const MOCK_PATTERNS = [
       { label: 'Section 1', topics: GRE_QUANT, count: 12, minutes: 21, difficulties: ['medium', 'complex'] },
       { label: 'Section 2', topics: GRE_QUANT, count: 15, minutes: 26, difficulties: ['medium', 'complex'] }
     ]
+  },
+  {
+    id: 'gmat-di',
+    types: ['single_choice', 'two_part', 'statement_table', 'fill_blanks'],
+    optionCount: 5,
+    subject: 'quant',
+    name: 'GMAT Data Insights',
+    exam: 'GMAT: the Data Insights section',
+    description: '20 questions in 45 minutes: data sufficiency, two-part answers, a table to sort, graphs with sentences to complete, and three sources on tabs. No marks for a partly right answer. The real test mixes the formats, adapts to your answers and gives a scaled score; this paper groups them and counts right answers.',
+    minutes: 45,
+    marks: { correct: 1, wrong: 0 },
+    blueprint: [
+      { label: 'Data sufficiency', topics: ['data-sufficiency', 'reasoning-data-sufficiency'], types: MCQ_ONLY, skipTag: 'three-statements', count: 6, difficulties: ['medium', 'complex'] },
+      { label: 'Two-part analysis', topics: ['simple-interest', 'boats-streams', 'linear-equations', 'time-and-work', 'averages', 'profit-loss-discount', 'order-ranking'], types: ['two_part'], count: 4, difficulties: ['medium', 'complex'] },
+      { label: 'Table analysis', topics: ['di-tables'], types: ['statement_table'], count: 3, difficulties: ['medium', 'complex'] },
+      { label: 'Graphics interpretation', topics: ['di-bar-graphs', 'di-line-graphs', 'di-mixed-radar', 'di-pie-charts', 'quartiles-percentiles', 'venn-diagrams'], types: ['fill_blanks'], count: 4, difficulties: ['medium', 'complex'] },
+      { label: 'Multi-source reasoning', topics: ['di-caselet'], types: ['single_choice', 'statement_table'], onlyTag: 'multi-source', count: 3, sets: 1, difficulties: ['complex'] }
+    ]
   }
 ];
 
@@ -458,7 +478,8 @@ export const EXAM_PAPERS = {
   afcat: { name: 'AFCAT', short: 'AFCAT', patterns: ['afcat'] },
   gate: { name: 'GATE (General Aptitude)', short: 'GATE', patterns: ['gate-ga'] },
   cuet: { name: 'CUET General Test', short: 'CUET', patterns: ['cuet-gt'] },
-  gre: { name: 'GRE', short: 'GRE', patterns: ['gre-quant'] }
+  gre: { name: 'GRE', short: 'GRE', patterns: ['gre-quant'] },
+  gmat: { name: 'GMAT (Data Insights)', short: 'GMAT', patterns: ['gmat-di'] }
 };
 
 const basePattern = (id) => MOCK_PATTERNS.find((pattern) => pattern.id === id) || null;

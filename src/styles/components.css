@@ -1057,6 +1057,150 @@ kbd {
   text-align: left;
 }
 
+/* a table with a "Sort by" menu */
+.sortable-table__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.sortable-table__sort .select {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.data-table th[aria-sort='ascending']::after {
+  content: ' ▲';
+  font-size: 0.7em;
+}
+
+/* Headings wrap, so more columns fit across a phone. */
+.sortable-table .data-table th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+@media (max-width: 480px) {
+  .sortable-table .data-table th,
+  .sortable-table .data-table td {
+    padding-inline: var(--sp-2);
+    font-size: var(--text-xs);
+  }
+}
+
+/* multi-source reasoning: one tab for each source */
+.sources {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.sources__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--border);
+}
+.sources__tab {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-muted);
+  border-bottom: 3px solid transparent;
+}
+.sources__tab[aria-selected='true'] {
+  color: var(--fg);
+  background: var(--bg-elevated);
+  border-bottom-color: var(--accent);
+}
+.sources__panel {
+  padding: var(--sp-3);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.sources__panel p + p {
+  margin-top: var(--sp-2);
+}
+
+/* questions in parts: radio grids and sentences with drop-downs */
+.part-help {
+  margin-bottom: var(--sp-2);
+}
+.part-grid th,
+.part-grid td {
+  white-space: normal;
+  vertical-align: middle;
+}
+.part-grid tbody th {
+  font-weight: 500;
+}
+.part-grid tbody tr:last-child th {
+  border-bottom: none;
+}
+.part-grid thead th,
+.part-grid__pick {
+  width: 4.5rem;
+  text-align: center;
+}
+.part-grid--columns thead th,
+.part-grid--columns .part-grid__pick {
+  width: 30%;
+}
+.part-grid thead td {
+  background: var(--bg-sunken);
+}
+.data-table .part-grid__pick {
+  padding: 0;
+}
+.part-grid__pick label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.part-grid__pick input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.part-grid__pick.is-correct {
+  background: var(--success-soft);
+}
+.part-grid__pick.is-wrong {
+  background: var(--danger-soft);
+}
+.blanks {
+  display: grid;
+  gap: var(--sp-3);
+}
+.blanks__line {
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  line-height: 2.4;
+}
+.blanks__line.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.blanks__line.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.blanks__keep {
+  white-space: nowrap;
+}
+.blanks__select {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  margin-inline: 2px;
+}
+
 /* chart for DI questions (bar, line, pie) */
 .chart-wrap {
   border: 1px solid var(--border);

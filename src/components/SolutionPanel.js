@@ -3,9 +3,11 @@
 import { el } from '../utils/dom.js';
 import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
-import { badge, disclosure } from './ui.js';
+import { badge, dataTable, disclosure } from './ui.js';
 import { formulaRepository, conceptRepository } from '../repositories/contentRepository.js';
 import { describeCorrectAnswer } from '../services/quizEngine.js';
+import { isPartType } from '../utils/questionParts.js';
+import { questionData } from './questionData.js';
 import { topicRepository } from '../repositories/contentRepository.js';
 import { newDiscussionUrl, newIssueUrl, pageUrl } from '../app/community.js';
 
@@ -36,15 +38,26 @@ ${text}` }),
   ]);
 }
 
-export function solutionPanel(question, { showAnswer = true, compact = false } = {}) {
+/** Each part of a question beside its right answer and, when given, the learner's. */
+export function partAnswers(question, response) {
+  const mine = response !== undefined;
+  return dataTable({
+    headers: ['', ...(mine ? [t('Your answer')] : []), t('Correct answer')],
+    rows: question.parts.map((part, i) => [part.text, ...(mine ? [response?.[i] ?? '—'] : []), part.answer])
+  });
+}
+
+/** `data`: also show the passage, table or chart, where the question itself is not on screen. */
+export function solutionPanel(question, { showAnswer = true, compact = false, data = false } = {}) {
   const formulas = formulaRepository.getByIds(question.formulaIds || []);
   const concept = question.conceptId ? conceptRepository.getById(question.conceptId) : null;
 
   return el('div.stack', {}, [
+    ...(data ? questionData(question) : []),
     showAnswer
       ? el('div', {}, [
           el('div.solution__label', { text: 'Answer' }),
-          el('div.solution__text.font-bold', { text: describeCorrectAnswer(question) })
+          isPartType(question.type) ? partAnswers(question) : el('div.solution__text.font-bold', { text: describeCorrectAnswer(question) })
         ])
       : null,
     question.explanation

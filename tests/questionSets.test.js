@@ -17,10 +17,11 @@ import { worksheetQuestions } from '../src/print/sheets.js';
 
 beforeEach(() => resetProgress());
 
-const stimulus = (q) => JSON.stringify([q.context, q.chart, q.table, q.figure]);
+const stimulus = (q) => JSON.stringify([q.context, q.chart, q.table, q.figure, q.sources]);
 
 /** The right response for a question, in the shape evaluateAnswer expects. */
-const rightResponse = (q) => (q.type === 'numerical_input' ? String(q.answer.value) : q.correctAnswer);
+const rightResponse = (q) =>
+  q.parts ? Object.fromEntries(q.parts.map((part, i) => [i, part.answer])) : q.type === 'numerical_input' ? String(q.answer.value) : q.correctAnswer;
 
 /** Consecutive runs of one set id in a paper or session. */
 function runs(questions) {
@@ -48,10 +49,10 @@ describe('generated question sets', () => {
     }
   });
 
-  it('has 4 to 6 parts in each set, as exam papers print them', () => {
+  it('has 4 to 6 parts in each set, as exam papers print them (3 for GMAT sources)', () => {
     expect(QUESTION_SETS.length).toBeGreaterThanOrEqual(4);
     for (const set of QUESTION_SETS) {
-      expect(set.parts.length).toBeGreaterThanOrEqual(4);
+      expect(set.parts.length).toBeGreaterThanOrEqual(set.tags?.includes('multi-source') ? 3 : 4);
       expect(set.parts.length).toBeLessThanOrEqual(6);
     }
   });
@@ -216,5 +217,18 @@ describe('printed worksheets', () => {
         });
       }
     }
+  });
+});
+
+describe('the line above a set', () => {
+  it('is in the learner’s language', async () => {
+    const { loadLanguage, useTable } = await import('../src/i18n/index.js');
+    try {
+      await loadLanguage('hi');
+      expect(setRunLabel({ first: 17, last: 19 }, { sources: [] })).toBe('प्रश्न 18–20 इस जानकारी पर आधारित हैं।');
+    } finally {
+      useTable(null);
+    }
+    expect(setRunLabel({ first: 17, last: 19 }, { chart: {} })).toBe('Questions 18–20 are based on this graph.');
   });
 });

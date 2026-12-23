@@ -34,7 +34,9 @@ const OPTION_TYPES = new Set([
   'identify_error',
   'estimate'
 ]);
-export const QUESTION_TYPES = [...OPTION_TYPES, 'numerical_input', 'match_following', 'ordering'];
+import { PART_TYPES } from '../../src/utils/questionParts.js';
+
+export const QUESTION_TYPES = [...OPTION_TYPES, 'numerical_input', 'match_following', 'ordering', ...PART_TYPES];
 export const LEVEL_TYPES = [
   'concept',
   'formula_revision',
@@ -225,8 +227,8 @@ const KEY_ORDER = {
     'formulaIds', 'questionIds', 'questionQuery', 'lesson', 'passCriteria', 'timerSecondsPerQuestion', 'xpReward'
   ],
   question: [
-    'id', 'topicId', 'conceptId', 'levelId', 'difficulty', 'learningStage', 'type', 'question', 'context', 'table', 'chart', 'figure',
-    'assertion', 'reason', 'options', 'correctAnswer', 'answer', 'pairs', 'steps', 'explanation', 'examWay', 'solutionSteps', 'formulaIds', 'method',
+    'id', 'topicId', 'conceptId', 'levelId', 'difficulty', 'learningStage', 'type', 'question', 'context', 'table', 'chart', 'figure', 'sources',
+    'assertion', 'reason', 'options', 'correctAnswer', 'answer', 'pairs', 'steps', 'parts', 'explanation', 'examWay', 'solutionSteps', 'formulaIds', 'method',
     'hints', 'commonMistakes', 'tags', 'estimatedSeconds', 'source', 'version', 'active'
   ]
 };

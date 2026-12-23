@@ -1,5 +1,6 @@
 /** Small presentational primitives shared across views. */
 
+import { sortedRows } from '../utils/questionParts.js';
 import { el } from '../utils/dom.js';
 import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
@@ -220,19 +221,37 @@ export function actionTile({ title, description, iconName, href, tone = '', badg
   return el('button', { type: 'button', class: classes, on: { click: onClick } }, children);
 }
 
+/** A data table; `table.sortable` adds a "Sort by" menu, as in GMAT table analysis. */
 export function dataTable(table) {
   if (!table) return null;
+  const bodyRows = (rows) => rows.map((row) => el('tr', {}, row.map((cell) => el('td', { text: String(cell) }))));
+  if (table.sortable) {
+    const node = dataTable({ ...table, sortable: false });
+    const body = node.querySelector('tbody');
+    const heads = [...node.querySelectorAll('th')];
+    const picker = el(
+      'select.select',
+      {
+        'aria-label': 'Sort the table by',
+        on: {
+          change: () => {
+            const column = picker.value === '' ? null : Number(picker.value);
+            body.replaceChildren(...bodyRows(column === null ? table.rows : sortedRows(table.rows, column)));
+            heads.forEach((head, i) => (i === column ? head.setAttribute('aria-sort', 'ascending') : head.removeAttribute('aria-sort')));
+          }
+        }
+      },
+      [el('option', { value: '', text: 'Order given' }), ...table.headers.map((head, i) => el('option', { value: String(i), text: String(head), raw: true }))]
+    );
+    return el('div.sortable-table', {}, [el('label.sortable-table__sort', {}, [el('span', { text: 'Sort by' }), picker]), node]);
+  }
   return el('div.data-table-wrap', {}, [
     el('table.data-table', {}, [
       table.caption ? el('caption', { text: table.caption }) : null,
       table.headers
         ? el('thead', {}, [el('tr', {}, table.headers.map((h) => el('th', { text: String(h) })))])
         : null,
-      el(
-        'tbody',
-        {},
-        (table.rows || []).map((row) => el('tr', {}, row.map((cell) => el('td', { text: String(cell) }))))
-      )
+      el('tbody', {}, bodyRows(table.rows || []))
     ])
   ]);
 }

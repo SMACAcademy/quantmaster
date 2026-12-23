@@ -197,6 +197,13 @@ Type-specific fields:
 | `numerical_input` | `answer: { value, tolerance, unit? }` — commas, spaces, ₹ and % in the typed answer are ignored |
 | `match_following` | `pairs: [{ left, right }]` — right-hand values must be unique |
 | `ordering` | `steps: [{ id, text }]` in the correct order; shown shuffled |
+| `two_part` | `parts: [{ text, options: [text], answer }]`: exactly two parts, one column each, with the same options |
+| `statement_table` | `parts` as above: two or more statements, usually with the options `Yes` and `No` |
+| `fill_blanks` | `parts` as above: each `text` is a sentence with one blank, written `____` |
+
+In the three types with `parts`, `answer` is the text of one of that part's options, and every part must be right for the question to be right.
+
+Any question may also carry `sources: [{ title, text?, table? }]`, two or three of them, shown on tabs (multi-source reasoning), and a `table` may set `"sortable": true` to give it a "Sort by" menu.
 
 Hints must be numbered 1…n and specific to the question.
 

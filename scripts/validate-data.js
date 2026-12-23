@@ -9,6 +9,7 @@
  * Errors fail the run (exit 1). Warnings are reported but do not fail.
  */
 
+import { PART_TYPES, isPartType, partsProblems, sourcesProblems } from '../src/utils/questionParts.js';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -85,7 +86,8 @@ const VALID_QUESTION_TYPES = [
   'multiple_choice',
   'numerical_input',
   'match_following',
-  'ordering'
+  'ordering',
+  ...PART_TYPES
 ];
 
 const errors = [];
@@ -374,6 +376,8 @@ for (const { item: question, file } of questions) {
     }
   }
 
+  if (isPartType(question.type)) for (const problem of partsProblems(question)) error(where, problem);
+
   if (question.type === 'match_following') {
     if (!Array.isArray(question.pairs) || question.pairs.length < 2) {
       error(where, 'match_following needs at least two pairs');
@@ -433,6 +437,7 @@ function checkSupportingData(question, where) {
   }
   if (question.chart) checkChart(question.chart, where);
   if (question.figure) checkFigure(question.figure, where);
+  if (question.sources) for (const problem of sourcesProblems(question.sources)) error(where, problem);
 }
 
 function checkFigure(figure, where) {
@@ -707,7 +712,7 @@ for (const template of getTemplates()) {
     error(where, `invalid difficulty "${template.difficulty}"`);
   }
   checkHardTier(where, template, null);
-  if (!['single_choice', 'numerical_input'].includes(template.type)) {
+  if (!['single_choice', 'numerical_input', ...PART_TYPES].includes(template.type)) {
     error(where, `unsupported generated type "${template.type}"`);
   }
   if (!Number.isInteger(template.version)) error(where, 'version must be an integer');
@@ -748,11 +753,13 @@ const { QUESTION_SETS } = await import('../src/generators/index.js');
 const { buildSet } = await import('../src/generators/sets.js');
 const { stimulusKey } = await import('../src/utils/questionSets.js');
 const SET_SEEDS = 25;
-const stimulusOf = (q) => JSON.stringify([q.context, q.chart, q.table, q.figure]);
+const stimulusOf = (q) => JSON.stringify([q.context, q.chart, q.table, q.figure, q.sources]);
 for (const set of QUESTION_SETS) {
   const where = `question set ${set.id}`;
   if (!topicIds.has(set.topicId)) error(where, `unknown topicId "${set.topicId}"`);
-  if (set.parts.length < 4 || set.parts.length > 6) warn(where, `has ${set.parts.length} parts; exam sets have 4 to 6`);
+  // GMAT multi-source sets have three questions; bank and campus sets four to six.
+  const fewest = set.tags?.includes('multi-source') ? 3 : 4;
+  if (set.parts.length < fewest || set.parts.length > 6) warn(where, `has ${set.parts.length} parts; exam sets have ${fewest} to 6`);
   if (!set.name) error(where, 'needs a name');
   if (!inSlice()) continue;
   for (let seed = 1; seed <= (set.heavy ? 6 : SET_SEEDS); seed++) {

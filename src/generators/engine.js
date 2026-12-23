@@ -23,6 +23,7 @@
  * }
  */
 
+import { isPartType, partsProblems } from '../utils/questionParts.js';
 import { createRng, fmt, hasAtMostDecimals, nearlyEqual } from './core.js';
 
 export const GENERATED_PREFIX = 'gen';
@@ -106,7 +107,10 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
   if (!params) return { error: 'params rejected' };
 
   const answer = template.answer(params);
-  const isText = typeof answer === 'string';
+  // A parts question's answer is a list: the right option of each part.
+  const inParts = isPartType(template.type);
+  if (inParts && !Array.isArray(answer)) return { error: 'a parts template must answer with a list' };
+  const isText = inParts || typeof answer === 'string';
   const formatValue = (value) =>
     template.formatValue ? template.formatValue(value, params) : String(value);
 
@@ -148,7 +152,7 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
     version: 1,
     active: true
   };
-  for (const key of ['table', 'chart', 'figure']) {
+  for (const key of ['table', 'chart', 'figure', 'sources']) {
     if (rendered[key]) question[key] = rendered[key];
   }
   // A part of a question set: every part built from the same seed shares the set's data.
@@ -157,7 +161,12 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
     question.setPart = template.setPart;
   }
 
-  if (template.type === 'numerical_input' && asChoice) {
+  if (inParts) {
+    question.parts = (rendered.parts || []).map((part, index) => ({ text: part.text, options: part.options, answer: answer[index] }));
+    if (question.parts.length !== answer.length) return { error: 'parts and answers differ in number' };
+    const [problem] = partsProblems(question);
+    if (problem) return { error: problem };
+  } else if (template.type === 'numerical_input' && asChoice) {
     if (isText) return { error: 'numeric template returned text' };
     const choiceRng = createRng((seed ^ 0x5bd1e995) >>> 0);
     const decimals = template.answerDecimals ?? 0;
@@ -213,7 +222,7 @@ export function buildInstance(template, seed, { asChoice = null } = {}) {
     question.correctAnswer = [ids[optionTexts.indexOf(answerText)]];
   }
 
-  if (!textIsClean([question.question, question.context, question.explanation, question.solutionSteps, question.hints, question.options, question.table, question.chart, question.figure])) {
+  if (!textIsClean([question.question, question.context, question.explanation, question.solutionSteps, question.hints, question.options, question.parts, question.table, question.chart, question.figure, question.sources])) {
     return { error: 'rendered text contains NaN/undefined' };
   }
 

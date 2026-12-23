@@ -241,7 +241,7 @@ function reviewRow({ question, outcome }) {
         skipped ? el('span', { text: 'skipped' }) : null,
         outcome?.timeMs ? el('span', { text: formatDuration(outcome.timeMs / 1000) }) : null
       ]),
-      disclosure('Show working', () => solutionPanel(question, { compact: true }))
+      disclosure('Show working', () => solutionPanel(question, { compact: true, data: true }))
     ])
   ]);
 }

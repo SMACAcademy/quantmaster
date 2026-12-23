@@ -14,6 +14,8 @@
 import { createRng, randomSeed } from './core.js';
 import { buildInstance, generate, parseId, GENERATED_PREFIX } from './engine.js';
 import { questionKey } from './questionKey.js';
+import { gmatInsightsTemplates } from './templates/gmatInsights.js';
+import { GMAT_SETS, gmatSourceTemplates } from './templates/gmatSources.js';
 import { percentageTemplates } from './templates/percentages.js';
 import { commercialTemplates } from './templates/commercial.js';
 import { rateTemplates } from './templates/rates.js';
@@ -226,11 +228,14 @@ const TEMPLATES = [
   // Eligibility tests (decision making): one candidate, or five on one block (a set).
   ...eligibilityTemplates,
   // Sine and cosine rules, the ambiguous case, and coordinate-geometry loci and collinearity.
-  ...sineCosineRulesTemplates
+  ...sineCosineRulesTemplates,
+  // GMAT Data Insights: two-part analysis, table analysis, graphs to read, multi-source sets.
+  ...gmatInsightsTemplates,
+  ...gmatSourceTemplates
 ];
 
 /** Every question set (one stimulus, several questions). */
-export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS, ...ELIGIBILITY_SETS];
+export const QUESTION_SETS = [...FIRST_SETS, ...BANK_SETS, ...SELECTION_SETS, ...ALPHA_DIGIT_SETS, ...CODING_SETS, ...NETWORK_SETS, ...ELIGIBILITY_SETS, ...GMAT_SETS];
 
 const byId = new Map(TEMPLATES.map((template) => [template.id, template]));
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
@@ -281,7 +286,15 @@ export function conceptHasTemplates(conceptId) {
 
 /** The question sets (one stimulus, several questions) for a topic, or for every topic. */
 export function questionSetsFor(topicIds = null) {
-  return QUESTION_SETS.filter((set) => !topicIds || topicIds.includes(set.topicId)).map(({ id, topicId, difficulty, name, parts }) => ({ id, topicId, difficulty, name, size: parts.length }));
+  return QUESTION_SETS.filter((set) => !topicIds || topicIds.includes(set.topicId)).map(({ id, topicId, difficulty, name, tags = [], parts }) => ({
+    id,
+    topicId,
+    difficulty,
+    name,
+    tags,
+    size: parts.length,
+    types: parts.map((p) => p.type)
+  }));
 }
 
 /**
@@ -311,6 +324,9 @@ export function generateFromTemplate(templateId, seed = randomSeed()) {
  *   'numerical_input', typed-answer templates are shown as choice questions
  * @param {number} [options.optionCount] - 4 or 5 options for those converted questions
  * @param {Set<string>} [options.avoidText] - questionKey()s already in the session
+ * @param {string} [options.onlyTag] - only templates with this tag
+ * @param {string} [options.skipTag] - no templates with this tag
+ * @param {Set<string>} [options.usedTemplates] - template ids to turn to last, for variety within a paper
  */
 export function generateQuestions({
   conceptIds = null,
@@ -321,9 +337,14 @@ export function generateQuestions({
   types = null,
   optionCount = 4,
   count = 5,
-  avoidText = new Set()
+  avoidText = new Set(),
+  onlyTag = null,
+  skipTag = null,
+  usedTemplates = new Set()
 } = {}) {
   let pool = TEMPLATES;
+  if (onlyTag) pool = pool.filter((t) => t.tags?.includes(onlyTag));
+  if (skipTag) pool = pool.filter((t) => !t.tags?.includes(skipTag));
   const asChoice = types && !types.includes('numerical_input') && types.includes('single_choice') ? optionCount : null;
   if (types) pool = pool.filter((t) => types.includes(t.type) || (asChoice && t.type === 'numerical_input'));
   if (difficulties?.length) pool = pool.filter((t) => difficulties.includes(t.difficulty));
@@ -338,7 +359,8 @@ export function generateQuestions({
   }
   if (!pool.length || count <= 0) return [];
 
-  const order = createRng(randomSeed()).shuffle(pool);
+  const shuffled = createRng(randomSeed()).shuffle(pool);
+  const order = [...shuffled.filter((t) => !usedTemplates.has(t.id)), ...shuffled.filter((t) => usedTemplates.has(t.id))];
   const seenText = new Set(avoidText);
   const out = [];
   let attempts = 0;

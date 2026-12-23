@@ -31,9 +31,17 @@ import {
 } from '../src/teach/batch.js';
 import { topicTestPattern } from '../src/views/TeachView.js';
 
-const rightResponse = (q) => (q.type === 'numerical_input' ? String(q.answer.value) : q.correctAnswer);
-const wrongResponse = (q) =>
-  q.type === 'numerical_input' ? String(Number(q.answer.value) + 1000) : [q.options.find((o) => !q.correctAnswer.includes(o.id)).id];
+const rightResponse = (q) => {
+  if (q.type === 'numerical_input') return String(q.answer.value);
+  if (q.parts) return Object.fromEntries(q.parts.map((part, i) => [i, part.answer]));
+  return q.type === 'multiple_choice' ? q.correctAnswer : q.correctAnswer[0];
+};
+const wrongResponse = (q) => {
+  if (q.type === 'numerical_input') return String(Number(q.answer.value) + 1000);
+  // One part wrong and the rest right still scores nothing.
+  if (q.parts) return { ...rightResponse(q), 0: q.parts[0].options.find((o) => o !== q.parts[0].answer) };
+  return q.options.find((o) => !q.correctAnswer.includes(o.id)).id;
+};
 
 async function madePaper(patternId, title = '') {
   const pattern = getPattern(patternId);

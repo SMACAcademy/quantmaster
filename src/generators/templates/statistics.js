@@ -1,5 +1,6 @@
 /** Mean/median/mode, dispersion and data sufficiency templates. */
 
+import { DS_CHOICES } from '../../utils/reasoning/sufficiency.js';
 import { gcd } from '../core.js';
 
 export const statisticsTemplates = [
@@ -316,11 +317,13 @@ export const statisticsTemplates = [
   /* ================================ data sufficiency ================================ */
   {
     id: 'dsq-single-linear',
-    version: 1,
+    version: 2,
     topicId: 'data-sufficiency',
     conceptId: 'dsq-single',
     difficulty: 'easy',
     type: 'single_choice',
+    optionCount: 5,
+    optionOrder: DS_CHOICES,
     formulaIds: ['dsq-single-f'],
     estimatedSeconds: 40,
     params(rng) {
@@ -334,7 +337,8 @@ export const statisticsTemplates = [
     answer: ({ swap }) => (swap
       ? 'Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.'
       : 'Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.'),
-    distractors: () => [
+    distractors: ({ swap }) => [
+      { value: swap ? 'Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.' : 'Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.', why: 'wrong: chose the statement that only describes x' },
       { value: 'BOTH statements TOGETHER are sufficient, but NEITHER statement alone is sufficient.', why: 'wrong: one statement alone already works' },
       { value: 'EACH statement ALONE is sufficient.', why: 'wrong: the property statement alone does not pin down one value' },
       { value: 'Statements (1) and (2) TOGETHER are still NOT sufficient.', why: 'wrong: one statement alone already works' }
@@ -363,11 +367,13 @@ export const statisticsTemplates = [
 
   {
     id: 'dsq-two-equations',
-    version: 1,
+    version: 2,
     topicId: 'data-sufficiency',
     conceptId: 'dsq-combined',
     difficulty: 'medium',
     type: 'single_choice',
+    optionCount: 5,
+    optionOrder: DS_CHOICES,
     formulaIds: ['dsq-combined-f'],
     estimatedSeconds: 50,
     params(rng) {
@@ -382,14 +388,15 @@ export const statisticsTemplates = [
     distractors: () => [
       { value: 'Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.', why: 'wrong: one equation in two unknowns is never sufficient alone' },
       { value: 'Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.', why: 'wrong: one equation in two unknowns is never sufficient alone' },
-      { value: 'Statements (1) and (2) TOGETHER are still NOT sufficient.', why: 'wrong: the two equations together do pin down a unique solution' }
+      { value: 'Statements (1) and (2) TOGETHER are still NOT sufficient.', why: 'wrong: the two equations together do pin down a unique solution' },
+      { value: 'EACH statement ALONE is sufficient.', why: 'wrong: one equation in two unknowns is never sufficient alone' }
     ],
     verify({ S, D }, value) {
       return value === 'BOTH statements TOGETHER are sufficient, but NEITHER statement alone is sufficient.' && Number.isFinite(S) && Number.isFinite(D);
     },
     render({ x0, y0, S, D }) {
       return {
-        question: `What is the value of x? (1) x + y = ${S}. (2) x − y = ${D}.`,
+        question: `What is the value of x? (1) x + y = ${S}. (2) x − y = ${String(D).replace('-', '−')}.`,
         explanation: `Statement (1) alone: infinitely many (x,y) pairs satisfy x+y=${S}. Not sufficient. Statement (2) alone: infinitely many pairs satisfy x−y=${D} too. Not sufficient. Together, solving the two equations gives a unique value, x = ${x0}.`,
         solutionSteps: [`(1) alone: infinitely many pairs. Not sufficient.`, `(2) alone: infinitely many pairs. Not sufficient.`, `Together: unique solution x = ${x0}. Sufficient.`],
         method: 'Two linear equations in two unknowns usually need both to pin down a unique solution.',
@@ -401,11 +408,13 @@ export const statisticsTemplates = [
 
   {
     id: 'dsq-quadratic-filter',
-    version: 1,
+    version: 2,
     topicId: 'data-sufficiency',
     conceptId: 'dsq-combined',
     difficulty: 'medium',
     type: 'single_choice',
+    optionCount: 5,
+    optionOrder: DS_CHOICES,
     formulaIds: ['dsq-combined-f'],
     estimatedSeconds: 55,
     params(rng) {
@@ -413,20 +422,23 @@ export const statisticsTemplates = [
       const q = rng.int(p + 1, p + 12);
       const sum = p + q;
       const prod = p * q;
+      // No missing terms: x² − 5x + 6 = 0, never x² − 1x + 0 = 0.
+      if (!sum || !prod) return null;
       return { p, q, sum, prod };
     },
     answer: () => 'BOTH statements TOGETHER are sufficient, but NEITHER statement alone is sufficient.',
     distractors: () => [
       { value: 'Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.', why: 'wrong: the quadratic alone gives two possible roots' },
       { value: 'EACH statement ALONE is sufficient.', why: 'wrong: neither statement alone pins down a single value' },
-      { value: 'Statements (1) and (2) TOGETHER are still NOT sufficient.', why: 'wrong: combined, only one root satisfies both statements' }
+      { value: 'Statements (1) and (2) TOGETHER are still NOT sufficient.', why: 'wrong: combined, only one root satisfies both statements' },
+      { value: 'Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.', why: 'wrong: countless numbers are greater than a given number' }
     ],
     verify({ p, q }, value) {
       return value === 'BOTH statements TOGETHER are sufficient, but NEITHER statement alone is sufficient.' && q > p;
     },
     render({ p, q, sum, prod }) {
       return {
-        question: `What is the value of x? (1) x² − ${sum}x + ${prod} = 0. (2) x > ${p}.`,
+        question: `What is the value of x? (1) x² ${sum > 0 ? '−' : '+'} ${Math.abs(sum) === 1 ? '' : Math.abs(sum)}x ${prod > 0 ? '+' : '−'} ${Math.abs(prod)} = 0. (2) x > ${String(p).replace('-', '−')}.`,
         explanation: `Statement (1) alone factorises to x = ${p} or x = ${q} — two possibilities, not sufficient. Statement (2) alone allows countless values greater than ${p}, not sufficient. Together, of the two roots from (1), only x = ${q} satisfies x > ${p}, giving a unique answer.`,
         solutionSteps: [`(1): x = ${p} or x = ${q}. Not sufficient.`, `(2) alone: x > ${p} allows many values. Not sufficient.`, `Together: only x = ${q} satisfies both. Sufficient.`],
         method: 'Use statement (2) to filter the possibilities left by statement (1).',
@@ -438,11 +450,13 @@ export const statisticsTemplates = [
 
   {
     id: 'dsq-range-insufficient',
-    version: 1,
+    version: 2,
     topicId: 'data-sufficiency',
     conceptId: 'dsq-neither',
     difficulty: 'complex',
     type: 'single_choice',
+    optionCount: 5,
+    optionOrder: DS_CHOICES,
     formulaIds: ['dsq-neither-f'],
     estimatedSeconds: 45,
     params(rng) {
@@ -454,7 +468,8 @@ export const statisticsTemplates = [
     distractors: () => [
       { value: 'Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.', why: 'wrong: an open-ended inequality never pins down one value' },
       { value: 'Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.', why: 'wrong: an open-ended inequality never pins down one value' },
-      { value: 'BOTH statements TOGETHER are sufficient, but NEITHER statement alone is sufficient.', why: 'wrong: combining the two only gives a range, not a single value' }
+      { value: 'BOTH statements TOGETHER are sufficient, but NEITHER statement alone is sufficient.', why: 'wrong: combining the two only gives a range, not a single value' },
+      { value: 'EACH statement ALONE is sufficient.', why: 'wrong: an open-ended inequality never pins down one value' }
     ],
     verify({ a, b }, value) {
       return value === 'Statements (1) and (2) TOGETHER are still NOT sufficient.' && b > a + 1;

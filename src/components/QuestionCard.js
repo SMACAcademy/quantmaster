@@ -1,9 +1,7 @@
 /** Presents one question: stem, any supporting data, and its type-specific input. */
 
 import { el } from '../utils/dom.js';
-import { dataTable } from './ui.js';
-import { chartWidget } from './Chart.js';
-import { figureWidget } from './Figure.js';
+import { questionData } from './questionData.js';
 import { getRenderer } from './questionRenderers.js';
 import { t } from '../i18n/index.js';
 
@@ -13,10 +11,7 @@ export function questionCard(question, ctx) {
 
   return el('div.question-card', {}, [
     ctx.setLabel ? el('p.question-card__set', { text: ctx.setLabel }) : null,
-    question.context ? el('div.question-card__context', { text: question.context }) : null,
-    question.table ? dataTable(question.table) : null,
-    question.chart ? chartWidget(question.chart) : null,
-    question.figure ? figureWidget(question.figure) : null,
+    ...questionData(question),
     el('h2.question-card__stem', { text: question.question }),
     question.assertion
       ? el('div.stack', { style: { gap: '8px' } }, [

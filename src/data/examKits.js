@@ -155,6 +155,20 @@ export const EXAM_KITS = {
       'Two sets done right is a good score.'
     ]
   },
+  'gmat-di': {
+    order: ['Data sufficiency', 'Two-part analysis', 'Table analysis', 'Graphics interpretation', 'Multi-source reasoning'],
+    skip: [
+      'A question still open after three minutes: choose your best answer, bookmark it and go on.',
+      'A set of sources you cannot sort out after one careful reading: do the other questions first.'
+    ],
+    notes: [
+      'Every part of a question must be right to score: check the second part as carefully as the first.',
+      'Data sufficiency: judge each statement alone before you put the two together.',
+      'Tables: sort by the column in the statement before you read anything off.',
+      'Finish the section: an unanswered question costs more than a wrong one, so guess the last few if you must.',
+      'You may change up to three answers in a section when you review it.'
+    ]
+  },
   'gre-quant': {
     order: ['Section 1', 'Section 2'],
     skip: ['A question still open after two and a half minutes: mark it and come back.'],

@@ -4,8 +4,10 @@ import { el } from '../utils/dom.js';
 import { t } from '../i18n/index.js';
 import { navigate } from '../app/router.js';
 import { button, dataTable, disclosure, linkButton, sectionHead, statTile } from '../components/ui.js';
-import { solutionPanel } from '../components/SolutionPanel.js';
-import { describeCorrectAnswer } from '../services/quizEngine.js';
+import { partAnswers, solutionPanel } from '../components/SolutionPanel.js';
+import { questionData } from '../components/questionData.js';
+import { isPartType } from '../utils/questionParts.js';
+import { describeCorrectAnswer, describeResponse } from '../services/quizEngine.js';
 import { topicRepository } from '../repositories/contentRepository.js';
 import { getMockResult } from '../mock/history.js';
 import { setActiveSession } from '../app/state.js';
@@ -51,13 +53,6 @@ const minutes = (ms) => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 };
 const STATUS = { correct: '✓ Right', wrong: '✗ Wrong', unanswered: '– Not answered' };
-
-function yourAnswer(row) {
-  if (row.response === null) return '—';
-  const { question } = row;
-  if (question.options) return question.options.find((o) => o.id === row.response)?.text ?? String(row.response);
-  return String(row.response);
-}
 
 function questionList(rows, empty) {
   if (!rows.length) return el('p.text-sm.text-muted', { text: empty });
@@ -132,7 +127,10 @@ export function MockResultView(ctx = {}) {
             `Q${row.index + 1}. ${t(STATUS[row.status])} · ${row.marks > 0 ? '+' : ''}${row.marks} · ${seconds(row.timeMs)} · ${row.question.question}`,
             () =>
               el('div.stack', {}, [
-                el('p.text-sm', { text: t('Your answer: {yours}. Correct answer: {answer}.', { yours: yourAnswer(row), answer: describeCorrectAnswer(row.question) }) }),
+                ...questionData(row.question),
+                isPartType(row.question.type)
+                  ? partAnswers(row.question, row.response)
+                  : el('p.text-sm', { text: t('Your answer: {yours}. Correct answer: {answer}.', { yours: describeResponse(row.question, row.response), answer: describeCorrectAnswer(row.question) }) }),
                 solutionPanel(row.question, { showAnswer: false })
               ])
           )
