@@ -15,6 +15,7 @@ import { hashString } from '../utils/format.js';
 import { keepSetsTogether } from '../utils/questionSets.js';
 import { getPattern, questionCount, maxScore } from '../mock/patterns.js';
 import { EXAM_KITS } from '../data/examKits.js';
+import { isPartType } from '../utils/questionParts.js';
 
 const DIFFICULTY_RANK = { easy: 0, medium: 1, complex: 2, hard: 3 };
 const LETTERS = 'abcdefgh';
@@ -34,9 +35,9 @@ function byImportance(cards) {
 
 /* ------------------------------ questions on paper ------------------------------ */
 
-/** Types that print as a stem, lettered options or a blank, and a one-line answer. */
+/** Types that print as a stem, something to mark (lettered options, a blank, a grid of parts) and a one-line answer. */
 export function isPrintable(question) {
-  return Boolean(question) && (isChoiceType(question.type) || question.type === 'multiple_choice' || question.type === 'numerical_input');
+  return Boolean(question) && (isChoiceType(question.type) || question.type === 'multiple_choice' || question.type === 'numerical_input' || isPartType(question.type));
 }
 
 /**

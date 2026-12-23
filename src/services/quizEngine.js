@@ -6,6 +6,7 @@
  */
 
 import { keepSetsTogether } from '../utils/questionSets.js';
+import { BLANK, isPartType } from '../utils/questionParts.js';
 import { PRACTICE_MODES } from '../app/config.js';
 import { getSettings } from '../app/state.js';
 import { recordQuestionAttempt } from './learningEngine.js';
@@ -109,6 +110,17 @@ export function evaluateAnswer(question, response) {
     return { correct: rows.every((r) => r.correct), detail: { rows } };
   }
 
+  if (isPartType(question.type)) {
+    // response: { [partIndex]: optionText }; every part must be right (no part marks).
+    const rows = question.parts.map((part, index) => ({
+      index,
+      expected: part.answer,
+      given: response?.[index] ?? null,
+      correct: response?.[index] === part.answer
+    }));
+    return { correct: rows.every((r) => r.correct), detail: { rows } };
+  }
+
   console.warn(`[quizEngine] no evaluator for question type "${question.type}"`);
   return { correct: false, detail: {} };
 }
@@ -137,7 +149,29 @@ export function describeCorrectAnswer(question) {
   if (question.type === 'ordering') {
     return question.steps.map((s, i) => `${i + 1}. ${s.text}`).join('  ');
   }
+  if (question.type === 'two_part') return question.parts.map((p) => `${p.text}: ${p.answer}`).join(' • ');
+  if (question.type === 'statement_table') return question.parts.map((p, i) => `${i + 1}. ${p.answer}`).join(' • ');
+  if (question.type === 'fill_blanks') return question.parts.map((p) => p.text.replace(BLANK, p.answer)).join(' ');
   return '';
+}
+
+/** A displayable version of what the learner answered, in the same form as the correct answer. */
+export function describeResponse(question, response) {
+  if (response === null || response === undefined) return '—';
+  if (isChoiceType(question.type) || question.type === 'multiple_choice') {
+    const ids = [].concat(response);
+    return (question.options || []).filter((opt) => ids.includes(opt.id)).map((opt) => opt.text).join(', ') || '—';
+  }
+  if (question.type === 'match_following') {
+    return question.pairs.map((p, i) => `${p.left} → ${response[i] ?? '—'}`).join(' • ');
+  }
+  if (question.type === 'ordering') {
+    return [].concat(response).map((id, i) => `${i + 1}. ${question.steps.find((s) => s.id === id)?.text ?? '—'}`).join('  ');
+  }
+  if (isPartType(question.type)) {
+    return describeCorrectAnswer({ ...question, parts: question.parts.map((p, i) => ({ ...p, answer: response[i] ?? '—' })) });
+  }
+  return String(response);
 }
 
 /** Is this response complete enough to submit? */
@@ -151,6 +185,7 @@ export function isResponseComplete(question, response) {
   if (question.type === 'ordering') {
     return Array.isArray(response) && response.length === question.steps.length;
   }
+  if (isPartType(question.type)) return question.parts.every((_, index) => response?.[index]);
   return Boolean(response);
 }
 

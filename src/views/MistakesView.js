@@ -162,7 +162,7 @@ function mistakeRow(entry) {
           : null
       ]),
       el('div', { style: { marginTop: '10px' } }, [
-        disclosure('Show explanation', () => solutionPanel(question, { compact: true }))
+        disclosure('Show explanation', () => solutionPanel(question, { compact: true, data: true }))
       ])
     ])
   ]);

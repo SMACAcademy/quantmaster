@@ -8,11 +8,13 @@
  * order they were written.
  */
 
+import { t } from '../i18n/index.js';
+
 export const SET_CONTEXT_MIN = 120;
 
 /** What a question shares with the rest of its set, or null if it stands alone. */
 export function stimulusKey(question) {
-  const data = [question.chart, question.table, question.figure].filter(Boolean);
+  const data = [question.chart, question.table, question.figure, question.sources].filter(Boolean);
   const context = question.context || '';
   if (!data.length && context.length < SET_CONTEXT_MIN) return null;
   return `${question.topicId}|${context}|${data.length ? JSON.stringify(data) : ''}`;
@@ -80,6 +82,9 @@ export function setRun(list, index, read = (item) => item) {
 
 /** "Questions 6–10 are based on this graph." for a run, numbered from 1. */
 export function setRunLabel(run, question) {
-  const what = question.chart ? 'graph' : question.table ? 'table' : question.figure ? 'figure' : 'information';
-  return `Questions ${run.first + 1}–${run.last + 1} are based on this ${what}.`;
+  const range = { from: run.first + 1, to: run.last + 1 };
+  if (question.chart) return t('Questions {from}–{to} are based on this graph.', range);
+  if (question.table) return t('Questions {from}–{to} are based on this table.', range);
+  if (question.figure) return t('Questions {from}–{to} are based on this figure.', range);
+  return t('Questions {from}–{to} are based on this information.', range);
 }

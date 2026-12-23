@@ -17,6 +17,8 @@
  * on each sheet is decided in print/sheets.js.
  */
 
+import { BLANK } from '../utils/questionParts.js';
+import { sourceBody } from '../components/sourceTabs.js';
 import { setRun, setRunLabel } from '../utils/questionSets.js';
 import { el } from '../utils/dom.js';
 import { navigate } from '../app/router.js';
@@ -67,11 +69,31 @@ const DATA_WITH_QUESTION = {
   figure: 'Use the figure given with question {n}.',
   information: 'Use the information given with question {n}.'
 };
-const dataKind = (q) => (q.chart ? 'graph' : q.table ? 'table' : q.figure ? 'figure' : 'information');
+const dataKind = (q) => (q.sources ? 'information' : q.chart ? 'graph' : q.table ? 'table' : q.figure ? 'figure' : 'information');
 
 /* ------------------------------ shared pieces ------------------------------ */
 
 const section = (title, children, extra = '') => el(`section.ps${extra}`, {}, [el('h2.ps__title', { text: title }), ...children]);
+
+/** A question in parts, to mark with a pen: a grid of circles, or sentences with their choices in brackets. */
+function partsOnPaper(q) {
+  if (q.type === 'fill_blanks') {
+    return el('ol.pq__options', {}, q.parts.map((p) => el('li', { raw: true, text: p.text.replace(BLANK, `________ (${p.options.join(' / ')})`) })));
+  }
+  const choices = q.parts[0].options;
+  const words = (tag, text) => el(tag, { text, raw: true });
+  const circle = () => el('td', { text: '○' });
+  return el('table.data-table.pq__grid', {}, [
+    el('thead', {}, [el('tr', {}, q.type === 'two_part' ? [...q.parts.map((p) => words('th', p.text)), el('th')] : [...choices.map((c) => words('th', c)), el('th')])]),
+    el(
+      'tbody',
+      {},
+      q.type === 'two_part'
+        ? choices.map((choice) => el('tr', {}, [...q.parts.map(circle), words('td', choice)]))
+        : q.parts.map((p) => el('tr', {}, [...choices.map(circle), words('td', p.text)]))
+    )
+  ]);
+}
 
 /** A question laid out for paper: any data first, then the stem, then lettered options or a blank. */
 function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, before = [], after = [] } = {}) {
@@ -82,7 +104,8 @@ function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, 
     ...before,
     pq.seeSolved ? el('p.pq__context', { text: t(DATA_IN_EXAMPLE[dataKind(q)]) }) : null,
     pictures && q.context ? el('p.pq__context', { text: q.context }) : null,
-    pictures && q.table ? dataTable(q.table) : null,
+    ...(pictures && q.sources ? q.sources.map((source) => el('div.pq__source', {}, [el('p.pq__source-title', { text: source.title, raw: true }), ...sourceBody(source)])) : []),
+    pictures && q.table ? dataTable({ ...q.table, sortable: false }) : null,
     pictures && q.chart ? chartWidget(q.chart) : null,
     pictures && q.figure ? figureWidget(q.figure) : null,
     el('p.pq__stem', { text: q.question }),
@@ -93,9 +116,11 @@ function paperQuestionNode(pq, { pictures = true, inline = false, blank = true, 
           {},
           pq.options.map((option) => el('li', {}, [el('span.pq__letter', { text: `(${option.letter})` }), ` ${option.text}`]))
         )
-      : blank
-        ? el('p.pq__blank', { text: t('Answer: {answer}', { answer: `____________${unit ? ` ${unit}` : ''}` }) })
-        : null,
+      : q.parts
+        ? partsOnPaper(q)
+        : blank
+          ? el('p.pq__blank', { text: t('Answer: {answer}', { answer: `____________${unit ? ` ${unit}` : ''}` }) })
+          : null,
     ...after
   ]);
 }

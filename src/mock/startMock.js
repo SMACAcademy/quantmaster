@@ -39,12 +39,16 @@ export const markingText = (pattern) => {
   return `${marks}${typedNoNegative ? t(' (typed answers: no penalty)') : ''}${extra}`;
 };
 
+/** The template a generated question's id names ("gen:<template>:<version>:<seed>"). */
+const templateIdOf = (id) => /^gen:(.+?):\d+:/.exec(id)?.[1] || null;
+
 /** Build a paper for a pattern from the app's questions and generators. */
 export function buildPaper(pattern) {
   const authored = (section) =>
     questionRepository
       .getAll()
-      .filter((q) => section.topics.includes(q.topicId) && section.difficulties.includes(q.difficulty) && q.active !== false);
+      .filter((q) => section.topics.includes(q.topicId) && section.difficulties.includes(q.difficulty) && q.active !== false)
+      .filter((q) => (!section.onlyTag || q.tags?.includes(section.onlyTag)) && (!section.skipTag || !q.tags?.includes(section.skipTag)));
   // Only the section's own difficulties (a CAT section never draws easy templates),
   // and only the question types the real paper uses.
   const generated = (section, count, avoid) =>
@@ -53,13 +57,21 @@ export function buildPaper(pattern) {
       count,
       difficulties: section.difficulties,
       types: section.types || pattern.types || EXAM_TYPES,
-      optionCount: pattern.optionCount || 4
+      optionCount: pattern.optionCount || 4,
+      onlyTag: section.onlyTag,
+      skipTag: section.skipTag,
+      usedTemplates: new Set([...avoid].map(templateIdOf).filter(Boolean))
     }).filter((q) => !avoid.has(q.id));
   // Whole question sets (one chart, caselet or puzzle) for sections built from sets.
   const asChoiceFor = (section) => ((section.types || pattern.types || EXAM_TYPES).includes('numerical_input') ? null : pattern.optionCount || 4);
   const generatedSets = (section, count, size) => {
     const asChoice = asChoiceFor(section);
-    const kinds = questionSetsFor(section.topics).filter((set) => section.difficulties.includes(set.difficulty) && set.size >= size);
+    const types = section.types || pattern.types || EXAM_TYPES;
+    // A set fits only if the paper uses every type in the part of it that is taken.
+    const fits = (set) => set.types.slice(0, size).every((type) => types.includes(type) || (asChoice && type === 'numerical_input'));
+    const kinds = questionSetsFor(section.topics).filter(
+      (set) => section.difficulties.includes(set.difficulty) && set.size >= size && fits(set) && (!section.onlyTag || set.tags.includes(section.onlyTag))
+    );
     const order = kinds.map((set) => [Math.random(), set]).sort((a, b) => a[0] - b[0]).map(([, set]) => set);
     return Array.from({ length: order.length ? count : 0 }, (_, i) => generateSet(order[i % order.length].id, { asChoice })?.slice(0, size)).filter(Boolean);
   };

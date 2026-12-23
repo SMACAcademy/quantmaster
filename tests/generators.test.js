@@ -6,6 +6,7 @@
  * later from its id (e.g. when it appears in their mistakes list).
  */
 
+import { isPartType, partsProblems } from '../src/utils/questionParts.js';
 import { describe, it, expect, beforeEach } from 'vitest';
 
 import {
@@ -102,6 +103,11 @@ describe('every template', () => {
             expect(evaluateAnswer(question, question.correctAnswer[0]).correct).toBe(true);
             const wrong = question.options.find((o) => o.id !== question.correctAnswer[0]);
             expect(evaluateAnswer(question, wrong.id).correct).toBe(false);
+          } else if (isPartType(question.type)) {
+            expect(partsProblems(question)).toEqual([]);
+            const right = Object.fromEntries(question.parts.map((part, i) => [i, part.answer]));
+            expect(evaluateAnswer(question, right).correct).toBe(true);
+            expect(evaluateAnswer(question, { ...right, 0: question.parts[0].options.find((o) => o !== right[0]) }).correct).toBe(false);
           } else {
             expect(Number.isFinite(question.answer.value)).toBe(true);
             expect(evaluateAnswer(question, String(question.answer.value)).correct).toBe(true);
@@ -308,7 +314,11 @@ describe('fixed option order', () => {
       'cf-gen-embedded',
       'cv-gen-diagram',
       'dsq-options-value-x',
+      'dsq-quadratic-filter',
+      'dsq-range-insufficient',
+      'dsq-single-linear',
       'dsq-strategy-divisible',
+      'dsq-two-equations',
       'dsq3-gen-ages',
       'elg-gen-basic',
       'elg-gen-candidate',
@@ -324,6 +334,9 @@ describe('fixed option order', () => {
       'fs-gen-odd',
       'fs-gen-series',
       'fs-gen-series-hard',
+      'gm-ds-ages',
+      'gm-ds-compare',
+      'gm-ds-prices',
       'iq-gen-coded',
       'iq-gen-combined',
       'iq-gen-direct',

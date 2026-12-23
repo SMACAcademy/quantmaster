@@ -68,7 +68,7 @@ describe('patterns', () => {
         expect(new Set(ids).size, `${pattern.id}: no repeats`).toBe(ids.length);
         for (const { question: q, section } of items) {
           const blueprint = pattern.blueprint.find((s) => s.label === section);
-          expect(EXAM_TYPES).toContain(q.type);
+          expect(blueprint.types || pattern.types || EXAM_TYPES).toContain(q.type);
           expect(blueprint.topics, `${pattern.id}: ${q.id}`).toContain(q.topicId);
         }
         // Sections stay together, in paper order.

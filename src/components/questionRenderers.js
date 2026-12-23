@@ -10,6 +10,7 @@ import { icon } from '../utils/icons.js';
 import { shuffle } from '../utils/format.js';
 import { describeCorrectAnswer } from '../services/quizEngine.js';
 import { displayOptions } from '../services/optionOrder.js';
+import { BLANK } from '../utils/questionParts.js';
 import { t } from '../i18n/index.js';
 
 const registry = new Map();
@@ -305,6 +306,108 @@ function renderOrdering(ctx) {
   ]);
 }
 
+/* --------------------------- questions in parts --------------------------- */
+
+let partGroups = 0;
+
+/** Records one part's choice. Functional: these inputs keep their own state and are not redrawn between changes. */
+const setPart = (ctx, index, value) => ctx.setResponse((prev) => ({ ...(prev || {}), [index]: value }));
+
+/**
+ * A grid of radio buttons, one group per part. `two_part` has the choices down
+ * the side and a part per column; `statement_table` a statement per row and the
+ * choices across.
+ */
+function renderPartGrid(ctx) {
+  const { question, response, submitted } = ctx;
+  const { parts } = question;
+  const byColumn = question.type === 'two_part';
+  const choices = parts[0].options;
+  partGroups += 1;
+  const group = partGroups;
+
+  const cell = (part, partIndex, choice) => {
+    const chosen = response?.[partIndex] === choice;
+    const right = submitted && part.answer === choice;
+    const state = right ? 'is-correct' : submitted && chosen ? 'is-wrong' : '';
+    return el(`td.part-grid__pick${state ? `.${state}` : ''}`, {}, [
+      el('label', {}, [
+        el('input', {
+          type: 'radio',
+          name: `part-${group}-${partIndex}`,
+          checked: chosen,
+          disabled: submitted,
+          raw: true,
+          'aria-label': `${part.text}: ${choice}`,
+          on: { change: () => setPart(ctx, partIndex, choice) }
+        }),
+        right ? icon('check', { size: 16 }) : submitted && chosen ? icon('x', { size: 16 }) : null
+      ])
+    ]);
+  };
+  const words = (tag, text) => el(tag, { text, raw: true });
+
+  return el('div', {}, [
+    el('p.text-sm.text-subtle.part-help', {
+      text: byColumn ? 'Choose one answer in each column. Both must be right.' : 'Choose one answer for each statement. All must be right.'
+    }),
+    el('div.data-table-wrap', {}, [
+      el(`table.data-table.part-grid${byColumn ? '.part-grid--columns' : ''}`, {}, [
+        el('thead', {}, [
+          el('tr', {}, byColumn ? [...parts.map((p) => words('th', p.text)), el('td')] : [...choices.map((c) => words('th', c)), el('td')])
+        ]),
+        el(
+          'tbody',
+          {},
+          byColumn
+            ? choices.map((choice) => el('tr', {}, [...parts.map((p, i) => cell(p, i, choice)), words('th', choice)]))
+            : parts.map((p, i) => el('tr', {}, [...choices.map((choice) => cell(p, i, choice)), words('th', p.text)]))
+        )
+      ])
+    ])
+  ]);
+}
+
+/** Sentences, each with a drop-down where its blank is. */
+function renderBlanks(ctx) {
+  const { question, response, submitted } = ctx;
+  return el('div', {}, [
+    el('p.text-sm.text-subtle.part-help', { text: 'Choose the option that makes each sentence true. All must be right.' }),
+    el(
+      'div.blanks',
+      {},
+      question.parts.map((part, index) => {
+        const [before, after] = part.text.split(BLANK);
+        // Punctuation right after the blank stays on its line.
+        const [stop] = /^[.,;:?!%]*/.exec(after);
+        const right = response?.[index] === part.answer;
+        return el('div', { class: `blanks__line ${submitted ? (right ? 'is-correct' : 'is-wrong') : ''}`.trim() }, [
+          el('p', {}, [
+            el('span', { text: before, raw: true }),
+            el('span.blanks__keep', {}, [
+              el(
+                'select.select.blanks__select',
+                {
+                  disabled: submitted,
+                  'aria-label': t('Blank {n}', { n: index + 1 }),
+                  on: { change: (event) => setPart(ctx, index, event.target.value) }
+                },
+                [
+                  el('option', { value: '', text: 'Choose…', selected: !response?.[index] }),
+                  ...part.options.map((option) => el('option', { value: option, text: option, raw: true, selected: response?.[index] === option }))
+                ]
+              ),
+              stop ? el('span', { text: stop, raw: true }) : null
+            ]),
+            el('span', { text: after.slice(stop.length), raw: true })
+          ]),
+          submitted && !right ? el('p.text-xs.text-muted', { text: t('Correct: {answer}', { answer: part.answer }) }) : null
+        ]);
+      })
+    )
+  ]);
+}
+
 /* --------------------------- registration --------------------------- */
 
 // Several question types are pedagogically distinct but share an interaction.
@@ -324,3 +427,6 @@ registerRenderer('multiple_choice', renderMultiple);
 registerRenderer('numerical_input', renderNumeric);
 registerRenderer('match_following', renderMatch);
 registerRenderer('ordering', renderOrdering);
+registerRenderer('two_part', renderPartGrid);
+registerRenderer('statement_table', renderPartGrid);
+registerRenderer('fill_blanks', renderBlanks);

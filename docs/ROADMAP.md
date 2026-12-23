@@ -15,7 +15,7 @@ server-free PWA: no accounts, nothing leaves the learner's browser.
 - **Over 2,400 hand-written questions**, every topic with at least 13. All of the older ones were re-solved independently in an audit; 20 were fixed (two wrong answers, the rest ambiguities, duplicate-form options and figures that contradicted their text). `tests/content.test.js` now rejects a choice question that offers the same ratio or number twice.
 - **Revision:** formula and shortcut cards for every topic, printable quick sheets (formulas, shortcuts, common traps and exam strategy), printables (a one-page summary, notes and worksheets for every topic, a night-before master sheet, a formula index and exam-day kits, each page with a QR code back to the app), and must-know tables (squares, cubes, fraction–percentage equivalents, primes, powers, triplets, trigonometric values) with 60-second speed drills.
 - **Question sets:** one chart, caselet or puzzle feeding five questions, as exam papers print them, from 42 authored sets and four set generators; bank DI and puzzle sections are built from whole sets.
-- **Mock tests** in 23 exam patterns: bank prelims and SBI PO mains data analysis, SSC CGL and CHSL, RRB NTPC, CAT, IPMAT, campus placements, TCS NQT, AMCAT, eLitmus, UPSC CSAT, CDS, AFCAT, GATE, CUET and GRE, whole or one section at a time, each with the exam's clock and marking, a question palette with mark-for-review, and an analysis of score, time per question, sections, topics and what to skip next time.
+- **Mock tests** in 24 exam patterns: bank prelims and SBI PO mains data analysis, SSC CGL and CHSL, RRB NTPC, CAT, IPMAT, campus placements, TCS NQT, AMCAT, eLitmus, UPSC CSAT, CDS, AFCAT, GATE, CUET, GRE and GMAT Data Insights, whole or one section at a time, each with the exam's clock and marking, a question palette with mark-for-review, and an analysis of score, time per question, sections, topics and what to skip next time.
 
 ### Pictures and simulations
 
@@ -39,10 +39,9 @@ An earlier, private edition also had optional accounts with cloud sync, friend l
 
 Contributions are welcome; see `CONTRIBUTING.md`.
 
-The full, ranked plan is in **[EXPERT_REVIEW.md](EXPERT_REVIEW.md)**: an expert panel's review (a question-paper setter, a coaching teacher, a syllabus expert and an ed-tech expert), the missing topics for every major exam, and the order to build in. Waves 0 to 6 are done: trustworthy scores, printables, question sets, the exam plan, 16 more mock papers, the missing topics, a lesson for every concept, teacher mode, and the interface in Hindi and Tamil. What is left:
+The full, ranked plan is in **[EXPERT_REVIEW.md](EXPERT_REVIEW.md)**: an expert panel's review (a question-paper setter, a coaching teacher, a syllabus expert and an ed-tech expert), the missing topics for every major exam, and the order to build in. Waves 0 to 6 are done: trustworthy scores, printables, question sets, the exam plan, 16 more mock papers, the missing topics, a lesson for every concept, teacher mode, the interface in Hindi and Tamil, and a GMAT Data Insights paper. What is left:
 
 - **A native speaker's check** of the Hindi and Tamil wording: `npm run words:export` makes a spreadsheet a teacher can correct.
-- **A GMAT Data Insights paper**, which needs its own question formats (two-part analysis, tables to sort, several sources, sentences to complete from a graph).
 - **More questions** in the topics with the fewest, and more exam-style sets (previous-year *patterns*, written fresh).
 - **Translated lessons:** the content files are plain JSON and can be exported to spreadsheets (`npm run content:export`), which suits translators.
 - **Smaller first download:** the question generators load as one lazy chunk (about 270 kB compressed, cached for offline use); splitting it by topic would help slow connections.

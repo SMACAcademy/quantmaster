@@ -6,7 +6,7 @@
  *   { id, version, topicId, difficulty, name, shared(rng), stimulus(shared), parts }
  * `shared(rng)` builds the data every question reads (null rejects the seed) and
  * `stimulus(shared)` turns it into what the learner sees: `{ context, chart,
- * table, figure }`. Each part is an ordinary template (see engine.js) whose
+ * table, figure, sources }`. Each part is an ordinary template (see engine.js) whose
  * `pick(shared, rng)`, if given, adds what that question asks about (null
  * rejects the seed); its render gives the question, not the stimulus.
  *

@@ -36,7 +36,7 @@
 | <img src="docs/images/tour-trains.png" alt="Two trains on parallel tracks heading towards each other, with speed labels and the gap counting down, beside the Speed, time and distance card"> | <img src="docs/images/tour-seating.png" alt="Eight lettered figures taking seats around a round table, beside the Logical reasoning card with a quick question"> |
 | **A clock that shows θ = \|30H − 5.5M\| as it runs** | **Charts that build themselves** |
 | <img src="docs/images/tour-clock.png" alt="A 3D clock with the angle between the hands shaded and the reading 6:40 gives 40 degrees"> | <img src="docs/images/tour-charts.png" alt="Rising 3D bars and an exploding pie chart beside the Data interpretation card"> |
-| **118 simulations with sliders, at least one per topic** | **23 exam-pattern mock tests** |
+| **118 simulations with sliders, at least one per topic** | **24 exam-pattern mock tests** |
 | <img src="docs/images/app-simulation.png" alt="The trains-meeting simulation with sliders for the two speeds and the distance"> | <img src="docs/images/app-mocks.png" alt="The mock tests page listing quantitative aptitude and logical reasoning papers"> |
 
 <p align="center"><img src="docs/images/tour-phone.png" width="260" alt="The 3D tour on a phone: the number orb above the welcome card"></p>
@@ -50,7 +50,7 @@
 - "Use when" and "Don't use when" on shortcut cards, and an exam way beside the long way on solutions (complete for arithmetic and algebra, with the other topics to follow)
 - A searchable glossary of 110 exam words in plain English, Hindi and Tamil
 - The interface in English, हिन्दी or தமிழ் (new, being checked by teachers): buttons, menus, messages, results, printables and the teacher page follow the language chosen in the footer or in Settings. Questions, lessons and exam names stay in English, as most exam papers print them
-- 11 question types: single choice, multiple choice, numeric entry, formula and method recognition, true/false, assertion–reason, match the following, ordering steps, identify the error, select the next step
+- 14 question types: single choice, multiple choice, numeric entry, formula and method recognition, true/false, assertion–reason, match the following, ordering steps, identify the error, select the next step, two-part analysis, statements judged from a sortable table, and sentences completed from a graph
 
 **Unlimited practice**
 - About 795 question generators cover every concept and produce fresh questions without end (about 195,000 distinct ones in a validation run), including generated tables, charts, geometry figures and reasoning puzzles
@@ -66,7 +66,7 @@
 - Concept lessons with inline checks; formula revision in five modes (recall, recognise, apply, browse, weak)
 - Progressive, question-specific hints; worked solutions and common mistakes; a mistakes list that clears only once you get it right
 - Per-concept mastery (0–100, with decay) and spaced repetition; Smart Practice mixes weak concepts, due reviews, new material and maintenance
-- Mock tests in 23 exam patterns across 16 exams: bank prelims and SBI PO mains DI, SSC CGL and CHSL, RRB NTPC, CAT quant and DILR, IPMAT Indore, campus placements, TCS NQT, AMCAT, eLitmus, UPSC CSAT, CDS, AFCAT, GATE General Aptitude, CUET General Test and GRE quant. Each has the exam's clock and marking (including sections that lock on their own clocks, 1- and 2-mark questions, and eLitmus's penalty-free quarter), a question palette, and an analysis of time, sections, topics and what to skip next time
+- Mock tests in 24 exam patterns across 17 exams: bank prelims and SBI PO mains DI, SSC CGL and CHSL, RRB NTPC, CAT quant and DILR, IPMAT Indore, campus placements, TCS NQT, AMCAT, eLitmus, UPSC CSAT, CDS, AFCAT, GATE General Aptitude, CUET General Test, GRE quant and GMAT Data Insights. Each has the exam's clock and marking (including sections that lock on their own clocks, 1- and 2-mark questions, and eLitmus's penalty-free quarter), a question palette, and an analysis of time, sections, topics and what to skip next time
 - Must-know tables with 60-second speed drills, and printable quick sheets of formulas, shortcuts, common traps and exam strategy for the day before the exam
 - Question sets as exam papers print them: one chart, caselet or puzzle with five questions on it, in practice ("Question set" on the topic page), in bank mock papers (DI and puzzles come as whole sets) and on worksheets
 - For teachers: one paper for a whole batch through a link (an exam paper, one section, or a test on chosen topics). Students take it on their phones and send back a short score code; the teacher pastes the codes in and gets the batch ranked, the questions that went worst and a CSV, all worked out on the device. The same paper prints with an answer key
