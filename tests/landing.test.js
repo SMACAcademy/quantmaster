@@ -2,7 +2,7 @@
 
 import { describe, it, expect } from 'vitest';
 
-import { STATIONS, ease, focusOf, progressFromScroll } from '../src/landing/journey.js';
+import { STATIONS, ballDepth, ease, focusOf, progressFromScroll } from '../src/landing/journey.js';
 import { SIMULATION_META } from '../src/simulations/meta.js';
 import topicsFile from '../src/data/topics.json';
 
@@ -41,6 +41,23 @@ describe('teaser answers', () => {
     expect(0.32 * 360).toBeCloseTo(115.2, 10);
     expect(Math.abs(30 * 3 - 5.5 * 40)).toBe(130);
     expect(10000 * 1.1 * 1.1 - 10000 - 2 * 1000).toBeCloseTo(100, 6);
+    expect((4 / 3) * 3 ** 3).toBeCloseTo((1 / 3) * 3 ** 2 * 12, 10);
+  });
+});
+
+describe('ballDepth', () => {
+  it('is empty, half full and full where it should be, and always holds the water it was given', () => {
+    expect(ballDepth(0)).toBeCloseTo(0, 6);
+    expect(ballDepth(0.5)).toBeCloseTo(0.5, 6);
+    expect(ballDepth(1)).toBeCloseTo(1, 4);
+    for (const share of [0.05, 0.2, 0.37, 0.8, 0.95]) {
+      const depth = 2 * ballDepth(share); // in radii
+      // Add up thin slices of the ball below the surface, of area π(1 − y²).
+      const slices = 20000;
+      let volume = 0;
+      for (let i = 0; i < slices; i++) volume += (1 - (-1 + ((i + 0.5) * depth) / slices) ** 2) * (depth / slices);
+      expect(volume / (4 / 3)).toBeCloseTo(share, 5);
+    }
   });
 });
 

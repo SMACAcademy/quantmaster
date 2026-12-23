@@ -8,7 +8,7 @@
  */
 
 import * as THREE from 'three';
-import { STATIONS, ease, focusOf } from './journey.js';
+import { STATIONS, ballDepth, ease, focusOf } from './journey.js';
 
 const SPACING = 34;
 const FOG = 0x060914;
@@ -663,6 +663,145 @@ function logicStation() {
   };
 }
 
+/**
+ * A cone, a ball and a cylinder of the same width and height, filled at the same
+ * rate: the cone is full after 1 share of water, the ball after 2, the cylinder after 3.
+ */
+function solidsStation() {
+  const group = new THREE.Group();
+  const R = 1;
+  const H = 2 * R;
+  const GAP = 2.5; // close enough for all three to fit across a phone
+  const glass = new THREE.MeshPhysicalMaterial({ color: '#ccfbf1', transparent: true, opacity: 0.17, roughness: 0.05, metalness: 0, side: THREE.DoubleSide, depthWrite: false });
+  const waterMat = new THREE.MeshStandardMaterial({ color: '#14b8a6', emissive: '#0f766e', emissiveIntensity: 0.65, transparent: true, opacity: 0.82, roughness: 0.15 });
+  const topMat = glow('#5eead4', 0.9, { transparent: true, opacity: 0.65 });
+  const rimMat = glow('#5eead4', 0.8);
+  const footMat = standard('#1e2438');
+  const rimGeometry = new THREE.TorusGeometry(R, 0.035, 8, 56);
+  const footGeometry = new THREE.CylinderGeometry(R * 0.75, R * 0.9, 0.14, 40);
+  const discGeometry = new THREE.CircleGeometry(1, 40);
+  const inner = R - 0.05;
+
+  const place = (x) => {
+    const spot = new THREE.Group();
+    spot.position.x = x;
+    const foot = new THREE.Mesh(footGeometry, footMat);
+    foot.position.y = -R - 0.09;
+    const top = new THREE.Mesh(discGeometry, topMat);
+    top.rotation.x = -Math.PI / 2;
+    spot.add(foot, top);
+    group.add(spot);
+    return { spot, top };
+  };
+  const rim = (y) => {
+    const ring = new THREE.Mesh(rimGeometry, rimMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = y;
+    return ring;
+  };
+
+  // The cone stands on its point, like a paper cup, so its water is a smaller cone of the same shape.
+  const cone = place(-GAP);
+  const coneShape = new THREE.ConeGeometry(R, H, 48, 1, true);
+  coneShape.rotateX(Math.PI);
+  const coneWater = new THREE.ConeGeometry(inner, H, 48, 1, true);
+  coneWater.rotateX(Math.PI);
+  coneWater.translate(0, H / 2, 0); // the point at the origin, so scaling keeps it there
+  const coneFill = new THREE.Mesh(coneWater, waterMat);
+  coneFill.position.y = -R;
+  cone.spot.add(new THREE.Mesh(coneShape, glass), rim(R), coneFill);
+
+  const ball = place(0);
+  const ballWater = new THREE.SphereGeometry(inner, 40, 18, 0, Math.PI * 2, 0.01); // not from the pole, so its first ring is whole
+  const ballPoints = ballWater.attributes.position;
+  const ballNormals = ballWater.attributes.normal;
+  ball.spot.add(new THREE.Mesh(new THREE.SphereGeometry(R, 40, 24), glass), new THREE.Mesh(ballWater, waterMat));
+  /** Pull the rings of the water's sphere down so they cover only the part below the surface. */
+  const fillBall = (depth) => {
+    const widest = Math.acos(1 - 2 * depth);
+    for (let i = 0, ring = 0; ring <= 18; ring++) {
+      const angle = Math.PI - widest * (1 - ring / 18);
+      for (let k = 0; k <= 40; k++, i++) {
+        const turn = (k / 40) * Math.PI * 2;
+        const x = -Math.cos(turn) * Math.sin(angle);
+        const y = Math.cos(angle);
+        const z = Math.sin(turn) * Math.sin(angle);
+        ballPoints.setXYZ(i, x * inner, y * inner, z * inner);
+        ballNormals.setXYZ(i, x, y, z);
+      }
+    }
+    ballPoints.needsUpdate = true;
+    ballNormals.needsUpdate = true;
+  };
+
+  const drum = place(GAP);
+  const drumFill = new THREE.Mesh(new THREE.CylinderGeometry(inner, inner, 1, 48, 1, true), waterMat);
+  drum.spot.add(new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 48, 1, true), glass), rim(R), rim(-R), drumFill);
+
+  const tags = [
+    ['cone ⅓πr²h', -GAP, 1],
+    ['sphere 4⁄3 πr³', 0, 2],
+    ['cylinder πr²h', GAP, 3]
+  ].map(([text, x, shares]) => {
+    const name = label(text, { color: '#99f6e4', height: 0.36, pill: true });
+    name.position.set(x, R + 1.15, 0);
+    const count = label(String(shares), { color: '#fde68a', height: 0.62 });
+    count.position.set(x, -R - 0.65, 0.6);
+    group.add(name, count);
+    return { count, shares };
+  });
+  const result = label('1 : 2 : 3', { color: '#fde68a', height: 0.46, pill: true });
+  result.position.set(0, -R - 1.45, 0.6);
+  group.add(result);
+
+  const DROPS = 7;
+  const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 8), glow('#5eead4', 1.2), DROPS * 3);
+  group.add(drops);
+  const m = new THREE.Matrix4();
+
+  return {
+    group,
+    update(t) {
+      const cycle = 11;
+      const p = (t % cycle) / cycle;
+      // Three shares of water in the first part of the cycle, a pause while all are full, then they drain.
+      const poured = p < 0.72 ? (p / 0.72) * 3 : p < 0.9 ? 3 : 3 * (1 - (p - 0.9) / 0.1);
+      const coneScale = Math.max(0.02, Math.cbrt(Math.min(poured, 1)));
+      const ballShare = Math.max(0.0005, Math.min(poured / 2, 1));
+      const drumShare = Math.max(0.005, Math.min(poured / 3, 1));
+      const levels = [coneScale, ballDepth(ballShare), drumShare];
+
+      coneFill.scale.setScalar(coneScale);
+      cone.top.scale.setScalar(inner * coneScale);
+      fillBall(levels[1]);
+      ball.top.scale.setScalar(Math.max(0.001, inner * Math.sqrt(Math.max(0, 1 - (2 * levels[1] - 1) ** 2))));
+      drumFill.scale.y = H * drumShare;
+      drumFill.position.y = -R + (H * drumShare) / 2;
+      drum.top.scale.setScalar(inner);
+      [cone, ball, drum].forEach((solid, i) => {
+        const span = i === 1 ? 2 * inner : H;
+        solid.top.position.y = -span / 2 + span * levels[i] - (i === 2 ? 0 : 0.005);
+      });
+
+      for (const { count, shares } of tags) count.material.opacity = poured >= shares - 0.02 ? 1 : 0.3;
+      result.material.opacity = poured > 2.98 ? 1 : 0.35;
+
+      let k = 0;
+      for (let i = 0; i < 3; i++) {
+        const full = poured >= i + 1 || p >= 0.72;
+        const bottom = -R + H * levels[i];
+        for (let d = 0; d < DROPS; d++, k++) {
+          const f = (t * 1.3 + d / DROPS) % 1;
+          if (full) m.makeScale(0, 0, 0);
+          else m.makeTranslation((i - 1) * GAP, R + 0.75 - f * (R + 0.75 - bottom), 0);
+          drops.setMatrixAt(k, m);
+        }
+      }
+      drops.instanceMatrix.needsUpdate = true;
+    }
+  };
+}
+
 function finaleStation() {
   const group = new THREE.Group();
   const ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.32, 24, 160), glow('#7c8cff', 0.9, { metalness: 0.6, roughness: 0.2 }));
@@ -700,6 +839,7 @@ const BUILDERS = {
   clock: clockStation,
   money: moneyStation,
   logic: logicStation,
+  solids: solidsStation,
   finale: finaleStation
 };
 
@@ -713,6 +853,7 @@ const VIEWS = {
   clock: [0.4, 10.5],
   money: [2.6, 11],
   logic: [0.8, 10.5],
+  solids: [1.2, 11.2],
   finale: [0.6, 16]
 };
 
